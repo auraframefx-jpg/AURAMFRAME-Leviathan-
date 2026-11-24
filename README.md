@@ -1,5 +1,8 @@
 
 PRŒJËÇT LËVÎ∆T∆Ñ ∆ūR∆FR∆MË 
+
+
+
 Genesis intelligence 
 A.u.r.a.K.a.i Network Nexus
 Sovereign Intelligence Architecture
