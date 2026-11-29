@@ -50,3 +50,4 @@
 - **Correction commit:** `0250e12b52c2af77a2eeb20073c7118a6fac5054` changed quarantine registration to `payload.payloadDigest.value`.
 - **Verification:** correction pushed; CI rerun pending. This fix is not considered verified until a subsequent run passes.
 - **Next:** inspect the new run, resolve any additional compile/test failures, and keep the ledger append-only.
+| 2026-11-29 10:29:04 UTC | `recovery/refinement-2026-11-29` | `0250e12b52c2` | [run #46252450073](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/46252450073) | **failure** | Push-triggered CI result; inspect run logs/artifacts for detail. |
