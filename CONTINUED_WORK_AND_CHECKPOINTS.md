@@ -1,3 +1,6 @@
+> **HISTORICAL CHECKPOINT — NOT THE CURRENT BUILD BASELINE (2026-11-29)**  
+> This document records a November 3–5, 2026 snapshot for the then-target repository/branch. Branch names, commit SHAs, phase statuses, test totals, and pending-work statements below are historical. Do not use them as current instructions or overwrite newer implementation. Current source of truth: [docs/CURRENT_BUILD_STATE.md](docs/CURRENT_BUILD_STATE.md); verify the current branch and CI before claiming status.
+
 # CONTINUED WORK AND CHECKPOINTS
 
 **Document ID:** AURAKAI-CHECKPOINT-001  
