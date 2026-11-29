@@ -5,6 +5,8 @@ on:
     branches: [main]
   push:
     branches: [main, "recovery/**"]
+    paths-ignore:
+      - "docs/BUILD_CONTINUITY_CHECKPOINT.md"
   workflow_dispatch:
 
 permissions:
@@ -37,3 +39,35 @@ jobs:
           path: "**/build/reports/tests/test"
           if-no-files-found: warn
           retention-days: 14
+
+  checkpoint:
+    name: Append build continuity record
+    needs: test
+    if: always() && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout source branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Append build record
+        env:
+          BUILD_RESULT: ${{ needs.test.result }}
+          SOURCE_BRANCH: ${{ github.ref_name }}
+          SOURCE_SHA: ${{ github.sha }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          timestamp="$(date -u +'%Y-%m-%d %H:%M:%S UTC')"
+          short_sha="${SOURCE_SHA:0:12}"
+          printf '| %s | `%s` | `%s` | [run #%s](%s) | **%s** | Push-triggered CI result; inspect run logs/artifacts for detail. |\n' "$timestamp" "$SOURCE_BRANCH" "$short_sha" "$RUN_ID" "$RUN_URL" "$BUILD_RESULT" >> docs/BUILD_CONTINUITY_CHECKPOINT.md
+      - name: Commit checkpoint
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/BUILD_CONTINUITY_CHECKPOINT.md
+          git commit -m "ci: append build continuity checkpoint" || exit 0
+          git push
