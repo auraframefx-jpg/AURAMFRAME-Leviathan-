@@ -137,6 +137,25 @@ class CognitiveBrainTest {
     }
 
     @Test
+    fun `test_verified_receipt_accounting_is_idempotent_across_entry_points`() {
+        val observation = solveEngine.solve("Idempotency observation", "test-source")
+        val hypothesis = Hypothesis(
+            id = HypothesisId("hyp-idempotent"),
+            statement = "Receipt accounting is idempotent",
+            supportingAshIds = listOf(observation.id)
+        )
+        val receipt = verificationEngine.verify(listOf(hypothesis), listOf(observation))
+        val gate = DefaultMetaInstructPolicyGate()
+
+        gate.recordVerifiedReceipt(receipt)
+        gate.recordVerifiedInsight(receipt)
+        gate.recordVerifiedInsight(receipt)
+        gate.recordVerifiedReceipt(receipt)
+
+        assertEquals(1L, gate.getVerifiedInsightCount())
+    }
+
+    @Test
     fun `test_evolution_threshold_creates_proposal_not_mutation`() {
         val policyGate = DefaultMetaInstructPolicyGate(initialVerifiedInsightCount = 100L)
         val proposal = policyGate.proposeSubstrateEvolution()
