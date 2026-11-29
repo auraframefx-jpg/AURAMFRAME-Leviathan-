@@ -203,7 +203,7 @@ class DefaultMetaInstructPolicyGate(
         val grade = corroborator.corroborateContext(assessment, geminiContext, perplexityStream)
         return when (grade) {
             EvidenceGrade.CONTRADICTED -> {
-                QuarantineRegistry.quarantine(payload.merkleRoot.value)
+                QuarantineRegistry.quarantine(payload.payloadDigest.value)
                 EvaluationVerdict.UNRESOLVED_QUARANTINE
             }
             EvidenceGrade.DIRECT, EvidenceGrade.CORROBORATED -> EvaluationVerdict.SNAPSHOT_CURATION
