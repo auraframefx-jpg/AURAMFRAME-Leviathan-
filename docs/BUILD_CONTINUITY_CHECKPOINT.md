@@ -40,3 +40,4 @@
 - **Verification:** not yet run here.
 - **Unresolved:** CI results, module-scope correction, current implementation audit.
 - **Next actions:** verify CI, capture failure causes if any, fix, rerun, then update this note.
+| 2026-11-29 10:27:42 UTC | `recovery/refinement-2026-11-29` | `27acd85bb855` | [run #46252338850](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/46252338850) | **failure** | Push-triggered CI result; inspect run logs/artifacts for detail. |
