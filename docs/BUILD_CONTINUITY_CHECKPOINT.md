@@ -41,3 +41,12 @@
 - **Unresolved:** CI results, module-scope correction, current implementation audit.
 - **Next actions:** verify CI, capture failure causes if any, fix, rerun, then update this note.
 | 2026-11-29 10:27:42 UTC | `recovery/refinement-2026-11-29` | `27acd85bb855` | [run #46252338850](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/46252338850) | **failure** | Push-triggered CI result; inspect run logs/artifacts for detail. |
+
+
+### 2026-11-29 — First CI failure diagnosed and corrected
+- **Run:** [46252323511](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/46252323511) — failed during `kernel-core:compileKotlin`.
+- **Failure:** `CognitiveBrainRuntime.kt` referenced nonexistent `payload.merkleRoot` at quarantine registration.
+- **Root cause:** the payload exposes its canonical `payloadDigest`; Merkle root was not a member of `RawVisualPayload`.
+- **Correction commit:** `0250e12b52c2af77a2eeb20073c7118a6fac5054` changed quarantine registration to `payload.payloadDigest.value`.
+- **Verification:** correction pushed; CI rerun pending. This fix is not considered verified until a subsequent run passes.
+- **Next:** inspect the new run, resolve any additional compile/test failures, and keep the ledger append-only.
