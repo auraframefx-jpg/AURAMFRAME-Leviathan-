@@ -47,7 +47,9 @@ GRADLE_EXIT_CODE=${PIPESTATUS[0]}
 {
   echo "GRADLE_EXIT_CODE=${GRADLE_EXIT_CODE}"
   echo "CRUCIBLE_GATE_FINISHED_UTC=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-  echo "JUnit XML (module-dependent): build/test-results/${MODULE_PATH//:/\/}/test/*.xml"
+  MODULE_DIR="${MODULE_PATH#:}"
+  MODULE_DIR="${MODULE_DIR//:/\/}"
+  echo "JUnit XML (module-dependent): ${MODULE_DIR}/build/test-results/test/*.xml"
 } | tee -a "$LOG_FILE"
 
 exit "${GRADLE_EXIT_CODE}"
