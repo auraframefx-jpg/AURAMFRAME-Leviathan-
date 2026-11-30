@@ -10,9 +10,15 @@ if ! command -v python3 >/dev/null 2>&1; then
   echo "ERROR: Python 3 is required for JUnit XML reconciliation." >&2
   exit 2
 fi
-if [[ ! -f ./scripts/verify-crucible-results.py ]]; then
-  echo "ERROR: Crucible XML verifier is missing." >&2
+if [[ ! -f ./scripts/verify-crucible-results.py || ! -d ./scripts/tests ]]; then
+  echo "ERROR: Crucible verifier or its regression tests are missing." >&2
   exit 2
+fi
+
+python3 -m unittest discover -s scripts/tests -p 'test_*.py'
+if [[ $? -ne 0 ]]; then
+  echo "CRUCIBLE_RESULT=HOLD (verifier regression tests failed)" >&2
+  exit 1
 fi
 
 MODULES=(kernel-core language-core desktop-bridge)
