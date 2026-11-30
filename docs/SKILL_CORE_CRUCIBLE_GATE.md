@@ -24,6 +24,8 @@ Windows PowerShell:
 
 ## Fail-closed behavior
 
+Both scripts first run the standard-library regression tests for the XML verifier (`python3 -m unittest discover -s scripts/tests`), and stop if those fail.
+
 Both scripts:
 1. Re-run the three module test tasks with plain console output.
 2. Preserve Gradle output in `build/crucible-gate.log`.
