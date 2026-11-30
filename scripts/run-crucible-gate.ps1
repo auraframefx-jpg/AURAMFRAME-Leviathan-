@@ -2,7 +2,9 @@
 $ErrorActionPreference = "Stop"
 if (-not (Test-Path -Path ".\gradlew" -PathType Leaf)) { throw "gradlew is missing. Run this script from the repository root." }
 if (-not (Get-Command python3 -ErrorAction SilentlyContinue)) { throw "Python 3 is required for JUnit XML reconciliation." }
-if (-not (Test-Path ".\scripts\verify-crucible-results.py" -PathType Leaf)) { throw "Crucible XML verifier is missing." }
+if (-not (Test-Path ".\scripts\verify-crucible-results.py" -PathType Leaf) -or -not (Test-Path ".\scripts\tests" -PathType Container)) { throw "Crucible verifier or regression tests are missing." }
+& python3 -m unittest discover -s .\scripts\tests -p "test_*.py"
+if ($LASTEXITCODE -ne 0) { throw "Crucible verifier regression tests failed; HOLD." }
 
 $modules = @("kernel-core", "language-core", "desktop-bridge")
 $tasks = @(":kernel-core:test", ":language-core:test", ":desktop-bridge:test", "--rerun-tasks", "--console=plain")
