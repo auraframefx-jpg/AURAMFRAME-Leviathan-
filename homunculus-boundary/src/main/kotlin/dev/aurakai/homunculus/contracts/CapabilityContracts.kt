@@ -13,5 +13,5 @@ data class CapabilityDescriptor(val capabilityId: String, val purpose: String, v
 data class CapabilityRequest(val requestId: String, val capabilityId: String, val statedPurpose: String, val requestedScope: Set<String>, val requestedRiskTier: ActionRiskTier, val targetDestination: String, val createdAt: Instant) {
     init { require(requestId.isNotBlank()); require(capabilityId.isNotBlank()); require(statedPurpose.isNotBlank()); require(requestedScope.none(String::isBlank)); require(targetDestination.isNotBlank()) }
 }
-data class CapabilityProvenance(val receiptId: String, val requestId: String, val capabilityId: String, val authorizationAuditRef: String, val egressAuditRef: String?, val localityExecuted: ExecutionLocality, val occurredAt: Instant, val fallbackTriggered: Boolean = false)
+data class CapabilityProvenance(val receiptId: String, val requestId: String, val capabilityId: String, val authorizationAuditRef: String, val egressAuditRef: String?, val localityExecuted: ExecutionLocality, val occurredAt: Instant, val fallbackTriggered: Boolean = false, val primaryAttemptAuditRef: String? = null, val primaryBlockReason: String? = null)
 data class CapabilityResult(val succeeded: Boolean, val output: String, val provenance: CapabilityProvenance)
