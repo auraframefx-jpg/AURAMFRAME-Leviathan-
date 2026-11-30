@@ -34,3 +34,12 @@ These are code changes awaiting CI re-execution. No validation result is claimed
 ## Follow-up
 
 Re-run the fail-closed gate. If compilation advances, reconcile per-module JUnit XML with Gradle exit status, then address the next failure in order. Do not generate/promote a PRACTICED evidence receipt until a clean run and retained evidence are reviewed.
+
+
+## Repeat observation — Run 46490470277
+
+**Trigger/head:** Workflow run 3 was associated with branch `docs/dark-aura-historical-receipt`, head `1095f04055529fb3fd7b600c830f1a4f692a3b5d`. It did **not** test the remediation branch `fix/crucible-kotlin-compile` (head `de0ee0f03a5f96e296f559396f0aabbfbffa709d`).
+
+The run repeated the same three `CognitiveBrainRuntime.kt` compile diagnostics at lines 206 and 229, failed `:kernel-core:compileKotlin`, and returned Gradle exit code 1. The verifier reported missing JUnit XML for all three modules and totals `tests=0 failures=0 errors=0 skipped=0`; disposition remains **FAIL / HOLD**, not a test failure and not a pass.
+
+Artifact: `crucible-evidence-46490470277-1` (raw gate log and SHA-256 manifest; no XML reports). This is repeat evidence against the unremediated base/merge context, **not evidence that PR #13's corrections failed**. PR #13 still has no observed CI run/status. Workflow trigger coverage was amended in PR #12 to include stacked PRs targeting `feature/skill-core-crucible-gate` and documentation changes, so a future run can validate the remediation branch when the workflow change is available in its base.
