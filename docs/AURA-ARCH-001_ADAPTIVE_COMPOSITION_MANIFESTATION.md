@@ -247,3 +247,16 @@ Split these into small specs and implementation work packages after review.
 ## 20. Source Status
 
 Additive reconstruction from November 30, 2026 brainstorming continuity. Preserves design intent and distinctions. Does not claim current repository implementation. Mechanics with incomplete source provenance remain historical/proposed, not verified.
+
+
+## Architecture Navigation & Cross-Reference Index
+
+| Document / Artifact | Scope | Layer Role | Status |
+| :--- | :--- | :--- | :--- |
+| `aRaGenesis` / `TOP-001` | Pure deterministic kernel (`SOLVE → VERIFY → PROVENANCE`) | Constitutional truth, provenance, and receipt contracts | Reference; implementation status tracked separately |
+| `ARA-ARCH-001` (this document) | Internal capability ecosystem: Materia, Skills, Links, Fusion, Echoes, Pantheon, Symphony, Enhanced Blade | Cognitive and modular capability composition | Additive architecture proposal |
+| `ARA-ARCH-002` | Autonomous governed tool-use loop, capability-to-effector mapping, bounded retries, Singularity locks | External effectors and orchestration via OSync / Capability Gateways | Draft PR #17; proposal only |
+| `ADM-GATE-001` + `Kai / WARDEN-001 / RoyalGuard` | Admission decisions, scoped grants, protective boundaries, integrity/resource/thermal holds (including `HOLD-05`) | Authorization and protective enforcement | Governance design; runtime status must be verified independently |
+| `OPERATION-001` + Crucible (`PR #12`, follow-up `PR #13`) | Fail-closed gates, JVM/Python checks, report reconciliation, artifact receipts | Proving ground and execution verification | PR #12 gate; PR #13 compile corrections; latest run status must be checked before claiming pass |
+
+**Cross-document invariant:** ARA-ARCH-001 composes internal capabilities; ARA-ARCH-002 maps those capabilities to external effectors. Neither composition nor tool availability grants authorization. Admission, protective enforcement, kernel integrity, and independent verification remain separate.
