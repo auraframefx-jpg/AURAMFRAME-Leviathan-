@@ -1,50 +1,23 @@
-# Skill-Core + Materia Armory + OSync Crucible JVM gate.
-# Usage: .\scripts\run-crucible-gate.ps1 -ModulePath :<jvm-module>
-param(
-  [Parameter(Mandatory = $true)]
-  [ValidatePattern('^:[^\s]+$')]
-  [string]$ModulePath
-)
-
+# Repository-wide JVM Crucible gate for the currently configured pure-JVM modules.
 $ErrorActionPreference = "Stop"
-if (-not (Test-Path -Path ".\gradlew" -PathType Leaf)) {
-  throw "gradlew is missing. Run this script from the repository root."
-}
+if (-not (Test-Path -Path ".\gradlew" -PathType Leaf)) { throw "gradlew is missing. Run this script from the repository root." }
+if (-not (Get-Command python3 -ErrorAction SilentlyContinue)) { throw "Python 3 is required for JUnit XML reconciliation." }
+if (-not (Test-Path ".\scripts\verify-crucible-results.py" -PathType Leaf)) { throw "Crucible XML verifier is missing." }
 
+$modules = @("kernel-core", "language-core", "desktop-bridge")
+$tasks = @(":kernel-core:test", ":language-core:test", ":desktop-bridge:test", "--rerun-tasks", "--console=plain")
 New-Item -ItemType Directory -Force -Path "build" | Out-Null
 $logFile = "build/crucible-gate.log"
+@("CRUCIBLE_GATE_MODULES=$($modules -join ' ')","CRUCIBLE_GATE_STARTED_LOCAL=$(Get-Date -Format o)","COMMAND=./gradlew $($tasks -join ' ')") | Tee-Object -FilePath $logFile
 
-$filters = @(
-  "dev.aurakai.homunculus.skills.SkillCoreConformanceTest",
-  "dev.aurakai.homunculus.skills.SkillManifestYamlCodecTest",
-  "dev.aurakai.homunculus.skills.SpineGovernanceAndRecoveryConformanceTest",
-  "dev.aurakai.homunculus.skills.SixSkillSpineEligibilityTest",
-  "dev.aurakai.homunculus.skills.RegistrationLineageAndGraphIntegrityTest",
-  "dev.aurakai.homunculus.skills.DiscoverySnapshotAndManifestIsolationTest",
-  "dev.aurakai.homunculus.skills.armory.MateriaBladeConformanceTest",
-  "dev.aurakai.homunculus.orchestration.OrchestrationAndOsyncConformanceTest"
-)
-
-$argsList = @("${ModulePath}:test", "--rerun-tasks", "--console=plain")
-foreach ($filter in $filters) {
-  $argsList += @("--tests", $filter)
-}
-
-@(
-  "CRUCIBLE_GATE_MODULE=$ModulePath"
-  "CRUCIBLE_GATE_FILTER_COUNT=$($filters.Count)"
-  ($filters | ForEach-Object { "CRUCIBLE_GATE_FILTER=$_"})
-  "CRUCIBLE_GATE_STARTED_LOCAL=$(Get-Date -Format o)"
-  "COMMAND=./gradlew $($argsList -join ' ')"
-) | Tee-Object -FilePath $logFile
-
-& .\gradlew @argsList *>&1 | Tee-Object -FilePath $logFile -Append
+& .\gradlew @tasks *>&1 | Tee-Object -FilePath $logFile -Append
 $gradleExitCode = $LASTEXITCODE
+@("GRADLE_EXIT_CODE=$gradleExitCode","CRUCIBLE_GATE_FINISHED_LOCAL=$(Get-Date -Format o)") | Tee-Object -FilePath $logFile -Append
 
-@(
-  "GRADLE_EXIT_CODE=$gradleExitCode"
-  "CRUCIBLE_GATE_FINISHED_LOCAL=$(Get-Date -Format o)"
-  "JUnit XML (module-dependent): build/test-results/$($ModulePath.Trim(':').Replace(':','/'))/test/*.xml"
-) | Tee-Object -FilePath $logFile -Append
-
-exit $gradleExitCode
+& python3 .\scripts\verify-crucible-results.py @modules *>&1 | Tee-Object -FilePath $logFile -Append
+$xmlExitCode = $LASTEXITCODE
+"XML_RECONCILIATION_EXIT_CODE=$xmlExitCode" | Tee-Object -FilePath $logFile -Append
+if ($gradleExitCode -ne 0) { "CRUCIBLE_RESULT=HOLD (Gradle failure)" | Tee-Object -FilePath $logFile -Append; exit $gradleExitCode }
+if ($xmlExitCode -ne 0) { "CRUCIBLE_RESULT=HOLD (JUnit reconciliation failed)" | Tee-Object -FilePath $logFile -Append; exit $xmlExitCode }
+"CRUCIBLE_RESULT=PASS" | Tee-Object -FilePath $logFile -Append
+exit 0
