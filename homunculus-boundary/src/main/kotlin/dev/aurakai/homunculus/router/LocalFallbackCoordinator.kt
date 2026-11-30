@@ -27,7 +27,7 @@ class LocalFallbackCoordinator(private val admissionEvaluator: AdmissionEvaluato
             return secondary.result.copy(output = "Local fallback used because primary was blocked: ${primary.reason}. ${secondary.result.output}", provenance = p)
         }
         secondary as DispatchAttempt.Blocked
-        return denied(primaryRequest, fallback.descriptor, "Primary blocked (${primary.reason}); local fallback blocked (${secondary.reason}).", secondary.auditReference, now, fallbackCapability = fallback.descriptor.capabilityId, fallbackReason = secondary.reason, primaryAudit = primary.auditReference)
+        return denied(primaryRequest, fallback.descriptor, "Primary blocked (${primary.reason}); local fallback blocked (${secondary.reason}).", secondary.auditReference, now, fallbackCapability = fallback.descriptor.capabilityId, fallbackReason = secondary.reason, primaryAudit = primary.auditReference, primaryReason = primary.reason)
     }
     private fun attempt(descriptor: CapabilityDescriptor, request: CapabilityRequest, contract: AuthorizationContract?, context: MinimizedContext, executor: ((CapabilityDescriptor, CapabilityRequest, MinimizedContext) -> String)?, now: Instant): DispatchAttempt {
         when (val admission = admissionEvaluator.evaluate(descriptor, request, contract, now)) {
@@ -45,5 +45,5 @@ class LocalFallbackCoordinator(private val admissionEvaluator: AdmissionEvaluato
             }
         }
     }
-    private fun denied(request: CapabilityRequest, descriptor: CapabilityDescriptor, reason: String, audit: String, now: Instant, fallbackCapability: String? = null, fallbackReason: String? = null, primaryAudit: String? = null) = CapabilityResult(succeeded = false, output = "Blocked: $reason", provenance = CapabilityProvenance(receiptId = "rcpt:denied:${request.requestId}:${now.toEpochMilli()}", requestId = request.requestId, capabilityId = descriptor.capabilityId, authorizationAuditRef = audit, egressAuditRef = null, localityExecuted = descriptor.locality, occurredAt = now, fallbackTriggered = fallbackCapability != null, primaryAttemptAuditRef = primaryAudit, primaryBlockReason = fallbackReason))
+    private fun denied(request: CapabilityRequest, descriptor: CapabilityDescriptor, reason: String, audit: String, now: Instant, fallbackCapability: String? = null, fallbackReason: String? = null, primaryAudit: String? = null, primaryReason: String? = null) = CapabilityResult(succeeded = false, output = "Blocked: $reason", provenance = CapabilityProvenance(receiptId = "rcpt:denied:${request.requestId}:${now.toEpochMilli()}", requestId = request.requestId, capabilityId = descriptor.capabilityId, authorizationAuditRef = audit, egressAuditRef = null, localityExecuted = descriptor.locality, occurredAt = now, fallbackTriggered = fallbackCapability != null, primaryAttemptAuditRef = primaryAudit, primaryBlockReason = primaryReason, fallbackBlockReason = fallbackReason))
 }
