@@ -25,7 +25,7 @@ $filters = @(
   "dev.aurakai.homunculus.orchestration.OrchestrationAndOsyncConformanceTest"
 )
 
-$argsList = @("$ModulePath:test", "--rerun-tasks", "--console=plain")
+$argsList = @("${ModulePath}:test", "--rerun-tasks", "--console=plain")
 foreach ($filter in $filters) {
   $argsList += @("--tests", $filter)
 }
