@@ -1,55 +1,53 @@
 #!/usr/bin/env bash
-# Skill-Core + Materia Armory + OSync Crucible JVM gate.
-# Usage: ./scripts/run-crucible-gate.sh :<jvm-module>
+# Repository-wide JVM Crucible gate for the currently configured pure-JVM modules.
 set -uo pipefail
 
-MODULE_PATH="${1:-}"
-if [[ -z "${MODULE_PATH}" || "${MODULE_PATH}" != :* || "${MODULE_PATH}" =~ [[:space:]] ]]; then
-  echo "Usage: $0 :<jvm-module> (example: $0 :core-skills)" >&2
-  exit 2
-fi
-
 if [[ ! -x ./gradlew ]]; then
-  echo "ERROR: ./gradlew is missing or not executable; run from repository root." >&2
+  echo "ERROR: ./gradlew missing/not executable. Run from repository root." >&2
+  exit 2
+fi
+if ! command -v python3 >/dev/null 2>&1; then
+  echo "ERROR: Python 3 is required for JUnit XML reconciliation." >&2
+  exit 2
+fi
+if [[ ! -f ./scripts/verify-crucible-results.py ]]; then
+  echo "ERROR: Crucible XML verifier is missing." >&2
   exit 2
 fi
 
-mkdir -p build
+MODULES=(kernel-core language-core desktop-bridge)
+TASKS=( :kernel-core:test :language-core:test :desktop-bridge:test )
 LOG_FILE="build/crucible-gate.log"
-
-TEST_FILTERS=(
-  "dev.aurakai.homunculus.skills.SkillCoreConformanceTest"
-  "dev.aurakai.homunculus.skills.SkillManifestYamlCodecTest"
-  "dev.aurakai.homunculus.skills.SpineGovernanceAndRecoveryConformanceTest"
-  "dev.aurakai.homunculus.skills.SixSkillSpineEligibilityTest"
-  "dev.aurakai.homunculus.skills.RegistrationLineageAndGraphIntegrityTest"
-  "dev.aurakai.homunculus.skills.DiscoverySnapshotAndManifestIsolationTest"
-  "dev.aurakai.homunculus.skills.armory.MateriaBladeConformanceTest"
-  "dev.aurakai.homunculus.orchestration.OrchestrationAndOsyncConformanceTest"
-)
-
-GRADLE_ARGS=( "${MODULE_PATH}:test" --rerun-tasks --console=plain )
-for filter in "${TEST_FILTERS[@]}"; do
-  GRADLE_ARGS+=( --tests "$filter" )
-done
+mkdir -p build
 
 {
-  echo "CRUCIBLE_GATE_MODULE=${MODULE_PATH}"
-  echo "CRUCIBLE_GATE_FILTER_COUNT=${#TEST_FILTERS[@]}"
-  printf 'CRUCIBLE_GATE_FILTER=%s\n' "${TEST_FILTERS[@]}"
+  echo "CRUCIBLE_GATE_MODULES=${MODULES[*]}"
   echo "CRUCIBLE_GATE_STARTED_UTC=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-  echo "COMMAND=./gradlew ${GRADLE_ARGS[*]}"
+  echo "COMMAND=./gradlew ${TASKS[*]} --rerun-tasks --console=plain"
 } | tee "$LOG_FILE"
 
-./gradlew "${GRADLE_ARGS[@]}" 2>&1 | tee -a "$LOG_FILE"
+set +e
+./gradlew "${TASKS[@]}" --rerun-tasks --console=plain 2>&1 | tee -a "$LOG_FILE"
 GRADLE_EXIT_CODE=${PIPESTATUS[0]}
+set -e
 
 {
-  echo "GRADLE_EXIT_CODE=${GRADLE_EXIT_CODE}"
+  echo "GRADLE_EXIT_CODE=$GRADLE_EXIT_CODE"
   echo "CRUCIBLE_GATE_FINISHED_UTC=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-  MODULE_DIR="${MODULE_PATH#:}"
-  MODULE_DIR="${MODULE_DIR//:/\/}"
-  echo "JUnit XML (module-dependent): ${MODULE_DIR}/build/test-results/test/*.xml"
 } | tee -a "$LOG_FILE"
 
-exit "${GRADLE_EXIT_CODE}"
+set +e
+python3 ./scripts/verify-crucible-results.py "${MODULES[@]}" 2>&1 | tee -a "$LOG_FILE"
+XML_EXIT_CODE=${PIPESTATUS[0]}
+set -e
+
+echo "XML_RECONCILIATION_EXIT_CODE=$XML_EXIT_CODE" | tee -a "$LOG_FILE"
+if [[ "$GRADLE_EXIT_CODE" -ne 0 ]]; then
+  echo "CRUCIBLE_RESULT=HOLD (Gradle failure)" | tee -a "$LOG_FILE"
+  exit "$GRADLE_EXIT_CODE"
+fi
+if [[ "$XML_EXIT_CODE" -ne 0 ]]; then
+  echo "CRUCIBLE_RESULT=HOLD (JUnit reconciliation failed)" | tee -a "$LOG_FILE"
+  exit "$XML_EXIT_CODE"
+fi
+echo "CRUCIBLE_RESULT=PASS" | tee -a "$LOG_FILE"
