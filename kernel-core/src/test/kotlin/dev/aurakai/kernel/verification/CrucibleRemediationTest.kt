@@ -133,12 +133,12 @@ class CrucibleRemediationTest {
             falsificationTraceDigest = "trace-token-1",
             snapshotDigest = receipt.payloadDigest
         )
-        val proposal1 = triggerRouter.generateProposal("ACTION_ONE", receipt.payloadDigest, nonce1, binding1)
+        val proposal1 = triggerRouter.generateProposal(ProposedActionType.CHAT, receipt.payloadDigest, nonce1, binding1)
 
         // First attempt returns an AuthorizedActionToken
         val decision1 = admissionGate.authorize(proposal1, receipt)
         assertIs<AdmissionDecision.Authorized>(decision1)
-        assertEquals("ACTION_ONE", decision1.token.actionType)
+        assertEquals(ProposedActionType.CHAT, decision1.token.actionType)
         assertEquals(receipt.payloadDigest, decision1.token.payloadDigest)
         assertEquals(1L, decision1.token.consumptionRecord.sequenceNumber)
 
@@ -150,7 +150,7 @@ class CrucibleRemediationTest {
             falsificationTraceDigest = "trace-token-2",
             snapshotDigest = receipt.payloadDigest
         )
-        val proposal2 = triggerRouter.generateProposal("ACTION_TWO", receipt.payloadDigest, nonce2, binding2)
+        val proposal2 = triggerRouter.generateProposal(ProposedActionType.CHAT, receipt.payloadDigest, nonce2, binding2)
 
         val decision2 = admissionGate.authorize(proposal2, receipt)
         assertIs<AdmissionDecision.Denied>(decision2)
