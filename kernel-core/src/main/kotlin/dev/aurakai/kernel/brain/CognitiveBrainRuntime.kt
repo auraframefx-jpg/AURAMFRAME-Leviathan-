@@ -257,21 +257,27 @@ enum class ProposedActionType {
     CHAT,
     DOM_PROJECTION,
     EVOLUTION_PROPOSAL,
-    QUARANTINE
+    QUARANTINE;
+
+    companion object {
+        /** Strict parser for explicit serialized-input boundaries; rejects unknown values. */
+        fun fromSerialized(value: String): ProposedActionType =
+            values().firstOrNull { it.name == value }
+                ?: throw IllegalArgumentException("Unknown or malformed action type: '$value'.")
+    }
 }
 
 data class TriggerProposal(
     val proposalId: String,
-    val actionType: String,
+    val actionType: ProposedActionType,
     val payloadDigest: String,
     val epochNonce: EpochNonce,
-    val snapshotBinding: SnapshotBinding? = null,
-    val isExecuted: Boolean = false
+    val snapshotBinding: SnapshotBinding? = null
 )
 
 class TriggerRouter {
     fun generateProposal(
-        actionType: String,
+        actionType: ProposedActionType,
         payloadDigest: String,
         epochNonce: EpochNonce = KernelEpochManager.issueAuthoritativeNonce(),
         snapshotBinding: SnapshotBinding? = null
@@ -281,8 +287,7 @@ class TriggerRouter {
             actionType = actionType,
             payloadDigest = payloadDigest,
             epochNonce = epochNonce,
-            snapshotBinding = snapshotBinding,
-            isExecuted = false
+            snapshotBinding = snapshotBinding
         )
     }
 }
@@ -366,7 +371,7 @@ data class ExplanatoryTrace(
  */
 @ConsistentCopyVisibility
 data class AuthorizedActionToken internal constructor(
-    val actionType: String,
+    val actionType: ProposedActionType,
     val payloadDigest: String,
     val consumptionRecord: ReceiptConsumptionRecord
 )
@@ -480,13 +485,6 @@ class ExecutionAdmissionGate {
             return AdmissionDecision.Denied(
                 "EXECUTION ADMISSION REFUSED [${KernelRefusalReason.InvalidSnapshotBinding.code}]: Snapshot binding digest mismatch or un-bound trace/observation fields.",
                 KernelRefusalReason.InvalidSnapshotBinding
-            )
-        }
-
-        if (proposal.isExecuted) {
-            return AdmissionDecision.Denied(
-                "EXECUTION ADMISSION REFUSED [${KernelRefusalReason.ReplayAttackRejection.code}]: Proposal has already been executed.",
-                KernelRefusalReason.ReplayAttackRejection
             )
         }
 
