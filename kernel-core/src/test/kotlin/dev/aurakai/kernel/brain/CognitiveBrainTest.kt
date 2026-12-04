@@ -332,10 +332,13 @@ class CognitiveBrainTest {
     }
 
     @Test
-    fun `test_trigger_action_type_is_strongly_typed`() {
-        val proposal = triggerRouter.generateProposal(ProposedActionType.EVOLUTION_PROPOSAL, "digest-typed")
-        assertEquals(ProposedActionType.EVOLUTION_PROPOSAL, proposal.actionType)
-        assertEquals(ProposedActionType::class.java, proposal.javaClass.getDeclaredField("actionType").type)
+    fun `test_all_canonical_action_types_remain_typed_through_proposal_and_token_contracts`() {
+        ProposedActionType.values().forEach { action ->
+            val proposal = triggerRouter.generateProposal(action, "digest-${action.name.lowercase()}")
+            assertEquals(action, proposal.actionType)
+        }
+        assertEquals(ProposedActionType::class.java, TriggerProposal::class.java.getDeclaredField("actionType").type)
+        assertEquals(ProposedActionType::class.java, AuthorizedActionToken::class.java.getDeclaredField("actionType").type)
     }
 
     @Test
