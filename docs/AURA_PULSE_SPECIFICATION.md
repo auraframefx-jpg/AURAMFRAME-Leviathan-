@@ -1,11 +1,11 @@
 # AURA-PULSE SPECIFICATION: CONVERSATIONAL PRESENCE, TRUSTED AUTHORIZATION & CONTINUITY
 
-**Document ID:** AURA-PULSE-SPEC-005-v1.2  
+**Document ID:** AURA-PULSE-SPEC-005-v1.3  
 **Category:** Canonical Interaction & Cognitive Interface Architecture  
 **Date:** December 2026  
-**Status:** CANONICAL INTERACTION SPECIFICATION; DEVICE/PHS INTEGRATION PROPOSED  
+**Status:** CANONICAL INTERACTION SPECIFICATION; PHS/DEVICE PRESENTATION INTEGRATION PROPOSED  
 **External Integration:** PHS, Aura Home, AuraFrameFX, OSync, and host/device adapters  
-**Kernel Boundary:** aRaGenesis remains standalone; AURA-PULSE is external and is not a kernel runtime dependency.
+**Kernel Boundary:** aRaGenesis remains standalone and platform-independent. Pure Kotlin AURA-PULSE policy/admission contracts already exist in `kernel-core`; companion presentation, voice, sensing, notification rendering, telephony, and host integrations remain external.
 
 ---
 
@@ -79,31 +79,31 @@ The invariants:
 
 ## 3. Structural Integration Relationship
 
-AURA-PULSE is an external interaction service. It coordinates with Genesis, memory services, OSync, and PHS through explicit contracts. It does not reside inside or bind the aRaGenesis kernel as a runtime dependency.
+AURA-PULSE is a layered capability, not one monolithic host process. The repository already contains pure Kotlin policy/admission contracts in `kernel-core/src/main/kotlin/dev/aurakai/kernel/pulse/AuraPulseContracts.kt` (`AttentionState`, `PulsePermissionLevel`, `PulseTaskContext`, `PulseAdmissionDecision`, and `AuraPulseGate`). These contracts integrate with `ExecutionAdmissionGate` and issue the existing `AuthorizedActionToken` through the kernel admission path. Keep that deterministic policy surface platform-independent. Voice, audio, proximity sensing, conversational UI, Android notification delivery, PHS rendering, telephony, and device-specific presence adapters remain external host capabilities. No Android or host framework enters `kernel-core`.
 
 ```text
 USER
  ↕ Voice / Touch / Presence
-PHS — Personal Hub System
- ↕ Character / Status / Operations / Notification Views
-AURA-PULSE — Conversational Presence & Notification Policy
- ↕ Task / Objective / Event Contracts
-GENESIS + MEMORY SERVICES
- ↕ Context and calibrated proposals
-OSYNC / SOULSCRIPT / CAPABILITY SERVICES
- ↕ Typed proposal through established kernel boundary
-aRaGenesis KERNEL (standalone, deterministic, platform-independent)
- ↕ Explicit admission/result contracts
-EXTERNAL HOST / DEVICE ADAPTERS
- ↕ Permissioned Android, desktop, network, model, and device capabilities
-AUTHORIZED EXECUTION + VERIFICATION
+PHS — Host Presentation Surface
+ ↕ Renders typed companion and status payloads
+AURA-PULSE HOST PRESENCE ADAPTERS
+ ↕ Attention / Voice / Notification Delivery
+AURA-PULSE POLICY CONTRACTS (pure Kotlin; existing kernel-core surface)
+ ↕ Task admission / typed proposal contracts
+GENESIS + MEMORY SERVICES / OSYNC / SOULSCRIPT
+ ↕ Calibrated proposal
+ aRaGenesis KERNEL (standalone, deterministic, platform-independent)
+ ↕ Verification + admission result / AuthorizedActionToken
+EXTERNAL HOST ADAPTERS (Android / desktop / device / telephony)
+ ↕ Revalidate authorization and host preconditions
+AUTHORIZED HOST EXECUTION + INDEPENDENT VERIFICATION
 ```
 
 The diagram describes logical interaction, not a claim that every adapter or integration is implemented.
 
 ## 4. PHS Notification Integration
 
-PHS provides the unified presentation surface. AURA-PULSE coordinates notification policy and conversational delivery.
+PHS provides the unified presentation surface. AURA-PULSE coordinates notification relevance, grouping, priority, and companion formatting, then emits a typed `PulseNotificationPayload`; PHS renders it and does not maintain a competing notification decision engine.
 
 Notification sources may include OSync, Oracle Drive, AURA::PRECOGNITION, REGALIA, Eirwyn, and verification services.
 
@@ -159,3 +159,14 @@ A completion notification must distinguish operation completion from verificatio
 **Status note:** PHS integration, floating overlay, device telephony, and channel adapters remain proposed until independently implemented and verified. This specification does not alter the aRaGenesis kernel boundary.
 
 *Capture first. Preserve context. Organize afterward. Verify before promoting.*
+
+
+## 7. Repository reconciliation notes (v1.3)
+
+This revision corrects the earlier over-broad statement that AURA-PULSE is entirely external. The current repository contains a pure Kotlin AURA-PULSE policy/admission implementation in `kernel-core`. That implementation is part of the kernel codebase and must be treated as an existing architectural fact. The host-facing companion experience remains external.
+
+The repository's `settings.gradle.kts` currently includes `kernel-core`, `language-core`, and `desktop-bridge`; it does not currently include an Android `:host-adapters` project. A future host-adapters module is a proposal, not an existing module.
+
+The report's proposed `PulseNotificationPayload`, `HostCommandContract`, `HostTelemetryBridge`, and `SingleUseAdmissionToken` are not confirmed current repository contracts. Before adopting them, reconcile their names and fields against the actual types, including `AuthorizedActionToken`, `AdmissionDecision`, `VerificationReceipt`, and the existing desktop IPC envelope. Do not introduce a second token type or imply that a verification receipt alone grants execution authority.
+
+A host adapter must receive the actual admission result/token through an authenticated, integrity-protected boundary, validate scope and freshness immediately before the side effect, and report the outcome for independent verification. A token's existence does not prove that the host operation succeeded.
