@@ -47,7 +47,7 @@ class Stage3ConformanceTest {
         val receipt = verificationEngine.verify(listOf(h), listOf(obs))
 
         val invalidProposal = triggerRouter.generateProposal(
-            actionType = "ACTION_MUTATE",
+            actionType = ProposedActionType.CHAT,
             payloadDigest = "invalid-mismatched-digest",
             epochNonce = KernelEpochManager.issueAuthoritativeNonce()
         )
@@ -80,7 +80,7 @@ class Stage3ConformanceTest {
         )
 
         val validProposal = triggerRouter.generateProposal(
-            actionType = "ACTION_ADMIT",
+            actionType = ProposedActionType.CHAT,
             payloadDigest = receipt.payloadDigest,
             epochNonce = nonce,
             snapshotBinding = snapshotBinding
@@ -111,7 +111,7 @@ class Stage3ConformanceTest {
             snapshotDigest = receipt.payloadDigest
         )
 
-        val proposal = triggerRouter.generateProposal("ACTION", receipt.payloadDigest, KernelEpochManager.issueAuthoritativeNonce(), binding)
+        val proposal = triggerRouter.generateProposal(ProposedActionType.CHAT, receipt.payloadDigest, KernelEpochManager.issueAuthoritativeNonce(), binding)
 
         AuthoritativeThermalMonitor.updateTelemetry(Double.NaN, 2)
 
@@ -140,7 +140,7 @@ class Stage3ConformanceTest {
             snapshotDigest = receipt.payloadDigest
         )
 
-        val proposal = triggerRouter.generateProposal("ACTION", receipt.payloadDigest, KernelEpochManager.issueAuthoritativeNonce(), binding)
+        val proposal = triggerRouter.generateProposal(ProposedActionType.CHAT, receipt.payloadDigest, KernelEpochManager.issueAuthoritativeNonce(), binding)
 
         AuthoritativeThermalMonitor.updateTelemetry(Double.POSITIVE_INFINITY, 2)
 
@@ -167,7 +167,7 @@ class Stage3ConformanceTest {
             snapshotDigest = receipt.payloadDigest
         )
 
-        val proposal1 = triggerRouter.generateProposal("ACTION_1", receipt.payloadDigest, nonce, binding)
+        val proposal1 = triggerRouter.generateProposal(ProposedActionType.CHAT, receipt.payloadDigest, nonce, binding)
 
         // First admission succeeds
         val admitted1 = admissionGate.evaluateAdmission(
@@ -177,7 +177,7 @@ class Stage3ConformanceTest {
         assertTrue(admitted1)
 
         // Replay attempt with same nonce
-        val proposal2 = triggerRouter.generateProposal("ACTION_2", receipt.payloadDigest, nonce, binding)
+        val proposal2 = triggerRouter.generateProposal(ProposedActionType.CHAT, receipt.payloadDigest, nonce, binding)
         val ex = assertFailsWith<ConstitutionalViolationException> {
             admissionGate.evaluateAdmission(
                 proposal = proposal2,
@@ -201,7 +201,7 @@ class Stage3ConformanceTest {
         )
 
         val proposal = triggerRouter.generateProposal(
-            actionType = "ACTION",
+            actionType = ProposedActionType.CHAT,
             payloadDigest = receipt.payloadDigest,
             epochNonce = KernelEpochManager.issueAuthoritativeNonce(),
             snapshotBinding = invalidBinding
@@ -293,7 +293,7 @@ class Stage3ConformanceTest {
 
         // 6. Proposal Generation
         val proposal = triggerRouter.generateProposal(
-            actionType = "EXECUTE_ADMITTED_TRANSITION",
+            actionType = ProposedActionType.CHAT,
             payloadDigest = receipt.payloadDigest,
             epochNonce = nonce,
             snapshotBinding = binding
@@ -327,8 +327,7 @@ class Stage3ConformanceTest {
             falsificationTraceDigest = "structural-reference-only",
             snapshotDigest = receipt.payloadDigest
         )
-        val proposal = triggerRouter.generateProposal(
-            "ORDER_INDEPENDENT_BINDING",
+        val proposal = triggerRouter.generateProposal(ProposedActionType.CHAT,
             receipt.payloadDigest,
             KernelEpochManager.issueAuthoritativeNonce(),
             binding
@@ -352,8 +351,7 @@ class Stage3ConformanceTest {
             falsificationTraceDigest = "trace-missing",
             snapshotDigest = receipt.payloadDigest
         )
-        val missingProposal = triggerRouter.generateProposal(
-            "MISSING_OBSERVATION", receipt.payloadDigest,
+        val missingProposal = triggerRouter.generateProposal(ProposedActionType.CHAT, receipt.payloadDigest,
             KernelEpochManager.issueAuthoritativeNonce(), missingBinding
         )
         val missing = assertFailsWith<ConstitutionalViolationException> {
@@ -375,8 +373,7 @@ class Stage3ConformanceTest {
             falsificationTraceDigest = "trace-extra",
             snapshotDigest = singleReceipt.payloadDigest
         )
-        val extraProposal = triggerRouter.generateProposal(
-            "EXTRA_OBSERVATION", singleReceipt.payloadDigest,
+        val extraProposal = triggerRouter.generateProposal(ProposedActionType.CHAT, singleReceipt.payloadDigest,
             KernelEpochManager.issueAuthoritativeNonce(), extraBinding
         )
         val extra = assertFailsWith<ConstitutionalViolationException> {
@@ -420,8 +417,7 @@ class Stage3ConformanceTest {
         assertFailsWith<UnsupportedOperationException> {
             (binding.observationIds as MutableList<String>).add("injected-id")
         }
-        val proposal = triggerRouter.generateProposal(
-            "DEFENSIVE_COPY", receipt.payloadDigest,
+        val proposal = triggerRouter.generateProposal(ProposedActionType.CHAT, receipt.payloadDigest,
             KernelEpochManager.issueAuthoritativeNonce(), binding
         )
         assertTrue(admissionGate.evaluateAdmission(proposal, receipt))
@@ -443,8 +439,7 @@ class Stage3ConformanceTest {
             falsificationTraceDigest = "trace-reference",
             snapshotDigest = "tampered-snapshot-digest"
         )
-        val snapshotProposal = triggerRouter.generateProposal(
-            "BAD_SNAPSHOT_DIGEST", receipt.payloadDigest,
+        val snapshotProposal = triggerRouter.generateProposal(ProposedActionType.CHAT, receipt.payloadDigest,
             KernelEpochManager.issueAuthoritativeNonce(), badSnapshot
         )
         assertFailsWith<ConstitutionalViolationException> {
@@ -457,8 +452,7 @@ class Stage3ConformanceTest {
             falsificationTraceDigest = "trace-reference",
             snapshotDigest = receipt.payloadDigest
         )
-        val blueprintProposal = triggerRouter.generateProposal(
-            "BAD_BLUEPRINT_DIGEST", receipt.payloadDigest,
+        val blueprintProposal = triggerRouter.generateProposal(ProposedActionType.CHAT, receipt.payloadDigest,
             KernelEpochManager.issueAuthoritativeNonce(), badBlueprint
         )
         assertFailsWith<ConstitutionalViolationException> {
