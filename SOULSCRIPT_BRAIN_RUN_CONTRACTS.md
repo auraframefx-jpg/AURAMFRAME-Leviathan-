@@ -21,7 +21,7 @@ The Cognitive Brain Runtime operates directly above the zero-dependency `dev.aur
    - `>= 39°C`: `THROTTLED_MEDITATION` (Throttles parsing loops)
    - `>= 42°C`: `SOVEREIGN_STATE_FREEZE` (Halts visual processing, rejects pending tasks, raises `ConstitutionalViolationException`)
 5. **Cross-Modal Corroboration**: Cross-references signals (Gemini L4 historical snapshots & Perplexity real-time streams). Single signal contradictions force fallback to `UNRESOLVED_QUARANTINE`.
-6. **TriggerRouter & ExecutionAdmissionGate**: `PROPOSED_ACTION ≠ EXECUTED_ACTION`. Produces typed `TriggerProposal` instances. `ExecutionAdmissionGate` performs final TOCTOU, receipt, and state checks before permitting execution.
+6. **TriggerRouter & ExecutionAdmissionGate**: `PROPOSED_ACTION ≠ EXECUTED_ACTION`. Produces typed `TriggerProposal` instances from the closed `ProposedActionType` vocabulary. `TriggerProposal` carries no execution-state flag; `AtomicReceiptLedger.consume()` is the authoritative receipt/nonce replay boundary. `ExecutionAdmissionGate` performs final TOCTOU, receipt, and state checks before permitting execution.
 
 ---
 
@@ -112,20 +112,38 @@ interface MetaInstructPolicyGate {
     fun proposeSubstrateEvolution(): EvolutionProposal
 }
 
+enum class ProposedActionType {
+    CHAT, DOM_PROJECTION, EVOLUTION_PROPOSAL, QUARANTINE;
+
+    companion object {
+        /** Strict parser for explicit serialized-input boundaries. */
+        fun fromSerialized(value: String): ProposedActionType =
+            values().firstOrNull { it.name == value }
+                ?: throw IllegalArgumentException("Unknown or malformed action type: '$value'.")
+    }
+}
+
 data class TriggerProposal(
     val proposalId: String,
-    val actionType: String,
+    val actionType: ProposedActionType,
     val payloadDigest: String,
-    val isExecuted: Boolean = false
+    val epochNonce: EpochNonce,
+    val snapshotBinding: SnapshotBinding? = null
 )
 
 class TriggerRouter {
-    fun generateProposal(actionType: String, payloadDigest: String): TriggerProposal {
+    fun generateProposal(
+        actionType: ProposedActionType,
+        payloadDigest: String,
+        epochNonce: EpochNonce = KernelEpochManager.issueAuthoritativeNonce(),
+        snapshotBinding: SnapshotBinding? = null
+    ): TriggerProposal {
         return TriggerProposal(
             proposalId = "prop-${System.currentTimeMillis()}-$payloadDigest",
             actionType = actionType,
             payloadDigest = payloadDigest,
-            isExecuted = false
+            epochNonce = epochNonce,
+            snapshotBinding = snapshotBinding
         )
     }
 }
@@ -146,7 +164,6 @@ class ExecutionAdmissionGate {
         if (receipt.vetoExecuted || receipt.payloadDigest != proposal.payloadDigest) {
             throw ConstitutionalViolationException("EXECUTION ADMISSION REFUSED: Receipt mismatch or VETO executed.")
         }
-        require(!proposal.isExecuted) { "PROPOSED_ACTION ≠ EXECUTED_ACTION: Proposal has already been marked as executed." }
         return true
     }
 }
