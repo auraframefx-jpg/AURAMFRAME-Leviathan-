@@ -150,16 +150,16 @@ class AuraPulseIntegrationTest {
             falsificationTraceDigest = "trace-pulse",
             snapshotDigest = receipt.payloadDigest
         )
-        val proposal = triggerRouter.generateProposal("PULSE_ACTION", receipt.payloadDigest, nonce, binding)
+        val proposal = triggerRouter.generateProposal(ProposedActionType.CHAT, receipt.payloadDigest, nonce, binding)
 
         // Admitted through kernel gate via pulseGate
         val token = pulseGate.executeAdmittedProposal(proposal, receipt)
         assertNotNull(token)
-        assertEquals("PULSE_ACTION", token.actionType)
+        assertEquals(ProposedActionType.CHAT, token.actionType)
         assertEquals(receipt.payloadDigest, token.payloadDigest)
 
         // Replay attempt must be rejected
-        val proposal2 = triggerRouter.generateProposal("PULSE_ACTION_2", receipt.payloadDigest, nonce, binding)
+        val proposal2 = triggerRouter.generateProposal(ProposedActionType.CHAT, receipt.payloadDigest, nonce, binding)
         assertFailsWith<ConstitutionalViolationException> {
             pulseGate.executeAdmittedProposal(proposal2, receipt)
         }
