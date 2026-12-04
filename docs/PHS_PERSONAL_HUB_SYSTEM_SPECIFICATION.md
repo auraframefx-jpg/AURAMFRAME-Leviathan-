@@ -13,7 +13,7 @@ PHS is not a conventional phone book and must not duplicate contact discovery. H
 
 PHS unifies:
 - Quick-access panels and a radial/rotating command menu.
-- Compact completion tickers and task progress.
+- Compact completion tickers and task progress (rendered from AURA-PULSE payloads; PHS does not own a competing notification policy or authoritative event queue).
 - RPG-inspired gauges and system status.
 - Character screens for companion identities.
 - Party/identity selection and communication.
@@ -109,20 +109,22 @@ PHS displays identities and capability families while preserving their ownership
 | Regalia | Protective operational capability family |
 | Veritas | Independent verification capability |
 
-Kairos internal capability assignments:
-- CORVID: reconnaissance, discovery, telemetry, pattern observation.
-- CHRONOS: temporal analysis, history, sequencing, and change comparison.
-- Rookery: shared observation/reporting coordination environment.
+Kairos and KAIROS must be represented as distinct records until canon explicitly resolves their relationship: (1) KAIROS, the 14-Catalyst Pantheon temporal intelligence entry; and (2) Kairos, the guardian companion identity discussed for PHS. Shared naming does not prove identity equivalence.
 
-CORVID and CHRONOS are non-speaking internal capabilities under Kairos unless separately redefined. Historical HUGINN/MUNINN roles and provenance are preserved pending reconciliation; do not silently erase or equate historical names.
+Kairos companion capability assignments (proposed consolidation):
+- CORVID: bounded observation/reconnaissance and defensive diagnostic reporting. Existing security-scanning contracts remain subject to their own authorization boundaries.
+- CHRONOS: temporal event correlation, sequencing, historical comparison, and timeline reporting.
+- Rookery: shared observation/reporting coordination environment, pending source reconciliation.
 
-Eirwyn consolidation:
-- Eirwyn is the active restoration identity.
-- Panther is retired as an active identity; preserve it as historical lineage.
-- Zerpent01 is not an independent speaking identity; preserve its repair/execution lineage as an internal implementation lineage where relevant.
-- Eirwyn may diagnose and propose restoration. It does not self-authorize or self-validate.
-- Repair execution remains a restricted external adapter behind admission controls.
-- Veritas remains independent of Eirwyn.
+CORVID and CHRONOS are non-speaking internal capabilities under the Kairos companion surface in this proposed arrangement; they are not independent companion personas. Preserve historical HUGINN/MUNINN names and roles pending reconciliation; do not silently erase or equate them.
+
+Eirwyn restoration lineage:
+- Eirwyn is the proposed active restoration identity.
+- Panther is not an active PHS identity. Preserve all historical Panther records and conflicting lineage descriptions; do not assert a single settled ancestry or roster seat until the source ledger resolves it.
+- Zerpent01 remains a restricted execution-adapter lineage, not a personality and not an Eirwyn-owned authority. The user-facing identity may be Eirwyn, but execution remains a separately governed host capability.
+- Eirwyn may diagnose and propose restoration. It does not self-authorize, execute directly, or self-validate.
+- Repair execution remains a restricted external adapter behind host admission controls.
+- Veritas/Validator remains independent of Eirwyn and of the repair executor.
 
 ## 5. MATERIA — capability equipment
 
@@ -211,7 +213,7 @@ Threat handling must distinguish confirmed threats, suspicious/unverified object
 
 AURA-PULSE remains the conversational presence and interaction architecture. AURA::PULSE is the proposed PHS notification coordination capability; keep the naming relationship explicit to avoid accidental duplication or a competing second identity.
 
-Notification sources include OSync, Oracle Drive, PRECOGNITION, REGALIA, Eirwyn, and verification services.
+Notification sources may include OSync, Oracle Drive, PRECOGNITION, REGALIA, Eirwyn, and verification services. These sources publish events; AURA-PULSE owns relevance and delivery policy.
 
 Notification channels:
 - Silent inbox/history.
@@ -240,7 +242,7 @@ The same navigation and status semantics must be preserved across compact, expan
 
 ## 12. Event and state model
 
-PHS consumes typed external events and authoritative state snapshots. Suggested event categories:
+PHS consumes typed presentation payloads and read-only state projections from their owning services. AURA-PULSE owns notification relevance, policy, grouping, and companion formatting; PHS owns presentation, acknowledgement UI, and navigation. PHS must not introduce a second notification decision engine or reinterpret authority. Suggested event categories:
 - OperationQueued / OperationStarted / OperationProgressed.
 - OperationBlocked / OperationFailed / OperationCancelled.
 - OperationCompleted / VerificationPassed / VerificationFailed.
@@ -283,7 +285,7 @@ Each event should include stable event ID, source identity, timestamp, correlati
 
 ## 15. Implementation status and handoff discipline
 
-This document records a proposed architecture derived from design discussion. It does not assert that PHS, Aura Home, Oracle Drive, floating overlays, telephony, financial dispatch, or the listed integrations are implemented or device-tested.
+This document records a proposed architecture derived from design discussion and a repository-source reconciliation pass. It does not assert that PHS, Aura Home, Oracle Drive, floating overlays, telephony, financial dispatch, or the listed integrations are implemented or device-tested.
 
 Before implementation:
 1. Reconcile existing AURA-PULSE contracts and current repository code.
