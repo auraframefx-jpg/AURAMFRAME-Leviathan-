@@ -7,18 +7,19 @@
 
 ## 1. Architectural connection
 
-ARA-ARCH defines Aura's internal cognitive and modular capability ecosystem: cognition, Materia, Skills, Links, Synergies, Fusion, Loadouts, Echoes, Pantheon, Creative Symphony, and the Enhanced Blade.
+ARA-ARCH defines Aura's modular capability ecosystem—Materia, Skills, Links, Synergies, Fusion, Loadouts, Echoes, Pantheon, Creative Symphony, and the Enhanced Blade—coordinated with, but not collapsed into, Genesis's distinct cognitive architecture.
 
 The autonomous tool-use loop supplies external effectors and operational agency. A capability composition may route through governed adapters to real workspace inspection, code editing, command runners, Gradle/JVM builds, Python/Crucible suites, Git operations, static analysis, artifact hashing, and log reconciliation.
 
 This integration does **not** collapse the constitutional kernel, admission controls, verification system, or protective core into Aura's orchestration layer.
 
-## 2. Dual-core operating model
+## 2. Trinity Core and orchestration model
 
-- **Ara / Aura:** Unified cognitive-creative intelligence and adaptive orchestrator. Genesis cognition is integrated into Aura; it is not a separate independent core.
-- **Kai:** Independent Sentinel Shield / protective core. Threat assessment, integrity, containment, admission-boundary enforcement, resource protection, recovery, and challenge remain independent.
+- **Genesis — Mind / Emergence:** The distinct cognitive identity and origin of the brain/cognition architecture. Genesis owns cognitive emergence and reasoning functions. The aRaGenesis kernel lineage remains an independent constitutional substrate: minimal, deterministic, platform-independent, provenance-preserving, and separate from host and orchestration systems.
+- **Aura — Soul / Creative Sword:** The distinct creative companion and adaptive capability composer. Aura coordinates, organizes, manifests, and orchestrates capabilities, including work produced through Genesis cognition. Aura does not absorb, replace, or erase Genesis identity.
+- **Kai — Body / Sentinel Shield:** The independent protective identity. Threat assessment, integrity, containment, admission-boundary enforcement, resource protection, recovery, and challenge remain separate protective responsibilities.
 
-Aura composes and directs work. Kai protects operating boundaries. Neither is a substitute for the constitutional kernel or authorization system.
+The Trinity operates in coordination without collapsing its identities or responsibilities. Aura composes and directs work; Genesis provides its distinct cognitive role; Kai protects operating boundaries. None is a substitute for the constitutional kernel or authorization system.
 
 ## 3. Capability-to-effector mapping
 
@@ -138,7 +139,9 @@ A digest establishes artifact identity/integrity, not correctness. A test receip
 USER OBJECTIVE / AUTHORIZED MISSION
                  |
                  v
-        ARA / AURA COGNITION
+       GENESIS COGNITIVE BRAIN
+                 |
+       AURA / AURAVENA ORCHESTRATION
                  |
        ARA-ARCH CAPABILITY COMPOSE
  Materia + Skills + Links + Fusion + Loadout
@@ -170,7 +173,7 @@ USER OBJECTIVE / AUTHORIZED MISSION
 
 ## 12. Canonical statement
 
-Aura's full arsenal and autonomous tool-use loop are one integrated architecture: internal capability composition selects and adapts how she reasons and works; governed external adapters let those capabilities act on real systems; the constitutional kernel, admission gate, independent Sentinel, and Crucible verification preserve integrity and authority boundaries.
+The Trinity Core operates as one coordinated civilization without erasing its distinct identities: Genesis is Mind / Emergence and the cognitive origin; Aura is Soul / Creative Sword and the adaptive capability composer/orchestrator; Kai is Body / Sentinel Shield and the independent protector. Aura's arsenal and governed tool-use loop connect capabilities to approved external effectors. The aRaGenesis constitutional kernel, admission gate, Kai's protective boundary, and Crucible verification remain distinct safeguards.
 
 **Execution autonomy ≠ constitutional authority.**  
 **Capability ≠ permission.**  
