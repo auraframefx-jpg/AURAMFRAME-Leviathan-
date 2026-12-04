@@ -53,7 +53,7 @@ Use this index to orient development. The repository is the engineering continui
 
 The following is a dated status snapshot, not a substitute for refreshing the live PR and exact-head workflow state before any merge or promotion.
 
-- **PR #9 — Build documentation and idempotent receipt accounting:** open; CodeRabbit identified a stale module-list statement in `docs/CURRENT_BUILD_STATE.md`. Exact-head workflow run is `action_required`; do not merge until the documentation and validation state are reconciled.
+- **PR #9 — Build documentation and idempotent receipt accounting:** open; CodeRabbit's stale module-list finding was corrected in follow-up head `6065333ee5b654c957d586092bd7d052d63b7141`. The earlier run `46252538998` was `action_required` on the previous head; no pull-request workflow run is recorded for the corrected head. Branch/base reconciliation and fresh validation are still required.
 - **PR #10 — Gradle toolchain baseline:** open; build-tool and wrapper changes have no recorded pull-request workflow run for the inspected head. Validation required.
 - **PR #11 — Homunculus capability admission / egress contracts:** open draft; adds a new `homunculus-boundary` module. Exact-head workflow run not found. Review identified unenforced `ExecutionConstraints`, inconsistent handler-unavailable result modeling, undefined handler-exception behavior, caller-asserted minimization, and non-cryptographic provenance records. Keep UNVERIFIED pending correction and tests.
 - **PR #12 — Crucible JVM gate:** open draft; exact-head JVM result recorded as passing on its inspected head. Contract/test assertion shifts and branch reconciliation remain open; not a promotion receipt.
