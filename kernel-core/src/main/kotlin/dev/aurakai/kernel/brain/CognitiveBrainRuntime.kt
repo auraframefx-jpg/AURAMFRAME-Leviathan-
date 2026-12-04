@@ -203,7 +203,7 @@ class DefaultMetaInstructPolicyGate(
         val grade = corroborator.corroborateContext(assessment, geminiContext, perplexityStream)
         return when (grade) {
             EvidenceGrade.CONTRADICTED -> {
-                QuarantineRegistry.quarantine(payload.merkleRoot.value)
+                QuarantineRegistry.quarantine(payload.payloadDigest.value)
                 EvaluationVerdict.UNRESOLVED_QUARANTINE
             }
             EvidenceGrade.DIRECT, EvidenceGrade.CORROBORATED -> EvaluationVerdict.SNAPSHOT_CURATION
@@ -213,23 +213,30 @@ class DefaultMetaInstructPolicyGate(
         }
     }
 
+    private fun isEligibleVerifiedReceipt(receipt: VerificationReceipt): Boolean =
+        !receipt.vetoExecuted && receipt.results.values.any { it == VerificationStatus.VERIFIED }
+
+    private fun recordEligibleReceiptOnce(receipt: VerificationReceipt) {
+        if (processedReceiptIds.add(receipt.id)) {
+            verifiedInsightCount.incrementAndGet()
+        }
+    }
+
     override fun recordVerifiedReceipt(receipt: VerificationReceipt) {
-        if (!receipt.vetoExecuted && receipt.results.values.any { it == VerificationStatus.VERIFIED }) {
-            // Atomic set addition + AtomicLong increment
-            if (processedReceiptIds.add(receipt.id)) {
-                verifiedInsightCount.incrementAndGet()
-            }
+        // Preserve the existing no-op behavior for invalid or vetoed receipts.
+        if (isEligibleVerifiedReceipt(receipt)) {
+            recordEligibleReceiptOnce(receipt)
         }
     }
 
     override fun getVerifiedInsightCount(): Long = verifiedInsightCount.get()
 
     override fun recordVerifiedInsight(receipt: VerificationReceipt) {
-        if (!receipt.vetoExecuted && receipt.results.values.contains(VerificationStatus.VERIFIED)) {
-            verifiedInsightCount++
-        } else {
+        // Preserve the existing constitutional exception behavior for invalid or vetoed receipts.
+        if (!isEligibleVerifiedReceipt(receipt)) {
             throw ConstitutionalViolationException("CONSTITUTIONAL VIOLATION: Cannot record unverified or vetoed receipt as verified insight.")
         }
+        recordEligibleReceiptOnce(receipt)
     }
 
     override fun proposeSubstrateEvolution(): EvolutionProposal {
