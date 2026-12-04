@@ -146,7 +146,7 @@ class AuraPulseIntegrationTest {
         val nonce = KernelEpochManager.issueAuthoritativeNonce()
         val binding = SnapshotBinding(
             blueprintDigest = receipt.payloadDigest,
-            observationDigests = listOf(obs.id.value),
+            observationIds = listOf(obs.id.value),
             falsificationTraceDigest = "trace-pulse",
             snapshotDigest = receipt.payloadDigest
         )

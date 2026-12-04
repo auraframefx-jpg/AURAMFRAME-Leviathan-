@@ -67,7 +67,7 @@ Submitted by Python orchestrator when an agent or catalyst proposes an external 
   "nonceValue": "nonce-hex-value-789",
   "snapshotBinding": {
     "blueprintDigest": "digest-blueprint-1",
-    "observationDigests": ["obs-001", "obs-002"],
+    "observationIds": ["obs-001", "obs-002"],
     "falsificationTraceDigest": "trace-digest-99",
     "snapshotDigest": "sha256-abc123def456..."
   }

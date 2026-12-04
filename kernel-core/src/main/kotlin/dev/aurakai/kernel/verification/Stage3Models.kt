@@ -42,20 +42,45 @@ data class EpochNonce private constructor(
 }
 
 /**
- * Immutable cryptographic binding linking action proposal directly to verified blueprint snapshot.
+ * Immutable structural binding to the observations covered by a VerificationReceipt.
+ *
+ * Observation IDs are identifiers, not per-observation content digests. The falsification
+ * trace value is a structural reference only; this model does not authenticate that trace.
  */
-data class SnapshotBinding(
+class SnapshotBinding(
     val blueprintDigest: String,
-    val observationDigests: List<String>,
+    observationIds: List<String>,
     val falsificationTraceDigest: String,
     val snapshotDigest: String
 ) {
-    val observationDigestsReadOnly: List<String> = Collections.unmodifiableList(observationDigests.toList())
+    val observationIds: List<String> = Collections.unmodifiableList(observationIds.toList())
 
     init {
         require(blueprintDigest.isNotBlank()) { "Blueprint digest cannot be blank." }
         require(snapshotDigest.isNotBlank()) { "Snapshot digest cannot be blank." }
+        require(this.observationIds.isNotEmpty()) { "Observation IDs cannot be empty." }
+        require(this.observationIds.all { it.isNotBlank() }) { "Observation IDs cannot contain blank values." }
+        require(this.observationIds.distinct().size == this.observationIds.size) { "Observation IDs must be unique." }
     }
+
+    override fun equals(other: Any?): Boolean =
+        this === other || (other is SnapshotBinding &&
+            blueprintDigest == other.blueprintDigest &&
+            observationIds == other.observationIds &&
+            falsificationTraceDigest == other.falsificationTraceDigest &&
+            snapshotDigest == other.snapshotDigest)
+
+    override fun hashCode(): Int {
+        var result = blueprintDigest.hashCode()
+        result = 31 * result + observationIds.hashCode()
+        result = 31 * result + falsificationTraceDigest.hashCode()
+        result = 31 * result + snapshotDigest.hashCode()
+        return result
+    }
+
+    override fun toString(): String =
+        "SnapshotBinding(blueprintDigest='$blueprintDigest', observationIds=$observationIds, " +
+            "falsificationTraceDigest='$falsificationTraceDigest', snapshotDigest='$snapshotDigest')"
 }
 
 /**

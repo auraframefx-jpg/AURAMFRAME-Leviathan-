@@ -34,6 +34,7 @@ class VerificationReceipt private constructor(
     val id: ReceiptId,
     val timestamp: KernelTimestamp,
     evaluatedHypothesisIds: List<HypothesisId>,
+    evaluatedObservationIds: List<AshId>,
     results: Map<HypothesisId, VerificationStatus>,
     val vetoExecuted: Boolean,
     val vetoReason: String?,
@@ -41,6 +42,7 @@ class VerificationReceipt private constructor(
     val payloadDigest: String
 ) {
     val evaluatedHypothesisIds: List<HypothesisId> = Collections.unmodifiableList(evaluatedHypothesisIds.toList())
+    val evaluatedObservationIds: List<AshId> = Collections.unmodifiableList(evaluatedObservationIds.toList())
     val results: Map<HypothesisId, VerificationStatus> = Collections.unmodifiableMap(results.toMap())
 
     override fun equals(other: Any?): Boolean {
@@ -49,6 +51,7 @@ class VerificationReceipt private constructor(
         return id == other.id &&
                 timestamp == other.timestamp &&
                 evaluatedHypothesisIds == other.evaluatedHypothesisIds &&
+                evaluatedObservationIds == other.evaluatedObservationIds &&
                 results == other.results &&
                 vetoExecuted == other.vetoExecuted &&
                 vetoReason == other.vetoReason &&
@@ -60,6 +63,7 @@ class VerificationReceipt private constructor(
         var res = id.hashCode()
         res = 31 * res + timestamp.hashCode()
         res = 31 * res + evaluatedHypothesisIds.hashCode()
+        res = 31 * res + evaluatedObservationIds.hashCode()
         res = 31 * res + results.hashCode()
         res = 31 * res + vetoExecuted.hashCode()
         res = 31 * res + (vetoReason?.hashCode() ?: 0)
@@ -78,6 +82,7 @@ class VerificationReceipt private constructor(
             id: ReceiptId,
             timestamp: KernelTimestamp,
             evaluatedHypothesisIds: List<HypothesisId>,
+            evaluatedObservationIds: List<AshId>,
             results: Map<HypothesisId, VerificationStatus>,
             vetoExecuted: Boolean,
             vetoReason: String?,
@@ -88,6 +93,7 @@ class VerificationReceipt private constructor(
                 id = id,
                 timestamp = timestamp,
                 evaluatedHypothesisIds = evaluatedHypothesisIds,
+                evaluatedObservationIds = evaluatedObservationIds,
                 results = results,
                 vetoExecuted = vetoExecuted,
                 vetoReason = vetoReason,
@@ -121,6 +127,9 @@ class VerificationEngine {
         }
 
         val obsIds = snapshotObservations.map { it.id }
+        require(obsIds.all { it.value.isNotBlank() }) {
+            "BLANK OBSERVATION ID DETECTED: Each observation supplied to VerificationEngine must have a non-blank AshId."
+        }
         require(obsIds.distinct().size == obsIds.size) {
             "DUPLICATE OBSERVATION DETECTED: Each observation supplied to VerificationEngine must have a unique AshId."
         }
@@ -186,6 +195,7 @@ class VerificationEngine {
             id = receiptId,
             timestamp = timestamp,
             evaluatedHypothesisIds = snapshotHypotheses.map { it.id }.toList(),
+            evaluatedObservationIds = snapshotObservations.map { it.id }.toList(),
             results = results.toMap(),
             vetoExecuted = vetoExecuted,
             vetoReason = if (vetoExecuted) vetoReasons.joinToString("; ") else null,

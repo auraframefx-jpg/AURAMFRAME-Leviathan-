@@ -74,7 +74,7 @@ class Stage3ConformanceTest {
         val nonce = KernelEpochManager.issueAuthoritativeNonce()
         val snapshotBinding = SnapshotBinding(
             blueprintDigest = receipt.payloadDigest,
-            observationDigests = listOf(obs.id.value),
+            observationIds = listOf(obs.id.value),
             falsificationTraceDigest = "trace-digest-123",
             snapshotDigest = receipt.payloadDigest
         )
@@ -106,7 +106,7 @@ class Stage3ConformanceTest {
 
         val binding = SnapshotBinding(
             blueprintDigest = receipt.payloadDigest,
-            observationDigests = listOf(obs.id.value),
+            observationIds = listOf(obs.id.value),
             falsificationTraceDigest = "trace-nan",
             snapshotDigest = receipt.payloadDigest
         )
@@ -135,7 +135,7 @@ class Stage3ConformanceTest {
 
         val binding = SnapshotBinding(
             blueprintDigest = receipt.payloadDigest,
-            observationDigests = listOf(obs.id.value),
+            observationIds = listOf(obs.id.value),
             falsificationTraceDigest = "trace-inf",
             snapshotDigest = receipt.payloadDigest
         )
@@ -162,7 +162,7 @@ class Stage3ConformanceTest {
         val nonce = KernelEpochManager.issueAuthoritativeNonce()
         val binding = SnapshotBinding(
             blueprintDigest = receipt.payloadDigest,
-            observationDigests = listOf(obs.id.value),
+            observationIds = listOf(obs.id.value),
             falsificationTraceDigest = "trace-replay",
             snapshotDigest = receipt.payloadDigest
         )
@@ -195,7 +195,7 @@ class Stage3ConformanceTest {
 
         val invalidBinding = SnapshotBinding(
             blueprintDigest = "forged-blueprint-digest",
-            observationDigests = listOf("obs-1"),
+            observationIds = listOf("obs-1"),
             falsificationTraceDigest = "trace-1",
             snapshotDigest = receipt.payloadDigest
         )
@@ -286,7 +286,7 @@ class Stage3ConformanceTest {
         val nonce = KernelEpochManager.issueAuthoritativeNonce()
         val binding = SnapshotBinding(
             blueprintDigest = receipt.payloadDigest,
-            observationDigests = listOf(obs.id.value),
+            observationIds = listOf(obs.id.value),
             falsificationTraceDigest = "trace-digest-e2e",
             snapshotDigest = receipt.payloadDigest
         )
@@ -308,4 +308,193 @@ class Stage3ConformanceTest {
 
         assertTrue(admitted, "Positive end-to-end path MUST succeed and permit admission.")
     }
+
+    @Test
+    fun `observation binding requires exact set equality independent of order`() {
+        val first = solveEngine.solve("First bound observation", "sensor-a")
+        val second = solveEngine.solve("Second bound observation", "sensor-b")
+        val hypothesis = Hypothesis(
+            id = HypothesisId("hyp-observation-set"),
+            statement = "Both observations are present",
+            supportingAshIds = listOf(first.id, second.id)
+        )
+        val receipt = verificationEngine.verify(listOf(hypothesis), listOf(first, second))
+        assertEquals(setOf(first.id, second.id), receipt.evaluatedObservationIds.toSet())
+
+        val binding = SnapshotBinding(
+            blueprintDigest = receipt.payloadDigest,
+            observationIds = listOf(second.id.value, first.id.value),
+            falsificationTraceDigest = "structural-reference-only",
+            snapshotDigest = receipt.payloadDigest
+        )
+        val proposal = triggerRouter.generateProposal(
+            "ORDER_INDEPENDENT_BINDING",
+            receipt.payloadDigest,
+            KernelEpochManager.issueAuthoritativeNonce(),
+            binding
+        )
+        assertTrue(admissionGate.evaluateAdmission(proposal, receipt))
+    }
+
+    @Test
+    fun `observation binding rejects missing and extra identifiers`() {
+        val first = solveEngine.solve("First observation", "sensor-a")
+        val second = solveEngine.solve("Second observation", "sensor-b")
+        val hypothesis = Hypothesis(
+            id = HypothesisId("hyp-missing-observation"),
+            statement = "Both observations are covered",
+            supportingAshIds = listOf(first.id, second.id)
+        )
+        val receipt = verificationEngine.verify(listOf(hypothesis), listOf(first, second))
+        val missingBinding = SnapshotBinding(
+            blueprintDigest = receipt.payloadDigest,
+            observationIds = listOf(first.id.value),
+            falsificationTraceDigest = "trace-missing",
+            snapshotDigest = receipt.payloadDigest
+        )
+        val missingProposal = triggerRouter.generateProposal(
+            "MISSING_OBSERVATION", receipt.payloadDigest,
+            KernelEpochManager.issueAuthoritativeNonce(), missingBinding
+        )
+        val missing = assertFailsWith<ConstitutionalViolationException> {
+            admissionGate.evaluateAdmission(missingProposal, receipt)
+        }
+        assertTrue(missing.message!!.contains(KernelRefusalReason.InvalidSnapshotBinding.code))
+
+        val singleReceipt = verificationEngine.verify(
+            listOf(Hypothesis(
+                id = HypothesisId("hyp-extra-observation"),
+                statement = "One observation is covered",
+                supportingAshIds = listOf(first.id)
+            )),
+            listOf(first)
+        )
+        val extraBinding = SnapshotBinding(
+            blueprintDigest = singleReceipt.payloadDigest,
+            observationIds = listOf(first.id.value, "ash-not-in-receipt"),
+            falsificationTraceDigest = "trace-extra",
+            snapshotDigest = singleReceipt.payloadDigest
+        )
+        val extraProposal = triggerRouter.generateProposal(
+            "EXTRA_OBSERVATION", singleReceipt.payloadDigest,
+            KernelEpochManager.issueAuthoritativeNonce(), extraBinding
+        )
+        val extra = assertFailsWith<ConstitutionalViolationException> {
+            admissionGate.evaluateAdmission(extraProposal, singleReceipt)
+        }
+        assertTrue(extra.message!!.contains(KernelRefusalReason.InvalidSnapshotBinding.code))
+    }
+
+    @Test
+    fun `snapshot binding rejects empty blank and duplicate observation identifiers`() {
+        fun binding(ids: List<String>) = SnapshotBinding(
+            blueprintDigest = "blueprint",
+            observationIds = ids,
+            falsificationTraceDigest = "trace-reference",
+            snapshotDigest = "snapshot"
+        )
+        assertFailsWith<IllegalArgumentException> { binding(emptyList()) }
+        assertFailsWith<IllegalArgumentException> { binding(listOf("")) }
+        assertFailsWith<IllegalArgumentException> { binding(listOf("ash-1", "ash-1")) }
+    }
+
+    @Test
+    fun `snapshot binding defensively copies caller observation list`() {
+        val obs = solveEngine.solve("Immutable binding observation", "sensor")
+        val hypothesis = Hypothesis(
+            id = HypothesisId("hyp-immutable-binding"),
+            statement = "Observation is verified",
+            supportingAshIds = listOf(obs.id)
+        )
+        val receipt = verificationEngine.verify(listOf(hypothesis), listOf(obs))
+        val callerIds = mutableListOf(obs.id.value)
+        val binding = SnapshotBinding(
+            blueprintDigest = receipt.payloadDigest,
+            observationIds = callerIds,
+            falsificationTraceDigest = "nonblank-structural-reference",
+            snapshotDigest = receipt.payloadDigest
+        )
+        callerIds[0] = "caller-substituted-id"
+
+        assertEquals(listOf(obs.id.value), binding.observationIds)
+        assertFailsWith<UnsupportedOperationException> {
+            (binding.observationIds as MutableList<String>).add("injected-id")
+        }
+        val proposal = triggerRouter.generateProposal(
+            "DEFENSIVE_COPY", receipt.payloadDigest,
+            KernelEpochManager.issueAuthoritativeNonce(), binding
+        )
+        assertTrue(admissionGate.evaluateAdmission(proposal, receipt))
+    }
+
+    @Test
+    fun `admission rejects tampered snapshot and blueprint digests`() {
+        val obs = solveEngine.solve("Digest binding observation", "sensor")
+        val hypothesis = Hypothesis(
+            id = HypothesisId("hyp-digest-binding"),
+            statement = "Observation is verified",
+            supportingAshIds = listOf(obs.id)
+        )
+        val receipt = verificationEngine.verify(listOf(hypothesis), listOf(obs))
+
+        val badSnapshot = SnapshotBinding(
+            blueprintDigest = receipt.payloadDigest,
+            observationIds = listOf(obs.id.value),
+            falsificationTraceDigest = "trace-reference",
+            snapshotDigest = "tampered-snapshot-digest"
+        )
+        val snapshotProposal = triggerRouter.generateProposal(
+            "BAD_SNAPSHOT_DIGEST", receipt.payloadDigest,
+            KernelEpochManager.issueAuthoritativeNonce(), badSnapshot
+        )
+        assertFailsWith<ConstitutionalViolationException> {
+            admissionGate.evaluateAdmission(snapshotProposal, receipt)
+        }
+
+        val badBlueprint = SnapshotBinding(
+            blueprintDigest = "tampered-blueprint-digest",
+            observationIds = listOf(obs.id.value),
+            falsificationTraceDigest = "trace-reference",
+            snapshotDigest = receipt.payloadDigest
+        )
+        val blueprintProposal = triggerRouter.generateProposal(
+            "BAD_BLUEPRINT_DIGEST", receipt.payloadDigest,
+            KernelEpochManager.issueAuthoritativeNonce(), badBlueprint
+        )
+        assertFailsWith<ConstitutionalViolationException> {
+            admissionGate.evaluateAdmission(blueprintProposal, receipt)
+        }
+    }
+
+    @Test
+    fun `verification receipt exposes immutable exact observation snapshot IDs`() {
+        val obs = solveEngine.solve("Receipt observation snapshot", "sensor")
+        val hypothesis = Hypothesis(
+            id = HypothesisId("hyp-receipt-observations"),
+            statement = "Observation is verified",
+            supportingAshIds = listOf(obs.id)
+        )
+        val receipt = verificationEngine.verify(listOf(hypothesis), listOf(obs))
+        assertEquals(listOf(obs.id), receipt.evaluatedObservationIds)
+        assertFailsWith<UnsupportedOperationException> {
+            (receipt.evaluatedObservationIds as MutableList<AshId>).add(AshId("tampered"))
+        }
+    }
+
+
+    @Test
+    fun `verification rejects blank observation identifiers before minting a receipt`() {
+        val original = solveEngine.solve("Observation with blank replacement ID", "sensor")
+        val blankIdObservation = original.copy(id = AshId(" "))
+        val hypothesis = Hypothesis(
+            id = HypothesisId("hyp-blank-observation-id"),
+            statement = "Blank observation identifiers are invalid",
+            supportingAshIds = listOf(blankIdObservation.id)
+        )
+
+        assertFailsWith<IllegalArgumentException> {
+            verificationEngine.verify(listOf(hypothesis), listOf(blankIdObservation))
+        }
+    }
+
 }

@@ -458,11 +458,24 @@ class ExecutionAdmissionGate {
                 KernelRefusalReason.InvalidSnapshotBinding
             )
 
-        // Validate Snapshot Binding Digest Match & Observation/Falsification Completeness
+        // Observation IDs are compared as exact sets: order is not semantically significant.
+        // Both sides are validated even though their owning models also enforce immutability.
+        val bindingObservationIds = binding.observationIds
+        val receiptObservationIds = receipt.evaluatedObservationIds.map { it.value }
+        val observationBindingIsValid =
+            bindingObservationIds.isNotEmpty() &&
+                receiptObservationIds.isNotEmpty() &&
+                bindingObservationIds.all { it.isNotBlank() } &&
+                receiptObservationIds.all { it.isNotBlank() } &&
+                bindingObservationIds.distinct().size == bindingObservationIds.size &&
+                receiptObservationIds.distinct().size == receiptObservationIds.size &&
+                bindingObservationIds.toSet() == receiptObservationIds.toSet()
+
+        // Trace validation is structural only: non-blank presence is not trace authentication.
         if (binding.snapshotDigest != proposal.payloadDigest ||
             binding.blueprintDigest != receipt.payloadDigest ||
             binding.falsificationTraceDigest.isBlank() ||
-            binding.observationDigests.isEmpty()
+            !observationBindingIsValid
         ) {
             return AdmissionDecision.Denied(
                 "EXECUTION ADMISSION REFUSED [${KernelRefusalReason.InvalidSnapshotBinding.code}]: Snapshot binding digest mismatch or un-bound trace/observation fields.",

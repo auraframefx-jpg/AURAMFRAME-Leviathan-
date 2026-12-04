@@ -80,7 +80,7 @@ class HostileHarnessTest {
         val nonce = KernelEpochManager.issueAuthoritativeNonce()
         val binding = SnapshotBinding(
             blueprintDigest = receipt.payloadDigest,
-            observationDigests = listOf(obs.id.value),
+            observationIds = listOf(obs.id.value),
             falsificationTraceDigest = "trace-3",
             snapshotDigest = receipt.payloadDigest
         )
@@ -130,7 +130,7 @@ class HostileHarnessTest {
 
         val invalidBinding = SnapshotBinding(
             blueprintDigest = "substitute-blueprint-digest",
-            observationDigests = listOf("substitute-obs-id"),
+            observationIds = listOf("substitute-obs-id"),
             falsificationTraceDigest = "substitute-trace",
             snapshotDigest = receipt.payloadDigest
         )
@@ -199,7 +199,7 @@ class HostileHarnessTest {
         val nonce = KernelEpochManager.issueAuthoritativeNonce()
         val binding = SnapshotBinding(
             blueprintDigest = receipt.payloadDigest,
-            observationDigests = listOf(blankProvenanceAsh.id.value),
+            observationIds = listOf(blankProvenanceAsh.id.value),
             falsificationTraceDigest = "trace-h006",
             snapshotDigest = receipt.payloadDigest
         )
@@ -235,7 +235,7 @@ class HostileHarnessTest {
         val nonce = KernelEpochManager.issueAuthoritativeNonce()
         val invalidBinding = SnapshotBinding(
             blueprintDigest = receipt.payloadDigest,
-            observationDigests = listOf(obs.id.value),
+            observationIds = listOf(obs.id.value),
             falsificationTraceDigest = "", // Blank falsification trace in binding!
             snapshotDigest = receipt.payloadDigest
         )
@@ -315,7 +315,7 @@ class HostileHarnessTest {
         val nonce = KernelEpochManager.issueAuthoritativeNonce()
         val binding = SnapshotBinding(
             blueprintDigest = receipt.payloadDigest,
-            observationDigests = listOf(obs.id.value),
+            observationIds = listOf(obs.id.value),
             falsificationTraceDigest = "falsification-trace-e2e",
             snapshotDigest = receipt.payloadDigest
         )
@@ -408,7 +408,7 @@ class HostileHarnessTest {
         val sharedNonce = KernelEpochManager.issueAuthoritativeNonce()
         val binding = SnapshotBinding(
             blueprintDigest = receipt.payloadDigest,
-            observationDigests = listOf(obs.id.value),
+            observationIds = listOf(obs.id.value),
             falsificationTraceDigest = "trace-15",
             snapshotDigest = receipt.payloadDigest
         )

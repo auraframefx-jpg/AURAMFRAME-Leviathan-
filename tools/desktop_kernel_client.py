@@ -14,7 +14,7 @@ import json
 import logging
 from dataclasses import dataclass, asdict
 from enum import Enum
-from typing import Dict, Any, List, Optional
+from typing import Dict, Any, List, Optional, Tuple
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(name)s: %(message)s")
 logger = logging.getLogger("DesktopKernelClient")
@@ -33,9 +33,19 @@ class RefusalReason(Enum):
 @dataclass(frozen=True)
 class SnapshotBinding:
     blueprint_digest: str
-    observation_digests: List[str]
+    observation_ids: Tuple[str, ...]
     falsification_trace_digest: str
     snapshot_digest: str
+
+    def __post_init__(self) -> None:
+        observation_ids = tuple(self.observation_ids)
+        if not observation_ids:
+            raise ValueError("Observation IDs cannot be empty.")
+        if any(not observation_id.strip() for observation_id in observation_ids):
+            raise ValueError("Observation IDs cannot contain blank values.")
+        if len(set(observation_ids)) != len(observation_ids):
+            raise ValueError("Observation IDs must be unique.")
+        object.__setattr__(self, "observation_ids", observation_ids)
 
 
 @dataclass(frozen=True)
@@ -93,7 +103,7 @@ class DesktopKernelClient:
                 "nonceValue": proposal.nonce_value,
                 "snapshotBinding": {
                     "blueprintDigest": proposal.snapshot_binding.blueprint_digest,
-                    "observationDigests": proposal.snapshot_binding.observation_digests,
+                    "observationIds": list(proposal.snapshot_binding.observation_ids),
                     "falsificationTraceDigest": proposal.snapshot_binding.falsification_trace_digest,
                     "snapshotDigest": proposal.snapshot_binding.snapshot_digest,
                 }
@@ -145,7 +155,7 @@ if __name__ == "__main__":
     # Demonstration of mock proposal validation
     sample_binding = SnapshotBinding(
         blueprint_digest="digest-bp-001",
-        observation_digests=["obs-101", "obs-102"],
+        observation_ids=("obs-101", "obs-102"),
         falsification_trace_digest="trace-falsify-01",
         snapshot_digest="snapshot-verified-001"
     )

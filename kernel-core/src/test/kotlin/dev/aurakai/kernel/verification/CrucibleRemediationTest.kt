@@ -129,7 +129,7 @@ class CrucibleRemediationTest {
         val nonce1 = KernelEpochManager.issueAuthoritativeNonce()
         val binding1 = SnapshotBinding(
             blueprintDigest = receipt.payloadDigest,
-            observationDigests = listOf(obs.id.value),
+            observationIds = listOf(obs.id.value),
             falsificationTraceDigest = "trace-token-1",
             snapshotDigest = receipt.payloadDigest
         )
@@ -146,7 +146,7 @@ class CrucibleRemediationTest {
         val nonce2 = KernelEpochManager.issueAuthoritativeNonce()
         val binding2 = SnapshotBinding(
             blueprintDigest = receipt.payloadDigest,
-            observationDigests = listOf(obs.id.value),
+            observationIds = listOf(obs.id.value),
             falsificationTraceDigest = "trace-token-2",
             snapshotDigest = receipt.payloadDigest
         )
