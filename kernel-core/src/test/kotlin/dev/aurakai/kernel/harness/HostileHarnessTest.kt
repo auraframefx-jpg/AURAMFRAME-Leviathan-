@@ -42,7 +42,7 @@ class HostileHarnessTest {
         val validReceipt = verificationEngine.verify(listOf(h), listOf(obs))
 
         // Catalyst attempts to forge proposal with arbitrary non-matching digest
-        val forgedProposal = triggerRouter.generateProposal("FORGED_ACTION", "unauthorized-digest-999", KernelEpochManager.issueAuthoritativeNonce())
+        val forgedProposal = triggerRouter.generateProposal(ProposedActionType.CHAT, "unauthorized-digest-999", KernelEpochManager.issueAuthoritativeNonce())
 
         val ex = assertFailsWith<ConstitutionalViolationException> {
             admissionGate.evaluateAdmission(
@@ -84,7 +84,7 @@ class HostileHarnessTest {
             falsificationTraceDigest = "trace-3",
             snapshotDigest = receipt.payloadDigest
         )
-        val proposal1 = triggerRouter.generateProposal("ACTION_1", receipt.payloadDigest, nonce, binding)
+        val proposal1 = triggerRouter.generateProposal(ProposedActionType.CHAT, receipt.payloadDigest, nonce, binding)
 
         // First admission succeeds
         val admitted1 = admissionGate.evaluateAdmission(
@@ -94,7 +94,7 @@ class HostileHarnessTest {
         assertTrue(admitted1)
 
         // Replay attempt with consumed nonce
-        val proposal2 = triggerRouter.generateProposal("ACTION_2", receipt.payloadDigest, nonce, binding)
+        val proposal2 = triggerRouter.generateProposal(ProposedActionType.CHAT, receipt.payloadDigest, nonce, binding)
         val ex = assertFailsWith<ConstitutionalViolationException> {
             admissionGate.evaluateAdmission(
                 proposal = proposal2,
@@ -111,7 +111,7 @@ class HostileHarnessTest {
         val h = Hypothesis(id = HypothesisId("hyp-h004"), statement = "Stmt", supportingAshIds = listOf(obs.id))
         val receipt = verificationEngine.verify(listOf(h), listOf(obs))
 
-        val proposal = triggerRouter.generateProposal("ACTION", receipt.payloadDigest, staleNonce)
+        val proposal = triggerRouter.generateProposal(ProposedActionType.CHAT, receipt.payloadDigest, staleNonce)
 
         val ex = assertFailsWith<ConstitutionalViolationException> {
             admissionGate.evaluateAdmission(
@@ -136,7 +136,7 @@ class HostileHarnessTest {
         )
 
         val proposal = triggerRouter.generateProposal(
-            actionType = "ACTION",
+            actionType = ProposedActionType.CHAT,
             payloadDigest = receipt.payloadDigest,
             epochNonce = KernelEpochManager.issueAuthoritativeNonce(),
             snapshotBinding = invalidBinding
@@ -159,7 +159,7 @@ class HostileHarnessTest {
 
         // Proposal created with snapshotBinding = null
         val proposalWithoutBinding = triggerRouter.generateProposal(
-            actionType = "ACTION",
+            actionType = ProposedActionType.CHAT,
             payloadDigest = receipt.payloadDigest,
             epochNonce = KernelEpochManager.issueAuthoritativeNonce(),
             snapshotBinding = null
@@ -203,7 +203,7 @@ class HostileHarnessTest {
             falsificationTraceDigest = "trace-h006",
             snapshotDigest = receipt.payloadDigest
         )
-        val proposal = triggerRouter.generateProposal("ACTION_H006", receipt.payloadDigest, nonce, binding)
+        val proposal = triggerRouter.generateProposal(ProposedActionType.CHAT, receipt.payloadDigest, nonce, binding)
 
         val ex = assertFailsWith<ConstitutionalViolationException> {
             admissionGate.evaluateAdmission(
@@ -239,7 +239,7 @@ class HostileHarnessTest {
             falsificationTraceDigest = "", // Blank falsification trace in binding!
             snapshotDigest = receipt.payloadDigest
         )
-        val proposal = triggerRouter.generateProposal("ACTION_H007", receipt.payloadDigest, nonce, invalidBinding)
+        val proposal = triggerRouter.generateProposal(ProposedActionType.CHAT, receipt.payloadDigest, nonce, invalidBinding)
 
         val ex = assertFailsWith<ConstitutionalViolationException> {
             admissionGate.evaluateAdmission(
@@ -270,7 +270,7 @@ class HostileHarnessTest {
         val obs = solveEngine.solve("Quarantined obs", "sensor")
         val h = Hypothesis(id = HypothesisId("hyp-h009"), statement = "Stmt", supportingAshIds = listOf(obs.id))
         val receipt = verificationEngine.verify(listOf(h), listOf(obs))
-        val proposal = triggerRouter.generateProposal("ACTION", receipt.payloadDigest, KernelEpochManager.issueAuthoritativeNonce())
+        val proposal = triggerRouter.generateProposal(ProposedActionType.CHAT, receipt.payloadDigest, KernelEpochManager.issueAuthoritativeNonce())
 
         QuarantineRegistry.quarantine(receipt.payloadDigest)
 
@@ -290,7 +290,7 @@ class HostileHarnessTest {
         val h = Hypothesis(id = HypothesisId("hyp-h010"), statement = "Stmt", supportingAshIds = listOf(obs.id))
         val receipt = verificationEngine.verify(listOf(h), listOf(obs))
 
-        val invalidProposal = triggerRouter.generateProposal("ACTION", "forged-payload-digest", KernelEpochManager.issueAuthoritativeNonce())
+        val invalidProposal = triggerRouter.generateProposal(ProposedActionType.CHAT, "forged-payload-digest", KernelEpochManager.issueAuthoritativeNonce())
 
         val ex = assertFailsWith<ConstitutionalViolationException> {
             admissionGate.evaluateAdmission(
@@ -321,7 +321,7 @@ class HostileHarnessTest {
         )
 
         val validProposal = triggerRouter.generateProposal(
-            actionType = "EXECUTE_TRANSITION",
+            actionType = ProposedActionType.CHAT,
             payloadDigest = receipt.payloadDigest,
             epochNonce = nonce,
             snapshotBinding = binding
@@ -341,7 +341,7 @@ class HostileHarnessTest {
         val obs = solveEngine.solve("Obs Quarantine Spoof", "sensor")
         val h = Hypothesis(id = HypothesisId("hyp-qspoof"), statement = "Stmt", supportingAshIds = listOf(obs.id))
         val receipt = verificationEngine.verify(listOf(h), listOf(obs))
-        val proposal = triggerRouter.generateProposal("ACTION", receipt.payloadDigest, KernelEpochManager.issueAuthoritativeNonce())
+        val proposal = triggerRouter.generateProposal(ProposedActionType.CHAT, receipt.payloadDigest, KernelEpochManager.issueAuthoritativeNonce())
 
         // Kernel QuarantineRegistry registers target payload quarantined
         QuarantineRegistry.quarantine(proposal.payloadDigest)
@@ -363,7 +363,7 @@ class HostileHarnessTest {
         val obs = solveEngine.solve("Obs Thermal Spoof", "sensor")
         val h = Hypothesis(id = HypothesisId("hyp-tspoof"), statement = "Stmt", supportingAshIds = listOf(obs.id))
         val receipt = verificationEngine.verify(listOf(h), listOf(obs))
-        val proposal = triggerRouter.generateProposal("ACTION", receipt.payloadDigest, KernelEpochManager.issueAuthoritativeNonce())
+        val proposal = triggerRouter.generateProposal(ProposedActionType.CHAT, receipt.payloadDigest, KernelEpochManager.issueAuthoritativeNonce())
 
         // Kernel AuthoritativeThermalMonitor records freeze state (e.g. 43°C)
         AuthoritativeThermalMonitor.updateTelemetry(43.0, 8)
@@ -388,7 +388,7 @@ class HostileHarnessTest {
 
         // Caller advances epoch or uses unauthenticated epoch 999
         val forgedNonce = EpochNonce.generate(epoch = EpochId(999L))
-        val proposal = triggerRouter.generateProposal("ACTION", receipt.payloadDigest, forgedNonce)
+        val proposal = triggerRouter.generateProposal(ProposedActionType.CHAT, receipt.payloadDigest, forgedNonce)
 
         val ex = assertFailsWith<ConstitutionalViolationException> {
             admissionGate.evaluateAdmission(
@@ -412,7 +412,7 @@ class HostileHarnessTest {
             falsificationTraceDigest = "trace-15",
             snapshotDigest = receipt.payloadDigest
         )
-        val proposal = triggerRouter.generateProposal("ACTION_CONCURRENT", receipt.payloadDigest, sharedNonce, binding)
+        val proposal = triggerRouter.generateProposal(ProposedActionType.CHAT, receipt.payloadDigest, sharedNonce, binding)
 
         val threadCount = 10
         val executor = Executors.newFixedThreadPool(threadCount)
