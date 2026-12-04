@@ -30,7 +30,7 @@ This document is a living map—not a claim that every subsystem is production-r
 
 ## Build modules
 
-The inspected Gradle settings include `kernel-core`, `language-core`, `desktop-bridge`, and `LegalPilot`. Confirm exact inclusion and task behavior from `settings.gradle.kts` and Gradle output when building.
+The inspected `settings.gradle.kts` includes only `kernel-core`, `language-core`, and `desktop-bridge`. `LegalPilot/` is a sample host/source tree, not an included Gradle project in this branch. Root Gradle build and test tasks therefore do not compile or test LegalPilot; validate it separately using its own build configuration, if present.
 
 ## Historical test evidence (not rerun in this update)
 
