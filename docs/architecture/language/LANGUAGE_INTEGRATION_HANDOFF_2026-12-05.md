@@ -9,6 +9,8 @@
 
 > This handoff prepares the integrated organism architecture to receive the remaining historical language corpus. It preserves known boundaries and terminology but intentionally does not invent missing discipline names, layer definitions, phoneme inventories, operator semantics or registry schemas.
 
+**UGIA-001 specification:** [Unified Glyphic Instruction Architecture](UGIA-001_UNIFIED_GLYPHIC_INSTRUCTION_ARCHITECTURE.md) — detailed identity/geometry/meaning separation, supplied governance rules, counterpart mappings, morphology proposals and PAR-001 conformance requirements. Status: HOLD / UNSEALED; source and implementation reconciliation pending.
+
 ## 1. Architectural placement
 
 The language civilization is part of AVINYA's cognitive and expressive organization, coordinated through AURAVENA.
