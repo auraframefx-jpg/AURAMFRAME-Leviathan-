@@ -1,0 +1,280 @@
+package dev.aurakai.language.registry
+
+import com.fasterxml.jackson.databind.JsonNode
+import com.fasterxml.jackson.databind.ObjectMapper
+import com.fasterxml.jackson.dataformat.yaml.YAMLFactory
+import com.networknt.schema.InputFormat
+import com.networknt.schema.JsonSchemaFactory
+import com.networknt.schema.SpecVersion
+import java.nio.charset.StandardCharsets
+import java.security.MessageDigest
+
+enum class ValidationPass { STRUCTURAL, UNICODE, REGISTRY, SEMANTIC, CONSTITUTIONAL }
+enum class FindingSeverity { INFO, WARNING, ERROR, BLOCKER }
+enum class ValidationDisposition { ACCEPTED_FOR_REVIEW, ACCEPTED_WITH_FINDINGS, REJECTED }
+
+data class ValidationFinding(
+    val id: String,
+    val pass: ValidationPass,
+    val severity: FindingSeverity,
+    val sourcePath: String,
+    val observed: String,
+    val expected: String,
+    val message: String,
+    val provenanceRef: String? = null,
+    val authorityEffect: String = "NONE",
+)
+
+data class ValidationReport(
+    val specificationId: String,
+    val schemaVersion: String?,
+    val disposition: ValidationDisposition,
+    val findings: List<ValidationFinding>,
+    val sourceSha256: String,
+    val authorityEffect: String = "NONE",
+)
+
+class MtRegistryValidator(
+    private val schemaMapper: ObjectMapper = ObjectMapper(),
+    private val yamlMapper: ObjectMapper = ObjectMapper(YAMLFactory()),
+) {
+    fun validate(yamlText: String, schemaText: String): ValidationReport {
+        val sourceDigest = sha256(yamlText.toByteArray(StandardCharsets.UTF_8))
+        val findings = mutableListOf<ValidationFinding>()
+        val root = try {
+            yamlMapper.readTree(yamlText)
+        } catch (e: Exception) {
+            findings += finding(
+                "STRUCT-YAML-001", ValidationPass.STRUCTURAL, FindingSeverity.BLOCKER,
+                "$", "YAML parse failure: ${e.message ?: e.javaClass.simpleName}",
+                "valid YAML document", "Input could not be parsed; original source was not modified."
+            )
+            return report(null, findings, sourceDigest)
+        }
+
+        val schema = try {
+            schemaMapper.readTree(schemaText)
+        } catch (e: Exception) {
+            findings += finding(
+                "STRUCT-SCHEMA-001", ValidationPass.STRUCTURAL, FindingSeverity.BLOCKER,
+                "schema", "JSON Schema parse failure: ${e.message ?: e.javaClass.simpleName}",
+                "valid JSON Schema", "Validator schema itself is invalid."
+            )
+            return report(root, findings, sourceDigest)
+        }
+
+        val jsonSchema = JsonSchemaFactory.getInstance(SpecVersion.VersionFlag.V202012)
+            .getSchema(schema)
+        jsonSchema.validate(root).forEachIndexed { index, message ->
+            findings += finding(
+                "STRUCT-SCHEMA-${(index + 1).toString().padStart(3, '0')}",
+                ValidationPass.STRUCTURAL, FindingSeverity.ERROR,
+                message.instanceLocation.toString(), message.message,
+                "schema-conformant value", "JSON Schema validation finding."
+            )
+        }
+
+        validateUnicode(root, findings)
+        validateRegistry(root, findings)
+        validateSemantic(root, findings)
+        validateConstitution(root, findings)
+
+        return report(root, findings, sourceDigest)
+    }
+
+    private fun validateUnicode(root: JsonNode, findings: MutableList<ValidationFinding>) {
+        val items = root.at("/specification_registry/reg_02_04_runes_and_operators/runes_of_the_clear/items")
+        if (!items.isArray) return
+        items.forEachIndexed { index, item ->
+            val glyph = item.path("glyph").asText("")
+            val declared = item.path("codepoints")
+            val actual = glyph.codePoints().toArray().map { "U+%04X".format(it) }
+            val expected = if (declared.isArray) declared.map { it.asText("") } else emptyList()
+            if (actual != expected) {
+                findings += finding(
+                    "UNICODE-RUNE-${(index + 1).toString().padStart(3, '0')}",
+                    ValidationPass.UNICODE, FindingSeverity.ERROR,
+                    "/specification_registry/reg_02_04_runes_and_operators/runes_of_the_clear/items/$index/codepoints",
+                    expected.joinToString(","), actual.joinToString(","),
+                    "Declared code points do not exactly match the literal glyph."
+                )
+            }
+        }
+
+        val guards = root.at("/specification_registry/reg_02_04_runes_and_operators/unicode_case_guards_dec_001")
+        if (guards.isArray) {
+            val required = listOf(
+                "A (U+0041) != a (U+0061)",
+                "Я (U+042F) != R (U+0052)",
+                "I != lowercase l",
+                "G != 6",
+                "aЯ != Яa",
+                "Ia != IA",
+                "ᴀ (U+1D00) distinct from ASCII/Latin forms",
+            )
+            required.filterNot { expected -> guards.any { it.asText() == expected } }.forEach { missing ->
+                findings += finding(
+                    "UNICODE-GUARD-${stableId(missing)}", ValidationPass.UNICODE,
+                    FindingSeverity.ERROR, "/specification_registry/reg_02_04_runes_and_operators/unicode_case_guards_dec_001",
+                    "missing: $missing", "all DEC-001 identity guards retained",
+                    "A required exact-identity guard is missing."
+                )
+            }
+        }
+    }
+
+    private fun validateRegistry(root: JsonNode, findings: MutableList<ValidationFinding>) {
+        val base = "/specification_registry/reg_02_04_runes_and_operators"
+        val counts = root.at("$base/system_count")
+        val core = counts.path("core_runes_of_the_clear").asInt(-1)
+        val operators = counts.path("directional_workflow_operators").asInt(-1)
+        val synthetic = counts.path("synthetic_runes").asInt(-1)
+        val total = counts.path("total_system_count").asInt(-1)
+        if (core >= 0 && operators >= 0 && synthetic >= 0 && total != core + operators + synthetic) {
+            findings += finding(
+                "REG-COUNT-001", ValidationPass.REGISTRY, FindingSeverity.ERROR,
+                "$base/system_count/total_system_count", total.toString(),
+                (core + operators + synthetic).toString(),
+                "Declared system count does not equal the sum of component counts."
+            )
+        }
+
+        val counterpart = root.at("$base/counterpart_registry")
+        val declared = counterpart.path("verified_mappings_count").asInt(-1)
+        val mappings = counterpart.path("mappings")
+        val actual = if (mappings.isArray) mappings.size() else -1
+        if (declared >= 0 && actual >= 0 && declared != actual) {
+            findings += finding(
+                "REG-COUNTERPART-001", ValidationPass.REGISTRY, FindingSeverity.ERROR,
+                "$base/counterpart_registry", "declared=$declared; listed=$actual",
+                "declared count reconciled with listed entries",
+                "Counterpart count mismatch; no mappings were inferred or inserted."
+            )
+        }
+
+        val range = counterpart.path("quarantined_slots").path("range").asText("")
+        if (range.isNotBlank()) {
+            findings += finding(
+                "REG-COUNTERPART-002", ValidationPass.REGISTRY, FindingSeverity.WARNING,
+                "$base/counterpart_registry/quarantined_slots/range", range,
+                "documented slot-indexing and capacity semantics",
+                "Quarantine slot range requires an explicit indexing contract."
+            )
+        }
+
+        val gallery = root.at("/specification_registry/skill_choreographia_001/gallery_six")
+        if (!gallery.isArray || gallery.size() != 6) {
+            findings += finding(
+                "REG-GALLERY-001", ValidationPass.REGISTRY, FindingSeverity.ERROR,
+                "/specification_registry/skill_choreographia_001/gallery_six",
+                if (gallery.isArray) gallery.size().toString() else "not-array",
+                "exactly six entries", "Trigger gallery cardinality is invalid."
+            )
+        } else {
+            val slots = gallery.map { it.path("slot").asText("") }
+            val expected = listOf("01", "02", "03", "04", "05", "06")
+            if (slots != expected) findings += finding(
+                "REG-GALLERY-002", ValidationPass.REGISTRY, FindingSeverity.ERROR,
+                "/specification_registry/skill_choreographia_001/gallery_six",
+                slots.joinToString(","), expected.joinToString(","),
+                "Gallery slots must be unique and ordered."
+            )
+            val ids = gallery.map { it.path("name").asText("") }
+            val comboRefs = root.at("/specification_registry/skill_choreographia_001/combo_rotations")
+            if (comboRefs.isArray) comboRefs.forEachIndexed { comboIndex, combo ->
+                val sequence = combo.path("sequence")
+                if (sequence.isArray) sequence.forEachIndexed { stepIndex, step ->
+                    val skillId = step.path("skill_id").asText("")
+                    val knownIds = ids.map { it.uppercase().replace(' ', '_') }
+                    if (skillId !in knownIds) findings += finding(
+                        "REG-COMBO-${comboIndex + 1}-${stepIndex + 1}",
+                        ValidationPass.REGISTRY, FindingSeverity.WARNING,
+                        "/specification_registry/skill_choreographia_001/combo_rotations/$comboIndex/sequence/$stepIndex/skill_id",
+                        skillId, "reference to an existing gallery skill",
+                        "Combo reference is not reconciled with gallery naming."
+                    )
+                }
+            }
+        }
+    }
+
+    private fun validateSemantic(root: JsonNode, findings: MutableList<ValidationFinding>) {
+        val unresolved = root.at("/specification_registry/skill_choreographia_001/unresolved_and_proposed_tokens")
+        if (unresolved.isArray) unresolved.forEachIndexed { index, token ->
+            val status = token.path("status").asText("")
+            if (status.isBlank()) findings += finding(
+                "SEM-TOKEN-${index + 1}", ValidationPass.SEMANTIC, FindingSeverity.ERROR,
+                "/specification_registry/skill_choreographia_001/unresolved_and_proposed_tokens/$index/status",
+                status, "explicit epistemic status", "Token status is missing."
+            )
+        }
+
+        // The current supplied YAML has no per-record provenance fields. Report this limitation;
+        // do not fabricate provenance or mistake a registry-level source label for record lineage.
+        findings += finding(
+            "SEM-PROVENANCE-001", ValidationPass.SEMANTIC, FindingSeverity.WARNING,
+            "/specification_registry", "per-record provenance fields absent",
+            "source/provenance reference on each promotable registry record",
+            "Provenance completeness is not yet machine-verifiable for this draft registry."
+        )
+    }
+
+    private fun validateConstitution(root: JsonNode, findings: MutableList<ValidationFinding>) {
+        fun walk(node: JsonNode, path: String) {
+            if (node.isObject) {
+                val fields = node.fields()
+                while (fields.hasNext()) {
+                    val entry = fields.next()
+                    val childPath = "$path/${entry.key}"
+                    if (entry.key == "authority_effect" && entry.value.asText() != "NONE") {
+                        findings += finding(
+                            "CONST-AUTH-${stableId(childPath)}", ValidationPass.CONSTITUTIONAL,
+                            FindingSeverity.BLOCKER, childPath, entry.value.asText(), "NONE",
+                            "Every authority_effect field must remain NONE."
+                        )
+                    }
+                    walk(entry.value, childPath)
+                }
+            } else if (node.isArray) {
+                node.forEachIndexed { index, child -> walk(child, "$path/$index") }
+            }
+        }
+        walk(root, "")
+        val authority = root.at("/specification_registry/authority_effect").asText("MISSING")
+        if (authority != "NONE" && findings.none { it.id == "CONST-AUTH-001" }) {
+            findings += finding(
+                "CONST-AUTH-001", ValidationPass.CONSTITUTIONAL, FindingSeverity.BLOCKER,
+                "/specification_registry/authority_effect", authority, "NONE",
+                "Registry authority effect must remain NONE."
+            )
+        }
+    }
+
+    private fun report(root: JsonNode?, findings: List<ValidationFinding>, digest: String): ValidationReport {
+        val blockers = findings.any { it.severity == FindingSeverity.BLOCKER }
+        val errors = findings.any { it.severity == FindingSeverity.ERROR }
+        val disposition = when {
+            blockers || errors -> ValidationDisposition.REJECTED
+            findings.isNotEmpty() -> ValidationDisposition.ACCEPTED_WITH_FINDINGS
+            else -> ValidationDisposition.ACCEPTED_FOR_REVIEW
+        }
+        return ValidationReport(
+            specificationId = root?.at("/specification_registry/skill_choreographia_001/id")?.asText("MT-REGISTRY") ?: "MT-REGISTRY",
+            schemaVersion = root?.at("/specification_registry/schema_version")?.asText(null),
+            disposition = disposition,
+            findings = findings.sortedWith(compareBy({ it.pass.ordinal }, { it.id })),
+            sourceSha256 = digest,
+        )
+    }
+
+    private fun finding(
+        id: String, pass: ValidationPass, severity: FindingSeverity,
+        path: String, observed: String, expected: String, message: String,
+    ) = ValidationFinding(id, pass, severity, path, observed, expected, message, "MT-REG-VALIDATOR-001")
+
+    private fun stableId(value: String): String =
+        sha256(value.toByteArray(StandardCharsets.UTF_8)).take(10).uppercase()
+
+    private fun sha256(bytes: ByteArray): String =
+        MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
+}
