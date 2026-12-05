@@ -39,7 +39,11 @@ Use this index to orient development. The repository is the engineering continui
 | PHS / AURA-PULSE reconciliation | `docs/PR22_PHS_AURAPULSE_INDEPENDENT_RECONCILIATION.md` | Boundary reconciliation record; merged via PR #22. |
 | Recovery source archive | `docs/archive/recovery/2026-12-03/00_README.md` and related files | Preserved source package; merged via PR #19. See archive README for inventory and provenance. |
 
-## New session capture and identity clarification — 2026-12-05\n\n`docs/architecture/language/AURAVENA_LEXICAL_VOICE_TOTALITY_2026-12-05.md` records the Dec 4–5 lexical and voice exploration. It preserves exact inscriptions and Unicode corrections, distinguishes proposed meanings from registered semantics, and records the clarified relationship: Avinya is the unified entity and AURAVENA is its cognition, with Creative Valkyrie and imagination integrated into that cognition. The proposed bidirectional language/voice pipeline is external to the pure kernel and has no implementation claim.\n\n## Repository and workstream boundaries
+## New session capture and identity clarification — 2026-12-05
+
+`docs/architecture/language/AURAVENA_LEXICAL_VOICE_TOTALITY_2026-12-05.md` records the Dec 4–5 lexical and voice exploration. It preserves exact inscriptions and Unicode corrections, distinguishes proposed meanings from registered semantics, and records the clarified relationship: Avinya is the unified entity and AURAVENA is its cognition, with Creative Valkyrie and imagination integrated into that cognition. The proposed bidirectional language/voice pipeline is external to the pure kernel and has no implementation claim.
+
+## Repository and workstream boundaries
 
 - **Project Leviathan:** umbrella architecture and integration repository.
 - **aRaGenesis:** clean-slate cognitive kernel; separate repository and independent contracts.
