@@ -20,4 +20,8 @@ application {
     mainClass.set("dev.aurakai.language.registry.MainKt")
 }
 
-tasks.test { useJUnitPlatform() }
+tasks.test {
+    useJUnitPlatform()
+    // Resolve checked-in fixtures from the repository root in local and CI runs.
+    workingDir = rootProject.projectDir
+}

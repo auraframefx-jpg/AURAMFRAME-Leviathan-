@@ -2,8 +2,8 @@
 
 **Status:** PROPOSED · HOLD / UNSEALED  
 **Authority effect:** NONE  
-**Execution:** NOT RUN  
-**Conformance evidence:** NEEDS EVIDENCE  
+**Execution:** TESTED ON EXACT REVISION (see evidence below)  
+**Conformance evidence:** PARTIAL · validator contract suite only  
 **Scope:** language-tooling / registry validation; explicitly outside `kernel-core`.
 
 ## Purpose
@@ -56,12 +56,29 @@ The validator cannot:
 - repair or rewrite the source registry;
 - establish runtime behavior from schema conformance.
 
-## Verification plan
+## Build integration
 
-Run from this directory:
+The standalone tool is registered as the Gradle subproject `:tools:mt-reg-validator` in the root `settings.gradle.kts`. It remains outside `kernel-core` and `language-core`.
+
+Run from the repository root:
 
 ```bash
-gradle test
+./gradlew :tools:mt-reg-validator:test --no-daemon --stacktrace
 ```
 
-A successful test run must be recorded against the exact commit and environment. No Gradle execution was performed while preparing this draft.
+A GitHub Actions workflow is defined at `.github/workflows/mt-reg-validator.yml`.
+
+Contract tests cover supplied-draft parsing, preserved discrepancy/provenance findings, Cyrillic `Я` versus Latin `R`, non-`NONE` authority rejection, unresolved-token retention, malformed YAML rejection, deterministic findings/digest, and authority-free report models.
+
+## Exact-revision CI evidence
+
+- Workflow: **MetaRunisticGlyphography Validator**
+- Run: [47576728179](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/47576728179)
+- Event: `pull_request`
+- Tested PR head SHA: `7471a0f739c2d0d91f32274f09717ce216641e41`
+- Job: `Kotlin registry validator contract tests`
+- Job conclusion: **SUCCESS**
+- The workflow executed `./gradlew :tools:mt-reg-validator:test --no-daemon --stacktrace`.
+
+This is evidence only for the standalone validator contract-test job at the exact SHA above. It does not establish language-core conformance, application tests, canonical registry validity, semantic correctness, runtime behavior, or governance promotion. The run did not execute the eight Crucible checkpoints.
+

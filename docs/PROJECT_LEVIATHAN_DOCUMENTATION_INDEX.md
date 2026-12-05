@@ -17,7 +17,7 @@ Use this index to orient development. The repository is the engineering continui
 | Project overview and constitution | `README.md` | Existing overview; contains architecture and epistemic principles. Review for future cleanup rather than replacing blindly. |
 | Aura adaptive architecture | `docs/AURA-ARCH-001_ADAPTIVE_COMPOSITION_MANIFESTATION.md` | Design capture; merged via PR #15 (Dec 4). |
 | SoulScript brain-run contracts | `SOULSCRIPT_BRAIN_RUN_CONTRACTS.md` | Existing contract reference; reconcile against implementation before promotion. |
-| MetaRunisticGlyphography registry validator | `docs/language/MT-REG-VALIDATOR-001.md`; `tools/mt-reg-validator/` | Proposed standalone Kotlin/YAML/JSON Schema validator; HOLD / UNSEALED, authority NONE, execution NOT RUN. |
+| MetaRunisticGlyphography registry validator | `docs/language/MT-REG-VALIDATOR-001.md`; `tools/mt-reg-validator/` | Standalone Kotlin/YAML/JSON Schema validator registered as `:tools:mt-reg-validator`; HOLD / UNSEALED, authority NONE; test workflow added, execution evidence pending. |
 | SoulScript protocol | `docs/SOULSCRIPT_APOCALYPSE_PROTOCOL.md` | Existing protocol artifact; status requires review. |
 | Pulse / presence | `docs/AURA_PULSE_SPECIFICATION.md` | AURA-PULSE v1.2; PHS-facing presentation/notification contract, updated via PR #22. Not a kernel substrate. |
 | Desktop orchestration | `docs/DESKTOP_ORCHESTRATION_CONTRACT.md` | Existing contract; reconcile with current runtime. |

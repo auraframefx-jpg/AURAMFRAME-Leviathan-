@@ -1,0 +1,41 @@
+name: MetaRunisticGlyphography Validator
+
+on:
+  pull_request:
+    paths:
+      - "settings.gradle.kts"
+      - "tools/mt-reg-validator/**"
+      - ".github/workflows/mt-reg-validator.yml"
+  push:
+    branches: [main]
+    paths:
+      - "settings.gradle.kts"
+      - "tools/mt-reg-validator/**"
+      - ".github/workflows/mt-reg-validator.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mt-reg-validator-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validator-tests:
+    name: Kotlin registry validator contract tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Run validator tests
+        run: ./gradlew :tools:mt-reg-validator:test --no-daemon --stacktrace
