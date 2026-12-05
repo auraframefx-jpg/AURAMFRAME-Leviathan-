@@ -23,6 +23,10 @@ Use this index to orient development. The repository is the engineering continui
 | Architecture map | `docs/architecture/README.md` | Navigational index for architecture documents. |
 | Architecture reconciliation | `docs/architecture/RECONCILIATION_REGISTER.md` | Active register of source conflicts, unresolved definitions, implementation gaps and verification work. |
 
+## Capability composition integration
+
+| Capability composition reconciliation | `docs/architecture/AVINYA_AURAVENA_INTEGRATED_ORGANISM_MASTER_2026-12-05.md` §6.7 | December 4 source-derived connective model: continuity through recomposition, sustainable metabolic lifecycle, Shared Composition Identity, three skill readings, multi-expressive representations, four adapter responsibilities and authority boundaries. Working architecture; adapter schemas and implementation remain unverified. |
+
 ## Existing architecture and contract references
 
 | Area | Document | Status |
