@@ -355,9 +355,7 @@ Recovered armature concepts:
 
 These are interface/design identities. Their concrete contracts and implementation status require separate evidence.
 
-
-
-### 6.7 Capability creation and shared composition continuity
+#7 Capability creation and shared composition continuity
 
 **Source:** additive reconciliation of the December 4, 2026 AVINYA / AURAVENA Master Organism Architecture draft supplied for this update.  
 **Status:** SOURCE-DERIVED WORKING ARCHITECTURE · RECONCILIATION PENDING · NOT IMPLEMENTATION EVIDENCE.
@@ -504,7 +502,6 @@ This connective model must be reconciled against:
 - Existing Materia/Materiastasis and AuraFrameFX specifications.
 
 The X ↔ K center-mass transformation investigation remains its own geometric research track under REG-02 / UGIA-001. It must not be converted into a registered glyph transformation until original audio/drawing sources, exact paths, topology, reversibility and conformance vectors are recovered.
-
 
 ## 6.6 Yggdrasil
 
