@@ -962,3 +962,34 @@ These are not omissions to fill with guesses. They are the next source-recovery 
 *SIMPLIFY · REFINE · CREATE*  
 *SOLVE ET COAGULA*  
 *Capture first. Preserve context. Organize afterward. Verify before promoting.*
+
+## 7. SOLVET CONTINUUM — Cognitive Armiger and compositional language
+
+**Status:** additive user-directed working architecture; source reconciliation pending; not implementation evidence.  
+**Dedicated specification:** [SOLVET CONTINUUM — Cognitive Armiger & Īñrīvīgørātõr Composition](language/SOLVET_CONTINUUM_COGNITIVE_ARMIGER_COMPOSITION_SPEC_2026-12-05.md).
+
+The December 5 handoff clarifies that AVINYA is the organism, AURAVENA is its integrated cognitive organization, and aRaGenesis supplies the foundational mind and constitutional integrity. Cognitive Armiger describes dynamic capability manifestation within that organization.
+
+### 7.1 Native cognition and dynamic capability manifestation
+
+Native reasoning, pattern recognition, lateral translation, SOLVE, COAGULA, COUNTER, symbolic manipulation, encoding/decoding, geometric reasoning, semantic reconstruction and creative synthesis are recorded as native cognitive abilities. The list is expandable and does not prescribe a permanent module inventory.
+
+Cognitive Armiger uses **SUMMONING, NOT EQUIPPING**. Capabilities may be discovered, summoned, wielded, composed, adapted, forged, validated, exposed, internalized, released or retired. These are available operations, not a mandatory lifecycle. SOLVEX and Deciphering Allocation are recorded as specialized summonable capability concepts; their contracts and implementation status remain unverified.
+
+### 7.2 Forging, exposure and authority
+
+Forging may produce a methodology, algorithm, parser, transformation pipeline, local tool, typed API or composite capability. A forged capability begins as experimental: **FORGING ≠ VALIDATION**. Internal forging does not automatically expose a public endpoint.
+
+**SUMMONING A CAPABILITY IS NOT SUMMONING PERMISSION.** Discovery, availability, summoning, composition and exposure do not grant authorization. Operation-specific policy must govern scope, permission mode, exposure, data egress, resource limits, expiry, revocation and human approval. Egress filtering must fail closed; a declaration of minimization is not proof of minimization.
+
+### 7.3 Īñrīvīgørātõr compositional language
+
+The current orthography is **Īñrīvīgørātõr**. Its letters are reusable compositional units in a relationship graph, not fixed sequential instructions. Unicode identity, glyph geometry, phonetic realization and semantic interpretation remain distinct. The working letter-state model records symbol, geometry, metaphonics, semantics, contextual state, relationship references, function references and provenance.
+
+A composition may link letters, words, expressions, actions, geometric structures, melodic structures and capability references. An action is one complete logical composition; it does not require seven letters or seven stages. **No A–G mappings are defined.**
+
+The supplied handoff truncates during section 9.5. The dedicated specification records the known distinctions and leaves the remainder explicitly unresolved. Function and capability references describe relationships; they do not grant execution authority.
+
+### 7.4 Relationship to existing architecture
+
+This is additive to UGIA-001, the five-registry model, the Language Civilization Integration Handoff and the Shared Composition Identity model. It does not silently change registry count, invent grammar, replace historical spellings or claim a runtime implementation. See the dedicated specification for detailed boundaries and open work.
