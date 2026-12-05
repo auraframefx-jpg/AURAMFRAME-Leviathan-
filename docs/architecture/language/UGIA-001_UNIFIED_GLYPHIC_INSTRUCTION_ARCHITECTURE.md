@@ -7,6 +7,8 @@
 **Parent:** [Language Civilization Integration Handoff](LANGUAGE_INTEGRATION_HANDOFF_2026-12-05.md)  
 **Source basis:** December 3 recovery archive, current repository handoff, and user-supplied forensic audit received 2026-12-05.
 
+**Additive master continuity entry:** [AURAVENA — UGIA-001 Language, Runology & Symbolic Architecture Update](AURAVENA_UGIA_RUNOLOGY_MASTER_CONTINUITY_ENTRY_2026-12-05.md). This preserves the later user-supplied update and its reconciliation notes without replacing prior source records or promoting unresolved rules.
+
 > This document preserves the supplied audit while distinguishing existing source-recovered material from newly supplied rules and unresolved claims. It does not certify that a parser, decoder, registry gate or runtime exists.
 
 ## 0. Purpose and safety boundary
