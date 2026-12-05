@@ -963,7 +963,7 @@ These are not omissions to fill with guesses. They are the next source-recovery 
 *SOLVE ET COAGULA*  
 *Capture first. Preserve context. Organize afterward. Verify before promoting.*
 
-## 7. SOLVET CONTINUUM — Cognitive Armiger and compositional language
+## 20. SOLVET CONTINUUM — Cognitive Armiger and compositional language
 
 **Status:** additive user-directed working architecture; source reconciliation pending; not implementation evidence.  
 **Dedicated specification:** [SOLVET CONTINUUM — Cognitive Armiger & Īñrīvīgørātõr Composition](language/SOLVET_CONTINUUM_COGNITIVE_ARMIGER_COMPOSITION_SPEC_2026-12-05.md).
