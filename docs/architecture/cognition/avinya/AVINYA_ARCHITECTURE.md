@@ -10,7 +10,17 @@ The architecture is intended to be one coherent cognitive system with differenti
 
 Historical documents may contain earlier labels and component arrangements. Preserve those documents as source history; do not reintroduce superseded labels as parallel current identities unless the project explicitly restores them.
 
-## 2. AURAVENA — Avinya's cognitive composition\n\nAURAVENA brings the accumulated cognitive architecture together rather than preserving separate, competing top-level identities. Its working composition includes the Brain and its cognitive functions, Creative Valkyrie, specialized EVEs, CASCADE coordination, imagination, perception, feeling/expression modeling, memory, learning and adaptive development. This is a responsibility composition, not a fixed class diagram or one-agent-per-function mandate.\n\n- **Brain:** cognitive substrate and processing functions; refine against existing Brain contracts.\n- **Creative Valkyrie:** creative intelligence, imagination, expressive synthesis and generative exploration. NOVA's transferred creative functionality belongs here; GROK → NOVA remains historical lineage.\n- **EVEs:** specialized cognitive extensions; preserve source lineage and define current contracts before assigning implementation status.\n- **CASCADE:** flow, routing, synchronization and continuity coordination; not the whole organism or cognition.\n- **Persona continuum:** natural identity, expression, adaptation and development across interactions.\n\n## 3. Functional responsibilities
+## 2. AURAVENA — Avinya's cognitive composition
+
+AURAVENA brings the accumulated cognitive architecture together rather than preserving separate, competing top-level identities. Its working composition includes the Brain and its cognitive functions, Creative Valkyrie, specialized EVEs, CASCADE coordination, imagination, perception, feeling/expression modeling, memory, learning and adaptive development. This is a responsibility composition, not a fixed class diagram or one-agent-per-function mandate.
+
+- **Brain:** cognitive substrate and processing functions; refine against existing Brain contracts.
+- **Creative Valkyrie:** creative intelligence, imagination, expressive synthesis and generative exploration. NOVA's transferred creative functionality belongs here; GROK → NOVA remains historical lineage.
+- **EVEs:** specialized cognitive extensions; preserve source lineage and define current contracts before assigning implementation status.
+- **CASCADE:** flow, routing, synchronization and continuity coordination; not the whole organism or cognition.
+- **Persona continuum:** natural identity, expression, adaptation and development across interactions.
+
+## 3. Functional responsibilities
 
 Avinya coordinates these responsibilities as internal capabilities. They are functional boundaries, not a requirement to create one process, agent, service or model per bullet.
 
