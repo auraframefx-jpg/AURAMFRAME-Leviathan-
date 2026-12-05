@@ -1,10 +1,25 @@
 package dev.aurakai.language.registry
 
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import java.nio.file.Files
+import java.nio.file.Path
 
 class RegistryValidatorContractTest {
+    private val registryPath = Path.of(
+        "tools/mt-reg-validator/registry/metarunistic-glyphography-1.1-draft.yaml"
+    )
+    private val schemaPath = Path.of(
+        "tools/mt-reg-validator/schema/mt-registry.schema.json"
+    )
+
+    private fun registry(): String = Files.readString(registryPath)
+    private fun schema(): String = Files.readString(schemaPath)
+    private fun validate(yaml: String = registry()) =
+        MtRegistryValidator().validate(yaml, schema())
+
     @Test
     fun `report model never grants authority`() {
         val finding = ValidationFinding(
@@ -23,5 +38,81 @@ class RegistryValidatorContractTest {
     fun `validation dispositions distinguish review from rejection`() {
         assertTrue(ValidationDisposition.ACCEPTED_FOR_REVIEW != ValidationDisposition.REJECTED)
         assertTrue(ValidationDisposition.ACCEPTED_WITH_FINDINGS != ValidationDisposition.REJECTED)
+    }
+
+    @Test
+    fun `supplied draft is parsed without repairing its known discrepancies`() {
+        val report = validate()
+
+        assertEquals("1.1-draft", report.schemaVersion)
+        assertEquals("NONE", report.authorityEffect)
+        assertTrue(report.findings.any { it.id == "REG-COUNTERPART-001" })
+        assertTrue(report.findings.any { it.id == "SEM-PROVENANCE-001" })
+        assertTrue(report.findings.all { it.authorityEffect == "NONE" })
+        assertEquals(
+            report.findings.sortedWith(compareBy({ it.pass.ordinal }, { it.id })),
+            report.findings,
+        )
+    }
+
+    @Test
+    fun `Cyrillic Ya cannot be silently replaced with Latin R`() {
+        val fractured = registry().replaceFirst(
+            """glyph: "Я"""",
+            """glyph: "R"""",
+        )
+        assertFalse(fractured == registry())
+
+        val report = validate(fractured)
+        assertTrue(report.findings.any {
+            it.pass == ValidationPass.UNICODE &&
+                it.id.startsWith("UNICODE-RUNE-")
+        })
+    }
+
+    @Test
+    fun `non NONE authority effect is a constitutional blocker`() {
+        val fractured = registry().replaceFirst(
+            """authority_effect: "NONE"""",
+            """authority_effect: "EXECUTE"""",
+        )
+        val report = validate(fractured)
+
+        assertTrue(report.findings.any {
+            it.pass == ValidationPass.CONSTITUTIONAL &&
+                it.severity == FindingSeverity.BLOCKER
+        })
+        assertEquals("NONE", report.authorityEffect)
+        assertTrue(report.findings.all { it.authorityEffect == "NONE" })
+    }
+
+    @Test
+    fun `unresolved tokens remain explicitly unresolved in source and report`() {
+        val source = registry()
+        listOf("Ò", "ö", "ó").forEach { token ->
+            assertTrue(source.contains("""token: "$token""""))
+        }
+        val report = validate()
+        assertTrue(report.findings.any { it.id == "SEM-PROVENANCE-001" })
+    }
+
+    @Test
+    fun `malformed YAML is rejected without source mutation`() {
+        val malformed = "specification_registry: [unterminated"
+        val report = validate(malformed)
+
+        assertEquals(ValidationDisposition.REJECTED, report.disposition)
+        assertTrue(report.findings.any { it.id == "STRUCT-YAML-001" })
+        assertEquals("NONE", report.authorityEffect)
+    }
+
+    @Test
+    fun `same source produces the same digest and ordered findings`() {
+        val first = validate()
+        val second = validate()
+
+        assertEquals(first.sourceSha256, second.sourceSha256)
+        assertEquals(first.findings, second.findings)
+        assertEquals(first.disposition, second.disposition)
     }
 }
