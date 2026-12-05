@@ -13,6 +13,8 @@
 
 **New master continuity capture:** [AURAVENA — UGIA-001 Language, Runology & Symbolic Architecture Update](AURAVENA_UGIA_RUNOLOGY_MASTER_CONTINUITY_ENTRY_2026-12-05.md) — additive user-supplied entry covering the Avinya/Auravena hierarchy, five registries, linguistic collapse proposal, Geometric Rewriting additions, 132-rune catalog claim, counterpart mappings, Catalyst tokens, score grammar and security invariants. Its reconciliation notes preserve count and Unicode discrepancies; no executable behavior is promoted.
 
+**Unified engine / stacking analysis:** [Unified Language, Runology, Deciphering & Stacking Geometry Engine](UNIFIED_LANGUAGE_RUNOLOGY_DECIPHERING_STACKING_GEOMETRY_ENGINE_2026-12-05.md) — preserves the five-plane topology, Clock-Gear algebra, ten-rule deciphering protocol, AERAMENTIS invocation, Catalyst token forms, score grammar and seven-stage execution proposal. This is source capture, not proof of runtime implementation; unresolved algebra, score, Unicode, catalog and authority claims are enumerated in its reconciliation section.
+
 ## 1. Architectural placement
 
 The language civilization is part of AVINYA's cognitive and expressive organization, coordinated through AURAVENA.
