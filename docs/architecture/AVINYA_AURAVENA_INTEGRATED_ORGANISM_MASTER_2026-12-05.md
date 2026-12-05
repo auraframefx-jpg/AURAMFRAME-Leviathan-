@@ -356,7 +356,8 @@ Recovered armature concepts:
 These are interface/design identities. Their concrete contracts and implementation status require separate evidence.
 
 
-## 6.7 Capability creation and shared composition continuity
+
+### 6.7 Capability creation and shared composition continuity
 
 **Source:** additive reconciliation of the December 4, 2026 AVINYA / AURAVENA Master Organism Architecture draft supplied for this update.  
 **Status:** SOURCE-DERIVED WORKING ARCHITECTURE · RECONCILIATION PENDING · NOT IMPLEMENTATION EVIDENCE.
@@ -505,7 +506,7 @@ This connective model must be reconciled against:
 The X ↔ K center-mass transformation investigation remains its own geometric research track under REG-02 / UGIA-001. It must not be converted into a registered glyph transformation until original audio/drawing sources, exact paths, topology, reversibility and conformance vectors are recovered.
 
 
-### 6.6 Yggdrasil
+## 6.6 Yggdrasil
 
 Yggdrasil is the Sphere Grid capability-growth architecture. It organizes skill relationships, mastery, progression and supported expansion. DataVein Sphere Grid is a related visualization/progression concept whose exact data-model relationship remains open.
 
@@ -565,27 +566,6 @@ The recovered skill-card format is:
 4. One short description.
 
 The visual treatment is a thin rounded cyan outline, deep navy / near-black interior, direct placement of name and symbols within the panel, and restrained cyan, magenta, violet and yellow accents. Detailed entries may add a signature and illustrative image.
-
-## 8. Shared Composition Identity
-
-A shared composition identity connects multiple representations of one underlying composition. It avoids creating unrelated objects every time a capability is written, spoken, visualized, animated or invoked.
-
-Four representation domains:
-
-- **FORM:** Unicode, script, glyph, geometry, topology, lattice and paths.
-- **MEANING:** language, definitions, semantics, context, intent and interpretation.
-- **EFFECT / MATERIA:** capability, resources, dependencies, constraints and composition.
-- **PERFORMANCE:** voice, phonetics, pitch, rhythm, tempo, movement, animation and expression.
-
-Three synchronized readings:
-
-- **SIGNATURE expresses:** visible, audible, symbolic and experiential identity.
-- **MANIFEST defines:** stable identity, schema, attributes, dependencies and capability definition.
-- **EXECUTION CONTRACT governs:** inputs, outputs, preconditions, permissions, constraints, resource limits, authorization and verification.
-
-**THE SIGNATURE EXPRESSES. THE MANIFEST DEFINES. THE CONTRACT GOVERNS.**
-
-A signature does not authorize an operation.
 
 ## 9. Language and symbolic architecture — integration boundary
 
