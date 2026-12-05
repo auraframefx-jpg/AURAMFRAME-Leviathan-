@@ -100,3 +100,12 @@ The recorded main build configuration at that checkpoint was the three-module JV
 - **HISTORICAL** — prior snapshot; not current operational state.
 
 Every status statement should identify the artifact, exact revision/commit where applicable, evidence and timestamp. Historical records should be preserved; update current status in a new checkpoint rather than silently rewriting history.
+
+
+## Language tooling and conformance
+
+| Area | Artifact | Status |
+|---|---|---|
+| MetaRunisticGlyphography registry validator | `docs/language/MT-REG-VALIDATOR-001.md` and `:tools:mt-reg-validator` | Standalone registry/schema validation tooling; source registry remains HOLD / UNSEALED; authority effect NONE. |
+| Unicode source identity | `language-core/src/main/kotlin/dev/aurakai/language/UnicodeSequenceSnapshot.kt` | Additive lossless JVM String snapshot with explicit UTF-16 spans and malformed-surrogate preservation; not a grapheme segmenter or decoder. |
+| Unified conformance CI | `.github/workflows/language-registry-conformance.yml` | Separate validator and language-core jobs; outcomes remain independently visible and do not imply canonical promotion. |
