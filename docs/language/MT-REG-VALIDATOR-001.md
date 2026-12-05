@@ -2,7 +2,7 @@
 
 **Status:** PROPOSED · HOLD / UNSEALED  
 **Authority effect:** NONE  
-**Execution:** NOT RUN  
+**Execution:** NOT YET RUN ON THIS REVISION  
 **Conformance evidence:** NEEDS EVIDENCE  
 **Scope:** language-tooling / registry validation; explicitly outside `kernel-core`.
 
@@ -56,12 +56,18 @@ The validator cannot:
 - repair or rewrite the source registry;
 - establish runtime behavior from schema conformance.
 
-## Verification plan
+## Build integration
 
-Run from this directory:
+The standalone tool is registered as the Gradle subproject `:tools:mt-reg-validator` in the root `settings.gradle.kts`. It remains outside `kernel-core` and `language-core`.
+
+Run from the repository root:
 
 ```bash
-gradle test
+./gradlew :tools:mt-reg-validator:test --no-daemon --stacktrace
 ```
 
-A successful test run must be recorded against the exact commit and environment. No Gradle execution was performed while preparing this draft.
+A GitHub Actions workflow is defined at `.github/workflows/mt-reg-validator.yml` to run this exact module test task when the workflow is active on the base branch. The workflow definition itself is not execution evidence.
+
+Contract tests cover supplied-draft parsing, preserved discrepancy/provenance findings, Cyrillic `Я` versus Latin `R`, non-`NONE` authority rejection, unresolved-token retention, malformed YAML rejection, deterministic findings/digest, and authority-free report models.
+
+A successful test run must be recorded against the exact commit and environment. No Gradle execution has yet been observed for this revision.
