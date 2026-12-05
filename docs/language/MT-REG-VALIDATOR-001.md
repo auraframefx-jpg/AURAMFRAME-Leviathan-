@@ -2,8 +2,8 @@
 
 **Status:** PROPOSED · HOLD / UNSEALED  
 **Authority effect:** NONE  
-**Execution:** NOT YET RUN ON THIS REVISION  
-**Conformance evidence:** NEEDS EVIDENCE  
+**Execution:** TESTED ON EXACT REVISION (see evidence below)  
+**Conformance evidence:** PARTIAL · validator contract suite only  
 **Scope:** language-tooling / registry validation; explicitly outside `kernel-core`.
 
 ## Purpose
@@ -66,8 +66,19 @@ Run from the repository root:
 ./gradlew :tools:mt-reg-validator:test --no-daemon --stacktrace
 ```
 
-A GitHub Actions workflow is defined at `.github/workflows/mt-reg-validator.yml` to run this exact module test task when the workflow is active on the base branch. The workflow definition itself is not execution evidence.
+A GitHub Actions workflow is defined at `.github/workflows/mt-reg-validator.yml`.
 
 Contract tests cover supplied-draft parsing, preserved discrepancy/provenance findings, Cyrillic `Я` versus Latin `R`, non-`NONE` authority rejection, unresolved-token retention, malformed YAML rejection, deterministic findings/digest, and authority-free report models.
 
-A successful test run must be recorded against the exact commit and environment. No Gradle execution has yet been observed for this revision.
+## Exact-revision CI evidence
+
+- Workflow: **MetaRunisticGlyphography Validator**
+- Run: [47576728179](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/47576728179)
+- Event: `pull_request`
+- Tested PR head SHA: `7471a0f739c2d0d91f32274f09717ce216641e41`
+- Job: `Kotlin registry validator contract tests`
+- Job conclusion: **SUCCESS**
+- The workflow executed `./gradlew :tools:mt-reg-validator:test --no-daemon --stacktrace`.
+
+This is evidence only for the standalone validator contract-test job at the exact SHA above. It does not establish language-core conformance, application tests, canonical registry validity, semantic correctness, runtime behavior, or governance promotion. The run did not execute the eight Crucible checkpoints.
+
