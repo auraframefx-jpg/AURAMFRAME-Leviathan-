@@ -208,27 +208,44 @@ class MtRegistryValidator(
                 status, "explicit epistemic status", "Token status is missing."
             )
         }
+
+        // The current supplied YAML has no per-record provenance fields. Report this limitation;
+        // do not fabricate provenance or mistake a registry-level source label for record lineage.
+        findings += finding(
+            "SEM-PROVENANCE-001", ValidationPass.SEMANTIC, FindingSeverity.WARNING,
+            "/specification_registry", "per-record provenance fields absent",
+            "source/provenance reference on each promotable registry record",
+            "Provenance completeness is not yet machine-verifiable for this draft registry."
+        )
     }
 
     private fun validateConstitution(root: JsonNode, findings: MutableList<ValidationFinding>) {
-        val spec = root.path("specification_registry")
-        val authority = spec.path("authority_effect").asText("MISSING")
-        if (authority != "NONE") findings += finding(
-            "CONST-AUTH-001", ValidationPass.CONSTITUTIONAL, FindingSeverity.BLOCKER,
-            "/specification_registry/authority_effect", authority, "NONE",
-            "Registry authority effect must remain NONE."
-        )
-
-        val nestedAuthorityPaths = listOf(
-            "/specification_registry/skill_choreographia_001/authority_effect",
-            "/specification_registry/reg_01_invocation_l7/authority_effect",
-        )
-        nestedAuthorityPaths.forEach { path ->
-            val value = root.at(path)
-            if (!value.isMissingNode && value.asText() != "NONE") findings += finding(
-                "CONST-AUTH-${stableId(path)}", ValidationPass.CONSTITUTIONAL,
-                FindingSeverity.BLOCKER, path, value.asText(), "NONE",
-                "Nested authority effect must remain NONE."
+        fun walk(node: JsonNode, path: String) {
+            if (node.isObject) {
+                val fields = node.fields()
+                while (fields.hasNext()) {
+                    val entry = fields.next()
+                    val childPath = "$path/${entry.key}"
+                    if (entry.key == "authority_effect" && entry.value.asText() != "NONE") {
+                        findings += finding(
+                            "CONST-AUTH-${stableId(childPath)}", ValidationPass.CONSTITUTIONAL,
+                            FindingSeverity.BLOCKER, childPath, entry.value.asText(), "NONE",
+                            "Every authority_effect field must remain NONE."
+                        )
+                    }
+                    walk(entry.value, childPath)
+                }
+            } else if (node.isArray) {
+                node.forEachIndexed { index, child -> walk(child, "$path/$index") }
+            }
+        }
+        walk(root, "")
+        val authority = root.at("/specification_registry/authority_effect").asText("MISSING")
+        if (authority != "NONE" && findings.none { it.id == "CONST-AUTH-001" }) {
+            findings += finding(
+                "CONST-AUTH-001", ValidationPass.CONSTITUTIONAL, FindingSeverity.BLOCKER,
+                "/specification_registry/authority_effect", authority, "NONE",
+                "Registry authority effect must remain NONE."
             )
         }
     }
