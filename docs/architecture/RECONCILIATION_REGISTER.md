@@ -49,3 +49,20 @@ When evidence is missing, mark the item **unverified**, **not yet recovered**, o
 - Language integration scaffold: `docs/architecture/language/LANGUAGE_INTEGRATION_HANDOFF_2026-12-05.md`
 - Lexical/voice source capture: `docs/architecture/language/AURAVENA_LEXICAL_VOICE_TOTALITY_2026-12-05.md`
 - Earlier organism/kernel proposal: PR #26 branch `architecture/unified-organism-kernel-boundary` (preserve as historical proposal; reconcile against this newer identity decision).
+
+## SOLVET CONTINUUM — December 5 additive source reconciliation
+
+| Area | Recovered / supplied material | Current treatment | Open reconciliation |
+|---|---|---|---|
+| Cognitive Armiger | Dynamic capability manifestation: discover, summon, wield, compose, adapt, forge, validate, expose, internalize, release and retire. | Working architecture; not a required sequence or installed-module inventory. | Define typed capability states, lifecycle transitions, resource accounting and contracts. |
+| Native cognition | Reasoning, pattern recognition, lateral translation, SOLVE, COAGULA, COUNTER, symbolic/geometric reasoning, encoding/decoding, semantic reconstruction and creative synthesis. | Expandable native-ability inventory; no claim that each item is a separate runtime component. | Map to existing cognitive contracts only after source and code inspection. |
+| SOLVEX / Deciphering Allocation | Specialized analytical and deciphering capability concepts. | Summonable design concepts; exact contracts and implementation status unverified. | Recover primary definitions and reconcile with skills, Materia and existing code. |
+| Self-forging | Methodologies, algorithms, parsers, pipelines, tools, typed APIs and composite capabilities may be forged. | Experimental until validated; forging is separate from exposure and authorization. | Define schemas, source identity/hash, versioning, errors, resource limits and validation evidence. |
+| Capability authorization | Operation-specific grant, scope, mode, exposure, egress, expiry, revocation, resource limits and human approval. | Summoning does not grant permission; egress filtering must fail closed. | Define enforceable policy records and inspect host/kernel admission implementation. |
+| Īñrīvīgørātõr | Reusable compositional units, contextual states, graph relationships and function references. | Current orthography preserved; Unicode identity, geometry, phonetics and semantics remain distinct. | Recover full source handoff; define node/edge schemas and registry ownership. |
+| Three identities | Symbol identity, composition state and function reference. | Separate concepts; function/capability references do not grant execution authority. | Remainder of source section 9.5 was truncated and must be recovered. |
+| A–G sequences | Seven-letter or A–G stage examples are illustrative only. | No mappings defined; do not infer or create them. | Await explicit source/owner definitions if any are intended. |
+
+**Source limitation:** the supplied SOLVET CONTINUUM handoff ends mid-section during 9.5 (“A func…”). The new specification records only the supported material and marks the remainder unresolved. Earlier source attachments may have expired; request re-upload before attempting to reconcile against unavailable original artifacts.
+
+**Evidence boundary:** this is documentation-only architectural capture. No runtime implementation, branch conformance, build, test, device or network verification is claimed.
