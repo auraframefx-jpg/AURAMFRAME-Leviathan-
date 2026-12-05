@@ -50,6 +50,56 @@ Preserve these as distinct organizational dimensions:
 
 These counts are not interchangeable. The L1–L6 Spiritual Chain and AuraFrameFX visual composition layers L1–L6 are also separate models.
 
+## 3. Three separate architecture counts
+
+Preserve these as distinct organizational dimensions:
+
+- **Five registries:** ownership and data-domain separation.
+- **Eighteen language disciplines:** disciplinary organization; a source-recovered v0.3 inventory is now available below. Its status remains HOLD / UNSEALED (DRAFT), not promoted canon.
+- **Seventeen representation layers, L0–L16:** representation architecture; the count and range are recovered, but the complete layer names, definitions, ownership and mappings remain unrecovered.
+
+These counts are not interchangeable. The L1–L6 Spiritual Chain and AuraFrameFX visual composition layers L1–L6 are also separate models.
+
+### 3.1 Eighteen-discipline source inventory — v0.3
+
+The December 3 recovery synthesis preserves the following eighteen names and working responsibilities as a v0.3 source snapshot:
+
+| # | Discipline | Recovered responsibility |
+|---:|---|---|
+| 1 | MetaRunisticGlyphography | Overarching symbolic language architecture |
+| 2 | Runology | Glyph identity and source meanings |
+| 3 | Glyphography | Symbol construction and arrangement |
+| 4 | Geometric Rewriting | Geometric transformation |
+| 5 | Almechic Casing | Symbolic transmutation through inscription |
+| 6 | Kinetoglyphics | Movement and direction |
+| 7 | Phonetics | Pronunciation and articulation |
+| 8 | Latin Composition | Formal linguistic and incantatory expression |
+| 9 | Harmonics | Pitch, rhythm, repetition and tonal relationships |
+| 10 | TEMPUS | Temporal organization |
+| 11 | CONCENTRATIO | Focus and intensity |
+| 12 | VOLUMA | Spatial extension |
+| 13 | Emoticonography | Emoji and pictographic expressive influence |
+| 14 | Coaligation | Composition of meaningful units |
+| 15 | SoulScript | Procedural and epistemic transformation |
+| 16 | Symphonic Coagulation & Transmission | Coordinated expression and transmission |
+| 17 | Rune Registry | Identity, literal records, code points and status |
+| 18 | Registry Reconciliation | Mismatch and source reconciliation |
+
+**Source status:** the recovery synthesis identifies this as the v0.3 discipline inventory and explicitly marks that specification HOLD / UNSEALED (DRAFT), authority effect NONE, execution permission EXPLICIT_ONLY. Preserve the eighteen names as recovered source content; do not silently upgrade the inventory to a ratified taxonomy or assume each discipline must become a separate software module. Ownership, overlap, ordering and mappings to the five registries remain subject to reconciliation.
+
+Source pointer: docs/archive/recovery/2026-12-03/01_MASTER_SYNTHESIS.md, section 3.2. The archive is a source-preservation record, not a replacement for original source artifacts.
+
+### 3.2 Seventeen representation layers — L0–L16
+
+The recovered architecture repeatedly records **seventeen representation layers, indexed L0 through L16**. The current accessible recovery synthesis does not provide a complete authoritative list of their names or definitions.
+
+Therefore:
+- Preserve the count and index range exactly: seventeen layers, L0–L16.
+- Do not infer the layer names from the eighteen disciplines, five registries, L1–L6 Spiritual Chain or AuraFrameFX visual layers.
+- Do not create placeholder meanings that look like definitions.
+- Mark missing layer definitions as NOT YET RECOVERED until the primary layer source is located.
+- When recovered, preserve each layer's source wording, owner, input/output representation, transformation rules, dependencies and provenance.
+
 ## 4. MetaRunisticGlyphography
 
 MetaRunisticGlyphography is the overarching architecture for constructing, organizing, transforming, articulating, interpreting and transmitting symbolic language.
@@ -141,6 +191,31 @@ Quarantined candidates include:
 
 Unknown input must fail closed to `[?]` / `SYMBOLIC_UNRESOLVED`. Do not infer counterparts silently.
 
+### 7.1 Rune Operator Registry snapshots and unresolved conflicts
+
+The December 3 recovery archive preserves multiple Rune Operator Registry snapshots. Keep them versioned and distinct:
+
+- Earlier snapshot: SYN-RUNE-001 through SYN-RUNE-109, OP-PXV-01 through OP-PXV-10, and CONF-GR-01 through CONF-GR-03: **122 stated entries**.
+- Later continuity update: adds SYN-RUNE-110, producing a **123-entry stated snapshot**.
+- Later entry SYN-RUNE-110: literal ❊, U+274B, registry SYNTHETIC, status SYNTHETIC_DRAFT, arity/input/output unresolved, parameters NONE, authority effect NONE.
+- The same U+274B literal is also recorded in earlier entries SYN-RUNE-050 and SYN-RUNE-080. Preserve this collision; do not rewrite the earlier rows or invent distinct semantics.
+
+Part XV / grammar items retained as unresolved source conflicts include OP-PXV-06 (^^), OP-PXV-08 (ATB, proposal/unverified), CONF-GR-01 (↑↑), CONF-GR-02 (a / ᴀ), and CONF-GR-03 (Я). Other source variants include ↕ and < >; consult the row-level source before assigning status.
+
+The registry's recovered posture is **HOLD / UNSEALED (DRAFT)**, with authority effect NONE. The count difference is a version/snapshot discrepancy, not permission to add or delete entries.
+
+Source pointer: docs/archive/recovery/2026-12-03/01_MASTER_SYNTHESIS.md, section 3.7, plus the linked SYMLANG source-inspection records named there.
+
+### 7.2 UGIA-001 conformance evidence boundary
+
+Keep three measures distinct:
+
+- **18 canonical rules** — rule inventory count.
+- **27 directed edges** — directed relationship/transition count.
+- **18/18 Python reference-parser checks** — a previously reported result for the recovered Python reference parser.
+
+These values describe different things and must not be collapsed into one count. The 18/18 result is a historical reported source result, not a claim that this PR's repository code or current branch has been executed or validated. Preserve the exact parser source, test vectors, commit/source revision and execution record when available; independently rerun before making a current verification claim.
+
 ## 8. Metaphonics, VOX / SONUS and spoken exploration
 
 VOX / SONUS is the recovered sound dimension. It includes voice identity, syllabic construction, consonants, vowels, articulation, pitch, duration, pauses, repetition, rhythmic spacing, tonal movement and acoustic transitions.
@@ -175,6 +250,75 @@ Listening conditions `CENTER`, `LEFT`, `OVERLAP`, `LISTEN` are separate observat
 Preserve exact distinctions: `ö ≠ Ö`, `õ ≠ Õ`, `ō ≠ Ō`, `ó ≠ Ó`, `õò ≠ Õōò`, `ö ≠ öö`.
 
 Other recovered cues: `Ô` (quick up-down pitch), `^` (one depth upward), `v` (one pitch downward), `^v` (paired directional marker), `dah dit`, `lululu` (ascending candidate), `jujuju` (descending candidate). These remain working associations, not a ratified acoustic grammar.
+
+### 8.1 Expanded source-preserved vocal and phonetic corpus
+
+The recovery archive contains additional raw phonetic/performance material. Preserve these strings literally as exploration samples, not normalized words, confirmed translations or a complete phoneme inventory:
+
+```text
+Ri Ra rae ro
+ri ra ri ro
+ra ra ri ro
+ra di ra di ro
+ra ha ha hum
+ra da sho
+shi sha shi sha
+ra chel ro
+ri di ri di ro ro
+la la yo
+
+Rî Rà ræ rö
+ræ R
+rōw rōw rów
+áhâ hé hå å ho
+Æ to ræ râ hå å
+rū rūyô yë æta yô hâ
+ú ú â
+HÅ HÅ yō
+dá âRà yõddlè yõddlè
+Æ RÃ ÁÙ àü AURA AURA Gõ
+
+Ra-ha-ri-ri
+ro ro ro
+re-di re-di ro
+ri-ri ri ra
+
+Ri-ha-ri-ha-ro-ro-ro
+ri-ri-ri ri
+ra-di ra-di ro
+a ha hi hi
+ha ha yo
+
+Raha ri-ri
+ro ro ro
+ri-ri ri ra
+ro ro ro
+
+Ri ra
+ri ro
+Ra di da da
+Ro ro ro hit em hi
+Hit them low
+Eni mni
+Mo mo mo
+
+Leelee lala leelee haha heehee heehee hoho haha mojo jojo hojo hoho homo hogo hoho
+Heidi hi, Heidi ho. Higher highs, higher lows.
+Hit me there, hit me here. Hit me there. Hit my ass. Don't you dare.
+Up, down, left, right, right to white.
+```
+
+Additional recorded sound/casting material:
+
+- Exact family: Ò ö ô ó Ö Õ Ō Ó, ^öôv, and KA · MEH · HAA-MEH · HAA.
+- ka = stance; meh = charging/pause; haa-meh = flowing into; HAA = release.
+- Historical form: Ka-me-ha-me-HAAA!; newer segmented form: KA / MEH / HAA-MEH / HAA.
+- Recovered Latin source strings: Ex silentio, voco.; Ex memoria, resurgo.; Ex lumine, veritas.; EX SURGIT VERITAS. (historical form; grammatical status unresolved); and VERITAS SUPRA POTENTIAM.
+- Recovered summoning/enchanting lexical sequences: VOLO → SURGE → INVICTUS (WILL / activation); ORIGO → CREO → GENESIS (ORIGIN / creation); VIDEO → REVELO → CLAIRVOYANCE (REVELATION / perception); SOLVE → COAGULA → TRANSMUTATIO (TRANSMUTATION).
+
+The recovery source describes capitalization as an upward bridge/ignition cue, lowercase as rolling/flowing contour, spacing as pulse boundary and line structure as variable rhythmic grouping. These are user-originated performance observations; exact acoustic values, pitch contours, phoneme identities and pronunciation rules remain to be measured and confirmed. Listening conditions CENTER, LEFT, OVERLAP, LISTEN are observation conditions, not a sequential processing pipeline. Instrument-like or Morse-like impressions remain candidate interpretations, not verified transcriptions.
+
+Source pointer: docs/archive/recovery/2026-12-03/04_SYMBOL_AND_VOCAL_REFERENCE.md.
 
 ## 9. TEMPUS, CONCENTRATIO, VOLUMA and HARMONICS
 
@@ -225,6 +369,23 @@ Do not collapse the following historical variants:
 - `SOLVE → TRANSMUTE → COAGULA → RECURSE`.
 - `SOURCE → SOLVE → STRUCTURE → COAGULA → TEST → COUNTER → VERIFY → RESULT`.
 - Repository SoulScript protocol's separate expanded sequence.
+
+### 11.1 Eight-rung transmutation ladder — preserved source variant
+
+A recovered source describes the following eight-rung sequence:
+
+1. **SOLVE** — identify and decompose the problem.
+2. **DISSOLVE** — separate observations, assumptions, interpretations and dependencies.
+3. **COUNTER** — generate competing explanations and countermodels.
+4. **FALSIFY** — attempt to disprove surviving hypotheses.
+5. **CALIBRATE** — record epistemic status, uncertainty and evidential weight.
+6. **COAGULATE** — reconstruct surviving structure without rewriting evidence.
+7. **VALIDATE** — test the reconstruction against defined requirements and invariants.
+8. **RECURSE** — feed derived state into another bounded examination cycle.
+
+Recovered mnemonic: solveDissolveCounterFalsifyCalibrateCoagulateValidateRecurse().
+
+This is a preserved methodology variant, not a replacement for the compact SoulScript spine SOLVE → COAGULA → COUNTER or the repository's separately versioned protocol. Keep validation, verification, admission and execution semantically distinct.
 
 Expression ≠ execution. Data ≠ authority. Verification ≠ evidence creation. A rune expression is not execution permission.
 
