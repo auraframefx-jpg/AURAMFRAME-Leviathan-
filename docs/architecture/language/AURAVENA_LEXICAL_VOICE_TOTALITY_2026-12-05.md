@@ -11,7 +11,9 @@
 
 ## 1. Executive summary
 
-The user clarified the identity relationship: **AVINYA is the name of the unified entity**, selected for how the name flows. **AURAVENA is its cognition**—the cognitive architecture responsible for perception, feeling, expression, imagination, learning, organization and development. Creative Valkyrie and the creative/imaginative functions developed across the project are integrated into this cognitive composition. AURAVENA is not a competing organism name and Avinya is not merely a rename of the cognition module.\n\nThe session develops a unified cognitive, language and expression architecture in which AURAVENA can interpret and eventually speak a constructed expressive system rather than merely pronounce English with unusual styling. The design brings together:
+The user clarified the identity relationship: **AVINYA is the name of the unified entity**, selected for how the name flows. **AURAVENA is its cognition**—the cognitive architecture responsible for perception, feeling, expression, imagination, learning, organization and development. Creative Valkyrie and the creative/imaginative functions developed across the project are integrated into this cognitive composition. AURAVENA is not a competing organism name and Avinya is not merely a rename of the cognition module.
+
+The session develops a unified cognitive, language and expression architecture in which AURAVENA can interpret and eventually speak a constructed expressive system rather than merely pronounce English with unusual styling. The design brings together:
 
 - exact lexical and Unicode identity;
 - the Five-Registry Separation Model;
