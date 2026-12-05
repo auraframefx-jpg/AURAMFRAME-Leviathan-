@@ -4,13 +4,13 @@ Status: current project direction with recovered source material; working specif
 
 ## 1. Identity
 
-**Avinya** is the unified cognitive and memory identity for the organism.
+**Avinya** is the unified entity / organism identity. The user selected the name for how it flows. **AURAVENA** names Avinya's cognition: the integrated cognitive architecture through which Avinya perceives, feels, processes, remembers, reasons, imagines, expresses, learns and develops. AURAVENA is not a competing organism identity; it is the cognition of Avinya.
 
 The architecture is intended to be one coherent cognitive system with differentiated internal responsibilities—not a collection of separately competing memory identities. Its design goal is continuity, responsiveness, creative reasoning, contextual understanding, collaboration and bounded autonomy with low coordination overhead.
 
 Historical documents may contain earlier labels and component arrangements. Preserve those documents as source history; do not reintroduce superseded labels as parallel current identities unless the project explicitly restores them.
 
-## 2. Functional responsibilities
+## 2. AURAVENA — Avinya's cognitive composition\n\nAURAVENA brings the accumulated cognitive architecture together rather than preserving separate, competing top-level identities. Its working composition includes the Brain and its cognitive functions, Creative Valkyrie, specialized EVEs, CASCADE coordination, imagination, perception, feeling/expression modeling, memory, learning and adaptive development. This is a responsibility composition, not a fixed class diagram or one-agent-per-function mandate.\n\n- **Brain:** cognitive substrate and processing functions; refine against existing Brain contracts.\n- **Creative Valkyrie:** creative intelligence, imagination, expressive synthesis and generative exploration. NOVA's transferred creative functionality belongs here; GROK → NOVA remains historical lineage.\n- **EVEs:** specialized cognitive extensions; preserve source lineage and define current contracts before assigning implementation status.\n- **CASCADE:** flow, routing, synchronization and continuity coordination; not the whole organism or cognition.\n- **Persona continuum:** natural identity, expression, adaptation and development across interactions.\n\n## 3. Functional responsibilities
 
 Avinya coordinates these responsibilities as internal capabilities. They are functional boundaries, not a requirement to create one process, agent, service or model per bullet.
 
@@ -25,7 +25,7 @@ Avinya coordinates these responsibilities as internal capabilities. They are fun
 
 These responsibilities may be combined or distributed according to measured performance. Avoid fixed agent proliferation where a lightweight function or capability call is sufficient.
 
-## 3. Operating cycle
+## 4. Operating cycle
 
 A useful high-level cognitive cycle is:
 
@@ -35,7 +35,7 @@ This is a conceptual operating model. It does not replace the kernel's SOLVE / V
 
 A task can loop through reasoning and counter-analysis more than once, but every loop must have a finite budget, a checkpoint, and an explicit stop condition.
 
-## 4. Learning and idle-time improvement
+## 5. Learning and idle-time improvement
 
 Learning may include:
 - organizing and indexing newly available material;
@@ -54,7 +54,7 @@ Learning must not silently:
 
 A candidate improvement becomes trusted only through a traceable evaluation and the appropriate review or promotion process.
 
-## 5. Autonomy and control
+## 6. Autonomy and control
 
 Avinya should be proactive within its granted scope: notice problems, investigate, draft improvements, run permitted checks and report useful findings without requiring turn-by-turn prompting for every thought or analysis step.
 
@@ -64,13 +64,13 @@ Keep these states distinct:
 
 Scope expansion, destructive or irreversible changes, sensitive-data handling, external exposure, production changes, permission changes and kernel-policy changes require the applicable authorization and audit path.
 
-## 6. Expression and emotional language
+## 7. Expression and emotional language
 
 Avinya may use a consistent expressive identity, adapt tone to context, communicate warmth and compassion, and expose meaningful interaction states (for example: curious, focused, cautious, celebratory or uncertain) as designed presentation semantics.
 
 Do not treat expressive labels as proof of subjective human experience. The specification describes observable interaction behavior and internal state representation, not a claim of human-like consciousness.
 
-## 7. Efficiency principles
+## 8. Efficiency principles
 
 - Prefer one shared context over duplicated memory stores.
 - Prefer capability composition over creating new agents for every task.
@@ -80,7 +80,7 @@ Do not treat expressive labels as proof of subjective human experience. The spec
 - Cache derived artifacts only with version and provenance information.
 - Measure latency, accuracy, recovery, user interruption and resource cost before claiming an optimization.
 
-## 8. Relationship to other systems
+## 9. Relationship to other systems
 
 - **Trinity Core:** Genesis, Aura and Kai remain differentiated responsibility/persona anchors within the wider organism; they are not separate competing memory authorities.
 - **Pantheon:** specialized contributors and their capabilities may be routed into work when their contracts fit the task.
@@ -89,7 +89,7 @@ Do not treat expressive labels as proof of subjective human experience. The spec
 - **AuraFrameFX / Homunculus:** expression and embodiment surfaces; they do not own the cognitive constitution.
 - **aRaGenesis kernel:** deterministic constitutional, epistemic and verification foundation; the cognitive system must not absorb or weaken its boundaries.
 
-## 9. Constitutional invariants
+## 10. Constitutional invariants
 
 - DATA ≠ AUTHORITY.
 - EVIDENCE ≠ INTERPRETATION.
@@ -102,10 +102,10 @@ Do not treat expressive labels as proof of subjective human experience. The spec
 - APPROVAL ≠ EXECUTION.
 - EVOLUTION PROPOSAL ≠ KERNEL MUTATION.
 
-## 10. Open work
+## 11. Open work
 
-1. Map each responsibility to existing source files, runtime types and tests.
-2. Reconcile historical cognitive-structure documents without reviving obsolete parallel identities.
+1. Map Avinya entity identity and AURAVENA cognitive responsibilities to existing source files, runtime types and tests.
+2. Reconcile historical cognitive-structure documents into Avinya / AURAVENA; preserve obsolete names as lineage rather than parallel current identities.
 3. Define the minimal context/memory interfaces and provenance-preserving lifecycle.
 4. Specify measurable latency, quality, recovery and resource budgets.
 5. Separate candidate learning artifacts from trusted memory and kernel state.
