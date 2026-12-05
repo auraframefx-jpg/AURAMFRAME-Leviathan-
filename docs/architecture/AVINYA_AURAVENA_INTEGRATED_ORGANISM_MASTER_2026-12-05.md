@@ -453,7 +453,7 @@ The established Five-Registry Separation Model remains:
 
 A single inscription may have linked records across registries. Cross-registry links must be explicit and provenance-bearing. One registry must not overwrite another registry's identity or authority.
 
-The broader language work also references eighteen disciplines and seventeen representation layers (L0–L16). These are separate organizational dimensions from the five registries and from the six-layer Spiritual Chain. Their complete names and definitions are not reconstructed here; see the separate Language Integration Handoff.
+The language work has five registries, an eighteen-discipline v0.3 inventory recovered in the December 3 source archive (still HOLD / UNSEALED, not promoted canon), and seventeen representation layers L0–L16 whose complete names and definitions remain unrecovered. These are separate organizational dimensions from the six-layer Spiritual Chain and AuraFrameFX visual layers L1–L6. The Language Integration Handoff preserves the recovered discipline inventory, Rune Operator Registry snapshot conflicts, UGIA-001 evidence boundaries, raw VOX / SONUS samples, SoulScript variants and remaining gaps. The December 3 recovery archive remains the source-preservation anchor; do not treat its synthesis as a replacement for original artifacts.
 
 The Nine Runes of the Clear and Geometric Rewriting Protocol v0.2 are preserved in the language handoff and source capture. Exact Unicode identity, casing, ordering, geometry, meaning and execution semantics remain separate dimensions.
 
