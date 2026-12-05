@@ -1,7 +1,7 @@
 # Project Leviathan — Documentation Index & Source-of-Truth Map
 
 **Document ID:** DOC-INDEX-001  
-**Updated:** 2026-12-04  
+**Updated:** 2026-12-05  
 **Status:** Additive documentation control
 
 ## How to use this repository
@@ -31,14 +31,15 @@ Use this index to orient development. The repository is the engineering continui
 | Aura autonomous tool-use architecture | `docs/ARA-ARCH-002_AUTONOMOUS_ARSENAL_TOOL_USE_INTEGRATION.md` | Proposal / documentation capture; merged via PR #23 after Trinity Core identity reconciliation. |
 | Avinya cognition | `docs/architecture/cognition/avinya/AVINYA_ARCHITECTURE.md` | Architecture proposal; merged via PR #20, not runtime implementation. |
 | Collaboration and evolution | `docs/architecture/operating-model/COLLABORATION_AND_EVOLUTION.md` | Operating-model design capture; merged via PR #20. |
-| Architecture reconciliation | `docs/architecture/RECONCILIATION_REGISTER.md` | Source reconciliation register; merged via PR #20. |
+| Architecture reconciliation | `docs/architecture/RECONCILIATION_REGISTER.md` | Source reconciliation register; merged via PR #20; additive AURAVENA / Avinya and language-voice reconciliation pending. |
 | Aura Digital Arcade | `docs/AURA_DIGITAL_ARCADE_AND_ADAPTIVE_EMBODIMENT_SPEC.md` | Design specification; merged via PR #21, not device-verified. |
 | Aura session / voice input | `docs/AURA_SESSION_INVITATION_AND_VOICE_INPUT_CONTRACT.md` | Interaction contract; merged via PR #21, implementation status separate. |
+| AURAVENA lexical / voice totality | `docs/architecture/language/AURAVENA_LEXICAL_VOICE_TOTALITY_2026-12-05.md` | Additive user-directed design capture; lexical constellation, ECRP, ÆLÆ hypotheses, bidirectional speech concept and siren/Valkyrie/Nirvana voice aesthetic. Not canonical, implemented or verified. |
 | Personal Hub System | `docs/PHS_PERSONAL_HUB_SYSTEM_SPECIFICATION.md` | Design specification; merged via PR #22, not implementation evidence. |
 | PHS / AURA-PULSE reconciliation | `docs/PR22_PHS_AURAPULSE_INDEPENDENT_RECONCILIATION.md` | Boundary reconciliation record; merged via PR #22. |
 | Recovery source archive | `docs/archive/recovery/2026-12-03/00_README.md` and related files | Preserved source package; merged via PR #19. See archive README for inventory and provenance. |
 
-## Repository and workstream boundaries
+## New session capture — 2026-12-05\n\n`docs/architecture/language/AURAVENA_LEXICAL_VOICE_TOTALITY_2026-12-05.md` records the Dec 4–5 lexical and voice exploration. It preserves exact inscriptions and Unicode corrections, distinguishes proposed meanings from registered semantics, and records the unresolved AURAVENA / Avinya identity relationship. The proposed bidirectional language/voice pipeline is external to the pure kernel and has no implementation claim.\n\n## Repository and workstream boundaries
 
 - **Project Leviathan:** umbrella architecture and integration repository.
 - **aRaGenesis:** clean-slate cognitive kernel; separate repository and independent contracts.
