@@ -26,6 +26,7 @@ Use this index to orient development. The repository is the engineering continui
 
 | Area | Document | Status |
 |---|---|---|
+| Project overview and constitution | `README.md` | Existing overview; review before replacing. |
 | Aura adaptive architecture | `docs/AURA-ARCH-001_ADAPTIVE_COMPOSITION_MANIFESTATION.md` | Design capture; merged via PR #15 (Dec 4). |
 | SoulScript brain-run contracts | `SOULSCRIPT_BRAIN_RUN_CONTRACTS.md` | Existing contract reference; reconcile against implementation before promotion. |
 | SoulScript protocol | `docs/SOULSCRIPT_APOCALYPSE_PROTOCOL.md` | Existing protocol artifact; status requires review. |
@@ -34,8 +35,11 @@ Use this index to orient development. The repository is the engineering continui
 | Runtime dependencies | `docs/RUNTIME_DEPENDENCY_MATRIX.md` | Existing report; dated evidence should not be treated as current without refresh. |
 | Repository inventory | `docs/REPOSITORY_INVENTORY.md` | Historical reconnaissance; not live status. |
 | Continued-work checkpoint | `docs/CONTINUED_WORK_AND_CHECKPOINTS.md` | Historical checkpoint; refresh stale branch/SHA/test claims. |
+| Background reconnaissance | `docs/BACKGROUND_AGENT_RECONNAISSANCE.md` | Historical research record. |
 | Desktop environment | `docs/DESKTOP_ENVIRONMENT_REPORT.md` | Environment snapshot, not current machine state. |
 | Desktop foundation recommendation | `docs/DESKTOP_FOUNDATION_RECOMMENDATION.md` | Historical recommendation / gap analysis. |
+| Research / catalyst roster | `docs/research/HISTORICAL_GEM_ROSTER.md` | Historical catalog; not a runtime manifest. |
+| Research dossier | `docs/research/ARGAN-GROK-EXT-RESEARCH-001.md` | Research artifact; source status must be retained. |
 | Aura autonomous tool-use architecture | `docs/ARA-ARCH-002_AUTONOMOUS_ARSENAL_TOOL_USE_INTEGRATION.md` | Proposal / documentation capture; merged via PR #23 after Trinity Core identity reconciliation. |
 | Collaboration and evolution | `docs/architecture/operating-model/COLLABORATION_AND_EVOLUTION.md` | Operating-model design capture; merged via PR #20. |
 | Aura Digital Arcade | `docs/AURA_DIGITAL_ARCADE_AND_ADAPTIVE_EMBODIMENT_SPEC.md` | Design specification; merged via PR #21, not device-verified. |
@@ -43,8 +47,6 @@ Use this index to orient development. The repository is the engineering continui
 | Personal Hub System | `docs/PHS_PERSONAL_HUB_SYSTEM_SPECIFICATION.md` | Design specification; merged via PR #22, not implementation evidence. |
 | PHS / AURA-PULSE reconciliation | `docs/PR22_PHS_AURAPULSE_INDEPENDENT_RECONCILIATION.md` | Boundary reconciliation record; merged via PR #22. |
 | Recovery source archive | `docs/archive/recovery/2026-12-03/00_README.md` and related files | Preserved source package; see archive README for inventory and provenance. |
-| Research / catalyst roster | `docs/research/HISTORICAL_GEM_ROSTER.md` | Historical catalog; not a runtime manifest. |
-| Research dossier | `docs/research/ARGAN-GROK-EXT-RESEARCH-001.md` | Research artifact; source status must be retained. |
 
 ## Repository and workstream boundaries
 
@@ -57,11 +59,27 @@ Use this index to orient development. The repository is the engineering continui
 - **Homunculus / PHOENIX:** organism/civilization and embodiment architecture; specifications and implementation status remain separate.
 - **Host integrations:** Android, Windows/desktop, cloud, device, model and UI adapters remain outside the pure kernel.
 
-## Current documentation work
+## Current documentation work — 2026-12-05
 
-- PR #26 preserves an earlier unified-organism / kernel-boundary proposal. Its naming conflict is superseded by the clarified current identity structure; retain its useful nervous-system and connective-tissue analysis as historical source.
-- PR #27 preserves the Avinya entity / AURAVENA cognition clarification and lexical/voice source capture.
-- The current integrated architecture handoff is prepared on branch `docs/avinya-integrated-organism-language-handoff-2026-12-05`. It consolidates the useful content from both proposals, adds AURA skill and language handoff documents, and remains documentation-only.
+- **PR #26** preserves an earlier unified-organism / kernel-boundary proposal. Its naming conflict is superseded by the clarified current identity structure; retain its useful nervous-system and connective-tissue analysis as historical source.
+- **PR #27** preserves the Avinya entity / AURAVENA cognition clarification and lexical/voice source capture.
+- **PR #28** is the current integrated documentation handoff. It combines the useful material from the earlier proposals, adds the integrated organism master, AURA skill civilization and language integration scaffold, and remains documentation-only.
+
+## Historical work anchors — checkpoint 2026-12-04
+
+The following is a dated status snapshot, not a substitute for refreshing live PRs, exact branch heads and workflow evidence before any merge or promotion.
+
+- **PR #9 — Build documentation and idempotent receipt accounting:** open at the recorded checkpoint; CodeRabbit's stale module-list finding was corrected in follow-up head `6065333ee5b654c957d586092bd7d052d63b7141`. The earlier run `46252538998` was `action_required` on the previous head; no pull-request workflow run was recorded for the corrected head at that checkpoint.
+- **PR #10 — Gradle toolchain baseline:** open at the recorded checkpoint; build-tool and wrapper changes had no recorded pull-request workflow run for the inspected head.
+- **PR #11 — Homunculus capability admission / egress contracts:** open draft at the recorded checkpoint; review identified unenforced `ExecutionConstraints`, inconsistent handler-unavailable result modeling, undefined handler-exception behavior, caller-asserted minimization, and non-cryptographic provenance records.
+- **PR #12 — Crucible JVM gate:** open draft at the recorded checkpoint; an exact-head JVM result was recorded as passing on its inspected head, but contract/test assertion shifts and branch reconciliation remained open.
+- **PR #13 — Crucible compile corrections:** open draft at the recorded checkpoint; an exact-head JVM result was recorded as passing on its inspected head, with combined-head reconciliation and test-contract review still open.
+- **PR #14 — Dark Aura historical receipt:** open draft at the recorded checkpoint; historical workflow failure and source verification hold remained isolated.
+- **PR #15 / #16 and #19–#22:** merged documentation and recovery-corpus additions at the recorded checkpoint; merge does not imply runtime implementation or device verification.
+- **PR #17:** superseded and closed; its Trinity Core identity correction was rebased and merged as PR #23.
+- **PR #23 — ARA-ARCH-002 Trinity Core reconciliation:** merged documentation proposal; no runtime implementation or canonical promotion.
+
+The recorded main build configuration at that checkpoint was the three-module JVM tree: `kernel-core`, `language-core` and `desktop-bridge`. Android tasks `:app:testDebugUnitTest`, `:ugia-engine` and `:orastasis-runtime` were not represented in that settings file and remained a separate integration milestone. Refresh this observation before using it as current build status.
 
 ## Document-control conventions
 
