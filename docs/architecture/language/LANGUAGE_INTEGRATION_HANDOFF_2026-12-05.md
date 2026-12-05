@@ -45,16 +45,6 @@ Acoustic, phonetic and temporal protocols have appeared as REG-06/07/08 proposal
 Preserve these as distinct organizational dimensions:
 
 - **Five registries:** ownership and data-domain separation.
-- **Eighteen language disciplines:** disciplinary organization; complete names and assignments must be recovered from primary source.
-- **Seventeen representation layers, L0–L16:** representation architecture; full layer definitions must be recovered from primary source.
-
-These counts are not interchangeable. The L1–L6 Spiritual Chain and AuraFrameFX visual composition layers L1–L6 are also separate models.
-
-## 3. Three separate architecture counts
-
-Preserve these as distinct organizational dimensions:
-
-- **Five registries:** ownership and data-domain separation.
 - **Eighteen language disciplines:** disciplinary organization; a source-recovered v0.3 inventory is now available below. Its status remains HOLD / UNSEALED (DRAFT), not promoted canon.
 - **Seventeen representation layers, L0–L16:** representation architecture; the count and range are recovered, but the complete layer names, definitions, ownership and mappings remain unrecovered.
 
