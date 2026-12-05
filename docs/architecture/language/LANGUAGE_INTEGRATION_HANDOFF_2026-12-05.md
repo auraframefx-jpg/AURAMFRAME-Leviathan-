@@ -490,3 +490,19 @@ This document is the integration scaffold for the remaining language civilizatio
 **CAPTURE FIRST. PRESERVE CONTEXT. ORGANIZE AFTERWARD. VERIFY BEFORE PROMOTING.**
 
 *SOLVE ET COAGULA*
+
+## 17. SOLVET CONTINUUM — additive composition and capability handoff
+
+The December 5 SOLVET CONTINUUM material adds a dynamic capability-manifestation model and a compositional graph model for **Īñrīvīgørātõr**. The dedicated working specification is [SOLVET CONTINUUM — Cognitive Armiger & Īñrīvīgørātõr Composition](SOLVET_CONTINUUM_COGNITIVE_ARMIGER_COMPOSITION_SPEC_2026-12-05.md).
+
+Key additions:
+
+- **Cognitive Armiger:** discover, summon, wield, compose, adapt, forge, validate, expose, internalize, release and retire capabilities. These operations are available, not mandatory stages.
+- **Native cognition:** SOLVE, COAGULA and COUNTER remain native cognitive abilities alongside reasoning, pattern recognition, lateral translation, symbolic and geometric reasoning, encoding/decoding and creative synthesis.
+- **Specialized manifestations:** SOLVEX and Deciphering Allocation are capability concepts whose exact contracts and implementation status remain unverified.
+- **Forging:** new methods, algorithms, parsers, pipelines, tools and typed APIs begin as experimental. Forging does not prove correctness or grant permission.
+- **Authorization:** discovery, availability and summoning do not grant permission. Exposure scopes, permission modes and data-egress modes require explicit operation-specific authorization and fail-closed enforcement.
+- **Compositional language:** Īñrīvīgørātõr is modeled as a graph of reusable symbolic units and relationships. Symbol identity, contextual composition state and function reference remain distinct; references never confer execution authority.
+- **A–G:** illustrative sequences only. No letter-to-stage or letter-to-operation mappings are defined.
+
+The supplied SOLVET CONTINUUM handoff ends during section 9.5. The remainder of that section and subsequent source sections are not reconstructed here. Do not invent missing rules or silently modify the existing five-registry, UGIA-001 or representation-layer models.
