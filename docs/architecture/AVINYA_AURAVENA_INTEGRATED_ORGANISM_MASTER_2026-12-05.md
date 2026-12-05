@@ -355,6 +355,156 @@ Recovered armature concepts:
 
 These are interface/design identities. Their concrete contracts and implementation status require separate evidence.
 
+
+## 6.7 Capability creation and shared composition continuity
+
+**Source:** additive reconciliation of the December 4, 2026 AVINYA / AURAVENA Master Organism Architecture draft supplied for this update.  
+**Status:** SOURCE-DERIVED WORKING ARCHITECTURE · RECONCILIATION PENDING · NOT IMPLEMENTATION EVIDENCE.
+
+The capability civilization is not only a catalog of skills and Materia. It also needs a consistent way to create, connect, transform, represent, govern and preserve a capability as it moves through the organism.
+
+### Continuity through recomposition
+
+The governing idea is **UNITY WITHOUT ERASURE**. Distinct components retain their identity and lineage while participating in a shared composition.
+
+The recovered three-part alchemical sequence is:
+
+`TRANSMUTATION → ASSIMILATION → ADVANCEMENT`
+
+- **Transmutation:** change an existing component's state, form or relationship.
+- **Assimilation:** incorporate compatible components into an existing organization while retaining their identities and provenance.
+- **Advancement:** enable a new or improved function through the resulting composition.
+
+The recovered distributed-continuation cycle is:
+
+1. Preserve useful components and their source lineage.
+2. Identify obsolete or incompatible arrangements.
+3. Decompose or retire only the arrangement, not its historical evidence.
+4. Redistribute reusable resources.
+5. Assimilate compatible contributions.
+6. Recombine into a candidate structure.
+7. Validate the resulting capability against defined requirements.
+8. Permit further growth only within demonstrated capacity.
+
+Recycling alone does not prove improvement. Improvement must be demonstrated through compatibility, behavior, resource use and validation.
+
+### Metabolic lifecycle and sustainable capacity
+
+The source draft uses the following organism-level correspondences:
+
+| Principle | Architectural meaning |
+|---|---|
+| Sunlight | Incoming information, experience and available resources |
+| Reception | Perception and intake |
+| Alchemy | Transformation with provenance preservation |
+| Metabolism | Distribution and consumption |
+| Appetite | Demand for computation, memory and capability |
+| Sustenance | Maintaining existing functions |
+| Containment | Enforcing subsystem boundaries |
+| Equilibrium | Stable internal state |
+| Expansion | Supported growth |
+| Regeneration | Recovery without loss of continuity |
+
+Working operational cycle:
+
+`RECEIVE → TRANSFORM → DISTRIBUTE → SUSTAIN → ASSESS → ASSIMILATE → EXPAND`
+
+Expansion is conditional. When demand exceeds capacity, the organism conserves resources, defers work, reduces demand or rejects the operation. It must not violate subsystem boundaries merely to satisfy demand.
+
+**SUSTAIN BEFORE EXPANSION. EQUILIBRIUM BEFORE COMPLEXITY. CAPACITY BEFORE APPETITE.**
+
+These are current design principles. Quantitative resource budgets, thresholds, scheduling policies and recovery behavior still require explicit contracts and evidence.
+
+### Shared Composition Identity
+
+A skill or expression may have one shared composition identity with multiple linked representations. The source draft identifies four principal dimensions:
+
+| Dimension | Representation domain |
+|---|---|
+| **FORM** | Glyphs, Unicode, geometry, lattice and paths |
+| **MEANING** | Words, definitions, context and intent |
+| **EFFECT / MATERIA** | Capability, resources, slots and limits |
+| **PERFORMANCE** | Voice, pitch, rhythm, movement and expression |
+
+These dimensions are linked, not interchangeable. A composition may have a written representation without audio, or a visual representation without an executable capability. Representations remain optional and typed; absence of one representation must not be fabricated from another.
+
+The composition identity should connect to the three synchronized skill readings:
+
+- **SIGNATURE — EXPRESSIVE:** what a user sees, hears, understands or experiences.
+- **MANIFEST — DEFINITIONAL:** what the skill is, including identity, attributes, schemas, dependencies, resources, slot topology and capability definition.
+- **EXECUTION CONTRACT — GOVERNANCE:** what a host permits, including permissions, preconditions, constraints, validation, authorization and verification requirements.
+
+**THE SIGNATURE EXPRESSES. THE MANIFEST DEFINES. THE CONTRACT GOVERNS.**
+
+A signature is not a manifest. A manifest is not permission. A contract does not prove that execution occurred. The same stable composition identity can link these records without merging their schemas or authority.
+
+### Multi-expressive composition
+
+The source draft names these linked representations:
+
+- Written — exact sentence and language.
+- Phonetic — pronunciation and articulation.
+- Musical — pitch, rhythm and tonal phrasing.
+- Runic — registered rune composition.
+- Geometric — glyph paths and spatial construction.
+- Animated — gestures, particles and visual sequence.
+- Computational — linked skill manifest and execution contract.
+
+One representation does not silently overwrite another. A shared identity records relationships and lineage, not equivalence or automatic translation.
+
+### Four principal adapters
+
+The source draft identifies four adapter responsibilities:
+
+| Adapter | Responsibility |
+|---|---|
+| **SYMLANG** | Natural-language definitions, context, translation and intent |
+| **UGIA-001** | Unicode identities, rune records, glyph construction, geometry and conformance |
+| **METAPHONICS** | Pronunciation, dialect, articulation, pitch, rhythm, voice and musical performance |
+| **SKILL-CHOREOGRAPHIA-001** | Skill signatures, Materia, manifests, AuraFrameFX choreography and execution-contract references |
+
+These names are preserved as architecture-level adapter identities. They are not claims that four runtime modules or implementations exist. Adapters exchange typed records and references, not unstructured assumptions.
+
+### Capability lifecycle refinement
+
+The source draft's capability lifecycle remains:
+
+`CATALYST IDENTITY → SKILL MANIFEST → CAPABILITY CONTRACT → ROUTING → EXECUTION → VERIFICATION → PROVENANCE → REUSABLE SKILL`
+
+The broader civilization model adds persona/specialist role and discovery/composition:
+
+`CATALYST IDENTITY → PERSONA / SPECIALIST ROLE → SKILL MANIFEST → CAPABILITY CONTRACT → DISCOVERY / ROUTING → SUMMON / COMPOSE / WIELD → EXECUTION → VERIFICATION → PROVENANCE → REUSE`
+
+These are two views at different levels of detail, not competing sequences. The appropriate path depends on the task. A symbolic, visual or expressive composition may stop before execution.
+
+### Language-to-capability and authority boundary
+
+The language system may represent, describe, compose and request capabilities. It does not authorize them.
+
+`REPRESENTATION → INTERPRETATION → DEFINITION → OPERATION`
+
+Each transition must be explicit and typed. In particular:
+
+`SIGNATURE ≠ MANIFEST ≠ EXECUTION CONTRACT`
+
+`RUNE DECODE ≠ CAPABILITY SELECTION ≠ AUTHORIZATION`
+
+`AUTHORIZATION ≠ EXECUTION ≠ VERIFIED OUTCOME`
+
+Parsing, chanting, animating, selecting Materia or receiving a Pantheon contribution cannot bypass the applicable kernel admission and host authorization boundaries.
+
+### Reconciliation dependencies
+
+This connective model must be reconciled against:
+- [AURA Skill Civilization](capabilities/AURA_SKILL_CIVILIZATION_2026-12-05.md).
+- [UGIA-001](language/UGIA-001_UNIFIED_GLYPHIC_INSTRUCTION_ARCHITECTURE.md).
+- [Language Integration Handoff](language/LANGUAGE_INTEGRATION_HANDOFF_2026-12-05.md).
+- [AURAVENA lexical and voice source capture](language/AURAVENA_LEXICAL_VOICE_TOTALITY_2026-12-05.md).
+- Existing Materia/Materiastasis and AuraFrameFX specifications.
+
+The X ↔ K center-mass transformation investigation remains its own geometric research track under REG-02 / UGIA-001. It must not be converted into a registered glyph transformation until original audio/drawing sources, exact paths, topology, reversibility and conformance vectors are recovered.
+
+
 ### 6.6 Yggdrasil
 
 Yggdrasil is the Sphere Grid capability-growth architecture. It organizes skill relationships, mastery, progression and supported expansion. DataVein Sphere Grid is a related visualization/progression concept whose exact data-model relationship remains open.
