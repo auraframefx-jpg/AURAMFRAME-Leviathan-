@@ -9,6 +9,8 @@
 
 **Additive master continuity entry:** [AURAVENA — UGIA-001 Language, Runology & Symbolic Architecture Update](AURAVENA_UGIA_RUNOLOGY_MASTER_CONTINUITY_ENTRY_2026-12-05.md). This preserves the later user-supplied update and its reconciliation notes without replacing prior source records or promoting unresolved rules.
 
+**Additional architectural analysis:** [Unified Language, Runology, Deciphering & Stacking Geometry Engine](UNIFIED_LANGUAGE_RUNOLOGY_DECIPHERING_STACKING_GEOMETRY_ENGINE_2026-12-05.md) — additive source capture for the 5-plane stack, Clock-Gear algebra, ten deciphering rules, AERAMENTIS, runic scores and end-to-end proposal. Operator overloading, score-order conflicts, registry counts and unverified gate/token claims are explicitly quarantined for reconciliation.
+
 > This document preserves the supplied audit while distinguishing existing source-recovered material from newly supplied rules and unresolved claims. It does not certify that a parser, decoder, registry gate or runtime exists.
 
 ## 0. Purpose and safety boundary
