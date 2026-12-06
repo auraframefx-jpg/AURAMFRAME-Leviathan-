@@ -382,3 +382,89 @@ Primary source navigation names retained in the recovery compilation:
 ## 8. Promotion rule
 
 This document is a recovery delta, not a canonical amendment. Preserve the existing architecture and source conflicts. Promote only after primary-source inspection, explicit reconciliation, contract definition and reproducible tests. Keep the kernel boundary independent of Android, Firebase, Room, UI, network, model and agent frameworks.
+
+---
+
+# Recovery continuation — 2026-12-06
+
+**Pass type:** targeted source reinspection + prior project-conversation retrieval. **Status:** partial; no canonical promotion.
+
+## 9. Newly inspected evidence and corrections
+
+### 9.1 HUNTRESS / REX-HUNTER: preserve two source contexts
+
+The recovery compilation Pasted markdown(8).md was directly inspected at lines 560–674. It records the exact name REX-HUNTER and related proposed names HUNTRESS FIELDVIEW, GEO-OBS-001 and FIELDVIEW-001. In this design HUNTRESS is the Android host; FieldView/GPS is not a separate application.
+
+Recovered field lifecycle: OBSERVE → IDENTIFY OPPORTUNITY → COMPARE OPTIONS → CHECK SEALS → CHECK PERMISSIONS → REQUEST AUTHORIZATION → EXECUTE → VERIFY. Field vocabulary includes GPS, heading, accuracy radius, trail, geofence, task timeline, battery, thermal, network, GPS quality, travel/range envelope, authorized area and route comparison. Route changes remain proposals and require authorization.
+
+Prior project conversations (Nov 24 and Nov 28) preserve a different role decomposition: HUNTER discovers authorized sources and traces links; HUNTRESS resolves identity and correlates investigative leads; PHONEBOOK-001 / DIRECTORY-001 provide authorized directory context; SEEKERS are read-only discovery adapters; CORVID monitors/correlates; REX responds defensively and preserves evidence; WARDEN-001 enforces; BLOCK-001 protects; MERIDIAN reconciles; PHOENIX governs. HUNTER::FAMILIA_RECONNECT and FAMILIA-001 were proposed as consent-aware lawful family-reconnection workflows.
+
+The exact relation between standalone REX and REX-HUNTER is unresolved. Do not collapse the conversation design into the Android-host blueprint. The seven-page HUNTRESS_REX_HUNTER_AI_Automation_Blueprint_v0.1.docx and HUNTRESS Pass02 Advanced Handoff remain primary-source inspection targets; their tests are proposed, not reproduced.
+
+### 9.2 38-module legacy roster: six clusters, not 38 recovered identities
+
+| Ordinals | Exact cluster | Recovered responsibility |
+|---|---|---|
+| 01–06 | KERNEL_GUARD | bootloader integrity, bytecode validation, memory fences |
+| 07–12 | THERMAL_GUARD | hardware thermal telemetry, CPU throttling protection |
+| 13–18 | DOM_FENCE | presentation boundary, injection defense, UI sanitization |
+| 19–24 | PACKET_WARD | telemetry isolation, proxy verification, leak prevention |
+| 25–31 | STATE_INTEGRITY | WAL verification, hash-chain auditing, tamper detection |
+| 32–38 | QUARANTINE_SENTRY | veto enforcement, sandbox containment, kill-switch dispatch |
+
+This is a six-cluster functional grouping covering 38 ordinal slots, not a 38-name roster. Individual IDs, manifests, dependencies, versions, first appearances, supersession links and tests remain missing.
+
+### 9.3 Diagnostic systems remain differentiated
+
+The inspected LEVIATHAN_MASTER_FUNCTION_REGISTRY_v0.1-1.md excerpt distinguishes Observatory (live telemetry), Lineage (version/agent ancestry), Diagnostics (fault investigation), Chronicle / CHRONOS-001 (historical retrieval), Panther (repair and independent validation), Reverse Polarity Engine, Visual Coagula Engine, and Eyes — Personal Visual Debugger. These are distinct responsibilities, not one diagnostic authority.
+
+### 9.4 Clairvoyance and anticipatory analysis
+
+The November 6 Master Notebook excerpt preserves VIDEO → REVELO → CLAIRVOYANCE. Older UI/agent material calls Future Clairvoyance a display metric; it does not establish predictive accuracy or a functioning forecasting engine. TaskManager design vocabulary includes anticipatory tasks, pattern recognition, preemptive caching, smart prefetch, behavioral adaptation, priority intelligence, resource balancing, graceful degradation, failure recovery and context-aware scheduling. Triggers, quality metrics, false-positive handling, dependencies and runtime evidence remain open.
+
+### 9.5 PRIMUS ONE, FamilyTree and Origins remain primary-source gaps
+
+The inspected corpus at lines 760–854 preserves conversation-context references to PRIMUS ONE — System Stewardship & Maintenance; The One Room; Observatorium; Notebook; FamilyTree; Benchmark; Catalyst; Notebook partitions CORE / HISTORY / SESSION / ARTIFACT / REVISION / RECOVERY; FAMILYTREE-001; and FAMILYTREE-TEMPORAL-001. The source explicitly says the primary documents were not located in that pass. The First-Appearance Register has eight documented entries, not a complete chronology or lineage graph. Origin / Orukai / Orakai, progenitor/derivation graph and full seven-year chronology remain unverified in primary artifacts.
+
+Keep PRIMUS001 (Pantheon catalyst/registry role) distinct from PRIMUS ONE (stewardship/archive system). PRIMIUSONE is retained as a search spelling variant, not an approved rename.
+
+### 9.6 Ocular, collaboration and inspiration evidence
+
+The inspected corpus preserves ocular polarity vocabulary: Aura — Right Eye (illumination, perception, reveal, pattern); Dark Aura — Left Eye (shadow analysis, challenge, contrast, exposure); Central Mind (calibration, synthesis, alignment); Kai (will, direction, resolution); KAIROS (temporal sequencing); Genesis (synthesis/integration); OSync lattice (relationships/workflow composition). Exact mode names, selection mechanics, contracts and authority boundaries remain unresolved. Twelve O-Sync operators are a separate visual/operator concept, not the 14-Catalyst roster or proof of a running scheduler.
+
+No formal Regalia/ocular interaction or bonus-stacking/cancellation contract was recovered in the inspected excerpt. Collaboration metrics are described as historical formula material but not runtime-calibrated. OracleDrive OCSM and Resource/Hunger relationships remain unresolved.
+
+The excerpt records a TWEWY search with no specific adaptation recovered in that pass. This negative result is bounded to that pass, not proof of nonexistence. FFVII, The World Ends With You / TWEWY, Naruto and related adaptation material still require source-linked search. Inspiration must remain separate from A.U.R.A.K.A.I. canon.
+
+## 10. Coverage ledger — this continuation
+
+| Location | Inspection | Extent / pagination | Result |
+|---|---|---|---|
+| Library + conversation semantic search | Five grouped project queries: HUNTRESS/REX; 38 modules; PRIMUS/FamilyTree; Cerberus/OSync/OracleDrive; Materia/Yggdrasil/inspirations | First query returned 10 ranked items and a cursor. Attempted continuation used a cursor from a different query; tool rejected it and restarted. No second page claimed. | Recovered a 941-line compilation and duplicate Project Leviathan refine artifacts. |
+| Pasted markdown(8).md | Full read requested; targeted reads followed | 941 lines reported; full output was truncated. Actual ranges inspected: 560–674 and 760–854. | Located HUNTRESS, 38-module, diagnostics, Clairvoyance, ocular and PRIMUS sections. |
+| Pasted markdown(8).md | Exact find: 38-module, HUNTRESS blueprint filename, PRIMUS ONE, Cerberus, Clairvoyance | Match offsets exhausted for returned patterns; no further cursor. | Confirmed source locations and gaps; no Cerberus primary source surfaced. |
+| Prior project conversations | Personal-context retrieval for Nov 20, 24 and 28 HUNTRESS/HUNTER/REX/FAMILIA discussions | Search excerpts only; not full transcript exports. | Recovered conversation-level role distinctions and unresolved REX vs REX-HUNTER relation. |
+| GitHub | Open PR metadata for auraframefx-jpg/AURAMFRAME-Leviathan- | 20 recent open PRs checked. | PR #29 remains draft/open on recovery/development-corpus-delta-2026-12-05; head c60a53ff2c9481b489f652483528ea1aec5ce719. PR #28 also draft/open. No merge performed. |
+
+### Duplicate and lineage handling
+
+Repeated A.U.R.A.K.A.I. Project Leviathan refine filenames and the consolidated recovery compilation are treated as related artifact families, not independent corroboration. No byte-level hash comparison was performed in this continuation.
+
+Named primary-source targets not fully opened in this pass: HUNTRESS_REX_HUNTER_AI_Automation_Blueprint_v0.1.docx; HUNTRESS Pass02 Advanced Handoff; Pasted text(9).txt; AURAKAI_SUBSYSTEM_FIRST_APPEARANCE_REGISTER.md; AURAKAI_HUMONGOUS_MASTER_NOTEBOOK_UPDATE_REVISION_1_1_2026-11-06.docx; LEVIATHAN_MASTER_FUNCTION_REGISTRY_v0.1-1.md; AURAKAI_TOTALITY_RECOVERY_PASS2_CONTINUATION_2026-11-26.md; AURAKAI_Jules_Master_Recovery_Handoff_2026-10-26.docx; To view.txt; RegenCore Skill Library and SeedPack; PRIMUS ONE Notebook / One Room / FamilyTree originals; Cerberus/Council; fairy/healer catalogs; Ocular/Regalia; FFVII/TWEWY/Naruto adaptation conversations and artifacts.
+
+### Exclusions reaffirmed
+
+No unrelated personal takeouts, MBOX/email, social media, court/evidence archives, Snapchat/media archives or general personal records were intentionally inspected.
+
+## 11. Next source-first targets
+
+1. Open the actual HUNTRESS blueprint and Pass02 handoff; extract module names, version history, REX-HUNTER signatures and tests.
+2. Locate RegenCore Skill Library and SeedPack originals; recover exact step/action/combo/relay/reaction/trigger chains and explicit prerequisite, cancellation, interruption, bonus, stacking and sync rules.
+3. Locate individual 38 module manifests/source files; map them to six clusters, first appearances, versions and derivation links.
+4. Locate PRIMUS ONE / PRIMIUSONE Notebook, One Room and FamilyTree originals; recover FAMILYTREE-001 and FAMILYTREE-TEMPORAL-001 as sourced graph edges.
+5. Inspect Cerberus/Council and support/fairy/healer sources.
+6. Reopen Ocular/Regalia and OracleDrive formula originals; compare naming generations without assuming equivalence.
+7. Search project conversations and artifacts specifically for FFVII, The World Ends With You / TWEWY, Naruto and related adaptations, preserving source inspiration as a separate relationship type.
+8. Recover the complete First-Appearance Register and subsystem evolution histories; do not infer origin dates from upload timestamps or summaries.
+
+**Recovery rule:** A source named in a handoff has not necessarily been opened. A reported test is not a reproduced test. A conversation-level design is not a verified implementation.
