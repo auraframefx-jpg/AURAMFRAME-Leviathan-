@@ -107,6 +107,32 @@ class RuneCompositionGraphTest {
     }
 
     @Test
+    fun `operator applications retain an operand edge without geometric projection`() {
+        val source = "F(a)"
+        val operand = RuneLiteralNode(NineRune.RUNE_2_IN_BREATH, 2 until 3)
+        val application = OperatorApplicationNode(RuneOperator.FLIP, operand, 0 until source.length)
+        val program = ProgramNode(
+            listOf(ExpressionStatement(application, 0 until source.length)),
+            0 until source.length
+        )
+        val graph = RuneCompositionGraphBuilder.build(
+            UnicodeSequenceSnapshot.capture(source),
+            program
+        )
+
+        val applicationNode = graph.node("program/statement-0")!!
+        assertEquals(CompositionNodeKind.OPERATOR_APPLICATION, applicationNode.kind)
+        assertEquals(RuneOperator.FLIP, applicationNode.operator)
+        assertEquals("F(a)", applicationNode.rawText)
+
+        val operandEdge = graph.edges.single { it.kind == CompositionEdgeKind.OPERAND }
+        assertEquals(0, operandEdge.order)
+        val operandNode = graph.node(operandEdge.toNodeId)!!
+        assertEquals(CompositionNodeKind.ATOMIC_RUNE, operandNode.kind)
+        assertEquals("a", operandNode.rawText)
+    }
+
+    @Test
     fun `graph contains no geometric projection or semantic result`() {
         val source = "aЯG"
         val graph = RuneCompositionGraphBuilder.build(
