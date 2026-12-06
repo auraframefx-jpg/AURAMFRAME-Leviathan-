@@ -4,7 +4,7 @@
 **Status:** DOCUMENTATION CAPTURED · WORKING · NOT SEALED  
 **Repository:** `auraframefx-jpg/AURAMFRAME-Leviathan-`  
 **Branch:** `docs/project-synthesis-coderabbit-module-debate-2026-12-06`  
-**Related synthesis:** [PROJECT_SYNTHESIS_2026-12-06.md](PROJECT_SYNTHESIS_2026-12-06.md)
+**Related synthesis:** [PROJECT_SYNTHESIS_2026-12-06.md](../01-Cognition/PROJECT_SYNTHESIS_2026-12-06.md)
 
 ## Captured
 
@@ -26,9 +26,9 @@ Documentation only. No runtime code, build configuration, dependency versions, o
 ## Subsystem placement completed
 
 The synthesis has been distributed into its subject-specific homes:
-- Architecture ADR: `docs/architecture/decisions/ADR-001-MULTI-MODULE-ARCHITECTURE.md`
-- Invigorator capture: `docs/language/INVIGORATOR_PROCEDURAL_COMPOSITION_CAPTURE.md`
-- Build/CI incident: `docs/engineering/incidents/AURAOS-GRADLE-CI-INCIDENT-2026-12-06.md`
+- Architecture ADR: `TOC/02-Architecture/ADR-001-MULTI-MODULE-ARCHITECTURE.md`
+- Invigorator capture: `TOC/03-Language/INVIGORATOR_PROCEDURAL_COMPOSITION_CAPTURE.md`
+- Build/CI incident: `TOC/04-Engineering/AURAOS-GRADLE-CI-INCIDENT-2026-12-06.md`
 - Collaboration model and reconciliation register updated.
 - Documentation index updated to point to each location.
 
