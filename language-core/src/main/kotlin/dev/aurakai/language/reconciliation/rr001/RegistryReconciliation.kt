@@ -163,10 +163,12 @@ class RegistryDiscrepancy(
     val authorityEffect: AuthorityEffect = AuthorityEffect.NONE
 }
 
-data class ProvenanceGap(
+class ProvenanceGap(
     val occurrenceId: String,
-    val missingFields: List<String>,
-)
+    missingFields: List<String>,
+) {
+    val missingFields: List<String> = immutableList(missingFields)
+}
 
 class ProvenanceCompletenessReport(
     val snapshotId: String,
