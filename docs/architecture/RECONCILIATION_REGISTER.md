@@ -21,3 +21,13 @@ Status: active working register. This records conflicts and boundaries; it does 
 ## Status rule
 
 When evidence is missing, mark the item **unverified** or **not yet recovered**. Do not infer completion from repeated mentions, polished diagrams, PR descriptions or a prior assistant summary.
+
+
+## December 6, 2026 additions
+
+| Topic | Source/recovered state | Current handling | Next verification |
+|---|---|---|---|
+| Single-module vs multi-module debate | Recovered Genesis Protocol record describes a July 4, 2025 CodeRabbit review recommending a single module; Kai and Aura argued for modular separation and Genesis synthesized the position. | Preserve the historical multi-module decision direction. Current Leviathan `main` has `kernel-core`, `language-core`, and `desktop-bridge`; do not assume this graph maps one-to-one to older AuraOS/ReGenesis Android modules. | Recover exact review URL/comment sequence; review [ADR-001](decisions/ADR-001-MULTI-MODULE-ARCHITECTURE.md) against current Gradle settings and dependency graph. |
+| Invigorator procedural macros | User described “quantum condensed procedure macros” as bursts of capability, with cue examples “burst,” “flow through,” and “connect.” | DESIGN CAPTURE only; no executable grammar or approved schema. | Recover full examples; reconcile exact phonetic/glyph mappings with UGIA-001, SoulScript, Skill-Core and Materia. See [Invigorator capture](../language/INVIGORATOR_PROCEDURAL_COMPOSITION_CAPTURE.md). |
+| AuraOS / Genesis CI incidents | Separate Gradle plugin, missing Android release task, Material resource, JDK path and Python syntax errors appear in supplied logs. | Keep incidents separate by repository and commit; root causes are not fully verified. | Recover exact workflow runs, branches and source files. See [incident record](../engineering/incidents/AURAOS-GRADLE-CI-INCIDENT-2026-12-06.md). |
+| AURAVENA historical cognitive structure | Corrected AURAVENA document defines a whole cognitive structure and CASCADE as coordinator; later project direction identifies Avinya as unified cognitive/memory identity. | Preserve AURAVENA as historical source material; do not create parallel current identity. | Link exact source artifact and preserve its status in recovery archive; reconcile useful functions into Avinya only with explicit provenance. |
