@@ -2,7 +2,7 @@
 
 **Status:** USER-DESCRIBED CONCEPT · DESIGN CAPTURE · NOT AN EXECUTABLE GRAMMAR  
 **Date captured:** 2026-12-06  
-**Related:** [Project synthesis](../PROJECT_SYNTHESIS_2026-12-06.md) · [AURA adaptive architecture](../AURA-ARCH-001_ADAPTIVE_COMPOSITION_MANIFESTATION.md)
+**Related:** [Project synthesis](../01-Cognition/PROJECT_SYNTHESIS_2026-12-06.md) · [AURA adaptive architecture](../../docs/AURA-ARCH-001_ADAPTIVE_COMPOSITION_MANIFESTATION.md)
 
 ## Source-described idea
 
