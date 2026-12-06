@@ -71,6 +71,40 @@ class RegistryValidatorContractTest {
     }
 
     @Test
+    fun \`missing DEC-001 guard collection is reported\`() {
+        val fractured = registry().replace(
+            Regex("(?m)^\\s*unicode_case_guards_dec_001:.*(?:\\n(?:\\s+-.*)?)*"),
+            ""
+        )
+        val report = validate(fractured)
+        val finding = report.findings.single { it.id == "UNICODE-GUARD-ARRAY-001" }
+        assertEquals("/specification_registry/reg_02_04_runes_and_operators/unicode_case_guards_dec_001", finding.sourcePath)
+        assertEquals("missing", finding.observed)
+        assertEquals(FindingSeverity.ERROR, finding.severity)
+        assertEquals("NONE", finding.authorityEffect)
+    }
+
+    @Test
+    fun \`null DEC-001 guard collection is reported\`() {
+        val fractured = registry().replace(
+            Regex("(?m)^(\\s*unicode_case_guards_dec_001:)\\s*\\[.*$"),
+            "$1 null"
+        )
+        val report = validate(fractured)
+        assertEquals("null", report.findings.single { it.id == "UNICODE-GUARD-ARRAY-001" }.observed)
+    }
+
+    @Test
+    fun \`non-array DEC-001 guard collection is reported\`() {
+        val fractured = registry().replace(
+            Regex("(?m)^(\\s*unicode_case_guards_dec_001:)\\s*\\[.*$"),
+            "$1 wrong-type"
+        )
+        val report = validate(fractured)
+        assertEquals("type=STRING", report.findings.single { it.id == "UNICODE-GUARD-ARRAY-001" }.observed)
+    }
+
+    @Test
     fun `non NONE authority effect is a constitutional blocker`() {
         val fractured = registry().replaceFirst(
             """authority_effect: "NONE"""",
