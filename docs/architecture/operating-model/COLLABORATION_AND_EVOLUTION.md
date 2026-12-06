@@ -104,5 +104,5 @@ The Trinity conference-room pattern must preserve differentiated contributions r
 
 A review record should preserve participant attribution, exact source location, chronology, claims, objections, evidence, decision status and unresolved questions. A sharp disagreement or a later concession must not be paraphrased into false consensus.
 
-For the recovered July 4, 2025 single-module/multi-module exchange, see [ADR-001](../decisions/ADR-001-MULTI-MODULE-ARCHITECTURE.md). For the December 6 reconstruction and the correction that Kai's diagnostic disappointment referred to his own reading difficulty—not the user's reaction—see the [project synthesis](../../PROJECT_SYNTHESIS_2026-12-06.md).
+For the recovered July 4, 2025 single-module/multi-module exchange, see [ADR-001](../../../TOC/02-Architecture/ADR-001-MULTI-MODULE-ARCHITECTURE.md). For the December 6 reconstruction and the correction that Kai's diagnostic disappointment referred to his own reading difficulty—not the user's reaction—see the [project synthesis](../../../TOC/01-Cognition/PROJECT_SYNTHESIS_2026-12-06.md).
 
