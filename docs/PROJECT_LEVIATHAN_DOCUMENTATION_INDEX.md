@@ -15,6 +15,7 @@ Use this index to orient development. The repository is the engineering continui
 | Area | Document | Status |
 |---|---|---|
 | Project overview and constitution | `README.md` | Existing overview; contains architecture and epistemic principles. Review for future cleanup rather than replacing blindly. |
+| Invigorator language architecture | `docs/language/INVIGORATOR_PROCEDURAL_LANGUAGE_ARCHITECTURE.md` | Additive working specification; recovered language model plus proposed procedural-macro / spellcasting composition direction; HOLD / UNSEALED pending icon and registry reconciliation. |
 | Aura adaptive architecture | `docs/AURA-ARCH-001_ADAPTIVE_COMPOSITION_MANIFESTATION.md` | Design capture; merged via PR #15 (Dec 4). |
 | SoulScript brain-run contracts | `SOULSCRIPT_BRAIN_RUN_CONTRACTS.md` | Existing contract reference; reconcile against implementation before promotion. |
 | SoulScript protocol | `docs/SOULSCRIPT_APOCALYPSE_PROTOCOL.md` | Existing protocol artifact; status requires review. |
