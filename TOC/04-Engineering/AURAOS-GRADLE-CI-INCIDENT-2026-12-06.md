@@ -2,7 +2,7 @@
 
 **Status:** INCIDENT RECONSTRUCTION · ROOT CAUSE NOT FULLY VERIFIED  
 **Date captured:** 2026-12-06  
-**Related:** [Project synthesis](../../PROJECT_SYNTHESIS_2026-12-06.md)
+**Related:** [Project synthesis](../01-Cognition/PROJECT_SYNTHESIS_2026-12-06.md)
 
 ## Scope and repository identity
 
