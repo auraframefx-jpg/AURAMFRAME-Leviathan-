@@ -99,8 +99,20 @@ object RuneCompositionGraphBuilder {
                     require(raw == expression.compoundRune.surfaceForm) {
                         "Compound rune source slice does not match its exact surface form."
                     }
-                    require(expression.atomicConstituents.joinToString("") { it.rune.surfaceForm } == raw) {
-                        "Ordered constituents must reproduce the exact compound surface."
+                    var expectedStart = span.startUtf16
+                    val constituentSurface = buildString {
+                        expression.atomicConstituents.forEach { atom ->
+                            val atomSpan = toSpan(atom.span)
+                            require(atomSpan.startUtf16 == expectedStart &&
+                                atomSpan.endUtf16Exclusive <= span.endUtf16Exclusive) {
+                                "Constituent spans must be contiguous, ordered, and contained by the compound span."
+                            }
+                            append(atom.rune.surfaceForm)
+                            expectedStart = atomSpan.endUtf16Exclusive
+                        }
+                    }
+                    require(expectedStart == span.endUtf16Exclusive && constituentSurface == raw) {
+                        "Ordered constituent spans and surfaces must reproduce the exact compound source."
                     }
                     CompositionGraphNode(
                         id, CompositionNodeKind.COMPOUND_RUNE, raw, span,
