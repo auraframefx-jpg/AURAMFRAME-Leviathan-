@@ -105,6 +105,23 @@ class RegistryValidatorContractTest {
     }
 
     @Test
+    fun `unresolved findings are deterministic and retain source locations`() {
+        val first = validate()
+        val second = validate()
+        val unresolved = first.findings.filter { it.id.startsWith("SEM-UNRESOLVED-") }
+
+        assertEquals(
+            listOf("SEM-UNRESOLVED-001", "SEM-UNRESOLVED-002", "SEM-UNRESOLVED-003"),
+            unresolved.map { it.id }
+        )
+        assertEquals(unresolved, second.findings.filter { it.id.startsWith("SEM-UNRESOLVED-") })
+        assertTrue(unresolved.all {
+            it.sourcePath.startsWith("/specification_registry/skill_choreographia_001/unresolved_and_proposed_tokens/")
+        })
+        assertTrue(first.findings.any { it.id == "REG-COUNTERPART-001" })
+    }
+
+    @Test
     fun `malformed YAML is rejected without source mutation`() {
         val malformed = "specification_registry: [unterminated"
         val report = validate(malformed)
