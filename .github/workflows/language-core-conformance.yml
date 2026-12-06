@@ -81,6 +81,7 @@ jobs:
               sha256sum build/language-core-evidence/gradle.log
             fi
             find language-core/build/test-results/test -type f -name '*.xml' -print0 2>/dev/null | sort -z | xargs -0 -r sha256sum
+          find build/language-core-evidence/rr001 -type f -print0 2>/dev/null | sort -z | xargs -0 -r sha256sum
           } > build/language-core-evidence/sha256.txt
           cat build/language-core-evidence/sha256.txt
 
@@ -94,4 +95,5 @@ jobs:
           path: |
             build/language-core-evidence/gradle.log
             build/language-core-evidence/sha256.txt
+            build/language-core-evidence/rr001/**
             language-core/build/test-results/test/**/*.xml

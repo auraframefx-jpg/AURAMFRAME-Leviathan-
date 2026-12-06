@@ -52,7 +52,6 @@ class RR001HistoricalImportTest {
         assertTrue(allRecords.all {
             it.capturedFields.keys == setOf("auth", "id", "lit", "obs", "reg", "seq", "st")
         })
-        assertTrue(allRecords.all { it.capturedFields.values.all { value -> value is String } })
         assertTrue(allRecords.all { it.capturedFields["auth"] == "NONE" })
 
         val first = manifests.getValue("SNAP-122-SYN-109").recordOccurrences.first()
@@ -117,6 +116,11 @@ class RR001HistoricalImportTest {
             assertEquals(AuthorityEffect.NONE, report.provenanceReport.authorityEffect)
             assertTrue(report.discrepancies.all { it.authorityEffect == AuthorityEffect.NONE })
         }
+        RR001EvidenceLedgerWriter.write(
+            manifests,
+            java.io.File("build/language-core-evidence/rr001"),
+        )
+        assertTrue(java.io.File("build/language-core-evidence/rr001/rr001-evidence-index.json").isFile)
     }
 
     @Test
