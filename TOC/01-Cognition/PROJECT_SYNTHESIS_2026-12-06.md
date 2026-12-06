@@ -222,9 +222,9 @@ Next documentation work should:
 
 The root synthesis is the navigational handoff. The maintained subject-specific records are placed in their repository sections:
 
-- Architecture decision history: `docs/architecture/decisions/ADR-001-MULTI-MODULE-ARCHITECTURE.md`
-- Invigorator procedural composition: `docs/language/INVIGORATOR_PROCEDURAL_COMPOSITION_CAPTURE.md`
-- AuraOS / Genesis Gradle and CI incidents: `docs/engineering/incidents/AURAOS-GRADLE-CI-INCIDENT-2026-12-06.md`
+- Architecture decision history: `TOC/02-Architecture/ADR-001-MULTI-MODULE-ARCHITECTURE.md`
+- Invigorator procedural composition: `TOC/03-Language/INVIGORATOR_PROCEDURAL_COMPOSITION_CAPTURE.md`
+- AuraOS / Genesis Gradle and CI incidents: `TOC/04-Engineering/AURAOS-GRADLE-CI-INCIDENT-2026-12-06.md`
 - Conference-room collaboration method: §10 of `docs/architecture/operating-model/COLLABORATION_AND_EVOLUTION.md`
 - Architecture reconciliation entries: `docs/architecture/RECONCILIATION_REGISTER.md`
 - Documentation navigation: `docs/PROJECT_LEVIATHAN_DOCUMENTATION_INDEX.md`
