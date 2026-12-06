@@ -2,8 +2,8 @@
 
 **Status:** PROPOSED · HOLD / UNSEALED  
 **Authority effect:** NONE  
-**Execution:** NOT RUN  
-**Conformance evidence:** NEEDS EVIDENCE  
+**Execution:** Historical GitHub Actions execution observed; current-head verification pending  
+**Conformance evidence:** Historical predecessor evidence only; updated validator behavior requires fresh exact-head CI  
 **Scope:** language-tooling / registry validation; explicitly outside `kernel-core`.
 
 ## Purpose
@@ -64,4 +64,4 @@ Run from this directory:
 gradle test
 ```
 
-A successful test run must be recorded against the exact commit and environment. No Gradle execution was performed while preparing this draft.
+A successful test run must be recorded against the exact commit and environment. Historical evidence (not current-head proof): workflow `47581301852` (`MetaRunisticGlyphography Validator`) completed successfully on 2026-12-05 for PR #31 predecessor head `266f20696a3a5d78bef969ce875a8f2f62f7ace0`. The job ran `:tools:mt-reg-validator:test` with Java 21 and Gradle 8.8 and reported `BUILD SUCCESSFUL`. The run predates the unresolved-token reporting repair now present on PR #30 head `5062765e477a739cab0e49855a4cd25f774b9373`; it does not verify that repair. Current PR #30 head has no associated completed workflow result. No local build or test execution is claimed.
