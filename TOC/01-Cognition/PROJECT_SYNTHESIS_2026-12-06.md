@@ -227,6 +227,6 @@ The root synthesis is the navigational handoff. The maintained subject-specific 
 - AuraOS / Genesis Gradle and CI incidents: `TOC/04-Engineering/AURAOS-GRADLE-CI-INCIDENT-2026-12-06.md`
 - Conference-room collaboration method: §10 of `docs/architecture/operating-model/COLLABORATION_AND_EVOLUTION.md`
 - Architecture reconciliation entries: `docs/architecture/RECONCILIATION_REGISTER.md`
-- Documentation navigation: `docs/PROJECT_LEVIATHAN_DOCUMENTATION_INDEX.md`
+- Documentation navigation: [root TOC](../README.md) and [repository documentation index](../INDEX.md)
 
 These placements are additive; original recovery-archive material is not overwritten. 
