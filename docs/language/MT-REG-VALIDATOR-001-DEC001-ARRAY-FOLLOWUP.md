@@ -1,7 +1,7 @@
 # MT-REG-VALIDATOR-001 — DEC-001 Array Guard Follow-up
 
 **Date:** 2026-12-06  
-**Status:** DRAFT / CI IN PROGRESS / HOLD  
+**Status:** DRAFT / CI SUCCESS FOR EXACT PR HEAD AND GENERATED MERGE CONTEXT / GOVERNANCE HOLD  
 **Related:** PR #30, PR #31, PR #39
 
 ## Exact branch state
@@ -9,9 +9,9 @@
 - PR #30 head: `d60b42bc590e18a6f7be278ab24a98fbbd2bd326`
 - PR #31 head: `0984a5c06917923b2541077e4174fba716abc0cb`
 - PR #39 base is exactly PR #31 head above.
-- PR #39 head after focused fix: `9809121db09f5606adc7e3cc9e3356a3048ad79e`
-- PR #39 generated merge context: `dd60560eb522110d7db5f0090f5e7a7536411981` at initial run creation; re-fetch PR metadata before binding later evidence.
-- PR #39 workflow run: `47703301953`, MetaRunisticGlyphography Validator, pending/in progress at handoff.
+- PR #39 current head after test-fixture correction: `d1561f8df0298ad277a5421e45075ca79115408a`
+- PR #39 generated merge context tested by CI: `84547ee45424b7a0e20cd17670ee3d558b52fc68` (merge of the exact PR head above into PR #31 base `0984a5c06917923b2541077e4174fba716abc0cb`).
+- Run `47712046116`, MetaRunisticGlyphography Validator, completed SUCCESS; job `146279755451`.
 
 ## Reconciliation finding
 
@@ -31,7 +31,11 @@ The PR is deliberately stacked on #31 rather than rewriting #30/#31 history.
 
 ## CI / evidence status
 
-Run `47703301953` was observed for PR #39's head `9809121db09f5606adc7e3cc9e3356a3048ad79e`. At last inspection, job `146252119534` was still executing the Gradle validator tests; JUnit artifact generation/upload had not begun. No pass/fail or test total is claimed until the run completes and its logs/JUnit artifact are reconciled.
+Run `47712046116` is associated with exact PR head `d1561f8df0298ad277a5421e45075ca79115408a`; its checkout log records generated merge commit `84547ee45424b7a0e20cd17670ee3d558b52fc68`. Job `146279755451` completed successfully on Java 21 / Gradle 8.8. The Gradle log records `BUILD SUCCESSFUL` and 4 actionable tasks executed; it does not emit a separate aggregate test count. JUnit XML reports 13 tests, 0 failures, 0 errors, 0 skipped. Thus the XML test count is the available test total; do not invent a Gradle-vs-JUnit numerical comparison where Gradle printed none.
+
+Artifact `mt-reg-validator-junit-47712046116-1`, ID `16014250516`, contains one JUnit XML and `junit-sha256.txt`. ZIP SHA-256 `ef1fbab8fc7241925b13c42cd354da978de7468419ba6055cd9793cd4f4bc9da` matches GitHub artifact metadata and the raw upload log. XML SHA-256 `d3857bac9b19016829fa66af87b82f9b0583a68e69bb50fcdc709504bccd5fd6` matches the embedded manifest and independently computed extracted-file hash.
+
+The previous failure `47703457480` remains preserved: its null test fixture encoded literal backslash+n, so the parser correctly read a STRING. The correction changed only the test fixture to include an actual newline. Current PR #39 validator test suite has 13/13 passing for the exact branch head in the generated merge context. This is not a detached-head run and does not validate a future changed head.
 
 ## Existing language-core slices
 
@@ -46,7 +50,7 @@ Run `47703301953` was observed for PR #39's head `9809121db09f5606adc7e3cc9e3356
 - PR #13 head `0eb04e9c2a304170671e370f3fa36925439c1671`, run `46501331208`: successful exact-head association, 100 tests / zero failures, artifact ZIP SHA-256 `2399764b5d243e48e4648962ec95cad670b9f2d2c89c250532e452ff1309f81a`. This evidence was already delivered; do not repeat it as a new alert. Existing contract review concerns remain open.
 - PR #14 documentation-only head `1095f04055529fb3fd7b600c830f1a4f692a3b5d`, run `46490470277`: inherited merge-context compile failure in `CognitiveBrainRuntime.kt` (`merkleRoot`, reassignment of val, unresolved `inc`); Gradle exit 1, zero tests. Do not attribute the compile failure to PR #14's docs.
 
-`:app:testDebugUnitTest` is not configured in the inspected main Gradle project. Current settings register `:kernel-core`, `:language-core`, `:desktop-bridge`, and `:tools:mt-reg-validator` on the PR #31 branch. No app test result is claimed.
+`:app:testDebugUnitTest` is not configured in the inspected main Gradle project. Current `main` settings register only `:kernel-core`, `:language-core`, and `:desktop-bridge`; PR #31 adds `:tools:mt-reg-validator`. Neither inspected settings snapshot registers an `:app` project or `:app:testDebugUnitTest`. No app test result is claimed.
 
 ## Governance
 
