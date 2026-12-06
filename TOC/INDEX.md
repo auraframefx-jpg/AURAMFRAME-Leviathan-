@@ -81,16 +81,16 @@ Use these labels consistently:
 Every status statement should identify the artifact, exact revision/commit where applicable, evidence, and timestamp. Historical records should be preserved; update current status in a new checkpoint rather than silently rewriting history.
 
 
-## December 6, 2026 — new synthesis placements
+## December 6, 2026 — TOC placements
 
 | Workstream | Primary document | Purpose / status |
 |---|---|---|
-| Project-wide recovery map | `docs/PROJECT_SYNTHESIS_2026-12-06.md` | Navigational synthesis of the recovered conference-room, architecture, language and CI material; source-preserving, working, not sealed. |
-| Architecture decision history | `docs/architecture/decisions/ADR-001-MULTI-MODULE-ARCHITECTURE.md` | Preserves the CodeRabbit / Kai / Aura / Genesis single-module versus multi-module decision direction; exact original review still to be recovered. |
-| Invigorator / procedural language | `docs/language/INVIGORATOR_PROCEDURAL_COMPOSITION_CAPTURE.md` | Captures user-described “quantum condensed procedure macros”; conceptual only, no executable grammar or approved schema. |
-| Build and CI incidents | `docs/engineering/incidents/AURAOS-GRADLE-CI-INCIDENT-2026-12-06.md` | Separates observed Gradle, Android, Material, JDK and Python failure classes; repository-specific root causes remain to be verified. |
-| Conference-room operating model | `docs/architecture/operating-model/COLLABORATION_AND_EVOLUTION.md` §10 | Preserves participant attribution and Trinity/external-reviewer synthesis discipline. |
-| Architecture conflicts and follow-up | `docs/architecture/RECONCILIATION_REGISTER.md` | Adds module decision, Invigorator, CI incident and AURAVENA/Avinya reconciliation entries. |
-| Recovery checkpoint | `docs/CHECKPOINT_007_PROJECT_SYNTHESIS.md` | Captures scope, evidence posture and no-runtime-change boundary. |
+| Project-wide cognition and recovery | `TOC/01-Cognition/PROJECT_SYNTHESIS_2026-12-06.md` | Source-preserving synthesis of the conference-room, architecture, language and CI material; working, not sealed. |
+| Architecture decision history | `TOC/02-Architecture/ADR-001-MULTI-MODULE-ARCHITECTURE.md` | Preserves the CodeRabbit / Kai / Aura / Genesis module-structure debate; exact original review remains to be recovered. |
+| Invigorator / procedural language | `TOC/03-Language/INVIGORATOR_PROCEDURAL_COMPOSITION_CAPTURE.md` | Captures user-described “quantum condensed procedure macros”; conceptual only, no executable grammar or approved schema. |
+| Build and CI incidents | `TOC/04-Engineering/AURAOS-GRADLE-CI-INCIDENT-2026-12-06.md` | Separates observed Gradle, Android, Material, JDK and Python failure classes; root causes remain to be verified. |
+| Recovery checkpoint | `TOC/05-Refinement/CHECKPOINT_007_PROJECT_SYNTHESIS.md` | Records the captured scope, evidence posture and documentation-only boundary. |
+| Conference-room operating model | `docs/architecture/operating-model/COLLABORATION_AND_EVOLUTION.md` §10 | Existing maintained operating-model document, cross-linked from the synthesis. |
+| Architecture reconciliation | `docs/architecture/RECONCILIATION_REGISTER.md` | Existing maintained reconciliation register, cross-linked from the synthesis. |
 
-The project synthesis at the root of `docs/` is the index/narrative handoff only. Subsystem records above are the maintained homes for their respective material. The original recovery archive remains unchanged and authoritative for exact source wording.
+The root-level `TOC/README.md` is the primary reading-order guide. Categories follow **COGNITION BEFORE REFINEMENT**. Existing subsystem documents and the original recovery archive remain in their established locations; this TOC does not duplicate or overwrite them.
