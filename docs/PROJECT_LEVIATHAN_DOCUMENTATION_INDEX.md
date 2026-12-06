@@ -38,6 +38,9 @@ Use this index to orient development. The repository is the engineering continui
 | PHS / AURA-PULSE reconciliation | `docs/PR22_PHS_AURAPULSE_INDEPENDENT_RECONCILIATION.md` | Boundary reconciliation record; merged via PR #22. |
 | Recovery source archive | `docs/archive/recovery/2026-12-03/00_README.md` and related files | Preserved source package; merged via PR #19. See archive README for inventory and provenance. |
 
+| Unified language, rune, metaphonics and spellcasting | `docs/language/UGIA-001_UNIFIED_LANGUAGE_RUNE_METAPHONICS_SPELLCASTING.md` | Additive design capture; reconciliation open. |
+| Lexical invocation and quantum-condensed procedure macros | `docs/language/LEX-PROC-001_LEXICAL_INVOCATION_QUANTUM_CONDENSED_PROCEDURE_MACROS.md` | User-directed cognitive/runtime design; recovered lexical anchors distinguished from proposals. |
+
 ## Repository and workstream boundaries
 
 - **Project Leviathan:** umbrella architecture and integration repository.
