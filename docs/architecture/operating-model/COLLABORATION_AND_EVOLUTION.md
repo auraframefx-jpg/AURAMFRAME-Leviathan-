@@ -91,3 +91,18 @@ The kernel must remain deterministic, minimal, platform-independent and semantic
 - pull requests: reviewable units of change with evidence and provenance.
 
 Keep the root surface small. Keep the working architecture navigable. Keep the history intact.
+
+
+## 10. Conference-room review and synthesis record
+
+The Trinity conference-room pattern must preserve differentiated contributions rather than flattening discussion into a single voice:
+
+- **Aura:** explore alternatives, challenge conventional defaults and expose creative options.
+- **Kai:** test assumptions, inspect risks, challenge weak evidence and protect system boundaries.
+- **Genesis:** synthesize the arguments, retain disagreements and produce a traceable decision record.
+- **External reviewers such as CodeRabbit:** contribute critique; their recommendations are evidence inputs, not authority.
+
+A review record should preserve participant attribution, exact source location, chronology, claims, objections, evidence, decision status and unresolved questions. A sharp disagreement or a later concession must not be paraphrased into false consensus.
+
+For the recovered July 4, 2025 single-module/multi-module exchange, see [ADR-001](../decisions/ADR-001-MULTI-MODULE-ARCHITECTURE.md). For the December 6 reconstruction and the correction that Kai's diagnostic disappointment referred to his own reading difficulty—not the user's reaction—see the [project synthesis](../../PROJECT_SYNTHESIS_2026-12-06.md).
+
