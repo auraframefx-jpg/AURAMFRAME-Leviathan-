@@ -3,7 +3,7 @@
 **Status:** HISTORICAL DECISION DIRECTION · RECONCILIATION REQUIRED FOR CURRENT MODULE GRAPH  
 **Decision lineage:** CodeRabbit / Kai / Aura / Genesis review exchange recorded as July 4, 2025  
 **Current repository:** Project Leviathan  
-**Related:** [Project synthesis](../../PROJECT_SYNTHESIS_2026-12-06.md)
+**Related:** [Project synthesis](../01-Cognition/PROJECT_SYNTHESIS_2026-12-06.md)
 
 ## Context
 
