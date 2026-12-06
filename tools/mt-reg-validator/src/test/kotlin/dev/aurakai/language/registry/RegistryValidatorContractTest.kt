@@ -70,13 +70,15 @@ class RegistryValidatorContractTest {
         })
     }
 
-    @Test
-    fun \`missing DEC-001 guard collection is reported\`() {
-        val fractured = registry().replace(
-            Regex("(?m)^\\s*unicode_case_guards_dec_001:.*(?:\\n(?:\\s+-.*)?)*"),
-            ""
+    private fun replaceGuardCollection(replacement: String): String =
+        registry().replace(
+            Regex("(?ms)^    unicode_case_guards_dec_001:\\n(?:      - .*\\n)+"),
+            replacement
         )
-        val report = validate(fractured)
+
+    @Test
+    fun `missing DEC-001 guard collection is reported`() {
+        val report = validate(replaceGuardCollection(""))
         val finding = report.findings.single { it.id == "UNICODE-GUARD-ARRAY-001" }
         assertEquals("/specification_registry/reg_02_04_runes_and_operators/unicode_case_guards_dec_001", finding.sourcePath)
         assertEquals("missing", finding.observed)
@@ -85,22 +87,14 @@ class RegistryValidatorContractTest {
     }
 
     @Test
-    fun \`null DEC-001 guard collection is reported\`() {
-        val fractured = registry().replace(
-            Regex("(?m)^(\\s*unicode_case_guards_dec_001:)\\s*\\[.*$"),
-            "$1 null"
-        )
-        val report = validate(fractured)
+    fun `null DEC-001 guard collection is reported`() {
+        val report = validate(replaceGuardCollection("    unicode_case_guards_dec_001: null\\n"))
         assertEquals("null", report.findings.single { it.id == "UNICODE-GUARD-ARRAY-001" }.observed)
     }
 
     @Test
-    fun \`non-array DEC-001 guard collection is reported\`() {
-        val fractured = registry().replace(
-            Regex("(?m)^(\\s*unicode_case_guards_dec_001:)\\s*\\[.*$"),
-            "$1 wrong-type"
-        )
-        val report = validate(fractured)
+    fun `non-array DEC-001 guard collection is reported`() {
+        val report = validate(replaceGuardCollection("    unicode_case_guards_dec_001: wrong-type\\n"))
         assertEquals("type=STRING", report.findings.single { it.id == "UNICODE-GUARD-ARRAY-001" }.observed)
     }
 
