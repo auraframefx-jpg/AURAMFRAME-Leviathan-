@@ -5,14 +5,8 @@ import dev.aurakai.language.NineRune
 import dev.aurakai.language.UnicodeSequenceSnapshot
 import java.util.Collections
 
-/**
- * Half-open UTF-16 source span. Offsets refer to the exact captured JVM String;
- * they are not grapheme-cluster indices.
- */
-data class SourceSpan(
-    val startUtf16: Int,
-    val endUtf16Exclusive: Int
-) {
+/** Half-open UTF-16 source span into the exact captured JVM String. */
+data class SourceSpan(val startUtf16: Int, val endUtf16Exclusive: Int) {
     init {
         require(startUtf16 >= 0)
         require(endUtf16Exclusive >= startUtf16)
@@ -23,12 +17,14 @@ enum class CompositionNodeKind {
     PROGRAM,
     ATOMIC_RUNE,
     COMPOUND_RUNE,
-    UNRESOLVED_SEGMENT
+    UNRESOLVED_SEGMENT,
+    OPERATOR_APPLICATION
 }
 
 enum class CompositionEdgeKind {
     SEQUENCE,
-    CONSTITUENT
+    CONSTITUENT,
+    OPERAND
 }
 
 data class CompositionGraphNode(
@@ -37,6 +33,7 @@ data class CompositionGraphNode(
     val rawText: String,
     val span: SourceSpan,
     val runeIdentity: NineRune? = null,
+    val operator: RuneOperator? = null,
     val epistemicStatus: MappingEpistemicStatus? = null
 )
 
@@ -48,12 +45,9 @@ data class CompositionGraphEdge(
 )
 
 /**
- * Immutable structural projection of a Rune AST.
- *
- * The source snapshot remains the lossless Unicode identity record. Nodes retain
- * exact source slices and AST classification; edges retain order and relation.
- * This graph does not project geometry, interpret lexical meaning, resolve unknown
- * symbols, or confer authority.
+ * Immutable structural projection of a Rune AST. The Unicode snapshot is the
+ * lossless source identity record; graph edges preserve structural order only.
+ * No geometry, semantic interpretation, resolution, authority, or execution occurs.
  */
 class RuneCompositionGraph internal constructor(
     val source: UnicodeSequenceSnapshot,
@@ -68,17 +62,10 @@ class RuneCompositionGraph internal constructor(
     fun node(id: String): CompositionGraphNode? = nodes.firstOrNull { it.id == id }
 }
 
-/**
- * Builds an ordered composition graph from an already parsed AST and the exact
- * source snapshot from which that AST was produced.
- */
 object RuneCompositionGraphBuilder {
     const val PROGRAM_NODE_ID = "program"
 
-    fun build(
-        source: UnicodeSequenceSnapshot,
-        program: ProgramNode
-    ): RuneCompositionGraph {
+    fun build(source: UnicodeSequenceSnapshot, program: ProgramNode): RuneCompositionGraph {
         val sourceText = source.rawText
         val programSpan = toSpan(program.span)
         require(programSpan == SourceSpan(0, source.utf16Length)) {
@@ -94,87 +81,83 @@ object RuneCompositionGraphBuilder {
             span = programSpan
         )
 
-        program.statements.forEachIndexed { statementOrder, statement ->
-            val expressionStatement = statement as? ExpressionStatement
-                ?: throw IllegalArgumentException("Unsupported Rune statement node.")
-            val expression = expressionStatement.expression
-            val expressionSpan = toSpan(expression.span)
-            require(expressionSpan == toSpan(statement.span)) {
-                "Expression and statement spans must match."
-            }
-            val expressionText = sourceText.slice(expressionSpan)
-
-            val expressionId = "$PROGRAM_NODE_ID/statement-$statementOrder"
-            when (expression) {
+        fun appendExpression(id: String, expression: RuneExpressionNode): CompositionGraphNode {
+            val span = toSpan(expression.span)
+            val raw = sourceText.slice(span)
+            val node = when (expression) {
                 is RuneLiteralNode -> {
-                    require(expressionText == expression.rune.surfaceForm) {
+                    require(raw == expression.rune.surfaceForm) {
                         "Atomic rune source slice does not match its exact surface form."
                     }
-                    nodes += CompositionGraphNode(
-                        id = expressionId,
-                        kind = CompositionNodeKind.ATOMIC_RUNE,
-                        rawText = expressionText,
-                        span = expressionSpan,
+                    CompositionGraphNode(
+                        id, CompositionNodeKind.ATOMIC_RUNE, raw, span,
                         runeIdentity = expression.rune,
                         epistemicStatus = expression.epistemicStatus
                     )
                 }
                 is CompoundRuneNode -> {
-                    require(expressionText == expression.compoundRune.surfaceForm) {
+                    require(raw == expression.compoundRune.surfaceForm) {
                         "Compound rune source slice does not match its exact surface form."
                     }
-                    require(expression.atomicConstituents.joinToString("") { it.rune.surfaceForm } == expressionText) {
+                    require(expression.atomicConstituents.joinToString("") { it.rune.surfaceForm } == raw) {
                         "Ordered constituents must reproduce the exact compound surface."
                     }
-                    nodes += CompositionGraphNode(
-                        id = expressionId,
-                        kind = CompositionNodeKind.COMPOUND_RUNE,
-                        rawText = expressionText,
-                        span = expressionSpan,
+                    CompositionGraphNode(
+                        id, CompositionNodeKind.COMPOUND_RUNE, raw, span,
                         runeIdentity = expression.compoundRune,
                         epistemicStatus = expression.epistemicStatus
                     )
-                    expression.atomicConstituents.forEachIndexed { constituentOrder, atom ->
-                        val atomSpan = toSpan(atom.span)
-                        val atomText = sourceText.slice(atomSpan)
-                        require(atomText == atom.rune.surfaceForm) {
-                            "Constituent source slice does not match its exact rune surface."
-                        }
-                        val atomId = "$expressionId/constituent-$constituentOrder"
-                        nodes += CompositionGraphNode(
-                            id = atomId,
-                            kind = CompositionNodeKind.ATOMIC_RUNE,
-                            rawText = atomText,
-                            span = atomSpan,
-                            runeIdentity = atom.rune,
-                            epistemicStatus = atom.epistemicStatus
-                        )
-                        edges += CompositionGraphEdge(
-                            fromNodeId = expressionId,
-                            toNodeId = atomId,
-                            kind = CompositionEdgeKind.CONSTITUENT,
-                            order = constituentOrder
-                        )
-                    }
                 }
                 is UnresolvedSegmentNode -> {
-                    require(expressionText == expression.rawText) {
-                        "Unresolved source slice must remain byte-for-code-unit exact."
+                    require(raw == expression.rawText) {
+                        "Unresolved source slice must remain exact."
                     }
-                    nodes += CompositionGraphNode(
-                        id = expressionId,
-                        kind = CompositionNodeKind.UNRESOLVED_SEGMENT,
-                        rawText = expressionText,
-                        span = expressionSpan,
+                    CompositionGraphNode(
+                        id, CompositionNodeKind.UNRESOLVED_SEGMENT, raw, span,
                         epistemicStatus = MappingEpistemicStatus.UNRESOLVED
                     )
                 }
+                is OperatorApplicationNode -> {
+                    val operandSpan = toSpan(expression.operand.span)
+                    require(operandSpan.startUtf16 >= span.startUtf16 &&
+                        operandSpan.endUtf16Exclusive <= span.endUtf16Exclusive) {
+                        "Operator operand span must be contained by its application span."
+                    }
+                    CompositionGraphNode(
+                        id, CompositionNodeKind.OPERATOR_APPLICATION, raw, span,
+                        operator = expression.operator,
+                        epistemicStatus = expression.epistemicStatus
+                    )
+                }
             }
+            nodes += node
+
+            when (expression) {
+                is CompoundRuneNode -> expression.atomicConstituents.forEachIndexed { order, atom ->
+                    val atomId = "$id/constituent-$order"
+                    appendExpression(atomId, atom)
+                    edges += CompositionGraphEdge(id, atomId, CompositionEdgeKind.CONSTITUENT, order)
+                }
+                is OperatorApplicationNode -> {
+                    val operandId = "$id/operand"
+                    appendExpression(operandId, expression.operand)
+                    edges += CompositionGraphEdge(id, operandId, CompositionEdgeKind.OPERAND, 0)
+                }
+                else -> Unit
+            }
+            return node
+        }
+
+        program.statements.forEachIndexed { order, statement ->
+            val expressionStatement = statement as? ExpressionStatement
+                ?: throw IllegalArgumentException("Unsupported Rune statement node.")
+            require(toSpan(expressionStatement.expression.span) == toSpan(statement.span)) {
+                "Expression and statement spans must match."
+            }
+            val expressionId = "$PROGRAM_NODE_ID/statement-$order"
+            appendExpression(expressionId, expressionStatement.expression)
             edges += CompositionGraphEdge(
-                fromNodeId = PROGRAM_NODE_ID,
-                toNodeId = expressionId,
-                kind = CompositionEdgeKind.SEQUENCE,
-                order = statementOrder
+                PROGRAM_NODE_ID, expressionId, CompositionEdgeKind.SEQUENCE, order
             )
         }
 
