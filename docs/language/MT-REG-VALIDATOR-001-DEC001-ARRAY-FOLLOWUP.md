@@ -10,7 +10,7 @@
 - PR #31 head: `0984a5c06917923b2541077e4174fba716abc0cb`
 - PR #39 base is exactly PR #31 head above.
 - PR #39 code-bearing head tested by run `47712046116`: `d1561f8df0298ad277a5421e45075ca79115408a`
-- PR #39 current PR head after evidence-only handoff update: `5d0596da631b237c4111088ec572a7fbb8c5be8b` (changes only this Markdown handoff file; inspect diff before treating as equivalent)
+- Subsequent PR #39 head updates after the tested code commit are evidence-only edits to this Markdown handoff and PR metadata; fetch the live head before making any new exact-head claim.
 - PR #39 generated merge context tested by CI: `84547ee45424b7a0e20cd17670ee3d558b52fc68` (merge of the exact PR head above into PR #31 base `0984a5c06917923b2541077e4174fba716abc0cb`).
 - Run `47712046116`, MetaRunisticGlyphography Validator, completed SUCCESS; job `146279755451`.
 
