@@ -93,9 +93,15 @@ class RegistryValidatorContractTest {
             assertTrue(source.contains("""token: "$token""""))
         }
         val report = validate()
+        val unresolved = report.findings.filter { it.id.startsWith("SEM-UNRESOLVED-") }
+
+        assertEquals(setOf("Ò", "ö", "ó"), unresolved.map {
+            it.observed.substringBefore(" | status=")
+        }.toSet())
+        assertTrue(unresolved.all { it.severity == FindingSeverity.WARNING })
+        assertTrue(unresolved.all { it.authorityEffect == "NONE" })
         assertTrue(report.findings.any { it.id == "SEM-PROVENANCE-001" })
     }
-
     @Test
     fun `malformed YAML is rejected without source mutation`() {
         val malformed = "specification_registry: [unterminated"
