@@ -252,4 +252,34 @@ class NineRunesAndGeometricProtocolTest {
             }
         }
     }
+
+    @Test
+    fun `tokenizer preserves supplementary and malformed Unicode units with exact UTF16 spans`() {
+        val supplementary = "a😀Я"
+        val tokens = NineRune.tokenize(supplementary)
+        assertEquals(3, tokens.size)
+        assertEquals("a", tokens[0].surface)
+        assertEquals(0, tokens[0].startIndex)
+        assertEquals(1, tokens[0].endIndex)
+        assertEquals("😀", tokens[1].surface)
+        assertEquals(MappingEpistemicStatus.UNRESOLVED, tokens[1].status)
+        assertEquals(1, tokens[1].startIndex)
+        assertEquals(3, tokens[1].endIndex)
+        assertEquals("Я", tokens[2].surface)
+        assertEquals(3, tokens[2].startIndex)
+        assertEquals(4, tokens[2].endIndex)
+
+        val malformed = "\uD800a\uDC00"
+        val malformedTokens = NineRune.tokenize(malformed)
+        assertEquals(3, malformedTokens.size)
+        assertEquals("\uD800", malformedTokens[0].surface)
+        assertEquals(0, malformedTokens[0].startIndex)
+        assertEquals(1, malformedTokens[0].endIndex)
+        assertEquals("a", malformedTokens[1].surface)
+        assertEquals("\uDC00", malformedTokens[2].surface)
+        assertEquals(2, malformedTokens[2].startIndex)
+        assertEquals(3, malformedTokens[2].endIndex)
+        assertEquals(MappingEpistemicStatus.UNRESOLVED, malformedTokens[0].status)
+        assertEquals(MappingEpistemicStatus.UNRESOLVED, malformedTokens[2].status)
+    }
 }
