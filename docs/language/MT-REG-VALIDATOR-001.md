@@ -65,3 +65,11 @@ gradle test
 ```
 
 A successful test run must be recorded against the exact commit and environment. Historical evidence (not current-head proof): workflow `47581301852` (`MetaRunisticGlyphography Validator`) completed successfully on 2026-12-05 for PR #31 predecessor head `266f20696a3a5d78bef969ce875a8f2f62f7ace0`. The job ran `:tools:mt-reg-validator:test` with Java 21 and Gradle 8.8 and reported `BUILD SUCCESSFUL`. The run predates the unresolved-token reporting repair now present on PR #30 head `5062765e477a739cab0e49855a4cd25f774b9373`; it does not verify that repair. Current PR #30 head has no associated completed workflow result. No local build or test execution is claimed.
+
+
+## Evidence ledger — 2026-12-06
+
+- **Integrated validation:** PR #33 head `2db546d23647aec43b771271615e060dda93f01d`, workflow run [47628743551](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/47628743551), generated merge commit `3a3ec9a` (merge of that head into `ce55de180007656c91f76af585fd01a3e554817d`). Both independent jobs succeeded: `:tools:mt-reg-validator:test` (4 actionable tasks) and `:language-core:test` (6 actionable tasks), Java 21 / Gradle 8.8. Raw job logs confirm both `BUILD SUCCESSFUL`.
+- The PR #33 tested validator source and test contain the unresolved-token finding implementation and explicit assertions for `Ò`, `ö`, and `ó`, including warning severity and `authorityEffect = NONE`. This is integrated-merge-context evidence, not isolated PR #30 head evidence.
+- The run returned no downloadable artifacts. JUnit XML files and per-test totals were therefore not independently reconciled for this run.
+- PR #30 current source head at the time of this evidence entry was `5062765e477a739cab0e49855a4cd25f774b9373`; its documentation-only evidence update is tracked separately. Do not describe the PR #33 run as a run on PR #30's head.
