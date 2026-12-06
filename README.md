@@ -11,6 +11,11 @@ An evidence-aware, distributed cognitive architecture designed for continuity, a
 
 «Build the smallest kernel that cannot misrepresent what it knows. Refine the core through adversarial testing; attach the designed cognitive, orchestration, symbolic, spatial, and capability systems around it.»
 
+
+## Documentation navigation
+
+Start with the root [TOC — Cognition Before Refinement](TOC/README.md) for the ordered project map. The TOC separates cognition, architecture, language, engineering, and refinement while preserving existing source archives and subsystem documentation.
+
 ---
 
 1. Overview
