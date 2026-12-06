@@ -101,8 +101,21 @@ class MtRegistryValidator(
             }
         }
 
-        val guards = root.at("/specification_registry/reg_02_04_runes_and_operators/unicode_case_guards_dec_001")
-        if (guards.isArray) {
+        val guardsPath = "/specification_registry/reg_02_04_runes_and_operators/unicode_case_guards_dec_001"
+        val guards = root.at(guardsPath)
+        if (!guards.isArray) {
+            val observed = when {
+                guards.isMissingNode -> "missing"
+                guards.isNull -> "null"
+                else -> "type=${guards.nodeType}"
+            }
+            findings += finding(
+                "UNICODE-GUARD-ARRAY-001", ValidationPass.UNICODE,
+                FindingSeverity.ERROR, guardsPath, observed,
+                "array of exact DEC-001 guard strings",
+                "DEC-001 guard collection is absent or is not an array; source value was preserved."
+            )
+        } else {
             val required = listOf(
                 "A (U+0041) != a (U+0061)",
                 "Я (U+042F) != R (U+0052)",
