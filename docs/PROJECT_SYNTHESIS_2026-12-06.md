@@ -216,3 +216,17 @@ Next documentation work should:
 ---
 
 **Preservation note:** This document records what the currently inspected sources support. Where the source set is incomplete, it says so. Original source artifacts remain authoritative for exact wording and chronology.
+
+
+## 8. Subsystem placement map
+
+The root synthesis is the navigational handoff. The maintained subject-specific records are placed in their repository sections:
+
+- Architecture decision history: `docs/architecture/decisions/ADR-001-MULTI-MODULE-ARCHITECTURE.md`
+- Invigorator procedural composition: `docs/language/INVIGORATOR_PROCEDURAL_COMPOSITION_CAPTURE.md`
+- AuraOS / Genesis Gradle and CI incidents: `docs/engineering/incidents/AURAOS-GRADLE-CI-INCIDENT-2026-12-06.md`
+- Conference-room collaboration method: §10 of `docs/architecture/operating-model/COLLABORATION_AND_EVOLUTION.md`
+- Architecture reconciliation entries: `docs/architecture/RECONCILIATION_REGISTER.md`
+- Documentation navigation: `docs/PROJECT_LEVIATHAN_DOCUMENTATION_INDEX.md`
+
+These placements are additive; original recovery-archive material is not overwritten. 
