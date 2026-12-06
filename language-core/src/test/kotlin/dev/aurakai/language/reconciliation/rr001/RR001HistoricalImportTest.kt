@@ -124,6 +124,39 @@ class RR001HistoricalImportTest {
     }
 
     @Test
+    fun preservesSupplementaryAndMalformedUtf16AndKeepsObsIsolated() {
+        val jsonl = listOf(
+            """{"k":"S","s":"UNICODE-EDGE-TEST","l":1,"o":1,"i":"SUPPLEMENTARY","r":"SUPPLEMENTARY\\tU+1F680","f":{"auth":"NONE","id":"SUPPLEMENTARY","lit":"\\uD83D\\uDE80","obs":"OBSERVATION_FIELD_NOT_IDENTITY","reg":"TEST","seq":"U+1F680","st":"DRAFT"}}""",
+            """{"k":"S","s":"UNICODE-EDGE-TEST","l":2,"o":2,"i":"MALFORMED","r":"MALFORMED\\tU+D800","f":{"auth":"NONE","id":"MALFORMED","lit":"\\uD800","obs":"DIFFERENT_OBSERVATION","reg":"TEST","seq":"U+D800","st":"DRAFT"}}""",
+        ).joinToString("\n", postfix = "\n")
+        val compressed = java.io.ByteArrayOutputStream().use { bytes ->
+            java.util.zip.GZIPOutputStream(bytes).use { gzip ->
+                gzip.write(jsonl.toByteArray(Charsets.UTF_8))
+            }
+            bytes.toByteArray()
+        }
+
+        val manifest = RR001HistoricalImporter()
+            .importAll(compressed.inputStream())
+            .single()
+
+        val supplementary = manifest.recordOccurrences.first { it.recordId == "SUPPLEMENTARY" }
+        assertEquals("🚀", supplementary.observedIdentity?.rawLiteral)
+        assertEquals(listOf(0x1F680), supplementary.observedIdentity?.observedCodePoints)
+        assertEquals(true, supplementary.observedIdentity?.hasSupplementaryCodePoints)
+        assertEquals(false, supplementary.observedIdentity?.malformedUtf16)
+        assertEquals("OBSERVATION_FIELD_NOT_IDENTITY", supplementary.capturedFields["obs"])
+        assertEquals("🚀", supplementary.observedIdentity?.rawLiteral)
+
+        val malformed = manifest.recordOccurrences.first { it.recordId == "MALFORMED" }
+        assertEquals(1, malformed.observedIdentity?.rawLiteral?.length)
+        assertEquals(0xD800, malformed.observedIdentity?.rawLiteral?.first()?.code)
+        assertEquals(true, malformed.observedIdentity?.malformedUtf16)
+        assertEquals(SequenceParseStatus.INVALID_SCALAR_VALUE, malformed.recordedSequence?.parseStatus)
+        assertEquals("DIFFERENT_OBSERVATION", malformed.capturedFields["obs"])
+    }
+
+    @Test
     fun sourceLiteralDuplicateCheckRecognizesLitWithoutRenamingIt() {
         val source = SourceArtifactRef("artifact", "source.txt", "revision", "source.txt:L1")
         fun occurrence(id: String) = SourceRecordOccurrence(
