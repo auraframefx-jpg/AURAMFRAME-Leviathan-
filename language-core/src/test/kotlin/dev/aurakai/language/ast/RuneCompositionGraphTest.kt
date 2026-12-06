@@ -13,10 +13,10 @@ class RuneCompositionGraphTest {
     @Test
     fun `canonical compounds retain identity and ordered constituents`() {
         val source = "A · aЯ · aЯG"
-        val parsed = RuneAstParser.parse(source)
+        val composition = RuneAstComposer.compose(source)
         val graph = RuneCompositionGraphBuilder.build(
-            UnicodeSequenceSnapshot.capture(source),
-            parsed.program
+            composition.source,
+            composition.program
         )
 
         val sequence = graph.edges
@@ -46,10 +46,10 @@ class RuneCompositionGraphTest {
     @Test
     fun `unresolved segments remain explicit and are not mapped`() {
         val source = "KaIRiRos"
-        val parsed = RuneAstParser.parse(source)
+        val composition = RuneAstComposer.compose(source)
         val graph = RuneCompositionGraphBuilder.build(
-            UnicodeSequenceSnapshot.capture(source),
-            parsed.program
+            composition.source,
+            composition.program
         )
         val unresolved = graph.nodes.filter {
             it.kind == CompositionNodeKind.UNRESOLVED_SEGMENT
@@ -65,9 +65,8 @@ class RuneCompositionGraphTest {
     @Test
     fun `supplementary and malformed surrogate source units are preserved`() {
         val source = "\uD83D\uDE00\uD800"
-        val snapshot = UnicodeSequenceSnapshot.capture(source)
-        val parsed = RuneAstParser.parse(source)
-        val graph = RuneCompositionGraphBuilder.build(snapshot, parsed.program)
+        val composition = RuneAstComposer.compose(source)
+        val graph = RuneCompositionGraphBuilder.build(composition.source, composition.program)
         val unresolved = graph.nodes.single {
             it.kind == CompositionNodeKind.UNRESOLVED_SEGMENT
         }
@@ -84,7 +83,7 @@ class RuneCompositionGraphTest {
         val source = "A · aЯ"
         val graph = RuneCompositionGraphBuilder.build(
             UnicodeSequenceSnapshot.capture(source),
-            RuneAstParser.parse(source).program
+            RuneAstComposer.compose(source).program
         )
 
         assertThrows(UnsupportedOperationException::class.java) {
@@ -99,10 +98,10 @@ class RuneCompositionGraphTest {
     fun `AST spans must bind to the exact captured source`() {
         val source = "A"
         val mismatched = UnicodeSequenceSnapshot.capture("a")
-        val parsed = RuneAstParser.parse(source)
+        val composition = RuneAstComposer.compose(source)
 
         assertThrows(IllegalArgumentException::class.java) {
-            RuneCompositionGraphBuilder.build(mismatched, parsed.program)
+            RuneCompositionGraphBuilder.build(mismatched, composition.program)
         }
     }
 
@@ -137,7 +136,7 @@ class RuneCompositionGraphTest {
         val source = "aЯG"
         val graph = RuneCompositionGraphBuilder.build(
             UnicodeSequenceSnapshot.capture(source),
-            RuneAstParser.parse(source).program
+            RuneAstComposer.compose(source).program
         )
 
         assertFalse(graph.nodes.isEmpty())
