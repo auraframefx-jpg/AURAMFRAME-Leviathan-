@@ -3,6 +3,8 @@ package dev.aurakai.language.registry
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import java.nio.file.Files
+import java.nio.file.Path
 
 class RegistryValidatorContractTest {
     @Test
@@ -24,4 +26,23 @@ class RegistryValidatorContractTest {
         assertTrue(ValidationDisposition.ACCEPTED_FOR_REVIEW != ValidationDisposition.REJECTED)
         assertTrue(ValidationDisposition.ACCEPTED_WITH_FINDINGS != ValidationDisposition.REJECTED)
     }
+    @Test
+    fun `unresolved source tokens produce explicit findings without inferred mappings`() {
+        val yaml = Files.readString(Path.of(
+            "tools/mt-reg-validator/registry/metarunistic-glyphography-1.1-draft.yaml"
+        ))
+        val schema = Files.readString(Path.of(
+            "tools/mt-reg-validator/schema/mt-registry.schema.json"
+        ))
+        val report = MtRegistryValidator().validate(yaml, schema)
+        val unresolved = report.findings.filter { it.id.startsWith("SEM-UNRESOLVED-") }
+
+        assertEquals(setOf("Ò", "ö", "ó"), unresolved.map {
+            it.observed.substringBefore(" | status=")
+        }.toSet())
+        assertTrue(unresolved.all { it.severity == FindingSeverity.WARNING })
+        assertTrue(unresolved.all { it.authorityEffect == "NONE" })
+    }
+
 }
+
