@@ -88,7 +88,7 @@ class RegistryValidatorContractTest {
 
     @Test
     fun `null DEC-001 guard collection is reported`() {
-        val report = validate(replaceGuardCollection("    unicode_case_guards_dec_001: null\\n"))
+        val report = validate(replaceGuardCollection("    unicode_case_guards_dec_001: null\n"))
         assertEquals("null", report.findings.single { it.id == "UNICODE-GUARD-ARRAY-001" }.observed)
     }
 
