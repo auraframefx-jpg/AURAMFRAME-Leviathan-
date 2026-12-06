@@ -1,0 +1,75 @@
+{
+  "schema": "RR-001-HISTORICAL-IMPORT-001",
+  "status": "NEEDS EVIDENCE",
+  "authorityEffect": "NONE",
+  "sourceArtifact": {
+    "artifactId": "RR-SRC-HIST-001",
+    "displayName": "Pasted text.txt",
+    "sha256": "b8f116bd8d5249bc38563125b257f525bb4e308f0a762875338e1b51fd14591c",
+    "byteLength": 284354,
+    "lfNewlineDelimiterCount": 8397,
+    "logicalLineCount": 8398,
+    "endsWithLineFeed": false,
+    "countingNote": "The 8,397 value is the count of LF delimiters reported by wc -l. The final unterminated text segment makes 8,398 logical lines under splitlines(). Both measurements describe the same unchanged byte sequence."
+  },
+  "indexedSets": {
+    "snapshots": [
+      {"snapshotId":"SNAP-122-SYN-109","firstLine":11,"lastLine":132,"rowCount":122},
+      {"snapshotId":"SNAP-123-SYN-110","firstLine":175,"lastLine":297,"rowCount":123},
+      {"snapshotId":"SNAP-124-SYN-111","firstLine":340,"lastLine":463,"rowCount":124},
+      {"snapshotId":"SNAP-125-SYN-112","firstLine":768,"lastLine":892,"rowCount":125},
+      {"snapshotId":"SNAP-127-SYN-114","firstLine":1866,"lastLine":1992,"rowCount":127}
+    ],
+    "appendix": {"setId":"APPX-A-SYN-114","firstLine":4698,"lastLine":4924,"rowCount":114},
+    "partXV": {"setId":"APPX-PXV-010","firstLine":5655,"lastLine":5673,"rowCount":10},
+    "grammarConflicts": {"setId":"APPX-CONF-GR-003","firstLine":5697,"lastLine":5701,"rowCount":3},
+    "correctionProposals": {"setId":"CORR-PENDING-017","firstLine":1605,"lastLine":1621,"rowCount":17,"reviewChoice":"UNSPECIFIED_PENDING_REVIEW"}
+  },
+  "occurrenceCounts": {
+    "snapshotRecordOccurrences": 621,
+    "appendixRecords": 114,
+    "partXVRecords": 10,
+    "grammarConflictRecords": 3,
+    "correctionProposalOccurrences": 17,
+    "total": 765
+  },
+  "dataset": {
+    "path": "language-core/src/test/resources/rr001/historical-occurrences.jsonl.gz",
+    "format": "gzip-compressed JSON Lines",
+    "compressedByteLength": 10956,
+    "compressedSha256": "ea504b534e9b59b0ca2f57b2c72ee936fab8d6e369b57894758df083263c4a29",
+    "uncompressedJsonlSha256": "a18bd58b92d1f77ec742a11524c999824ad67c308d025abb2493fc2f01b893b2",
+    "recordSchema": {
+      "k": "kind: S snapshot, A appendix, X Part XV, G grammar conflict, P correction proposal",
+      "s": "set/snapshot identifier",
+      "l": "1-based source line locator in the unchanged historical artifact",
+      "o": "1-based ordinal within the indexed set",
+      "i": "record or proposal identifier",
+      "r": "exact raw source row string",
+      "f": "captured fields; auth is the raw authority_effect value where present"
+    }
+  },
+  "preservationRules": [
+    "Raw source row strings and 1-based source line locators are retained.",
+    "The five historical snapshots are independent occurrence sets; repeated record IDs across snapshots are not deduplicated.",
+    "Recorded Unicode notation is retained separately from the captured observed literal.",
+    "Markdown escape characters in source cells are not silently unescaped.",
+    "All 17 correction proposals remain UNSPECIFIED_PENDING_REVIEW; no alternative is selected.",
+    "No source normalization, Unicode repair, canonical promotion, or authority effect is performed."
+  ],
+  "validation": {
+    "rr001ValidatorExecuted": false,
+    "discrepancyLedgerGenerated": false,
+    "provenanceCompletenessReportGenerated": false,
+    "testCommand": null,
+    "exitCode": null,
+    "testCounts": null,
+    "note": "Source occurrence capture is staged. Do not classify this import as validated until the Kotlin RR-001 importer and DefaultRegistryValidator have run over these records and produced their machine-readable outputs."
+  },
+  "constitutionalHolds": {
+    "authority_effect": "NONE",
+    "HOLD-05": "P0",
+    "PR-6": "GATE-02",
+    "stage3": "UNSEALED / HOLD"
+  }
+}
