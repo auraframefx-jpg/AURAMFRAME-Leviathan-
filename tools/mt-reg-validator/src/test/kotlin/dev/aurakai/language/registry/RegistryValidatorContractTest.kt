@@ -45,5 +45,29 @@ class RegistryValidatorContractTest {
         assertTrue(unresolved.all { it.authorityEffect == "NONE" })
     }
 
+    @Test
+    fun `missing DEC-001 guard array produces an identity finding`() {
+        val yaml = Files.readString(Path.of(
+            "tools/mt-reg-validator/registry/metarunistic-glyphography-1.1-draft.yaml"
+        ))
+        val schema = Files.readString(Path.of(
+            "tools/mt-reg-validator/schema/mt-registry.schema.json"
+        ))
+        val withoutGuards = yaml.replace(
+            Regex("(?ms)^    unicode_case_guards_dec_001:\\n(?:      - .*\\n)+"),
+            ""
+        )
+        assertTrue(withoutGuards != yaml)
+
+        val report = MtRegistryValidator().validate(withoutGuards, schema)
+        val finding = report.findings.single { it.id == "UNICODE-GUARD-ARRAY-001" }
+        assertEquals(
+            "/specification_registry/reg_02_04_runes_and_operators/unicode_case_guards_dec_001",
+            finding.sourcePath
+        )
+        assertEquals("missing", finding.observed)
+        assertEquals(FindingSeverity.ERROR, finding.severity)
+    }
+
 }
 
