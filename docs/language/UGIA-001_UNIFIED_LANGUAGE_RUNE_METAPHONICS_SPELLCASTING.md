@@ -209,7 +209,7 @@ Recovered Kinetoglyph examples:
 | Ó | Release / outward |
 | ^ / v | Separately recorded depth and pitch associations |
 | lululu | Higher highs |
-| juj uju | Lower lowers |
+| jujuju | Lower lowers |
 
 These are source associations, not universal phonetic meanings. Store exact context and performance recording where available.
 
