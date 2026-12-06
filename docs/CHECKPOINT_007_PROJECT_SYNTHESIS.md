@@ -21,3 +21,15 @@ Source-derived statements, reconstructions, interpretations, proposals, implemen
 ## Change boundary
 
 Documentation only. No runtime code, build configuration, dependency versions, or workflows changed. No build was run and no build result is claimed.
+
+
+## Subsystem placement completed
+
+The synthesis has been distributed into its subject-specific homes:
+- Architecture ADR: `docs/architecture/decisions/ADR-001-MULTI-MODULE-ARCHITECTURE.md`
+- Invigorator capture: `docs/language/INVIGORATOR_PROCEDURAL_COMPOSITION_CAPTURE.md`
+- Build/CI incident: `docs/engineering/incidents/AURAOS-GRADLE-CI-INCIDENT-2026-12-06.md`
+- Collaboration model and reconciliation register updated.
+- Documentation index updated to point to each location.
+
+Original source archive remains unchanged.
