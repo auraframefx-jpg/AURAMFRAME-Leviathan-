@@ -1,0 +1,266 @@
+{
+  "schema": "RR-001-HISTORICAL-IMPORT-001",
+  "status": "VALIDATED — NON-AUTHORITATIVE",
+  "authorityEffect": "NONE",
+  "sourceArtifact": {
+    "artifactId": "RR-SRC-HIST-001",
+    "displayName": "Pasted text.txt",
+    "sha256": "b8f116bd8d5249bc38563125b257f525bb4e308f0a762875338e1b51fd14591c",
+    "byteLength": 284354,
+    "lfNewlineDelimiterCount": 8397,
+    "logicalLineCount": 8398,
+    "endsWithLineFeed": false,
+    "countingNote": "The 8,397 value is the count of LF delimiters reported by wc -l. The final unterminated text segment makes 8,398 logical lines under splitlines(). Both measurements describe the same unchanged byte sequence."
+  },
+  "indexedSets": {
+    "snapshots": [
+      {
+        "snapshotId": "SNAP-122-SYN-109",
+        "firstLine": 11,
+        "lastLine": 132,
+        "rowCount": 122
+      },
+      {
+        "snapshotId": "SNAP-123-SYN-110",
+        "firstLine": 175,
+        "lastLine": 297,
+        "rowCount": 123
+      },
+      {
+        "snapshotId": "SNAP-124-SYN-111",
+        "firstLine": 340,
+        "lastLine": 463,
+        "rowCount": 124
+      },
+      {
+        "snapshotId": "SNAP-125-SYN-112",
+        "firstLine": 768,
+        "lastLine": 892,
+        "rowCount": 125
+      },
+      {
+        "snapshotId": "SNAP-127-SYN-114",
+        "firstLine": 1866,
+        "lastLine": 1992,
+        "rowCount": 127
+      }
+    ],
+    "appendix": {
+      "setId": "APPX-A-SYN-114",
+      "firstLine": 4698,
+      "lastLine": 4924,
+      "rowCount": 114
+    },
+    "partXV": {
+      "setId": "APPX-PXV-010",
+      "firstLine": 5655,
+      "lastLine": 5673,
+      "rowCount": 10
+    },
+    "grammarConflicts": {
+      "setId": "APPX-CONF-GR-003",
+      "firstLine": 5697,
+      "lastLine": 5701,
+      "rowCount": 3
+    },
+    "correctionProposals": {
+      "setId": "CORR-PENDING-017",
+      "firstLine": 1605,
+      "lastLine": 1621,
+      "rowCount": 17,
+      "reviewChoice": "UNSPECIFIED_PENDING_REVIEW"
+    }
+  },
+  "occurrenceCounts": {
+    "snapshotRecordOccurrences": 621,
+    "appendixRecords": 114,
+    "partXVRecords": 10,
+    "grammarConflictRecords": 3,
+    "correctionProposalOccurrences": 17,
+    "total": 765
+  },
+  "dataset": {
+    "path": "language-core/src/test/resources/rr001/historical-occurrences.jsonl.gz",
+    "format": "gzip-compressed JSON Lines",
+    "compressedByteLength": 10956,
+    "compressedSha256": "ea504b534e9b59b0ca2f57b2c72ee936fab8d6e369b57894758df083263c4a29",
+    "uncompressedJsonlSha256": "a18bd58b92d1f77ec742a11524c999824ad67c308d025abb2493fc2f01b893b2",
+    "recordSchema": {
+      "k": "kind: S snapshot, A appendix, X Part XV, G grammar conflict, P correction proposal",
+      "s": "set/snapshot identifier",
+      "l": "1-based source line locator in the unchanged historical artifact",
+      "o": "1-based ordinal within the indexed set",
+      "i": "record or proposal identifier",
+      "r": "exact raw source row string",
+      "f": "captured fields; auth is the raw authority_effect value where present"
+    }
+  },
+  "preservationRules": [
+    "Raw source row strings and 1-based source line locators are retained.",
+    "The five historical snapshots are independent occurrence sets; repeated record IDs across snapshots are not deduplicated.",
+    "Recorded Unicode notation is retained separately from the captured observed literal.",
+    "Markdown escape characters in source cells are not silently unescaped.",
+    "All 17 correction proposals remain UNSPECIFIED_PENDING_REVIEW; no alternative is selected.",
+    "No source normalization, Unicode repair, canonical promotion, or authority effect is performed."
+  ],
+  "validation": {
+    "historicalImporterExecuted": true,
+    "rr001ValidatorExecuted": true,
+    "perSetValidatorExecutions": 9,
+    "discrepancyLedgerGenerated": true,
+    "provenanceCompletenessReportGenerated": true,
+    "testCommand": "./gradlew :language-core:test --no-daemon --stacktrace --console=plain",
+    "exitCode": 0,
+    "testCounts": {
+      "totalTests": 39,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "suites": {
+        "UnicodeSourceSnapshotTest": 6,
+        "NineRunesAndGeometricProtocolTest": 10,
+        "RegistryReconciliationTest": 10,
+        "RuneAstParserTest": 5,
+        "RR001HistoricalImportTest": 8
+      }
+    },
+    "reportSummary": {
+      "setCount": 9,
+      "recordOccurrenceCount": 748,
+      "proposalOccurrenceCount": 17,
+      "totalOccurrenceCount": 765,
+      "discrepancyCount": 499,
+      "discrepancyKinds": {
+        "GLYPH_TO_CODEPOINT_MISMATCH": 118,
+        "DUPLICATE_CODEPOINT_CLAIM": 180,
+        "DUPLICATE_LITERAL_CLAIM": 172,
+        "UNRESOLVED_OPERATOR_OR_GLYPH": 12,
+        "UNRESOLVED_PROPOSAL_PENDING": 17
+      },
+      "provenanceTotal": 765,
+      "provenanceComplete": 765,
+      "provenanceGapCount": 0,
+      "note": "Discrepancies are source findings recorded without repair or resolution. They do not block capture validation and do not confer authority."
+    },
+    "setReports": [
+      {
+        "setId": "APPX-A-SYN-114",
+        "recordOccurrences": 114,
+        "proposalOccurrences": 0,
+        "discrepancyCount": 76,
+        "discrepancyLedgerSha256": "f9588d2f9b79aff51e4e28ed182aa7b215a81d7043c592ad504d3cf1e08b7c4f",
+        "provenanceTotal": 114,
+        "provenanceComplete": 114,
+        "provenanceGapCount": 0,
+        "provenanceReportSha256": "bfb144e502825472ed4d19c2dc6dbb8cd3cb8635a288d0d269a610c68bfceb93"
+      },
+      {
+        "setId": "APPX-CONF-GR-003",
+        "recordOccurrences": 3,
+        "proposalOccurrences": 0,
+        "discrepancyCount": 2,
+        "discrepancyLedgerSha256": "1add8262ba1ecfd03abfe5202a02258f9507a4bce51be026cb29d410ef822028",
+        "provenanceTotal": 3,
+        "provenanceComplete": 3,
+        "provenanceGapCount": 0,
+        "provenanceReportSha256": "a72b1e4e584e6764d16f67100cf504ec51bb8b9af9d79b6b7894ba494846f619"
+      },
+      {
+        "setId": "APPX-PXV-010",
+        "recordOccurrences": 10,
+        "proposalOccurrences": 0,
+        "discrepancyCount": 12,
+        "discrepancyLedgerSha256": "e471cf361952e780d5f2003881b7ee263db713c788db414d4e003cd8fdc64619",
+        "provenanceTotal": 10,
+        "provenanceComplete": 10,
+        "provenanceGapCount": 0,
+        "provenanceReportSha256": "288fdfa77132354e11aefef9d7f40e6814646d25882c9803bbc7f5f9f2f094a2"
+      },
+      {
+        "setId": "CORR-PENDING-017",
+        "recordOccurrences": 0,
+        "proposalOccurrences": 17,
+        "discrepancyCount": 17,
+        "discrepancyLedgerSha256": "d092a98997aabff7e6d2b6b2b61ce9554e4b4a2f54281306ca306733d17355ce",
+        "provenanceTotal": 17,
+        "provenanceComplete": 17,
+        "provenanceGapCount": 0,
+        "provenanceReportSha256": "3d589bd8d503fe3fb650b0af686ff67a64402adcaa1f72c52920ed2f1f619162"
+      },
+      {
+        "setId": "SNAP-122-SYN-109",
+        "recordOccurrences": 122,
+        "proposalOccurrences": 0,
+        "discrepancyCount": 77,
+        "discrepancyLedgerSha256": "7edf7e48526019d1392d3f7db4b33bee1049d543d73184db76f61790d41653ed",
+        "provenanceTotal": 122,
+        "provenanceComplete": 122,
+        "provenanceGapCount": 0,
+        "provenanceReportSha256": "a72241ad6731eb91489199c880644b4a377e8bdfda98802544750d7d2f62d07a"
+      },
+      {
+        "setId": "SNAP-123-SYN-110",
+        "recordOccurrences": 123,
+        "proposalOccurrences": 0,
+        "discrepancyCount": 78,
+        "discrepancyLedgerSha256": "99a21e2e19fd0cf34f9a2bc8613036da59d699b9b768b23a368d5d024642fcbb",
+        "provenanceTotal": 123,
+        "provenanceComplete": 123,
+        "provenanceGapCount": 0,
+        "provenanceReportSha256": "09e822212f967aee1e28f1f486eb4a38bf205e69c231c76b4286a238840bbae0"
+      },
+      {
+        "setId": "SNAP-124-SYN-111",
+        "recordOccurrences": 124,
+        "proposalOccurrences": 0,
+        "discrepancyCount": 79,
+        "discrepancyLedgerSha256": "9f441f4b8bb17df5c5f9f1febedb727c63a35c1067904a0ab0e33058c8f980a5",
+        "provenanceTotal": 124,
+        "provenanceComplete": 124,
+        "provenanceGapCount": 0,
+        "provenanceReportSha256": "9689285f1b50e5d3efa1059521fa59e98ca1cf5ae3d34831b349c11695a9f24f"
+      },
+      {
+        "setId": "SNAP-125-SYN-112",
+        "recordOccurrences": 125,
+        "proposalOccurrences": 0,
+        "discrepancyCount": 79,
+        "discrepancyLedgerSha256": "776bee8baad3603a4619e406cc73e830d09419b23de99eadf4f5e8530bb5279d",
+        "provenanceTotal": 125,
+        "provenanceComplete": 125,
+        "provenanceGapCount": 0,
+        "provenanceReportSha256": "bd217f19344a0ec1cf96a0dc8dbe40be1d35262766b8e55ecd57ddf173b57896"
+      },
+      {
+        "setId": "SNAP-127-SYN-114",
+        "recordOccurrences": 127,
+        "proposalOccurrences": 0,
+        "discrepancyCount": 79,
+        "discrepancyLedgerSha256": "2560be97fe22f70189f9dcc81fb2ccd45580d001ed49e30d12d4069ac9b9654a",
+        "provenanceTotal": 127,
+        "provenanceComplete": 127,
+        "provenanceGapCount": 0,
+        "provenanceReportSha256": "e2ea2d42d462ea77f5d93b21a5fd2c809fdd2cb09abffdead7b768537d754d97"
+      }
+    ],
+    "ciEvidence": {
+      "workflowRunId": 47687076382,
+      "commitSha": "05ad6aac2680c6602a3cb77141e1568da7450d7f",
+      "workflowConclusion": "success",
+      "jdk": "21",
+      "gradle": "8.8",
+      "artifactId": 16003118402,
+      "artifactName": "language-core-evidence-47687076382-1",
+      "artifactSha256": "47424f23f4a55fc07482e35838cad021264560c25f43fc2f34ebf4d62efb0697",
+      "evidenceIndexSha256": "90a67c64b1d59a6192fbd937a3b964f2be6ca30253471ccf2665a5aa5e2ee890",
+      "sha256ManifestSha256": "e3fbf59d7ddb89cdddc9853d0c4914a357a0ddb981e8d55b79398193b34b166a"
+    },
+    "note": "The Kotlin importer and DefaultRegistryValidator executed over all 765 occurrences in nine independent sets. Machine-readable discrepancy and provenance reports were generated and hashed. This validates the non-authoritative import and its evidence outputs only; it does not admit, repair, select, promote, or execute any source content."
+  },
+  "constitutionalHolds": {
+    "authority_effect": "NONE",
+    "HOLD-05": "P0",
+    "PR-6": "GATE-02",
+    "stage3": "UNSEALED / HOLD"
+  }
+}

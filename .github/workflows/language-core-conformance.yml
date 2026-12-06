@@ -45,6 +45,20 @@ jobs:
       - name: Configure Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      - name: Inspect historical capture field schema
+        shell: bash
+        run: |
+          gzip -dc language-core/src/test/resources/rr001/historical-occurrences.jsonl.gz |
+            jq -s 'group_by(.k) | map({
+              kind: .[0].k,
+              occurrenceCount: length,
+              fieldKeys: (map(.f | keys) | add | unique),
+              fieldTypes: (
+                map(.f | to_entries) | add | group_by(.key) |
+                map({key: .[0].key, types: (map(.value | type) | unique)})
+              )
+            })'
+
       - name: Run language-core tests
         shell: bash
         run: |
@@ -67,6 +81,7 @@ jobs:
               sha256sum build/language-core-evidence/gradle.log
             fi
             find language-core/build/test-results/test -type f -name '*.xml' -print0 2>/dev/null | sort -z | xargs -0 -r sha256sum
+          find language-core/build/language-core-evidence/rr001 -type f -print0 2>/dev/null | sort -z | xargs -0 -r sha256sum
           } > build/language-core-evidence/sha256.txt
           cat build/language-core-evidence/sha256.txt
 
@@ -80,4 +95,5 @@ jobs:
           path: |
             build/language-core-evidence/gradle.log
             build/language-core-evidence/sha256.txt
+            language-core/build/language-core-evidence/rr001/**
             language-core/build/test-results/test/**/*.xml
