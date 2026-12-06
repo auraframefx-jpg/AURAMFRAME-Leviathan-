@@ -9,7 +9,8 @@
 - PR #30 head: `d60b42bc590e18a6f7be278ab24a98fbbd2bd326`
 - PR #31 head: `0984a5c06917923b2541077e4174fba716abc0cb`
 - PR #39 base is exactly PR #31 head above.
-- PR #39 current head after test-fixture correction: `d1561f8df0298ad277a5421e45075ca79115408a`
+- PR #39 code-bearing head tested by run `47712046116`: `d1561f8df0298ad277a5421e45075ca79115408a`
+- PR #39 current PR head after evidence-only handoff update: `5d0596da631b237c4111088ec572a7fbb8c5be8b` (changes only this Markdown handoff file; inspect diff before treating as equivalent)
 - PR #39 generated merge context tested by CI: `84547ee45424b7a0e20cd17670ee3d558b52fc68` (merge of the exact PR head above into PR #31 base `0984a5c06917923b2541077e4174fba716abc0cb`).
 - Run `47712046116`, MetaRunisticGlyphography Validator, completed SUCCESS; job `146279755451`.
 
@@ -35,7 +36,7 @@ Run `47712046116` is associated with exact PR head `d1561f8df0298ad277a5421e4507
 
 Artifact `mt-reg-validator-junit-47712046116-1`, ID `16014250516`, contains one JUnit XML and `junit-sha256.txt`. ZIP SHA-256 `ef1fbab8fc7241925b13c42cd354da978de7468419ba6055cd9793cd4f4bc9da` matches GitHub artifact metadata and the raw upload log. XML SHA-256 `d3857bac9b19016829fa66af87b82f9b0583a68e69bb50fcdc709504bccd5fd6` matches the embedded manifest and independently computed extracted-file hash.
 
-The previous failure `47703457480` remains preserved: its null test fixture encoded literal backslash+n, so the parser correctly read a STRING. The correction changed only the test fixture to include an actual newline. Current PR #39 validator test suite has 13/13 passing for the exact branch head in the generated merge context. This is not a detached-head run and does not validate a future changed head.
+The previous failure `47703457480` remains preserved: its null test fixture encoded literal backslash+n, so the parser correctly read a STRING. The correction changed only the test fixture to include an actual newline. The validator code/test commit `d1561f8df0298ad277a5421e45075ca79115408a` has 13/13 passing in the generated merge context. A later evidence-only commit `5d0596da631b237c4111088ec572a7fbb8c5be8b` updates this handoff Markdown only; run `47712046116` did not execute that later PR head. This is not a detached-head run and does not validate a future code change.
 
 ## Existing language-core slices
 
