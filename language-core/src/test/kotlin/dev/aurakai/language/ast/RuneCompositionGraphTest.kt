@@ -40,7 +40,7 @@ class RuneCompositionGraphTest {
         assertEquals(listOf(NineRune.RUNE_2_IN_BREATH, NineRune.RUNE_3_FLIPPED_RETURN),
             constituents.map { it.runeIdentity })
         assertEquals(listOf("a", "Я"), constituents.map { it.rawText })
-        assertEquals(MappingEpistemicStatus.CANDIDATE_MAPPING, compound.epistemicStatus)
+        assertEquals(MappingEpistemicStatus.DOCUMENTED_CLAIM, compound.epistemicStatus)
     }
 
     @Test
