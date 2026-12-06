@@ -98,6 +98,23 @@ class RegistryValidatorContractTest {
         assertEquals("type=STRING", report.findings.single { it.id == "UNICODE-GUARD-ARRAY-001" }.observed)
     }
 
+
+    @Test
+    fun `missing guard finding is deterministic and source remains unchanged`() {
+        val original = registry()
+        val fractured = replaceGuardCollection("")
+        val first = validate(fractured)
+        val second = validate(fractured)
+
+        assertEquals(original, registry())
+        assertEquals(first.sourceSha256, second.sourceSha256)
+        assertEquals(first.findings, second.findings)
+        assertEquals(
+            first.findings.single { it.id == "UNICODE-GUARD-ARRAY-001" },
+            second.findings.single { it.id == "UNICODE-GUARD-ARRAY-001" }
+        )
+    }
+
     @Test
     fun `non NONE authority effect is a constitutional blocker`() {
         val fractured = registry().replaceFirst(
