@@ -202,6 +202,15 @@ class MtRegistryValidator(
         val unresolved = root.at("/specification_registry/skill_choreographia_001/unresolved_and_proposed_tokens")
         if (unresolved.isArray) unresolved.forEachIndexed { index, token ->
             val status = token.path("status").asText("")
+            val tokenText = token.path("token").asText("")
+            if (status.startsWith("UNRESOLVED")) findings += finding(
+                "SEM-UNRESOLVED-${(index + 1).toString().padStart(3, '0')}",
+                ValidationPass.SEMANTIC, FindingSeverity.WARNING,
+                "/specification_registry/skill_choreographia_001/unresolved_and_proposed_tokens/$index",
+                "$tokenText | status=$status",
+                "explicit unresolved finding retained without an inferred mapping",
+                "Token is explicitly unresolved; source identity and status are preserved without semantic promotion."
+            )
             if (status.isBlank()) findings += finding(
                 "SEM-TOKEN-${index + 1}", ValidationPass.SEMANTIC, FindingSeverity.ERROR,
                 "/specification_registry/skill_choreographia_001/unresolved_and_proposed_tokens/$index/status",
