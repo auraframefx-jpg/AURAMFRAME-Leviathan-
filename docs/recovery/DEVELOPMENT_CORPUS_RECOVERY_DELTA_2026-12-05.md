@@ -468,3 +468,251 @@ No unrelated personal takeouts, MBOX/email, social media, court/evidence archive
 8. Recover the complete First-Appearance Register and subsystem evolution histories; do not infer origin dates from upload timestamps or summaries.
 
 **Recovery rule:** A source named in a handoff has not necessarily been opened. A reported test is not a reproduced test. A conversation-level design is not a verified implementation.
+
+
+# Recovery continuation — 2026-12-07
+
+**Pass type:** Library source-family comparison, deep read of the 9,757-line recovery compilation, targeted in-file searches, and repository documentation update. **Disposition:** additive recovery evidence; no canonical promotion, no merge, no runtime claims.
+
+## 12. New source-level findings from this pass
+
+### 12.1 The recovery compilation itself contains an explicit unresolved chaining worklist
+
+The inspected compilation records the exact recovery targets:
+
+- Step chaining
+- Skill/action/combo chains
+- Relay
+- Reaction
+- Trigger
+- Prerequisites
+- Cancellation
+- Interruption
+- Bonuses
+- Stacking
+- Sync
+- Cascades
+- Retry
+- Failure
+- Dependency
+- Cooldown
+- Resource
+- ATB
+- Ignition
+- Activation
+- Analytical Energy Burst
+- Emergent Bond Event
+- Collaborative Skill Activation
+- Limit Break
+- Triune Overdrive
+- OMNISLASH PROTOCOL
+
+It explicitly instructs that rules, actual code, exact trigger conditions and source history must be recovered, and that mechanics must not be invented from FFVII or other games.
+
+**Evidence status:** directly inspected in the recovery compilation. This is a worklist, not a recovered implementation contract. RegenCore Skill Library and SeedPack remain unlocated.
+
+### 12.2 SoulScript summoning/enchanting has a six-chain model distinct from SoulScript epistemic sequences
+
+The compilation attributes the following identifiers to a source recorded as **Canonical Design v0.1**:
+
+- SYS-ENCHANT-001
+- ENCHANT-LEX-001
+- INVICTUS-ETHOS-001
+- SOULSCRIPT-SUMMON-001
+
+Six summoning/enchanting chains:
+
+1. **WILL** — intent, desire, purpose, declaration.
+2. **ORIGIN** — source, provenance, lineage, constituent material.
+3. **REVELATION** — disclosure, perception, interpretation; does not establish truth.
+4. **TRANSMUTATION** — transform material, instruction, representation or structure while preserving provenance.
+5. **KNOWLEDGE** — references, registries, constraints, context and definitions; knowledge is not authority.
+6. **MANIFESTATION** — proposed output, construction or result; manifestation is not authorization.
+
+Historical compositions are separately preserved:
+
+- WILL: `VOLO → SURGE → INVICTUS`
+- ORIGIN: `ORIGO → CREO → GENESIS`
+- REVELATION: `VIDEO → REVELO → CLAIRVOYANCE`
+- TRANSMUTATION: `SOLVE → COAGULA → TRANSMUTATIO`
+
+A historical invocation is also recorded:
+
+`SOLVE(X) → A → H → C → V → COAGULA → D → DOM`
+
+The exact expansions of A, H, C, V and D are unresolved. Do not guess them.
+
+These six chains are not replacements for the distinct SoulScript epistemic sequence variants already recorded in this document:
+
+- `SOLVE → COAGULA → COUNTER`
+- `SOLVE → PRESERVE → COUNTER → FALSIFY → CALIBRATE → COAGULA → VERIFY`
+- `SOLVE → COUNTER → FALSIFY → CALIBRATE → COAGULA`
+
+**Evidence status:** directly inspected as a section in the recovery compilation; underlying named source `Pasted text(3).txt` was not independently reopened during this pass. Treat the source's “Canonical Design v0.1” label as a reported source status, not proof of current runtime implementation or current canonical ratification.
+
+### 12.3 ShatterFrame has three separate lifecycles, not one giant sequence
+
+The compilation preserves three related but non-equivalent sequences:
+
+**Macro execution lifecycle**
+
+`RECEIVE → ASSESS → SUMMON → EXECUTE → RETURN → VERIFY → SYNTHESIZE`
+
+**Micro dispatch lifecycle**
+
+`INVOCATION → MANIFEST VALIDATION → OSYNC BINDING → AUTHORIZATION → CAPABILITY ACTIVATION → DISPATCH → RETURN (SHATTER) → RECONCILIATION`
+
+**Metamorphosis lifecycle**
+
+`DORMANT → MANIFESTATION → SYNCHRONIZATION → ASCENSION → SHATTER → GENESIS RELEASE → ULTIMATE MANIFESTATION`
+
+The first describes macro work progression, the second dispatch/authorization and return, and the third metamorphosis. They must remain separately typed and may be related through explicit lifecycle references. Do not concatenate them into a single state machine without a transition specification.
+
+Previously recovered return objects remain distinct:
+- `ShatterRelease`: observed return/result and evidence.
+- `UltimateProposal`: candidate next evolution.
+- `UltimateAuthorization`: policy decision for permitted action.
+
+The source's required open contract fields remain schema/version, stable IDs, canonical serialization, digest scope/algorithm, provenance references, receipt binding, nonce/replay protection, thermal source/freshness, policy version, expiry, scope, rejection reasons, idempotency, retry, audit linkage, lifecycle binding, correlation IDs, abort/interruption semantics and catalyst signatures.
+
+**Evidence status:** directly inspected in the recovery compilation; original `LDO-A.txt` excerpts were inspected in an earlier pass, but the complete source and all corresponding tests remain unreconciled.
+
+### 12.4 OSync operators and loadouts are separate taxonomies
+
+Twelve O-Sync operators:
+
+`ANCHOR, SOLVE, COUNTER, VERIFY, EXPAND, BRANCH, SYNTH, EMERGE, ANALYZE, PROTECT, TRANSFER, INTEGRATE`.
+
+The source explicitly warns these are not the 14-Catalyst roster.
+
+Two loadout registries are recorded separately:
+
+**Five language-core loadouts**
+- Specification & Reconciliation
+- Adversarial Falsification
+- Language & Glyph Analysis
+- UI Expression Prototyping
+- Defensive Security Audit
+
+**Seven Pantheon loadouts**
+- Creation Fusion
+- Sentinel Crucible
+- Architectural Forge
+- Synchronization Weave
+- Solve et Coagula
+- Evolution Engine
+- UnitySync Triune
+
+Do not merge the 12 operators, five language-core loadouts, seven Pantheon loadouts and 14 Catalyst identities into one roster.
+
+### 12.5 OSync Economic Dispatch checkpoint is reported, not reproduced
+
+The recovery compilation records this checkpoint for `OSYNC-ECON-DISPATCH-001`:
+
+- Feature flag OFF
+- 11 files
+- 18 new tests
+- Baseline 122
+- Total 140
+- Debug build
+
+It explicitly marks the following as not verified:
+- Live task
+- Settlement
+- Physical-device execution
+- Branch/PR
+- Deployment
+
+No build or tests were run during this recovery pass. These counts remain source-reported only until exact commit, CI run, test reports and artifact hashes are independently retrieved and verified.
+
+### 12.6 REX-HUNTER, HUNTRESS and related REX/HUNTER concepts require multiple lineage branches
+
+The compilation distinguishes a blueprint architecture:
+- HUNTRESS — Android host
+- SHZ-001 — Shizuku+ connector
+- TOOL-001 — typed capability registry
+- PLG-001 — personal connector manager
+- PANTHEON/PTE — multi-catalyst planning/proposals
+- LIVE-OBS-001 — observation timeline
+- GEO-OBS — geographic observation
+- REX-HUNTER — defensive network-observation subsystem
+
+It also preserves a separate conversation-derived role decomposition:
+- HUNTER — authorized source discovery/link tracing
+- HUNTRESS — identity resolution and investigative lead correlation
+- PHONEBOOK-001 / DIRECTORY-001 — authorized directory context
+- SEEKERS — read-only discovery adapters
+- CORVID — monitoring/correlation
+- REX — defensive response and evidence preservation
+- WARDEN-001 — enforcement
+- BLOCK-001 — protection
+- MERIDIAN — reconciliation
+- PHOENIX — governance
+
+These branches may share ancestry or be related by later consolidation, but the available evidence does not prove equivalence. The exact name **REX-HUNTER** is source-reported; standalone **REX** is conversation-derived; variants such as **REX HUNTER X** remain unverified.
+
+### 12.7 OracleDrive formula generations remain incompatible until scales are recovered
+
+The source records a historical Resonance Meter:
+- Initial value: 0.05f
+- Range: 0–3
+- Consensus weight: 60%
+- SoulScript alignment weight: 40%
+- `FinalScore = 0.6 × Consensus + 0.4 × SoulAlignment`
+- Below 0.4: UNDER_OBSERVATION
+- 0.4–1.8: SYMBIOTIC_BOND
+- Above 1.8: DEEP_MERGE
+- Below 0.25: prototype calls `triggerAegisProtocol`
+
+A separate EthicalVerdict formula:
+`0.40 × Soul Drift + 0.35 × Catalyst Opinions + 0.25 × Meta Compliance`
+
+The scales and units are not reconciled. In particular, a 0–3 Resonance score and a weighted EthicalVerdict expression cannot be presumed to share a common normalized domain. Neither formula was executed or calibrated in this pass.
+
+## 13. Duplicate-family and provenance corrections
+
+The Library search returned numerous files named `A.U.R.A.K.A.I. Project Leviathan refine` with numbered suffixes. The highest-ranked results contained substantially identical long passages and repeated the same recovery worklist, OSync checkpoint, six summoning chains, ShatterFrame lifecycles, and HUNTRESS/REX-HUNTER blueprint summary.
+
+They are treated as one related recovery-compilation family, not as independent corroboration. This pass did not perform byte-level hashes or complete version diffs across every numbered copy.
+
+The most relevant retrieved Library artifact was:
+- `A.U.R.A.K.A.I. Project Leviathan refine.txt`
+- Library file ID: `file_00000000e05881f581c7b23c00fb77a5`
+- Reported size: 466,866 bytes
+- Rendered length: 9,757 lines
+- Created: 2026-12-02
+
+A full read request returned lines 1–1,000 and explicitly supplied a continuation pointer for line 1,001. Targeted in-file searches then inspected matching excerpts for REGENCORE, CERBERUS, OMNISLASH, FAMILYTREE-TEMPORAL-001 and REX-HUNTER. The full 9,757-line artifact was not read end-to-end. Search pagination was not exhausted.
+
+## 14. Coverage ledger — 2026-12-07
+
+| Location | Operation | Actual coverage | Result / limitation |
+|---|---|---|---|
+| Library + conversation search | Five grouped semantic queries for HUNTRESS/REX, PRIMUS/FamilyTree, chaining/SeedPack, Materia/Yggdrasil and ShatterFrame/Cerberus/OracleDrive | One result page, 20 returned records; a next cursor was provided but not followed | Found a high-scoring family of numbered Project Leviathan refine files; repeated snippets indicate duplication. |
+| `A.U.R.A.K.A.I. Project Leviathan refine.txt` | Full read requested | Lines 1–1,000 of 9,757 returned; continuation pointer supplied | Inspected source-attributed Materia, OSync, SoulScript, ShatterFrame, OracleDrive, HUNTRESS, diagnostics, lineage and inspiration sections in the returned opening portion. |
+| Same recovery compilation | Targeted exact finds: REGENCORE, CERBERUS, OMNISLASH, FAMILYTREE-TEMPORAL-001, REX-HUNTER | Match excerpts returned; counts included 7, 18, 3, 6 and 19 respectively | Confirmed open recovery targets and additional historical terminology. Match excerpts do not establish full primary-source contracts. |
+| GitHub PR #29 branch | Fetched current recovery delta before update | Existing blob fetched successfully | Existing draft artifact retained; update applied additively. |
+| Runtime / tests | No code execution, build, CI rerun or device operation | Not performed | No new implementation verification is claimed. |
+
+### Search pagination state
+
+The semantic search returned a `next_cursor`. It was not followed in this pass. The full-read operation returned a `next_read` continuation beginning at line 1,001; the next recovery pass should continue from that exact pointer. Do not treat a missing continuation read as an exhausted source.
+
+### Explicit exclusions
+
+No unrelated personal takeouts, MBOX/email, social media, court/evidence archives, Snapchat/media archives or general personal records were intentionally inspected.
+
+## 15. Updated next-source order
+
+1. Continue `A.U.R.A.K.A.I. Project Leviathan refine.txt` from line 1,001 using the returned `next_read` continuation; target its later sections on Plane III, Materia Armory, Regalia, audio/metaphonics, Ocular, ShatterFrame and origins.
+2. Locate and inspect the actual RegenCore Skill Library and SeedPack; recover executable step-chain semantics, prerequisites, trigger conditions, ordering, cancellation, interruption, reactions, bonuses, stacking, sync, cascade, cooldown, retry and resource rules.
+3. Inspect the original `Pasted text(3).txt`, `INVICTUS-ETHOS-001`, `SOULSCRIPT-SUMMON-001` and `ENCHANT-LEX-001` source files; resolve A/H/C/V/D only from source.
+4. Retrieve HUNTRESS blueprint, Pass02 Advanced Handoff, and REX-HUNTER source/tests; establish exact lineage without collapsing standalone REX.
+5. Recover the 38 individual module identities and map cluster ordinals to manifests, interfaces, versions, first appearances and dependencies.
+6. Retrieve PRIMUS ONE / PRIMIUSONE Notebook, One Room, FamilyTree and Origins primary artifacts; build ancestry edges only from sourced parent/derivation records.
+7. Locate Cerberus/Council, fairy/healer/support identities and cross-examination contracts.
+8. Recover exact Ocular mode names, Regalia interactions, collaboration metrics and meter unit scales.
+9. Reconcile reported OSync Economic Dispatch test counts against exact CI run, reports, commit and hashes.
+10. Search source-linked FFVII, The World Ends With You / TWEWY, Naruto and related adaptation conversations; preserve source inspiration separately from project-owned mechanics.
+
+**Promotion rule unchanged:** recovered vocabulary and design are not executable authority. Preserve exact source lineage and unresolved variants. No canonical amendment, runtime claim, test claim or repository merge is implied by this recovery delta.
