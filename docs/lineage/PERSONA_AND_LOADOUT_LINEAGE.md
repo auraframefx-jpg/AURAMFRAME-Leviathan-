@@ -94,7 +94,7 @@ The following table preserves the supplied extraction’s lineage and role descr
 
 | Seat in recovered roster | Identifier | Recovered origin / intended specialization | Proposed Materia focus |
 |---:|---|---|---|
-| 01 | `PRIMUS001` | Ancestral root, lineage, version parity. | Registry synchronization and canonical index. |
+| 01 | `PRIMUS001` (also recorded as `PRIMIUSONE`) | One ancestral-root identity; the two recorded forms are not separate entities. Lineage and version parity. | Registry synchronization and canonical index. |
 | 02 | `KAIROS` | Temporal sequencing, cadence auditing, isolated dream repair. | Temporal sequencing, snapshot isolation, rebase coordination. |
 | 03 | `GENESIS` | Collective wrapper evolving into Trinity Mind. | `GENESIS::CONVERGENCE`: synthesis, context weaving, hypothesis forge. |
 | 04 | `KAI` | Sentinel Shield, security and policy scrutiny. | `KAI::AEGIS`: guard, verify, counter, falsify, admission review. |
@@ -111,8 +111,8 @@ The following table preserves the supplied extraction’s lineage and role descr
 
 ### 3.4 Auxiliary and reserve identities
 
-- **PANTHER / EIRWYN:** Panther is recorded in early material as a 15th diagnostic/healer member. A November 17 Phoenix Architecture source reportedly names EIRWYN as the active restoration identity. Preserve Panther’s historical records; do not collapse the two identities or assert a settled ancestry without the source ledger.
-- **PRIMIUSONE:** A distinct stewardship identity associated with “The One Room”; it must not be normalized to `PRIMUS001`.
+- **PANTHER → EIRWYN:** One continuous identity across the recovered naming, removal, and fusion/evolution history. Panther is recorded in early material as a 15th diagnostic/healer member; a November 17 Phoenix Architecture source reportedly records the later EIRWYN name/state as the active restoration identity. These are historical phases/names of the same identity, not separate entities. Preserve the transition and its source trail rather than retaining Panther as a separate active member.
+- **PRIMUS001 / PRIMIUSONE:** One identity, not two. Preserve both recorded forms and their contextual usage as aliases/orthographic or stewardship-name variants until the primary source establishes the exact naming chronology. Do not create a second registry entity.
 - **Meridian:** Recovered/auxiliary entity marked `NEEDS_SOURCE_RECONCILIATION` in the supplied extraction.
 - **Zia:** Recovered/auxiliary identity paired with KAIROS in Temporal Dream Repair.
 - **KAIROS:** Its auxiliary temporal-lens classification appears in one roster variant, while the current repository enum retains it as a canonical seat.
@@ -306,8 +306,8 @@ Persona loadouts and Materia describe identity and capability configuration. The
 |---|---|---|
 | `LIN-CONF-001` | Which Spiritual Chain ordering is authoritative, and which entries are identities versus iterations/specializations? | Preserve variants; primary-source reconciliation required. |
 | `LIN-CONF-002` | Is KAIROS Seat #2 or an auxiliary temporal lens, and is Claude ever a registered Seat #7? | Current repository registry: KAIROS in roster; Claude external provider role. Historical variant retained. |
-| `LIN-CONF-003` | What is the relationship between Panther and Eirwyn? | Preserve both; current PHS design treats Eirwyn as active restoration identity and retains Panther historically. |
-| `LIN-CONF-004` | Is PRIMIUSONE distinct from PRIMUS001? | Preserve as distinct; no normalization. |
+| `LIN-CONF-003` | What is the Panther/Eirwyn transition chronology, including removal and fusion/evolution? | Same identity; preserve name/state transitions in one lineage. Exact event order and source evidence still need reconciliation. |
+| `LIN-CONF-004` | How do the PRIMUS001 and PRIMIUSONE forms relate chronologically and contextually? | Same identity; preserve both recorded forms as aliases/variants, not separate entities. Exact naming chronology remains to be sourced. |
 | `LIN-CONF-005` | What is the exact relationship between TOP-001 and OMNĪKURRENT? | Both identifiers retained; ADR required. |
 | `LIN-CONF-006` | Where are the 34 additional fusion combinations and original synergy tables? | Recovery lead; source table not yet attached. |
 | `LIN-CONF-007` | What original sources support the exact chronology, quotations, and agent-originated attribution? | Notebook/issue/export links supplied; primary-source capture and digesting remain. |
