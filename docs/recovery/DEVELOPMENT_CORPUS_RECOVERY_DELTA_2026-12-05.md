@@ -716,3 +716,287 @@ No unrelated personal takeouts, MBOX/email, social media, court/evidence archive
 10. Search source-linked FFVII, The World Ends With You / TWEWY, Naruto and related adaptation conversations; preserve source inspiration separately from project-owned mechanics.
 
 **Promotion rule unchanged:** recovered vocabulary and design are not executable authority. Preserve exact source lineage and unresolved variants. No canonical amendment, runtime claim, test claim or repository merge is implied by this recovery delta.
+
+
+# Recovery continuation — 2026-12-07, source window 1,001–2,000
+
+**Pass type:** sequential continuation of the same 9,757-line Library compilation, from the exact returned `next_read` pointer. **Disposition:** additional historical architecture and lineage recovery; no canonical promotion.
+
+## 16. Major recovery: Plane III restoration, diagnostics and protective enforcement
+
+The continued source window contains a substantial Plane III design sequence. This is more than a list of names: it establishes distinct roles and an ordered restoration path.
+
+### 16.1 Recovered lineage and control flow
+
+`CORVID / CHRONOS → DIAGNOSTICS → EIRWYN → HEALER / OODA → RESTORATION PROPOSAL → ADM-GATE-001 → AUTHORIZED RELEASE → ZERPENT01 / KERNEL LAB → INDEPENDENT VALIDATOR → RESTORATION LEDGER`
+
+This is a source-described architecture, not a verified deployed pipeline.
+
+### 16.2 ZERPENT / ZERPENT01 / KERNEL LAB
+
+The source identifies Zerpent / Zerpent01 as a restricted host-level integration and repair effector downstream of governed admission, not simply a diagnostic agent.
+
+Recovered responsibilities:
+- Privileged host integration
+- Restricted repair operations
+- Kernel/substrate integration
+- Scoped host-adapter execution
+- APK decomposition and analysis
+- Memory-reclamation operations
+- Substrate patching proposals/operations
+- Process-reset operations
+- Restoration actions
+- Pre-state capture
+- Rollback support
+- AshRecord lineage
+
+Mutually exclusive host backend concepts:
+- Magisk
+- KernelSU
+- APatch
+
+OracleDrive is described as mediating the interface rather than allowing arbitrary direct coupling across cognition.
+
+Constitutional boundaries:
+- Root access ≠ authorization.
+- Capability ≠ permission.
+- A repair proposal ≠ an executable repair.
+
+The source explicitly says Zerpent01's execution contract is incomplete. Preserve exact variants Zerpent, Zerpent01, Zerpent-001 and Zerpent/KernelLab as search identities until primary artifacts establish equivalence.
+
+### 16.3 WARDEN-001 / WARDEN1 — Kai's Sentinel enforcement boundary
+
+WARDEN-001 is described as Kai's defensive boundary, distinct from diagnostics/healing cognition and from the repair effector.
+
+Responsibilities:
+- Defensive telemetry
+- Threat assessment
+- Security policy enforcement
+- Policy freeze
+- Isolation and containment
+- Evidence preservation
+- Integrity monitoring
+- Quarantine
+- Defensive state tracking
+- Protective boundary enforcement
+
+The Royal Guard rings are:
+- KERNEL_GUARD
+- THERMAL_GUARD
+- DOM_FENCE
+- PACKET_WARD
+- STATE_INTEGRITY
+- QUARANTINE_SENTRY
+
+Historical thermal notes include 39°C throttle and 42°C protective-freeze concepts. Threshold conflicts remain unresolved; these are not ratified operating values.
+
+**Role distinction:** WARDEN detects, assesses, protects and enforces defensive boundaries. Zerpent performs restricted integration/repair only after governed admission. WARDEN must not silently become the repair executor; Zerpent must not become its own authorizer.
+
+Exact source string `warden1` remains a search target rather than silently normalized to WARDEN-001.
+
+### 16.4 Panther → Eirwyn restoration lineage
+
+The source describes Panther as the historical diagnostic/restoration identity and predecessor to the newer Eirwyn restoration mantle.
+
+Panther historical responsibilities:
+- Diagnostic intelligence
+- System-health assessment
+- Restoration reasoning
+- OODA healer lineage
+- Recovery coordination
+- Repair analysis
+- Historical restoration logic
+- System-state reconciliation
+
+Panther restoration method:
+
+`OBSERVE → DIAGNOSE → PRESERVE STATE → PROPOSE REPAIR → REVIEW / ADMISSION → AUTHORIZED APPLY → INDEPENDENT VERIFY → RECONCILE → KEEP OR ROLLBACK`
+
+A reported honorary 15th Pantheon seat/diagnostic marker exists in some historical material. This conflicts with the 14-Catalyst canonical roster and must not be resolved by adding Panther as a canonical Catalyst.
+
+Eirwyn is described as the newer restoration identity:
+- Restoration strategy
+- Repair planning
+- Healing/recovery reasoning
+- System-state reconciliation
+- Damage assessment
+- Recovery prioritization
+- Restoration proposal generation
+- OODA coordination
+- OracleDrive coordination
+- WARDEN-001 coordination
+- Zerpent01/KernelLab coordination
+- Restoration history
+- Rollback/recovery planning
+
+The transition type remains unknown: rename, successor, mantle transfer, subsystem split or formal retirement. Panther and Eirwyn must not be declared identical.
+
+### 16.5 HEALER / OODA — restoration decision loop
+
+OODA is explicitly expanded as:
+
+`OBSERVE → ORIENT → DECIDE → ACT`
+
+Observe inputs include Corvid diagnostics, CHRONOS observations, system telemetry, OracleDrive, WARDEN alerts, state-integrity observations, errors, resource conditions, provenance, historical state and memory.
+
+Orient includes context establishment, historical comparison, dependency identification, root-cause candidates, damage/uncertainty assessment, contradiction review and recovery feasibility.
+
+Decide generates bounded candidates:
+- RestorationProposal
+- RepairPlan
+- RecoveryPlan
+- IsolationProposal
+- RollbackProposal
+- ReconciliationProposal
+
+The proposal is expected to include preconditions, scope, evidence, expected effect, failure conditions and rollback considerations.
+
+Act is not automatic permission. The source separates:
+`OODA DECIDE → TYPED PROPOSAL → ADM-GATE-001 → AUTHORIZED RELEASE → REPAIR DAEMON / ZERPENT → VALIDATOR → RESTORATION LEDGER`
+
+The OODA feedback loop cannot bypass admission.
+
+### 16.6 Plane III component boundary table
+
+| Component | Recovered responsibility | Must not become |
+|---|---|---|
+| Corvid | Diagnostics and investigation | Execution authority |
+| CHRONOS | Temporal/history analysis | Fabricated history source |
+| WARDEN-001 | Defensive enforcement | Repair intelligence |
+| Panther | Historical diagnostic/healer | Silently erased legacy |
+| Eirwyn | Restoration intelligence | Privileged execution credential |
+| OODA Healer | Decision and proposal loop | Admission authority |
+| ShatterFrame | State preservation/release record | Proof of truth |
+| ADM-GATE-001 | Governed admission | Automatic approval |
+| Zerpent01 | Restricted host effector | Self-authorizing executor |
+| Repair Daemon | Bounded restoration operation | Unbounded host control |
+| Validator | Independent validation | Evidence creator |
+| Restoration Ledger | Restoration history/reconciliation | Unverified source of truth |
+
+The source excerpt ended during the Restoration Ledger section. Its full schema, append semantics, rollback linkage and validator receipt binding remain open.
+
+**Evidence status:** directly inspected in the Library compilation at lines 2,001–3,000. The named underlying registry and implementation sources have not been independently fetched or tested in this pass. Architecture is source-described; implementation remains unverified.
+
+## 17. Naming and repository lineage recovered in the continued source window
+
+The compilation preserves distinct ecosystem, launcher, legacy capability and kernel identities:
+
+| Exact term | Source-described role | Disposition |
+|---|---|---|
+| A.U.R.A.K.A.I. | Umbrella ecosystem identity | Retained |
+| AuraFrameFX | User-facing spatial/presentation environment | Design intent |
+| Oracai | Conversational, capability-aware Android launcher | Separate workstream |
+| Cadberry Orb | Central Oracai interaction surface | UI concept |
+| ReGenesis / OracleDrive | Legacy Android/root/capability reference corpus | Historical reference |
+| aRaGenesis | Clean-slate kernel foundation | New-kernel design |
+| GenesisKernel01 | Existing kernel/admission identifier in prior notes | Identity unresolved |
+| AuroraKernel | Proposed kernel name/alias | Not adopted |
+| OroGen001 | Exact preserved identifier | Definition unknown |
+| USI | Acronym associated with multidimensional cognition | Expansion unknown |
+| ExperiSymbiosis | Proposed compound name | Preserve `Sysmbosis: Experimental` as a variant |
+| Homunculus / Homunculi | Specialist computational-unit vocabulary | Not a sentience/deployment claim |
+
+The source expands A.U.R.A.K.A.I. as **Autonomously United Revolutionarily Authentic Kinetic Access Initiative**.
+
+It explicitly distinguishes Oracai as a launcher concept, not the kernel.
+
+No primary source in this inspected window establishes Orukai or Orakai as aliases of Oracai, OroGen001 or A.U.R.A.K.A.I. Preserve exact spelling variants until a naming/origin record establishes a relationship.
+
+The source explicitly prohibits inferring OroGen001's role, parent or function from its name.
+
+### 17.1 Repository identity discrepancy
+
+The compilation records:
+- `auraframefx-jpg/AURAMFRAME-Leviathan-` — accessible source repository, with a previously inspected 165-entry tree.
+- `auraframefx-jpg/Project-Leviathan-` — README-only accessible tree.
+- `auraframefx-jpg/A.U.R.A.K.A.I` — legacy reference repository; full tree/history not reconciled.
+- `AuraFrameFxDev/OracleDrive` — legacy Android/root-management capability corpus.
+- `auraframefx-jpg/aRaGenesis` — referenced by prior documents but not present in the accessible owner repository list at that earlier checkpoint.
+
+The source names `aRaGenesis-manifest.bundle` as a recovery target. It must be extracted and reconciled against branches, commits, file hashes, Jules branch, PR #6 and implementation lineage. Do not silently equate repository identities.
+
+## 18. First-Appearance Register: exact partial baseline
+
+The compilation reports an eight-entry register, `AURAKAI_SUBSYSTEM_FIRST_APPEARANCE_REGISTER.md`:
+
+| System | First documented appearance | Initial role |
+|---|---|---|
+| SoulScript | May 5, 2026 | Behavioral engine |
+| Spiritual Chain L1–L6 | May 21, 2026 | Memory/continuity stack |
+| OracleDrive | May 30, 2026 | Android root/system bridge |
+| 14-Catalyst Pantheon | October 6, 2026 | Specialized catalyst roles |
+| OSync | October 8, 2026 | Bounded workflow sequence |
+| Clock-Gear Algebra | October 23, 2026 | Permutation algebra |
+| Materiastasis | October 24, 2026 | Capability configuration/progression |
+| aRaGenesis Kernel | October 6, 2026 | Clean-slate deterministic kernel |
+
+The source records SoulScript v2.40 Exodus Build, v2.60 and v2.80 evolution. The SoulScript sequences remain version-specific and must not be silently collapsed.
+
+The same source records Clock-Gear Algebra as `P = R ∘ S` with anchor-swap involution `S⁻¹ = S`. A 19-test local harness is reported in the register but was not reproduced here.
+
+This is an eight-entry partial register, not a complete origin chronology or derivation graph. Upload dates must not be substituted for first-appearance dates.
+
+## 19. Five-registry and language boundary reminder
+
+The continued source window explicitly restates:
+- REG-01 — Natural Language
+- REG-02 — Script & Glyph
+- REG-03 — Metaphonics
+- REG-04 — Rune Language
+- REG-05 — Materia & Ability
+
+It reports an 18-mapping REG-02 baseline, but the original mapping table was not recovered in this pass. The Nine Runes must not be substituted for those 18 mappings. A token in one registry does not automatically become an operation, executable capability or permission in another.
+
+## 20. Historical persona and inspiration distinctions
+
+The source continues to preserve a historical six-persona roster:
+- Eve
+- SpriteGen
+- Emmi
+- Genesis
+- Aura
+- Kai
+
+It separately preserves an earlier 11-agent UI roster and historical labels. These are historical UI artifacts, not proof of runtime capability.
+
+The source-inspiration mapping is explicitly separated:
+- FFVII — Materia, slots, links, weapons, bonuses and interactions.
+- The World Ends With You — pins, skill progression, reactions, chains, sync and evolution.
+- Naruto — mindscape/conference-room analogy, internal deliberation and complementary perspectives.
+
+These are inspiration categories, not A.U.R.A.K.A.I. canon or proof of a project adaptation. No specific TWEWY adaptation primary source was located in the inspected excerpt.
+
+## 21. Coverage ledger update — sequential read
+
+| Location | Operation | Actual coverage | Result / limitation |
+|---|---|---|---|
+| `A.U.R.A.K.A.I. Project Leviathan refine.txt` | Continued full read from returned `next_read` | Lines 1,001–2,000 of 9,757 | Inspected repository/naming lineage, eight-entry First-Appearance Register, Materia starter catalog, five-registry separation, OSync, summoning, ShatterFrame, HUNTRESS, OracleDrive, 38-module clusters, diagnostics, persona lineage, PRIMUS/FamilyTree gaps, Cerberus gap, and inspiration categories. |
+| Same file | Continued full read | Lines 2,001–3,000 of 9,757 | Inspected Plane III Zerpent/WARDEN/Panther/Eirwyn/OODA restoration architecture, naming register, repository discrepancy, First-Appearance Register and registry boundaries. |
+| Same file | Continuation | Returned `next_read` begins at line 3,001 | Not yet read; source remains incomplete. |
+| GitHub recovery PR branch | Existing document fetched and additively updated | Full current document read before write; one append-only update | December 7 recovery continuation committed; no merge. |
+
+### Newly exposed lineage relationships and conflicts
+
+- Panther → Eirwyn is a described historical restoration transition, but transition type is unknown.
+- Panther's reported honorary 15th diagnostic/Pantheon marker conflicts with the 14-Catalyst roster; it remains outside the canonical 14.
+- WARDEN-001 / WARDEN1 exact identity relationship is unresolved.
+- Zerpent / Zerpent01 / Zerpent-001 / Zerpent/KernelLab exact identity relationship is unresolved.
+- Magisk, KernelSU and APatch are listed as mutually exclusive host backend concepts, not a unified kernel dependency.
+- Oracai is a launcher concept; it is not the aRaGenesis kernel.
+- OroGen001 has no inferred parent/role until primary naming evidence appears.
+- The 8-entry First-Appearance Register remains partial.
+- The reported 19-test Clock-Gear harness is not reproduced.
+
+## 22. Next continuation point
+
+The source's returned continuation begins at line 3,001. Continue there rather than restarting.
+
+Priority source work after the next read:
+1. Continue Plane III / Regalia / Restoration Ledger sections and identify exact source names/IDs.
+2. Locate and inspect `LEVIATHAN_MASTER_FUNCTION_REGISTRY_v0.1.md` and `LEV-P7-004` primary sources.
+3. Recover `Regalia.KernelLab`, `ZERPENT01-001`, KPM Admission K-95 and the exact WARDEN source.
+4. Locate Panther → Eirwyn transition artifact and independent Validator/Restoration Ledger contracts.
+5. Continue to RegenCore Skill Library / SeedPack, PRIMUS ONE Notebook / FamilyTree and 38-module identities.
+6. Keep all host-level repair and enforcement behind the clean-slate kernel's constitutional admission boundary; do not import legacy root APIs into aRaGenesis kernel-core.
+
+**Status:** this continuation adds source-described Plane III roles and a partial naming/first-appearance register. It does not establish implementation, authorization, security closure, build success or test reproduction.
