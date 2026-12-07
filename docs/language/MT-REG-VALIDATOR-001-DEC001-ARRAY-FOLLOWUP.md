@@ -56,3 +56,21 @@ The previous failure `47703457480` remains preserved: its null test fixture enco
 ## Governance
 
 All PRs remain drafts. No merges, canonical receipts, stage promotions, seals, or architectural ratification. Preserve source discrepancies, exact Unicode identity, malformed input, unresolved states and provenance. DATA ≠ AUTHORITY; EVIDENCE ≠ INTERPRETATION; VERIFICATION ≠ EXECUTION.
+
+
+## Subsequent exact-head CI — 2026-12-06 23:06 UTC
+
+A later workflow run now validates the then-current PR #39 head, including the evidence-only handoff updates described above:
+
+- PR #39 head SHA: `a47dfa0f02db061a1c33f47ebf36f200a7458bc8`
+- Workflow run: `47714048927` — completed SUCCESS.
+- Job: `146286174487`, Kotlin registry validator contract tests.
+- Gradle: `BUILD SUCCESSFUL in 1m 5s`; 4 actionable tasks executed.
+- JUnit: `RegistryValidatorContractTest`, 13 tests, 0 failures, 0 errors, 0 skipped.
+- Artifact ID: `16013768752`, `mt-reg-validator-junit-47714048927-1`.
+- Artifact ZIP SHA-256: `5371f88b338784786782c4fe87302d380deb66186543de0598f5852f00c9ecc5`, matching GitHub artifact metadata and the raw upload log.
+- Embedded JUnit SHA-256 manifest: `3890ab7213fe5bab3b2abda5f36fa3d6fb5df78a8556bd353c108650a06db0c6`; independently computed extracted XML hash matches.
+
+This run is a newer exact PR-head validation than `47712046116`. The 13-test count comes from the JUnit XML; Gradle's console summary reports successful task completion but does not independently print a test total. No numeric Gradle/JUnit discrepancy is inferred.
+
+Raw job log and artifact ZIP were retrieved. ZIP digest, manifest entry and extracted XML hash were independently checked. This is focused validator contract evidence, not whole-repository conformance or architectural approval.
