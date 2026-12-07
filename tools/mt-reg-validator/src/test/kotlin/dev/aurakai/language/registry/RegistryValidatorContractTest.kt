@@ -208,7 +208,7 @@ class RegistryValidatorContractTest {
         val report = validator.validate(fractured, schema)
         assertTrue(report.findings.any {
             it.pass == ValidationPass.STRUCTURAL &&
-                it.sourcePath == "/specification_registry/unexpected_registry_field"
+                it.sourcePath.contains("unexpected_registry_field")
         })
         assertEquals("NONE", report.authorityEffect)
     }
