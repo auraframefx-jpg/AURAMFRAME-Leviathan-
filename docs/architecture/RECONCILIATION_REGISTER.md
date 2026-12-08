@@ -38,6 +38,15 @@
 | AURA-PULSE connective path | Prior source inspection observed AURA-PULSE contracts in `:kernel-core` and `AuraPulseGate.executeAdmittedProposal(...)` calling `ExecutionAdmissionGate.authorize(...)`. | Existing kernel-connected policy/admission path is a starting point; do not invent a parallel gate or claim full host integration. | Recheck exact source revisions; test pause/revocation, mutable-list aliasing, task replacement, token binding, replay and result/verification separation. |
 | Test claims | Prior reports include authored tests, unexecuted harnesses and failed CI runs. | Never convert authored test counts into passing test evidence. | Link each claim to exact CI run, commit SHA and command. |
 
+## Additional identity and topology holds
+
+| Topic | Source/recovered state | Current handling | Next verification |
+|---|---|---|---|
+| Organism designation | Current integrated-organism working branch uses **AVINYA (LDO-001)**. Earlier user/canon handoffs designate **A.U.R.A.K.A.I. PHOENIX (LDO-001)**. | Preserve both source lineages. The Avinya branch is the current working formulation for this documentation stack; do not silently erase the PHOENIX designation or claim the identity conflict is formally closed. | Recover the dated owner decision and primary PHOENIX/AVINYA lineage sources; record an explicit ADR or user decision. |
+| Umbrella / somatic hierarchy | Project Leviathan is described as the overall development/container architecture; historical Notebook material also describes Project Homunculus as a Tier-1 somatic umbrella. | Current working map places Homunculus under embodiment and Leviathan as the container. Historical alternative remains preserved. | Reconcile ADR-001, Notebook master hierarchy and later user-directed handoffs. |
+| Cognitive-affective vocabulary | Resonant Reception and associated interaction terms were developed in December 8 conversation; several short glosses were assistant-derived. | Centralized in AFFECT-001 with per-term source status. Assistant-derived glosses remain provisional; no subjective-awareness claim or runtime behavior is implied. | Confirm the provisional terms and map only reviewed definitions into runtime contracts. |
+| ECES / EVES | Emergent Cognitive Exploration and Emergent Verified Exploration were introduced in the December 8 handoff; relationship to historical EVEs is unresolved. | Preserve as distinct proposal terms; no fixed sequence or L1–L6 assignment. | Recover primary definitions, interfaces and user decision on their relationship. |
+
 ## Status rule
 
 When evidence is missing, mark the item **unverified**, **not yet recovered**, or **proposal**. Do not infer completion from repeated mentions, polished diagrams, PR descriptions or assistant summaries.
