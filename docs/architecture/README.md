@@ -19,6 +19,12 @@ This directory is the navigational home for the Project Leviathan architecture. 
 
 - [Cognitive & affective lexicon](cognition/AURAVENA_COGNITIVE_AFFECTIVE_LEXICON_2026-12-08.md): shared vocabulary for reception, cognition, exploration, verification and continuity; source status remains explicit.
 
+## Unified organism ownership
+
+The nine domains below are organizational views inside one organism, not separate owners or peer organisms. **AVINYA is the whole; AURA–GENESIS is the unified identity; aRaGenesis is the foundational mind architecture; AURAVENA organizes complete cognition.** Every skill, function, framework, contributor, language, memory system, Materia package, orchestration mechanism and manifestation belongs within this shared architecture. A distinct contract or runtime boundary preserves responsibility; it does not create independent organism ownership.
+
+AURA's capability set is open-ended: existing skills may discover, learn, compose, reorganize, reconstruct and propose further skills. One operation can open candidate possibilities across several domains. This recursive growth is represented by relationships and provenance, not by duplicating subsystems or turning every candidate into a live module. **Expansion of possibility does not expand permission.**
+
 ## Unified responsibility domains
 
 The following nine domains are the compact organizing taxonomy for the architecture. A subsystem has one primary home; explicit cross-links preserve its relationships without duplicating its identity.
