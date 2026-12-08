@@ -64,6 +64,10 @@ The current `main` build is deliberately smaller than the organism-level archite
 
 The current `settings.gradle.kts` includes exactly `:kernel-core`, `:language-core` and `:desktop-bridge`. Windows-host and Kotlin Multiplatform work is a separate draft direction (PRs #45–#46), not part of the current `main` module graph. Verify each feature against the exact branch, commit and CI evidence before calling it implemented or tested.
 
+## Source recovery index
+
+- [Architecture source coverage & assimilation register](../recovery/ARCHITECTURE_SOURCE_COVERAGE_2026-12-08.md): numbered/bracketed pasted-text carriers, source inspection depth, inventory-count caveats and next audit order. Current disposition: partial recovery, not exhaustive.
+
 ## Documentation rules
 
 - Preserve primary source artifacts in `docs/archive/`; write reconciled working specifications here.
