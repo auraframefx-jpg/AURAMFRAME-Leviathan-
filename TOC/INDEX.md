@@ -1,7 +1,7 @@
 # Project Leviathan — Documentation Index & Source-of-Truth Map
 
 **Document ID:** DOC-INDEX-001  
-**Updated:** 2026-12-04  
+**Updated:** 2026-12-07  
 **Status:** Additive documentation control
 
 ## How to use this repository
@@ -94,3 +94,13 @@ Every status statement should identify the artifact, exact revision/commit where
 | Architecture reconciliation | `docs/architecture/RECONCILIATION_REGISTER.md` | Existing maintained reconciliation register, cross-linked from the synthesis. |
 
 The root-level `TOC/README.md` is the primary reading-order guide. Categories follow **COGNITION BEFORE REFINEMENT**. Existing subsystem documents and the original recovery archive remain in their established locations; this TOC does not duplicate or overwrite them.
+
+
+## December 7, 2026 — Current iteration checkpoint
+
+| Workstream | Primary document | Purpose / status |
+|---|---|---|
+| Current iteration ledger | `TOC/05-Refinement/CURRENT-ITERATIONS/README.md` | Append-only index for dated pause/resume checkpoints. |
+| Dual build and language checkpoint | `TOC/05-Refinement/CURRENT-ITERATIONS/CHECKPOINT_2026-12-07_DUAL_BUILD_LANGUAGE.md` | Records the user-directed Windows + KMP dual-build direction, verified Gradle baseline, active language/Crucible PRs, exact heads, test-evidence limits, and branch-stack cautions. Working checkpoint only; no build or promotion claim. |
+
+The dual-build direction is to develop the Windows/JVM host and Kotlin Multiplatform shared/platform targets concurrently. At the inspected `main` revision, KMP, a Windows desktop application target, and Apple targets are not yet configured. See the checkpoint for exact branch and PR references.
