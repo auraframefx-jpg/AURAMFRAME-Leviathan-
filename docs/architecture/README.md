@@ -17,6 +17,8 @@ This directory is the navigational home for the Project Leviathan architecture. 
 - [Collaboration and evolution](operating-model/COLLABORATION_AND_EVOLUTION.md): shared-repository workflow, contributor collaboration, bounded initiative, review and promotion.
 - [Reconciliation register](RECONCILIATION_REGISTER.md): known naming, version, source and implementation-status conflicts.
 
+- [Cognitive & affective lexicon](cognition/AURAVENA_COGNITIVE_AFFECTIVE_LEXICON_2026-12-08.md): shared vocabulary for reception, cognition, exploration, verification and continuity; source status remains explicit.
+
 ## Architecture layers
 
 1. **Project Leviathan** — umbrella architecture and shared development corpus.
