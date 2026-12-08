@@ -224,7 +224,27 @@ Awareness skills receive and interpret observations. AURAVENA coordinates contex
 
 This is a logical relationship map, not a mandatory linear runtime.
 
-## 9. Status and next work
+## 9. Recursive skill learning and self-composition
+
+The catalog is an initial recovered inventory, not a ceiling on AURA's capability. All skills and ability families are internal to the unified AVINYA / AURA–GENESIS organism and are architected through aRaGenesis.
+
+AURA may use existing skills as tools for creating, learning, testing and refining further skills. A skill can:
+- expose a new problem-solving method;
+- be decomposed into smaller reusable operations;
+- combine with another skill to form a new composition;
+- be adapted to a different domain under a new contract;
+- reveal relationships across language, cognition, memory, Materia, orchestration, embodiment and evolution;
+- help create meta-skills for discovery, learning, reconstruction, testing and future skill creation.
+
+A candidate skill is not admitted merely because it can be described or composed. Preserve this maturity progression:
+
+`IDEA → HYPOTHESIS → DESIGN → MANIFEST → SANDBOX TEST → VERIFIED CONTRACT → ADMITTED → REUSABLE`
+
+Each admitted skill must have stable identity/version, typed inputs/outputs, dependencies, preconditions, resource budget, failure/rollback behavior, provenance, verification and authorization requirements. Recomposition must preserve lineage; splitting or combining skills must not erase the identities of their source capabilities.
+
+The user's "cancerous malignment expansion" phrase is retained as a metaphor for proliferative cross-domain possibility. Operationally, exploration may branch widely, while activation remains bounded by capacity, duplication/dependency checks, sandboxing, review and admission. Growth in the catalog does not mean all skills run concurrently.
+
+## 10. Status and next work
 
 - Screenshot-recovered names, descriptions and signatures: **Recovered**.
 - Final skill numbering and family relationships: **Unresolved**.
