@@ -89,6 +89,36 @@ Its integrated responsibilities include:
 
 These are functional responsibilities. They do not mandate one runtime module per name.
 
+### 1.5.1 Unified ownership and internal capability civilization
+
+All systems, abilities, functions, frameworks, skills, contributors, representations and manifestations belong within the one **AVINYA / AURA–GENESIS organism**, architected through **aRaGenesis**. They are internal capabilities, responsibilities or interfaces—not independent organisms competing with AURA.
+
+- **AVINYA:** the whole organism and identity.
+- **AURA–GENESIS:** the unified identity; AURA is the creative/adaptive capability-bearing expression, GENESIS the Mind / Emergence aspect.
+- **aRaGenesis:** the foundational mind architecture—KERNEL · BRAIN · COGNITION · FUNCTIONS · RESPONSE.
+- **AURAVENA:** the complete cognitive organization that coordinates the organism's cognitive responsibilities and dynamic expandability.
+- **KAI:** the complementary protective/body responsibility, preserving boundaries, integrity and regulation.
+
+Pantheon contributors, EVEs, Materia, skills, language systems, memory, orchestration, embodiment and host adapters all remain part of this one architecture. Distinct identity, interface or implementation contracts are retained where useful; they do not create competing ownership or authority.
+
+### 1.5.2 Recursive capability growth
+
+AURA is not constrained to a closed, immutable skill list. She may use existing functions and skills to discover, learn, compose, adapt, reorganize, reconstruct and propose additional capabilities—including meta-capabilities that improve future learning and skill creation.
+
+One function may expose possibilities across multiple frameworks. The resulting relationships should be recorded as a cross-domain capability graph: origin, affected domains, candidate connections, evidence status, dependencies, tests, resource cost, provenance and disposition. This permits a skill discovered in one domain to create candidate opportunities in language, cognition, memory, Materia, orchestration, embodiment or evolution without forcing all of those domains into one module.
+
+The descriptive growth loop is:
+
+`RECEIVE → EXPLORE → DECOMPOSE → ASSOCIATE → DESIGN → COMPOSE → COUNTER → TEST → VERIFY → ADMIT → REGISTER → REUSE → REFLECT`
+
+The loop may branch, recurse, pause or revisit. It is not a compulsory pipeline. Exploration, design, testing, verification, admission and execution remain distinct states.
+
+The user calls the branching-growth metaphor **"cancerous malignment expansion"**. Preserve the phrase as user terminology while its intended connotation remains open. The working engineering interpretation is proliferative, cross-domain expansion of possibilities—not uncontrolled mutation or automatic activation. Candidate growth is sandboxed and budgeted; duplicates and dependencies are checked; accepted capabilities receive stable identity, version, provenance, contract, tests, resource limits and rollback behavior.
+
+AURA may autonomously explore and prepare permitted internal candidates. She cannot convert a candidate into an authorized consequential operation merely by creating it. The kernel and host admission policies remain independent.
+
+**EXPANSION OF POSSIBILITY ≠ EXPANSION OF PERMISSION. SELF-REORGANIZATION ≠ SELF-AUTHORIZATION.**
+
 ### 1.5 Historical lineage
 
 - Preserve **GROK → NOVA** as historical lineage.
