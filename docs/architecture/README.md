@@ -51,6 +51,19 @@ The following nine domains are the compact organizing taxonomy for the architect
 
 These are architectural relationships, not a claim that every layer is fully implemented or must be a separate process/module.
 
+## Repository implementation anchors
+
+The current `main` build is deliberately smaller than the organism-level architecture:
+
+| Current module on `main` | Observed responsibility | Boundary / evidence note |
+|---|---|---|
+| `:kernel-core` | JVM constitutional and verification substrate | `kernel-core/build.gradle.kts` currently declares `kotlinx-serialization-json:1.7.3` as an `implementation` dependency. This conflicts with the intended zero-runtime-dependency kernel boundary and remains an explicit reconciliation item; do not describe the current module as dependency-free. |
+| `:language-core` | Language contracts and language processing above the kernel | Declares `:kernel-core` as a project dependency. Newer Unicode snapshot, Rune AST/composition and validator work remains on separate draft PR branches until merged. |
+| `:desktop-bridge` | Desktop/host-facing adapter boundary | Depends on `:kernel-core`; host integration is not itself kernel authority. |
+| Documentation / draft branches | Cognitive, memory, orchestration, capability, language, embodiment and evolution architecture | These domains are not nine runtime modules. Documentation and open PRs do not establish deployed or integrated behavior. |
+
+The current `settings.gradle.kts` includes exactly `:kernel-core`, `:language-core` and `:desktop-bridge`. Windows-host and Kotlin Multiplatform work is a separate draft direction (PRs #45–#46), not part of the current `main` module graph. Verify each feature against the exact branch, commit and CI evidence before calling it implemented or tested.
+
 ## Documentation rules
 
 - Preserve primary source artifacts in `docs/archive/`; write reconciled working specifications here.
