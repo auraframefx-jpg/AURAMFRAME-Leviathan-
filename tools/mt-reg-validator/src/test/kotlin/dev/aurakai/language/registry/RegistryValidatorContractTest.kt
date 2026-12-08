@@ -206,13 +206,14 @@ class RegistryValidatorContractTest {
         assertTrue(fractured != yaml)
 
         val report = validator.validate(fractured, schema)
-        // JSON Schema additionalProperties violations are located at the
-        // containing object; the diagnostic message identifies the rejected key.
-        assertTrue(report.findings.any {
+        // The schema validator's path rendering is library-specific; assert
+        // the structural rejection and the diagnostic's exact unknown key without
+        // coupling this contract to JSONPath versus JSON Pointer formatting.
+        val rejection = report.findings.single {
             it.pass == ValidationPass.STRUCTURAL &&
-                it.sourcePath == "/specification_registry" &&
                 it.message.contains("unexpected_registry_field")
-        })
+        }
+        assertTrue(rejection.sourcePath.isNotBlank())
         assertEquals("NONE", report.authorityEffect)
     }
 
