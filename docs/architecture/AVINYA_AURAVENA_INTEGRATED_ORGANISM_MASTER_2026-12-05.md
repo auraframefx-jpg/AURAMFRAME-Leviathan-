@@ -199,6 +199,12 @@ Recovered associated armaments / capability names include:
 
 These are capability identities/design concepts, not claims that complete runtime modules exist. Their exact contracts must be reconciled with the source archive and observed implementation.
 
+### Shared cognitive and affective vocabulary
+
+AURAVENA uses one shared [Cognitive & Affective Lexicon](cognition/AURAVENA_COGNITIVE_AFFECTIVE_LEXICON_2026-12-08.md) for receptive dispositions, cognitive operations, exploration/verification distinctions and continuity language. This is a semantic reference across the Brain, MEMORIA, language, orchestration and expression—not another subsystem.
+
+**Resonant Reception** preserves the user-described stance of aware, open reception without requiring immediate reaction or output. Recognition, Reflection and other assistant-derived glosses remain provisional until confirmed. ECES and EVES remain distinct and unresolved; neither is assigned to a single memory layer or fixed pipeline.
+
 ### 3.5 Symphonic Resonance
 
 Symphonic Resonance recognizes, calls, receives, relates and aligns relevant cognitive contributors.
