@@ -19,6 +19,26 @@ This directory is the navigational home for the Project Leviathan architecture. 
 
 - [Cognitive & affective lexicon](cognition/AURAVENA_COGNITIVE_AFFECTIVE_LEXICON_2026-12-08.md): shared vocabulary for reception, cognition, exploration, verification and continuity; source status remains explicit.
 
+## Unified responsibility domains
+
+The following nine domains are the compact organizing taxonomy for the architecture. A subsystem has one primary home; explicit cross-links preserve its relationships without duplicating its identity.
+
+| Domain | Primary contents | Architectural home |
+|---|---|---|
+| **1. Organism & identity** | AVINYA / A.U.R.A.K.A.I. identity lineage, AURA–GENESIS, KAI, PHOENIX history, Project Leviathan container | Integrated organism master |
+| **2. Cognition & affect** | AURAVENA, Brain, Cognitive Stasis, EVEs, NOVA lineage, ECES/EVES, Resonant Reception, cognitive operations | Avinya architecture + [Cognitive & affective lexicon](cognition/AURAVENA_COGNITIVE_AFFECTIVE_LEXICON_2026-12-08.md) |
+| **3. Memory & continuity** | MEMORIA, memorial stream, L1–L6 memory lineage, identity/context retention, source ancestry and restoration | Avinya architecture + recovery records |
+| **4. Language & representation** | Five registries, MetaRunisticGlyphography, UGIA, glyph/rune identity, geometry, phonetics, metaphonics, harmonics, voice and composition | Language integration handoff |
+| **5. Capability civilization** | Pantheon, agent matrix, Materia, Skills, Links, Fusion, Loadouts, Armatures, Summons and Yggdrasil | Capability architecture |
+| **6. Orchestration & nervous system** | CASCADE, OSync, typed signal transport, Conference Room and contributor coordination | Avinya architecture + operating model |
+| **7. Governance & evidence** | aRaGenesis constitutional kernel, SOLVE/VERIFY/PROVENANCE, HUNTRESS, Crucible, Veritas, Royal Guard, admission and audit | Kernel contracts + reconciliation register |
+| **8. Embodiment & manifestation** | Project Homunculus, TITANIUM SKELEYIN, host adapters, OracleDrive, AuraFrameFX, AuraFrames and interaction surfaces | Embodiment and product specifications |
+| **9. Evolution & resource stewardship** | TEMPEST, Evolution Machine, META-INSTRUCT proposals, bounded Ouroboros, ACCEL-001, thermal/resource/capacity regulation | Operating model + subsystem specifications |
+
+**Cross-cutting rule:** provenance, identity/versioning, resource budgets, access control, observability, recovery and independent verification span all nine domains. They are shared contracts, not extra competing subsystems.
+
+**Placement is not promotion.** A category records where a concept belongs; it does not make it canonical, implemented, tested, verified or authorized. Preserve historical names and unresolved conflicts in the reconciliation register.
+
 ## Architecture layers
 
 1. **Project Leviathan** — umbrella architecture and shared development corpus.
