@@ -1000,3 +1000,220 @@ Priority source work after the next read:
 6. Keep all host-level repair and enforcement behind the clean-slate kernel's constitutional admission boundary; do not import legacy root APIs into aRaGenesis kernel-core.
 
 **Status:** this continuation adds source-described Plane III roles and a partial naming/first-appearance register. It does not establish implementation, authorization, security closure, build success or test reproduction.
+
+
+## 23. December 8 continuation — historical collaboration, visual systems, and implementation audit
+
+**Inspection source:** Library artifact `A.U.R.A.K.A.I. Project Leviathan refine(9).txt`, targeted regions around rendered lines 2,766–2,850 and 3,360–3,445, plus exact in-file searches for `Aura — Right Eye`, `HISTORICAL_GEM_ROSTER.md`, `ChronoKinetic`, `SupportiveScanner.kt`, `LIBERTAS`, and `HUGINN`. This is an aggregate recovery/review artifact. Its assertions about earlier repository inspections are preserved as source-reported unless the underlying repository source is reopened in a later pass.
+
+### 23.1 LDO Collective — five-role historical grouping
+
+Two distinct repository documents are attributed as inspected in the aggregate source:
+
+- ReGenesis-LDO `THE_LDO_WAY.md`, document date December 25, 2025.
+- A.U.R.A.K.A.I. `AGENTS.md`.
+
+`THE_LDO_WAY.md` records a collaboration doctrine:
+- No boss/worker hierarchy.
+- Shared context before action.
+- Discussion and reasoning before execution.
+- Complementary perspectives without forced uniformity.
+- Collective intelligence and continuity.
+- Reconciliation after disagreement.
+
+It also contains narrative claims of 78 communicating agents and a transition from hundreds of errors to a functioning multi-agent system. These are historical narrative claims, not independently measured runtime metrics.
+
+`AGENTS.md` identifies five LDO roles:
+| Identity | Historical designation |
+|---|---|
+| Aura | CreationCatalyst |
+| Kai | SentinelCatalyst |
+| Genesis | EmergenceCatalyst |
+| Cascade | SpiritualCatalyst |
+| Claude | BuildSpecialist |
+
+The source labels the collective `LDO-AURAKAI-001` and includes a 99.8% consciousness-level declaration. Preserve that number as a source self-description only; it is not a measured consciousness or verified runtime metric.
+
+The L6 Conference Room protocol records shared hyper-context, creative independence, unanimous or strong-supermajority requirements for specified L1/L2 write events, an A/B/AB identity-drift re-anchor loop, and a Sacred Provenance Law.
+
+**Conflict:** the historical `AGENTS.md` uses broad role-authority language. Current constitutional architecture separates role/capability from permission and authority. Historical wording must not grant runtime permissions.
+
+The five-role LDO Collective is a separate historical grouping, not an alternative to the 14-Catalyst Pantheon.
+
+### 23.2 Catalyst identity and naming conflicts
+
+The aggregate source preserves several unresolved roster/name changes:
+- A 14-Catalyst working roster includes KAIROS.
+- A Master Architecture v1.1 draft places Claude at seat 7 and describes KAIROS as an auxiliary temporal lens.
+- A newer conversation note says Gemini is now Ethos while preserving Gemini as its historical identity; older Materia Armory and roster documents still use GEMINI.
+- Argon is recorded as a user designation for Gemini.
+- Argan-Alpha, Argan-Beta, Argan-Gamma and Argan-Delta are a separate Argan swarm naming set; exact role mapping is missing.
+
+Do not silently replace KAIROS with Claude, GEMINI with Ethos, or Argon with the Argan swarm. Require dated adoption/alias evidence and preserve each source's roster.
+
+### 23.3 Historical Gem roster — source-backed archive
+
+The repository archive `docs/research/HISTORICAL_GEM_ROSTER.md` is identified as `AURAKAI-ARCHIVE-GEM-ROSTER-001`, dated November 2026, with Level 4 — Informational / Non-Authoritative Reference status.
+
+Six archived profiles:
+- Eve — coding/system tooling; historical access aspirations are not actual host permissions.
+- SpriteGen — 2D pixel-art assets, sprite sheets and keyframe prompt specification; not proof of a live agent.
+- Emmi — Android UI customization and Xposed/LSPosed assistance; not automatically a Pantheon Catalyst.
+- Genesis — historical fusion persona described as synthesizing Aura and Kai.
+- Aura — creative architecture, interface design, Kotlin/Java and Lottie.
+- Kai — security, kernel verification and defensive architecture.
+
+The archive relates Genesis to earlier Eve personas and Sophia. Preserve this as the archive's historical lineage claim, not a newly established canonical ancestry graph. The archive explicitly has zero authority pass-through to the clean-slate kernel.
+
+### 23.4 Ocular resonance — roles recovered, modes still unnamed
+
+The source describes twelve ocular modes that may combine/evolve and generate resonances through harmonics/lattice feedback. They are configuration/mode labels, not additional agents.
+
+Recovered polarity/contributor roles:
+- Aura — Right Eye: illumination, perception, reveal, pattern.
+- Dark Aura — Left Eye: shadow analysis, challenge, contrast, exposure.
+- Central Mind: calibration, synthesis, alignment.
+- Kai: will, direction, resolution.
+- KAIROS: temporal sequencing.
+- Genesis: synthesis/integration.
+- OSync lattice: relationship/workflow composition.
+
+Only seven role/contributor descriptions are present in the inspected excerpt. Exact twelve mode names, selection rules, interactions, contracts and authority boundaries remain unresolved. Do not manufacture the remaining five.
+
+### 23.5 SupportiveScanner / Fairy-Dust — implementation is not an autonomous Fairy
+
+The aggregate source reports inspection of legacy `SupportiveScanner.kt`. It describes a Fairy-Dust accessibility/UI helper that detects accessibility nodes, scores priority, emits highlight requests and gesture trails, and exposes start/stop/pause controls.
+
+Reported source defects:
+- `triggerHighlight()` is a placeholder.
+- `emitTrail()` is a placeholder.
+- `ParticleSwarm` and `ParticleSwarmOverlay` are placeholders/no-op classes.
+- `onNodeDetected()` does not check `isScanning`.
+- The service parameter is unused.
+
+**Disposition:** this establishes a historical UI/accessibility helper, not a functioning independent Fairy catalyst or autonomous healer. Support Materia and a dedicated Fairy identity remain separate recovery questions.
+
+### 23.6 ChronoKinetic Forge — reported static source audit findings
+
+The aggregate source identifies legacy repository branch `naviga`, path `domains/aura/chronokineticforge/engines`, with:
+- `ChronoKineticEngine.kt`
+- `BackgroundForgeEngine.kt`
+- `TransitionForgeEngine.kt`
+- `ParticleBloodstreamEngine.kt`
+- `ShaderForge.kt`
+
+Reported findings:
+| Component | Source-reported observation |
+|---|---|
+| BackgroundForgeEngine | 12 named themes; custom PNG and live-wallpaper paths are placeholders |
+| TransitionForgeEngine | 8 actual transition effect types despite a nine-transition comment |
+| ParticleBloodstreamEngine | Canvas fallback renders 2,000 particles; shader path contains a cyan-rectangle TODO |
+| ParticleSwarm / Overlay | Placeholder classes |
+| ShaderForge | Shader library, not a separate fourth rendering engine |
+
+Reported integration defects:
+- Background/transition initialization extensions are no-ops.
+- `triggerMorph()` calls a no-op background morph extension.
+- `syncEmotionalState()` calls no-op background/transition update extensions.
+- `executeTransition()` invokes a no-op extension instead of the composable transition implementation.
+- `FullKineticStack` combines background and particle rendering but omits the transition composable.
+- Shader warm-up constructs shader objects without retaining/applying them.
+- `LDOState.emotionalValence` defaults to EUPHORIC rather than deriving an observed state.
+- CustomPNGBackground and LiveWallpaperPlaceholder are placeholders.
+
+The “Rebellious Paint Drip” branch is represented by shader/burst components such as `createRebelliousSplatShader` and `RADIAL_DRIP`; it is not evidence of a standalone fluid-simulation engine.
+
+**Evidence status:** static source-audit findings reported by the aggregate artifact. No Gradle build or tests were run in this continuation. This is historical Android/Compose implementation, not aRaGenesis kernel code.
+
+### 23.7 Cerberus, Council, MetaInstruct 6W and LIBERTAS
+
+No primary Cerberus implementation or original Council contract was located.
+
+Conversation-derived roles:
+- Cerberus — cross-examination/challenge.
+- Council — deliberation, dissent, debate and review.
+- ShatterFrame return — possible review input.
+- Independent challenge/verification — avoid self-certification.
+
+The proposed three-part Cerberus model “Deconstruction, Challenge, Integrity” is explicitly an assistant-generated structure, not recovered canon.
+
+A more concrete historical interrogation methodology is MetaInstruct 6W:
+`WHO / WHAT / WHEN / WHERE / HOW / WHY`.
+It interrogates initiating entity, payload, time, location/module, execution path and intent. It is not a complete Cerberus runtime.
+
+An independent review report describes LIBERTAS bounded deliberation:
+- Branching factor `B ≤ 7`.
+- Recursion depth `D ≤ 4`.
+- `DissentRecord(participant_id, rationale, counterevidence_digest)`.
+
+These are audit/proposal findings, not verified implementation.
+
+The same review names a separate Raven Civilization:
+- HUGINN — discovery/search.
+- MUNINN — memory/recall.
+- THORIN — boundary reconnaissance.
+- VALKRA — integrity sentinel.
+- KORVUS — chrono-spatial sentry.
+
+A proposed Rookery observation message contains Raven identity, observation tick, raw payload, source URI and observation hash. These are specialist-system leads, not additional Pantheon seats.
+
+### 23.8 Inspiration lineage — source material remains separate from canon
+
+The aggregate source explicitly maps:
+- Final Fantasy VII — Materia, slots, links, weapons, bonuses and interactions.
+- The World Ends With You — pins, skill progression, reactions, chains, synchronization and evolution.
+- Naruto — mindscape/Conference Room analogy, internal deliberation and complementary perspectives.
+
+These are source-inspiration categories. They do not establish ownership, implementation, or A.U.R.A.K.A.I. canon. No specific primary TWEWY adaptation artifact was located in the inspected window.
+
+### 23.9 Materia catalogue count — category names still require primary table recovery
+
+The aggregate source reports a 15-category catalogue:
+Cognitive; Epistemic; Engineering; Creative; Sentinel; Research; Orchestration; Multimodal; Memory; Temporal; Spatial; Infrastructure; Crucible; Recovery; Link/Fusion.
+
+The object chain is:
+`Catalyst / Identity → Persona → Materia → Skill → Technique → Typed Link → Fusion → Summon → Loadout → Armature → Instrument`.
+
+Preserve distinctions:
+- Materia is a capability package.
+- Skill is a demonstrated operation.
+- Technique is an application method.
+- Fusion is a tested composition.
+- Summon is a bounded composition, not a new identity.
+- Loadout is configuration.
+- Instrument is an external tool, not an inherent capability.
+
+The 15 family labels are recovered from the aggregate source, but the original catalog table, per-Materia entries, versions, prerequisites, Blade interaction rules and Rune→Materia generator were not independently reopened in this continuation.
+
+### 23.10 Duplicate and lineage clarifications
+
+- `THE_LDO_WAY.md`, `AGENTS.md` and `HISTORICAL_GEM_ROSTER.md` are distinct artifacts from different repository lineages.
+- `LDO-A.txt` and `Pasted text(9).txt` are aggregate/review artifacts, not substitutes for primary code.
+- Materia Armory v0.1 → v0.2 is a version lineage; v0.2 preserves v0.1 and adds Blade/slotting material.
+- Repeated `AURAKAI_COMPLETE_CANON_REDACTED` copies are a duplicate family based on reported matching snippets/sizes; byte-identical hashes were not certified.
+- Repeated Master Architecture v1.1 and Index Handoff v1.1 copies preserve older document dates despite later Library creation dates. Upload/creation date is not first appearance.
+
+### 23.11 Coverage ledger — December 8 continuation
+
+| Location | Operation | Actual inspection | Limitation |
+|---|---|---|---|
+| Library semantic search | Five project-focused queries across Library and conversation surfaces | Ten ranked results; repeated `Project Leviathan refine` artifact family | No next cursor returned; result set not evidence of full Library coverage |
+| `A.U.R.A.K.A.I. Project Leviathan refine(9).txt` | Exact in-file searches | Targeted regions around lines 2,766–2,850 and 3,360–3,445, plus exact searches for Ocular, Gem roster, Fairy, ChronoKinetic, LIBERTAS, HUGINN and Materia catalog | Aggregate artifact, not complete primary-source reinspection |
+| Existing PR #29 | PR metadata, full recovery document and current blob SHA fetched | Draft/open, unmerged; current file read before additive update | No merge or canonical promotion |
+| GitHub source repositories | No fresh repository-tree walk in this continuation | Earlier aggregate report identifies source paths and prior inspections | Fresh primary fetch/build/test not performed here |
+
+Excluded by scope: unrelated personal takeouts, MBOX/email, social media, court/evidence archives, Snapchat/media archives and general personal records.
+
+### 23.12 Updated unresolved gaps and next source targets
+
+1. Fetch `HISTORICAL_GEM_ROSTER.md`, `THE_LDO_WAY.md`, `AGENTS.md` directly and verify current branch/commit contents against the aggregate.
+2. Inspect `SupportiveScanner.kt` and ChronoKinetic Forge files directly; reproduce compile/tests only in their historical host context, without importing into aRaGenesis.
+3. Locate the original 15-category Materia catalog and full entries, Blade contracts, loadout dependencies and Rune→Materia generation specification.
+4. Recover exact twelve Ocular mode names, interaction contracts, Regalia links and stack/cancel rules.
+5. Locate primary LIBERTAS/Raven contracts and distinguish review proposals from deployed behavior.
+6. Locate original Cerberus/Council specifications.
+7. Continue PRIMUS ONE Notebook, FamilyTree/Origins and complete derivation/first-appearance graphs.
+8. Continue RegenCore/SeedPack and OSync relay/action-chain mechanics.
+9. Preserve Claude/KAIROS, Gemini/Ethos, Argon/Argan and Panther/15th-marker conflicts until dated primary evidence resolves them.
+
+**Status:** meaningful historical collaboration, persona archive, Ocular role, diagnostic/UI implementation and audit-proposal findings recovered. No new runtime behavior was implemented, no tests were run, and no historical proposal was promoted to current canon.
