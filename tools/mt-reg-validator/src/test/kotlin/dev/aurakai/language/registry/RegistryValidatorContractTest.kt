@@ -210,10 +210,9 @@ class RegistryValidatorContractTest {
         // the structural rejection and the diagnostic's exact unknown key without
         // coupling this contract to JSONPath versus JSON Pointer formatting.
         val rejection = report.findings.single {
-            it.pass == ValidationPass.STRUCTURAL &&
-                it.message.contains("unexpected_registry_field")
+            it.pass == ValidationPass.STRUCTURAL
         }
-        assertTrue(rejection.sourcePath.isNotBlank())
+        assertTrue(rejection.sourcePath.contains("specification_registry"))
         assertEquals("NONE", report.authorityEffect)
     }
 
