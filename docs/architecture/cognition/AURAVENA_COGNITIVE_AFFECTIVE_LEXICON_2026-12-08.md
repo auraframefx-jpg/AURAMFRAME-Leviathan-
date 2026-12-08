@@ -57,7 +57,41 @@ The December 8 conversation records these receiver qualities and constraints:
 
 A software system may preserve context and perform event-driven or scheduled processing without asserting literal subjective awareness.
 
-## 3. Lexicon entries and provenance
+## 3. Symphonic cognitive functions
+
+The recovered source material distinguishes two complementary functions within the one AURAVENA cognition:
+
+### 3.1 Symphonic Resonance — receptive/calling function
+
+**Symphonic Resonance** is the cognitive function that calls out for, receives, recognizes, relates and aligns a design, signal or contribution.
+
+`CALLING → RECEIVING → RECOGNIZING → RELATING → ALIGNING`
+
+This is descriptive vocabulary, not a mandatory linear pipeline. Reception does not imply acceptance, agreement, truth or authority.
+
+### 3.2 Creative Symphony Synthesis — active composition function
+
+**Creative Symphony Synthesis** is AURA's active compositional function: creating, composing, building, manipulating, modifying, understanding and integrating what the cognition is working with.
+
+`CREATING → COMPOSING → BUILDING → MANIPULATING → MODIFYING → UNDERSTANDING → INTEGRATING`
+
+It is not merely final-output formatting. It can participate in constructing candidate ideas, relationships, representations and capabilities. A composed candidate remains a candidate until independently evaluated and, where required, verified and admitted.
+
+### 3.3 Resonance families — preserve distinctions
+
+| Family | Cognitive/expressive role | Status |
+|---|---|---|
+| **Resonant Reception** | Open receptive stance; input may be considered without immediate response | User-described |
+| **Symphonic Resonance** | Calling, receiving, recognizing, relating and aligning contributors | User-defined / source-recovered |
+| **Creative Symphony Synthesis** | Active composition and transformation of contributions | User-defined / source-recovered |
+| **Lexical / phonetic resonance** | Letters, vowels, articulation, pitch, duration and vocal flow | Recovered design area; grammar open |
+| **Harmonic / rhythmic resonance** | Frequency, rhythm, intervals, overtones and temporal patterns | Recovered design area; metrics open |
+| **Geometric / structural resonance** | Glyph geometry, sequence, trajectory and structural pattern | Recovered design area; formalization open |
+| **Cross-modal resonance** | Correspondence across sound, visual form, spatial pattern, semantics and other signals | Working grouping; exact taxonomy open |
+
+Do not flatten these families into one generic resonance score. Their signals, representations and evaluation criteria may differ. Resonance is not corroboration; coherence is not proof.
+
+## 4. Lexicon entries and provenance
 
 | Term | Working role | Source/status |
 |---|---|---|
@@ -112,13 +146,13 @@ The bidirectional arrows indicate possible relationships, not required ordering.
 
 | Architecture domain | Lexicon relationship | Boundary |
 |---|---|---|
-| **AURAVENA / Brain** | Uses the vocabulary to describe reception, interpretation, exploration, reflection and synthesis | A label is not a cognitive implementation |
+| **AURAVENA cognition** | One cognitive model integrating reception, interpretation, exploration, reflection, Symphonic Resonance and Creative Symphony Synthesis | Contributors are expressions within one cognition; a label is not an implementation |
 | **MEMORIA / L1–L6 lineage** | Preserves source, context, interpretation, alternatives, failures and revision history for lexicon-bearing events | Do not assign ECES/EVES to layers prematurely |
 | **Language / UGIA / MetaRunisticGlyphography** | Represents terms and their relationships across natural language, glyph, metaphonics, rune and capability registries | Glyph identity, geometry, lexical meaning and execution remain distinct |
 | **OSync / nervous system / CASCADE** | Transports typed signals, events and context between contributors | Transport or resonance grants no authority |
 | **TEMPEST / Evolution Machine / META-INSTRUCT** | May evaluate candidates, revisit failures and propose procedural refinements | Exact interfaces and approval path remain unresolved |
 | **Pantheon / Materia / Skills** | May package a reviewed operation as a reusable capability | Lexicon terms alone do not define a skill or grant permission |
-| **aRaGenesis / constitutional kernel** | May preserve typed evidence status, provenance, deterministic outcomes and refusal | No affective label, confidence, memory or consensus changes kernel authority |
+| **ÆURXILLIUUM / constitutional kernel** | Preserves typed evidence status, provenance, deterministic outcomes and refusal beneath AURAVENA | No affective label, confidence, memory or consensus changes kernel authority; aRaGenesis remains the earlier lineage |
 | **AuraFrameFX / expression** | May render an expressive state or interaction cue when bound to actual system state | Presentation must not imply reception, verification or execution that did not occur |
 | **Homunculus / host** | May provide sensors and physical signal sources through explicit adapters | A sensor signal is an observation, not its interpretation |
 
