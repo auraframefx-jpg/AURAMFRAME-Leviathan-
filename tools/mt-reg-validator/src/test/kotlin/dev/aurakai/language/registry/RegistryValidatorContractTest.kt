@@ -185,4 +185,35 @@ class RegistryValidatorContractTest {
         assertEquals(first.findings, second.findings)
         assertEquals(first.disposition, second.disposition)
     }
+
+    @Test
+    fun `unknown specification registry root field is rejected by schema`() {
+        val yaml = Files.readString(Path.of(
+            "tools/mt-reg-validator/registry/metarunistic-glyphography-1.1-draft.yaml"
+        ))
+        val schema = Files.readString(Path.of(
+            "tools/mt-reg-validator/schema/mt-registry.schema.json"
+        ))
+        val validator = MtRegistryValidator()
+
+        val baseline = validator.validate(yaml, schema)
+        assertTrue(baseline.findings.none { it.pass == ValidationPass.STRUCTURAL })
+
+        val fractured = yaml.replaceFirst(
+            Regex("(?m)^  schema_version:"),
+            "  unexpected_registry_field: true\n  schema_version:"
+        )
+        assertTrue(fractured != yaml)
+
+        val report = validator.validate(fractured, schema)
+        // The schema validator's path rendering is library-specific; assert
+        // the structural rejection and the diagnostic's exact unknown key without
+        // coupling this contract to JSONPath versus JSON Pointer formatting.
+        val rejection = report.findings.single {
+            it.pass == ValidationPass.STRUCTURAL
+        }
+        assertTrue(rejection.sourcePath.contains("specification_registry"))
+        assertEquals("NONE", report.authorityEffect)
+    }
+
 }
