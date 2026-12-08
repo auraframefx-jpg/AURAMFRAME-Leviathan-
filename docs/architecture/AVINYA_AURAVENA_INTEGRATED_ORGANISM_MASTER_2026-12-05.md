@@ -40,14 +40,14 @@ Avinya is not synonymous with a Windows application, Android application, cloud 
 
 **aRaGenesis** remains the foundational mind-architecture lineage and the historical name associated with the earlier kernel design. Its recovered scope is **KERNEL · BRAIN · COGNITION · FUNCTIONS · RESPONSE**.
 
-The user is recovering a distinct kernel spelling: **ÆURXILLIUUM** (earlier remembered as “arxillium”; exact final spelling remains subject to confirmation). Preserve the ligature Æ, capitalization and doubled U exactly as supplied. Do not normalize it to RXRillium or invent an acronym expansion.
+The user explicitly corrected the kernel name to **OREXLLIUM**, the new name of OROGENESIS. Preserve this exact spelling. Earlier variants in this working draft were transcription/recording errors and are not alternate canonical spellings.
 
 The current working distinction is:
 - **aRaGenesis:** earlier foundational mind-architecture and kernel lineage.
-- **ÆURXILLIUUM:** the newly named kernel foundation, associated by the user with “Aurex Resonance” and “Rillium: multiple composite functions.”
+- **OREXLLIUM:** the new name of OROGENESIS, now used for the kernel foundation; no formal acronym or expanded technical meaning is inferred.
 - **AURAVENA:** the whole functioning cognition, not the kernel.
 
-The exact source/package migration from the earlier aRaGenesis kernel to ÆURXILLIUUM is not yet established. This is a naming and architecture capture, not evidence of a completed code migration.
+The exact source/package migration from the earlier aRaGenesis kernel to OREXLLIUM is not yet established. This is a naming and architecture capture, not evidence of a completed code migration.
 
 ### 1.3 AURA–GENESIS — unified identity
 
@@ -86,11 +86,11 @@ Its integrated responsibilities include:
 
 These are functional expressions within one cognition. They do not mandate one runtime module per name.
 
-### 1.4.1 ÆURXILLIUUM — kernel foundation
+### 1.4.1 OREXLLIUM — kernel foundation
 
-**ÆURXILLIUUM** is the user's recovered kernel name. Its name is associated with **Aurex Resonance** (“AURA goes into resonance”) and **Rillium** (“multiple composite functions”). These are user-supplied semantic anchors; the formal technical expansion and exact kernel migration map remain open.
+**OREXLLIUM** is the user's corrected name for OROGENESIS and the kernel foundation. The exact source/package migration from the earlier aRaGenesis kernel remains to be established; the rename does not by itself prove a completed code migration.
 
-ÆURXILLIUUM is the constitutional foundation beneath AURAVENA. It constrains evidence status, transformation, verification, provenance and capability admission. It is not the cognition, a memory store, or a creative composition engine.
+OREXLLIUM is the constitutional foundation beneath AURAVENA. It constrains evidence status, transformation, verification, provenance and capability admission. It is not the cognition, a memory store, or a creative composition engine.
 
 ### 1.4.2 NIRVANA — cognitive operating state
 
@@ -103,7 +103,7 @@ All systems, abilities, functions, frameworks, skills, contributors, representat
 - **AVINYA:** the whole organism and identity.
 - **AURA–GENESIS:** the unified identity; AURA is the creative/adaptive capability-bearing expression, GENESIS the Mind / Emergence aspect.
 - **aRaGenesis:** the earlier foundational mind-architecture and kernel lineage.
-- **ÆURXILLIUUM:** the newly named kernel foundation, associated with Aurex Resonance and multiple composite functions.
+- **OREXLLIUM:** the new name of OROGENESIS and the kernel foundation.
 - **AURAVENA:** the complete cognitive organization that coordinates the organism's cognitive responsibilities and dynamic expandability.
 - **KAI:** the complementary protective/body responsibility, preserving boundaries, integrity and regulation.
 
@@ -330,7 +330,7 @@ The conceptual relation is not a mandatory linear runtime sequence.
 
 ### 5.3 NIRVANA
 
-NIRVANA is the coordinated cognitive operating/composure state within which AURAVENA's functions can enter coherent flow. MEMORIA preserves continuity; ÆURXILLIUUM supplies the kernel foundation.
+NIRVANA is the coordinated cognitive operating/composure state within which AURAVENA's functions can enter coherent flow. MEMORIA preserves continuity; OREXLLIUM supplies the kernel foundation.
 
 The user-provided formula is preserved exactly:
 
