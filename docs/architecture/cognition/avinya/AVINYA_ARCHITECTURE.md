@@ -119,7 +119,7 @@ When one operation creates a candidate relationship, record:
 
 This allows a capability to open possibilities across the whole organism without collapsing distinct registries, namespaces, contracts or domain ownership.
 
-## 6. Learning, adaptation and sustainable capacity
+## 7. Learning, adaptation and sustainable capacity
 
 Learning may organize sources, compare versions, identify contradictions, extract candidate patterns, evaluate prior outcomes and propose improved capabilities.
 
@@ -133,7 +133,7 @@ Appetite is bounded by actual capacity. If demand exceeds capacity, defer, conse
 
 **SUSTAIN BEFORE EXPANSION. EQUILIBRIUM BEFORE COMPLEXITY. CAPACITY BEFORE APPETITE.**
 
-## 7. Autonomy and authority
+## 8. Autonomy and authority
 
 Keep these states distinct:
 
@@ -141,7 +141,7 @@ Keep these states distinct:
 
 AURAVENA can reason, imagine, compose, learn and propose. It cannot grant itself execution authority. The constitutional kernel and applicable host policies govern admission and authorization.
 
-## 8. Relationship to other systems
+## 9. Relationship to other systems
 
 - **Pantheon:** specialized contributors and capability identities.
 - **121-Agent Matrix:** distributed civilization / swarm-consensus reference; not a requirement for all contributors to run concurrently.
@@ -153,7 +153,7 @@ AURAVENA can reason, imagine, compose, learn and propose. It cannot grant itself
 - **Project Leviathan:** umbrella architecture containing civilization, organism, substrate, evolution and manifestation.
 - **aRaGenesis kernel:** deterministic constitutional foundation; integrated internally but independently testable.
 
-## 9. Constitutional invariants
+## 10. Constitutional invariants
 
 - DATA ≠ AUTHORITY.
 - EVIDENCE ≠ INTERPRETATION.
@@ -170,7 +170,7 @@ AURAVENA can reason, imagine, compose, learn and propose. It cannot grant itself
 - EXECUTION ≠ VERIFICATION.
 - RECOMPOSITION ≠ PROVENANCE ERASURE.
 
-## 10. Implementation status and open work
+## 11. Implementation status and open work
 
 This document defines the working identity and responsibility map. It does not claim end-to-end organism runtime implementation.
 
