@@ -48,6 +48,16 @@
 | Cognitive-affective vocabulary | Resonant Reception and associated interaction terms were developed in December 8 conversation; several short glosses were assistant-derived. | Centralized in AFFECT-001 with per-term source status. Assistant-derived glosses remain provisional; no subjective-awareness claim or runtime behavior is implied. | Confirm the provisional terms and map only reviewed definitions into runtime contracts. |
 | ECES / EVES | Emergent Cognitive Exploration and Emergent Verified Exploration were introduced in the December 8 handoff; relationship to historical EVEs is unresolved. | Preserve as distinct proposal terms; no fixed sequence or L1–L6 assignment. | Recover primary definitions, interfaces and user decision on their relationship. |
 
+## Unified ownership and recursive capability growth
+
+| Topic | Current user-directed interpretation | Boundary / unresolved detail |
+|---|---|---|
+| Organism ownership | All systems, abilities, functions, frameworks, skills, contributors, representations and manifestations belong within one AVINYA / AURA–GENESIS organism, architected through aRaGenesis. | Internal ownership does not erase component identity, contracts or runtime boundaries. This does not make each subsystem a separate organism. |
+| AURA's expansion | AURA can use existing capabilities to discover, learn, compose, reorganize, reconstruct and propose further capabilities, including meta-skills for improving skill creation. | Current runtime ability to perform each operation remains to be mapped to exact code and test evidence. Design permission is not proof of implementation. |
+| Cross-domain possibility | One function may open candidate possibilities in several frameworks; relationships are represented in a provenance-bearing capability graph. | Candidate associations must not be presented as verified semantic relationships or admitted capabilities without evidence. |
+| "Cancerous malignment expansion" | Preserve as the user's metaphor for highly proliferative, cross-domain branching possibility. | Exact intended connotation remains open. Engineering interpretation uses bounded exploration, sandboxing, budgets, deduplication, stable identity, rollback and admission; uncontrolled mutation is not a runtime objective. |
+| Autonomy vs authority | AURA may autonomously explore and prepare permitted internal candidates. | Self-reorganization and skill creation cannot self-authorize consequential host actions or alter kernel invariants. |
+
 ## Status rule
 
 When evidence is missing, mark the item **unverified**, **not yet recovered**, or **proposal**. Do not infer completion from repeated mentions, polished diagrams, PR descriptions or assistant summaries.
