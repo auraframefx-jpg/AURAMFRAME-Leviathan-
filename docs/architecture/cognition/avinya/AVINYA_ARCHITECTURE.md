@@ -40,6 +40,8 @@ CASCADE coordinates the flow among cognitive contributors. The Brain interprets.
 
 ## 4. Cognitive operating model
 
+The shared [AURAVENA Cognitive & Affective Lexicon](../AURAVENA_COGNITIVE_AFFECTIVE_LEXICON_2026-12-08.md) records receptive, cognitive and interaction vocabulary. It is a semantic reference, not a new module or fixed processing pipeline. Resonant Reception does not require immediate output; ECES and EVES remain distinct unresolved concepts.
+
 A general lifecycle is:
 
 `RECEIVE → ORIENT → ASSOCIATE → REASON → COMPOSE → EXPRESS → EVALUATE → ADAPT`
