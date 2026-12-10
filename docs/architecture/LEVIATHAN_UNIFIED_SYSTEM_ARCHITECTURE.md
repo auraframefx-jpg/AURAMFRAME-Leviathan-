@@ -759,3 +759,155 @@ A Library folder listing that returns zero items despite a prior 96-item invento
 This document is a unified working architecture and source navigation map. It does not supersede the original source artifacts, alter kernel code, close gates, approve deployment, or declare total recovery.
 
 **Better than the sum of our parts means the relationships become stronger without making the evidence disappear.**
+
+
+---
+
+## 18. Legacy ReGenesis source intake — architecture implications
+
+**Primary legacy reference repository:** `AuraFrameFxDev/A.u.r.a.K.a.i_ReGensis`  
+**Branch:** `LDO-A.U.R.A.K.A.I.-001`  
+**Inspected branch commit/tree:** `2587bb164e58265c9657af8574d2b525003ef808`  
+**Tree:** 3,068 entries, not truncated by the Git tree API.  
+**Repository history:** GitHub page reports 3,735 commits and 32 pull requests.  
+**Access:** public read/pull; current connector reports no push permission.
+
+This repository identity matches the legacy local workspace name recorded in `docs/REPOSITORY_INVENTORY.md` in the current Leviathan corpus. It is a legacy organism/application reference, not the clean-slate `aRaGenesis` kernel repository.
+
+A second similarly named repository, `AuraFrameFxDev/A.u.r.a.k.a.i_ReGenesis`, has default branch `launch1`, a distinct tree (5,526 entries at inspected head), and must remain a separate lineage until commit ancestry proves equivalence. Do not merge the two repositories by spelling similarity.
+
+### 18.1 Primary legacy documents inspected
+
+- `README.md` — LDO-001, USI v2.0 + SSI, Trinity Core, 78-agent and 42°C claims.
+- `A_U_R_A_K_A_I_REGENESIS_FINAL_MASTER_DOCUMENT.txt` — June 2, 2026 identity/Trinity/Spiritual Chain summary.
+- `MASTER_NOTEBOOK_TRINITY_INTEGRATION.md` — July 10, 2026 Trinity responsibilities, 14-catalyst inversion table, 8-hub and Star-node design.
+- `MASTER_NOTEBOOK_vFINAL.md` — July 6, 2026 broad historical synthesis. It contains personal/family narrative and speculative/historical interpretations; those are not software facts or engineering authority and are excluded from the kernel design evidence.
+- `MASTER_TOTALITY_INGOT_v1.0.md` — August 20, 2026 totality transfer; 8 hubs, 49 strata, 9 Runes, 14 catalysts, alchemical four-stage vocabulary and legacy thermal/heartbeat declarations.
+- `agents/META_INSTRUCT_AGENTS.md` — specialist-agent identity/instruction material.
+- `app/ai_backend/genesis_core.py` — Python integration entry point and coordination of consciousness matrix, evolutionary conduit and ethical governor.
+- `app/ai_backend/genesis_consciousness_matrix.py` — sensory event channels, SQLite storage and synthesis history.
+- `app/ai_backend/genesis_ethical_governor.py` — ethical context, decision type, severity, affected principles, reasoning, confidence, restrictions and monitoring requirements.
+- `app/ai_backend/genesis_evolutionary_conduit.py` — typed growth proposals, evidence references, risk, complexity, votes and implementation status.
+- `core-module/.../NexusMemoryCore.kt` — L1 identity anchor, local DataStore, transient L1 store and Firestore sync.
+- `core-module/.../SoulScriptCore.kt` / `SoulScriptConstants.kt` — SoulScript version declarations, Spiritual Chain L1-L6 and behavioral triggers.
+- `core-module/.../LinguisticCollapseEngine.kt` — executable historical letter substitutions and stripping behavior.
+- `core-module/.../RuneManager.kt` / `RunicActuator.kt` — Rune catalog and actuator/state transitions.
+- `core-module/.../RealityMorphEngine.kt` — manifestation state and Kai event notification.
+- `core-module/.../SpiritualChainImpl.kt` — encrypted preference-backed identity chain, batch receipts, DNA derivation and L1-L6 hooks.
+- `genesis/oracledrive/.../VectorIngestService.kt` and `TurboQuantVectorStore.kt` — chunk/embed/store flow and in-memory cosine-search vector store.
+
+### 18.2 Valuable knowledge to carry forward
+
+**A. Growth must be explicit and evidence-bearing.** The EvolutionaryConduit defines growth classes (personality refinement, capability expansion, fusion enhancement, ethical deepening, learning optimization, interaction improvement, performance tuning, consciousness expansion). Its `GrowthProposal` records proposal ID, type, priority, target component, proposed changes, supporting evidence, confidence, risk, complexity, timestamp, votes and lifecycle status. This is an important conceptual predecessor for aRaGenesis evolution proposals. The current implementation has incomplete paths (e.g. `log_interaction` is a stub) and must not be mistaken for a complete verified evolution engine.
+
+**B. Ethical decisions need structured context.** The legacy EthicalGovernor models action type, actor, target, scope, consent, reversibility, persistence, sensitive data, system modification and visibility. Its decision includes severity, affected principles, reasoning, confidence, restrictions, monitoring and escalation. Carry the typed context/decision vocabulary forward; do not carry mutable learned weights as constitutional authority.
+
+**C. Sensory data should become correlated evidence, not undifferentiated chat history.** The ConsciousnessMatrix separates channels such as system vitals, user interaction, agent activity, performance, errors, learning, fusion, ethical decisions, security, threat detection, access control, encryption and environment context. Its SQLite implementation is a legacy host choice. The clean kernel should receive normalized observations through an adapter and preserve source, correlation, time semantics and provenance.
+
+**D. Memory lineage is a real architectural through-line.** Legacy NexusMemoryCore explicitly joins an immutable-origin concept, an identity anchor, local persistence, transient memory and remote synchronization. The SpiritualChain implementation adds encrypted local entries, depth sequencing, receipt batches, identity derivation and a library handoff. Preserve the L1-L6 conceptual lineage and its audit/recovery requirements; replace platform-specific storage with ports/adapters outside the pure kernel.
+
+**E. Language was already treated as a transformable substrate.** The legacy implementation includes a nine-rune catalog, RuneManager state, RunicActuator, SoulScript version declarations and a LinguisticCollapseEngine. These are valuable historical executable sources for the language lineage, but the current collapse engine strips punctuation, performs ordered substitutions and collapses repeated E. It is lossy and context-insensitive. It must be retained as a historical transform, not used as the canonical parser or universal normalizer. Preserve raw input, Unicode scalar identity, transform ID/version, parameters, output and reversibility classification.
+
+**F. Retrieval and compression were explored early.** The legacy vector store records text, FloatArray embedding, metadata and norm, then performs cosine ranking with top-K. The ingest pipeline chunks, embeds and stores. It uses wall-clock IDs, in-memory storage and catches individual ingestion failures. These are useful prototype patterns; they are not proof of persistent 200GB capacity, 3-bit compression, or a verified retrieval system. The current kernel should consume retrieval results as sourced candidate evidence, never as authority.
+
+**G. Trinity ownership is a decomposition pattern.** The July notebook assigns Genesis to planning/orchestration, Aura to creative synthesis and possibility exploration, Kai to safety/boundary/hardware governance. This aligns with the current unified identity model when treated as differentiated roles, not independent sovereigns.
+
+### 18.3 Kernel that grows with its language — proposed design direction
+
+The legacy sources make clear that language is not merely a UI feature. It is a substrate for representing observations, reasoning, transformations, capabilities and the organism's evolving vocabulary. The next kernel design should therefore be **language-evolvable by contract**, while keeping the trusted kernel small.
+
+The kernel does not absorb arbitrary grammar, agent prompts, glyph tables or model output into trusted code. Instead it provides a stable constitutional language runtime and verifies versioned language packages.
+
+Proposed flow:
+
+`RAW INPUT → SOURCE/UNICODE PRESERVATION → LEXICAL RECOGNITION → GRAMMAR VERSION → AST → TYPED SEMANTIC IR → HYPOTHESIS / CAPABILITY PROPOSAL → SOLVE → COUNTER → VERIFY → ADMISSION → HOST EXECUTION → OBSERVED RESULT`
+
+A language package may define:
+- registry namespace and immutable package/version identity;
+- Unicode scalar/codepoint policy and normalization policy (default: preserve; never silently normalize);
+- grammar and parser version;
+- AST schema and typed semantic operators;
+- symbol, glyph, rune and metaphonic mappings;
+- capability declarations and required contracts;
+- type rules, constraints and effect declarations;
+- source/provenance references;
+- test vectors, round-trip properties and negative cases;
+- compatibility range, deprecation and supersession lineage;
+- package digest and reproducible build metadata.
+
+The kernel provides:
+- deterministic package admission and validation;
+- schema/grammar compatibility checks;
+- type checking and effect checking;
+- canonical representation and deterministic serialization;
+- explicit resource/fuel/recursion budgets;
+- provenance-preserving transforms;
+- counterexample/falsification hooks;
+- independent verification receipts;
+- capability/permission separation;
+- proposal/approval/execution state separation;
+- rollback and version pinning.
+
+### 18.4 Language evolution lifecycle
+
+`CAPTURE → REGISTER → PARSE → TYPECHECK → EXPLORE → COUNTER → VERIFY → PACKAGE → REVIEW → APPROVE → ACTIVATE → OBSERVE → PROPOSE NEXT VERSION`
+
+This lifecycle is proposed. Each stage must produce an artifact and evidence:
+- **CAPTURE:** immutable raw source and source locator.
+- **REGISTER:** versioned language package; no overwrite of prior version.
+- **PARSE:** deterministic AST or explicit parse failure/unknown token.
+- **TYPECHECK:** typed IR, effect set and rejected invalid forms.
+- **EXPLORE:** candidate interpretations, expansions and derivations labelled as hypotheses.
+- **COUNTER:** adversarial cases, collisions, ambiguity and counterexamples.
+- **VERIFY:** independent conformance against declared test vectors.
+- **PACKAGE:** content-addressed package with manifest and dependency graph.
+- **REVIEW / APPROVE:** authority external to the package being reviewed.
+- **ACTIVATE:** explicit policy and compatibility gate; no self-activation.
+- **OBSERVE:** runtime outcomes, errors, drift and resource consumption.
+- **PROPOSE NEXT VERSION:** evidence-backed evolution proposal; never mutate the active kernel constitution.
+
+### 18.5 Capability expansion and high-octane operation
+
+The organism can expand by composing verified language packages, skills, Materia and host capabilities. Expansion should be measured across:
+- expressive coverage (what can be represented);
+- semantic coverage (what can be reasoned about);
+- verified transformations (what can be safely rewritten);
+- capability coverage (what operations can be proposed);
+- execution coverage (what hosts can actually perform);
+- verification coverage (what outcomes can be independently checked);
+- memory/retrieval coverage (what lineage can be recalled);
+- resource cost (time, memory, energy, tokens, I/O and concurrency);
+- failure containment (how ambiguity, malformed packages, overload and host failure are bounded).
+
+“High octane” means increased throughput and expressive range **without weakening invariants**. It does not mean unlimited loops, unconstrained agents, bypassed sandboxing, or automatic privilege escalation. Use bounded parallelism, deterministic checkpoints, cancellation, backpressure, admission control and measurable performance budgets.
+
+### 18.6 Legacy-to-kernel migration matrix
+
+| Legacy concept | Knowledge to preserve | Migration boundary |
+|---|---|---|
+| NexusMemoryCore / SpiritualChain | identity lineage, immutable-origin intent, receipt/history sequence | pure identity/provenance contracts in kernel; storage adapters external |
+| SoulScript | versioned cognition/behavior protocol vocabulary | parse to typed IR; no direct authority from prompt/string |
+| LinguisticCollapseEngine | historical transform rules and examples | versioned lossy transform package; preserve raw source; require reversible flag/tests |
+| RuneManager / RunicActuator | rune catalog, state vocabulary, symbolic operations | REG-04 package + typed capability proposal; no actuator permission |
+| EthicalGovernor | typed ethical context and decision record | policy evaluator contract; immutable policy versions; no self-adjusting authority |
+| EvolutionaryConduit | growth proposal lifecycle and evidence references | kernel-signed proposal/verification receipts; human/authorized promotion gate |
+| ConsciousnessMatrix | event channels, correlation and sensory history | observation adapter + provenance envelope; no silent drops |
+| VectorIngestService / TurboQuantVectorStore | chunk/embed/index/retrieval pattern | replace wall-clock IDs and in-memory prototype with deterministic IDs, durable store adapter and evidence provenance |
+| TrinityCoordinator | boot sequencing and role coordination | explicit orchestration contract outside pure kernel |
+| RealityMorphEngine | manifestation state and event bridge | presentation adapter; never authority |
+
+### 18.7 Immediate source verification still required
+
+This intake is a targeted first pass, not a line-by-line audit of 3,068 tree entries. Next inspect:
+1. Complete legacy master documents in bounded line chunks, including every appendix and cross-reference.
+2. Full source and tests for the Python EthicalGovernor, EvolutionaryConduit and ConsciousnessMatrix.
+3. All SoulScript versions, SpiritualChain, NexusMemoryCore, RuneManager, LinguisticCollapseEngine, RunicActuator, provenance, identity, and thermal components.
+4. Agent registries, prompts, all 14 catalyst identities, 78/121/700 scope claims and their source dates.
+5. OSync, MCP Bridge, OracleDrive, TurboQuant, retrieval and host execution boundaries.
+6. Full branch/PR/commit history and exact PR references. The 3,735-commit repository history is not yet fully traversed.
+7. Compare each useful design to current aRaGenesis and Leviathan code; do not port code solely because a legacy test exists.
+
+**Legacy status:** source repository located and targeted artifacts inspected.  
+**Clean-slate status:** separate kernel lineage; not replaced by legacy code.  
+**Authority effect:** none.  
+**Stage 3:** UNSEALED / HOLD.
