@@ -3,7 +3,7 @@
 **Record:** AVINYA-REGISTRY-REPLAY-001  
 **Base:** PR #33 exact head `b0241fb144bba057a34a3b2dc25987493848f7d2`  
 **Branch:** `integration/avin-ya-registry-shape-dec001-2026-12-10`  
-**Status:** DRAFT INTEGRATION / EXACT-HEAD CI PENDING  
+**Status:** DRAFT INTEGRATION / CI SUCCESS FOR CODE-BEARING HEAD / DOC-ONLY FOLLOW-UP  
 **Authority effect:** NONE
 
 ## 1. Purpose
@@ -43,3 +43,22 @@ The existing PR #33 workflow did not upload JUnit artifacts. This replay adds pe
 ## 5. Governance
 
 This is a documentation/code-validation integration branch only. It does not promote the registry, normalize Unicode, infer mappings, repair source discrepancies, fabricate provenance, authorize execution, or seal Stage 3. PR #30/#31 remain unmerged and divergent. Draft/HOLD; authority effect NONE.
+
+
+## 6. Exact-head CI evidence — 2026-12-10
+
+The code-bearing branch head `86da7853add22371ea86043c8ded33da43d19f4a` is associated with successful workflow run [48607202145](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/48607202145). Both jobs checked out generated PR merge commit `4249085`, merging the exact code-bearing head into PR #33 base `b0241fb144bba057a34a3b2dc25987493848f7d2`.
+
+| Job | Gradle result | JUnit result | Artifact ZIP SHA-256 |
+|---|---|---|---|
+| MT registry validator | `BUILD SUCCESSFUL`, 4 actionable tasks | 15 tests; 0 failures/errors/skips | `bc84f3305bac6721b49f24020adf95f25aea814624f40b9e4f4ce6c472422be2` |
+| language-core | `BUILD SUCCESSFUL`, 6 actionable tasks | 20 tests; 0 failures/errors/skips | `d0da93adbfb9183391e6b197820078f297cdd9b19edaf5ec6b52df6e9c84c23b` |
+
+Both ZIP digests match GitHub artifact metadata and independently downloaded bytes.
+
+- Validator artifact ID: `16434331251`; embedded XML SHA-256 `5a3c112b001fff729138c9a6ce8dd20cd4dad4b528a150ef12cf6f70aea0b1ce` matches `junit-sha256.txt`.
+- Language artifact ID: `16434301339`; three XML reports total 20 tests (5 + 10 + 5), all zero failures/errors/skips. Each extracted XML hash matches its embedded manifest.
+
+Gradle's console output does not print aggregate test counts; the totals above come from parsed JUnit XML. The workflow used generated merge-context execution, not a detached branch-only checkout.
+
+This Markdown evidence update is subsequent to the tested code-bearing commit. It changes no validator, schema, test or workflow source. Do not claim run `48607202145` executed a later documentation-only head.
