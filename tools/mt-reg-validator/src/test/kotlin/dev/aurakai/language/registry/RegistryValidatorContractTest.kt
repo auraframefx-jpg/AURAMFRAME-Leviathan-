@@ -69,5 +69,36 @@ class RegistryValidatorContractTest {
         assertEquals(FindingSeverity.ERROR, finding.severity)
     }
 
-}
+ 
+    @Test
+    fun `unresolved collection shape is explicitly reported as missing null or wrong type`() {
+        val yaml = Files.readString(Path.of(
+            "tools/mt-reg-validator/registry/metarunistic-glyphography-1.1-draft.yaml"
+        ))
+        val schema = Files.readString(Path.of(
+            "tools/mt-reg-validator/schema/mt-registry.schema.json"
+        ))
+        val collection = Regex("(?ms)^    unresolved_and_proposed_tokens:\\n(?:      - .*\\n)+")
+        assertTrue(collection.containsMatchIn(yaml))
 
+        val cases = listOf(
+            "" to "missing",
+            "    unresolved_and_proposed_tokens: null\\n" to "null",
+            "    unresolved_and_proposed_tokens: \"not-an-array\"\\n" to "string",
+        )
+        cases.forEach { (replacement, observed) ->
+            val malformed = yaml.replaceFirst(collection, replacement)
+            assertTrue(malformed != yaml)
+            val report = MtRegistryValidator().validate(malformed, schema)
+            val finding = report.findings.single { it.id == "SEM-UNRESOLVED-SHAPE-001" }
+            assertEquals(observed, finding.observed)
+            assertEquals(FindingSeverity.ERROR, finding.severity)
+            assertEquals("NONE", finding.authorityEffect)
+            assertEquals(
+                "/specification_registry/skill_choreographia_001/unresolved_and_proposed_tokens",
+                finding.sourcePath
+            )
+        }
+    }
+
+}
