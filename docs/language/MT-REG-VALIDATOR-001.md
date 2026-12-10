@@ -85,3 +85,13 @@ This remediation is based on the PR #33 language/registry integration head and i
 - Per-record provenance remains absent in the supplied draft and continues to produce SEM-PROVENANCE-001. The validator does not fabricate provenance fields.
 
 **Current validation status:** implementation and contract tests updated on the stacked branch; exact-head GitHub Actions evidence is pending. No local build or test execution is claimed. Authority effect remains NONE; status remains HOLD / UNSEALED.
+
+## First exact-head CI result and source-preserving correction
+
+Run 48606734376 was bound to the prior branch head d237a9b33ee5787c790cbff6992fd8eb69b87c44. The language-core job succeeded; the registry-validator job completed 12 tests with one failure in knownExtensionFieldsRemainAllowedWhileKnownFieldsAreTyped.
+
+The failure exposed a schema overconstraint in the provisional long-form reduction GRCHNMOILUBA: the source contains a source string and status "provisional", but intentionally has no reduced output. Requiring every reduction record to contain reduced would reject the source's unresolved state and pressure an invented result.
+
+The schema now requires source plus either reduced or status. This retains a provisional record without manufacturing a reduction. A focused test asserts that the record remains schema-valid and that the per-record provenance warning remains present.
+
+The workflow now uploads validator and language-core JUnit XML with if: always(), so subsequent successful or failed runs preserve test-level evidence. The next exact-head run is pending.
