@@ -3,7 +3,7 @@
 **Record:** AVINYA-REGISTRY-REPLAY-001  
 **Base:** PR #33 exact head `b0241fb144bba057a34a3b2dc25987493848f7d2`  
 **Branch:** `integration/avin-ya-registry-shape-dec001-2026-12-10`  
-**Status:** DRAFT INTEGRATION / EXACT-HEAD CI SUCCESS / HOLD  
+**Status:** DRAFT INTEGRATION / LATEST EXACT-HEAD CI SUCCESS / HOLD  
 **Authority effect:** NONE
 
 ## 1. Purpose
@@ -72,3 +72,13 @@ The branch's documentation update at head `1d88d4553e963cd81ddb8e7173e30ca43479c
 - Language core: `BUILD SUCCESSFUL`, 6 actionable tasks; 20 tests, 0 failures/errors/skips. Artifact ID `16433269770`; ZIP SHA-256 `c0ad0f3c8668064784da7f48bbdaec65c75df6be4e54192606129af126e3081b`; all three XML hashes match the embedded manifest.
 
 Both ZIP hashes match GitHub artifact metadata and independently downloaded bytes. This run validates the documentation-updated head; it does not change the code-bearing implementation already tested at `2444042d1d63fec27e7fbad49bf6bd6845f83f30`. The earlier statement that the workflow path filter would skip the documentation-only change was incorrect: the changed validator document is included in the workflow path filter, so CI ran again.
+
+
+## 8. Latest exact-head validation — 2026-12-10
+
+The current code-and-documentation branch head `894572c560ede25723364f7ed140a290bcc22574` passed [run 48610613784](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/48610613784) in generated merge checkout `07949f6`, against PR #33 base `b0241fb144bba057a34a3b2dc25987493848f7d2`.
+
+- `:tools:mt-reg-validator:test`: `BUILD SUCCESSFUL`, 4 actionable tasks; 18 tests, 0 failures/errors/skips. Artifact ID `16434094256`; ZIP SHA-256 `c540b4e80d9e810ca467b323be6c62faefdb5fc000e09c45272840764d65dcaa`; the XML hash matches the embedded manifest.
+- `:language-core:test`: `BUILD SUCCESSFUL`, 6 actionable tasks; 20 tests, 0 failures/errors/skips. Artifact ID `16435819455`; ZIP SHA-256 `04fbed2c2e0341f9d7813a40ddd79bd8eb54fb6d1cd1ca69f8e2b968c2d5e9e9`; all three XML hashes match the embedded manifest.
+
+Both ZIP digests match GitHub artifact metadata and independently downloaded bytes. This is exact-head validation of the latest PR #53 branch revision; no local build/test is claimed.
