@@ -226,3 +226,16 @@ PR #55 intentionally closes the reviewed AST carrier leaks; it does not claim de
 - `NineRune.tokenize()` returns a mutable backing list through a read-only type; `CipherArtifactRecord.unresolvedPortions` is also a public collection-bearing data-class constructor.
 
 These are not changes in PR #55 and do not invalidate its AST tests. Keep them as a separate GeometricProtocol/NineRunes immutability slice with constructor, copy, exposed-view and hostile-mutation tests. Do not mix geometry projection with AST composition or semantic interpretation.
+
+### Kernel admission contract — source audit, not yet remediated
+
+The exact PR #34 head test file is preserved by PR #51, but the current kernel implementation still has separate review questions. Direct inspection of `CognitiveBrainRuntime.kt`, `Verification.kt`, `Stage3Models.kt`, and `AtomicReceiptLedger.kt` on `main` found:
+
+- `TriggerProposal.actionType` and `AuthorizedActionToken.actionType` are `String`; the `ProposedActionType` enum exists but is not used by those fields. The current test suite explicitly retains a free-form action identifier. The intended contract—closed enum versus extensible typed capability identifier—must not be guessed.
+- `ExecutionAdmissionGate.authorize(proposal, receipt)` compares proposal/receipt digest strings and the fields in `SnapshotBinding`; it does not accept a `RawVisualPayload` or a live immutable source snapshot to recompute immediately before admission.
+- `RawVisualPayload.ingest` defensively clones caller bytes and computes SHA-256; `getPayloadSnapshot()` returns a clone. However, this raw-payload object is separate from the current admission method.
+- `VerificationEngine.verify` defensively snapshots hypotheses and observations, computes a canonical digest over them, and mints a private-constructor `VerificationReceipt` with immutable result collections. That digest is not the raw byte digest of `RawVisualPayload`.
+- `SnapshotBinding.observationDigestsReadOnly` is an unmodifiable copy, but the primary data-class property `observationDigests` still retains the caller-supplied list; generated `copy()` can reintroduce a mutable list.
+- The positive `AdmissionDecision.Authorized` capability-token path and `AtomicReceiptLedger` single-use receipt/nonce consumption are present. The proposal's `isExecuted` flag remains distinct from execution evidence.
+
+These findings require a separately scoped kernel contract decision: what exact source object/digest must be rebound at admission, and whether action identity is a closed type or an extensible typed identifier. Do not resolve either by weakening tests, silently treating static string equality as live revalidation, or changing the constitution in the language PRs. PR #51 and PR #55 do not modify kernel code.
