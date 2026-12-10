@@ -98,6 +98,9 @@ class RegistryValidatorContractTest {
         assertEquals(setOf("Ò", "ö", "ó"), unresolved.map {
             it.observed.substringBefore(" | status=")
         }.toSet())
+        assertEquals(listOf(0x00D2, 0x00F6, 0x00F3), unresolved.map {
+            it.observed.substringBefore(" | status=").codePointAt(0)
+        })
         assertTrue(unresolved.any { it.observed.contains("status=UNRESOLVED") })
         assertTrue(unresolved.all { it.severity == FindingSeverity.WARNING })
         assertTrue(unresolved.all { it.authorityEffect == "NONE" })
@@ -122,4 +125,121 @@ class RegistryValidatorContractTest {
         assertEquals(first.findings, second.findings)
         assertEquals(first.disposition, second.disposition)
     }
+
+    private fun replaceGuardCollection(replacement: String): String =
+        registry().replace(
+            Regex("(?ms)^    unicode_case_guards_dec_001:\\n(?:      - .*\\n)+"),
+            replacement
+        )
+
+    private fun replaceUnresolvedCollection(replacement: String): String =
+        registry().replace(
+            Regex("(?ms)^    unresolved_and_proposed_tokens:\\n(?:      - .*\\n)+"),
+            replacement
+        )
+
+    @Test
+    fun \`missing DEC-001 guard collection is reported\`() {
+        val report = validate(replaceGuardCollection(""))
+        val finding = report.findings.single { it.id == "UNICODE-GUARD-ARRAY-001" }
+        assertEquals("/specification_registry/reg_02_04_runes_and_operators/unicode_case_guards_dec_001", finding.sourcePath)
+        assertEquals("missing", finding.observed)
+        assertEquals(FindingSeverity.ERROR, finding.severity)
+        assertEquals("NONE", finding.authorityEffect)
+    }
+
+    @Test
+    fun \`null DEC-001 guard collection is reported\`() {
+        val report = validate(replaceGuardCollection("    unicode_case_guards_dec_001: null\n"))
+        assertEquals("null", report.findings.single { it.id == "UNICODE-GUARD-ARRAY-001" }.observed)
+    }
+
+    @Test
+    fun \`non-array DEC-001 guard collection is reported\`() {
+        val report = validate(replaceGuardCollection("    unicode_case_guards_dec_001: wrong-type\n"))
+        assertEquals("type=STRING", report.findings.single { it.id == "UNICODE-GUARD-ARRAY-001" }.observed)
+    }
+
+    @Test
+    fun \`missing guard finding is deterministic and source remains unchanged\`() {
+        val original = registry()
+        val fractured = replaceGuardCollection("")
+        val first = validate(fractured)
+        val second = validate(fractured)
+
+        assertEquals(original, registry())
+        assertEquals(first.sourceSha256, second.sourceSha256)
+        assertEquals(first.findings, second.findings)
+        assertEquals(
+            first.findings.single { it.id == "UNICODE-GUARD-ARRAY-001" },
+            second.findings.single { it.id == "UNICODE-GUARD-ARRAY-001" }
+        )
+    }
+
+    @Test
+    fun \`unresolved collection shape is explicitly reported as missing null or wrong type\`() {
+        val yaml = registry()
+        val collection = Regex("(?ms)^    unresolved_and_proposed_tokens:\\n(?:      - .*\\n)+")
+        assertTrue(collection.containsMatchIn(yaml))
+
+        val cases = listOf(
+            "" to "missing",
+            "    unresolved_and_proposed_tokens: null\n" to "null",
+            "    unresolved_and_proposed_tokens: \"not-an-array\"\n" to "string",
+        )
+        cases.forEach { (replacement, observed) ->
+            val malformed = yaml.replaceFirst(collection, replacement)
+            assertTrue(malformed != yaml)
+            val report = validate(malformed)
+            val finding = report.findings.single { it.id == "SEM-UNRESOLVED-SHAPE-001" }
+            assertEquals(observed, finding.observed)
+            assertEquals(FindingSeverity.ERROR, finding.severity)
+            assertEquals("NONE", finding.authorityEffect)
+            assertEquals(
+                "/specification_registry/skill_choreographia_001/unresolved_and_proposed_tokens",
+                finding.sourcePath
+            )
+        }
+    }
+
+    @Test
+    fun \`unresolved findings are deterministic and retain source locations\`() {
+        val first = validate()
+        val second = validate()
+        val unresolved = first.findings.filter { it.id.startsWith("SEM-UNRESOLVED-") }
+
+        assertEquals(
+            listOf("SEM-UNRESOLVED-001", "SEM-UNRESOLVED-002", "SEM-UNRESOLVED-003"),
+            unresolved.map { it.id }
+        )
+        assertEquals(unresolved, second.findings.filter { it.id.startsWith("SEM-UNRESOLVED-") })
+        assertTrue(unresolved.all {
+            it.sourcePath.startsWith("/specification_registry/skill_choreographia_001/unresolved_and_proposed_tokens/")
+        })
+        assertTrue(first.findings.any { it.id == "REG-COUNTERPART-001" })
+    }
+
+    @Test
+    fun \`unknown specification registry root field is rejected by schema\`() {
+        val yaml = registry()
+        val schemaText = schema()
+        val validator = MtRegistryValidator()
+
+        val baseline = validator.validate(yaml, schemaText)
+        assertTrue(baseline.findings.none { it.pass == ValidationPass.STRUCTURAL })
+
+        val fractured = yaml.replaceFirst(
+            Regex("(?m)^  schema_version:"),
+            "  unexpected_registry_field: true\n  schema_version:"
+        )
+        assertTrue(fractured != yaml)
+
+        val report = validator.validate(fractured, schemaText)
+        val rejection = report.findings.single {
+            it.pass == ValidationPass.STRUCTURAL
+        }
+        assertTrue(rejection.sourcePath.contains("specification_registry"))
+        assertEquals("NONE", report.authorityEffect)
+    }
+
 }
