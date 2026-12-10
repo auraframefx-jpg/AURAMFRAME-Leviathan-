@@ -2,8 +2,8 @@
 
 **Status:** PROPOSED · HOLD / UNSEALED  
 **Authority effect:** NONE  
-**Execution:** NOT YET RUN ON THIS REVISION  
-**Conformance evidence:** NEEDS EVIDENCE  
+**Execution:** CI TESTS RUN; NO RUNTIME ACTION OR AUTHORIZATION  
+**Conformance evidence:** EXACT-HEAD CI PASS (runs 48609082206 and 48610048386)  
 **Scope:** language-tooling / registry validation; explicitly outside `kernel-core`.
 
 ## Purpose
@@ -96,3 +96,12 @@ The schema validates known shapes while preserving source discrepancies and nest
 - Language-core retry JUnit ZIP SHA-256: `4071473443430d40162681a6c7a11f96f100df136c000b2a2111c84b5a92511f`; three XML reports and three internal manifest hashes verified.
 
 These results verify the validator and language-core test tasks for the exact commit only. They do not establish canonical registry status, implementation completeness, or authority.
+
+
+## Documentation-head CI follow-up — 2026-12-10
+
+The validator contract document was updated after the code-bearing run. That documentation-updated head `1d88d4553e963cd81ddb8e7173e30ca43479c613` was exercised by workflow run `48610048386` in generated merge checkout `009ad21`:
+- `:tools:mt-reg-validator:test`: 18 tests, 0 failures/errors/skips; artifact ZIP SHA-256 `12d68a37434d92b15be7159d52dbb3425aff14c979964b02344347084280ef55`; one XML manifest hash verified.
+- `:language-core:test`: 20 tests, 0 failures/errors/skips; artifact ZIP SHA-256 `c0ad0f3c8668064784da7f48bbdaec65c75df6be4e54192606129af126e3081b`; three XML manifest hashes verified.
+
+The latest AVINYA handoff-only note is later than this test run and changes no validator/schema/test/workflow source. CI test success is not canonical promotion, runtime authority, or proof of execution beyond the test tasks.
