@@ -239,3 +239,13 @@ The exact PR #34 head test file is preserved by PR #51, but the current kernel i
 - The positive `AdmissionDecision.Authorized` capability-token path and `AtomicReceiptLedger` single-use receipt/nonce consumption are present. The proposal's `isExecuted` flag remains distinct from execution evidence.
 
 These findings require a separately scoped kernel contract decision: what exact source object/digest must be rebound at admission, and whether action identity is a closed type or an extensible typed identifier. Do not resolve either by weakening tests, silently treating static string equality as live revalidation, or changing the constitution in the language PRs. PR #51 and PR #55 do not modify kernel code.
+
+
+## Language-core ownership follow-ups — 2026-12-10
+
+- [PR #55](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/pull/55) — AST collection ownership slice. Exact head `ba401c33bcfb94cd25f1ec3fa604bc9972342004`, run `48608480024`: language-core 38/38 and kernel-core 86/86, zero failures/errors/skips. Artifact ZIP SHA-256: language `3a69e020444e2dd50f3a214f52977221e99771cf9de543ea4a889be2bdc6e929`; kernel `e71eba20215a34a7a9a43100037b371ac06ac06c703aaac34e54a50ea7cf0e27`.
+- [PR #56](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/pull/56) — dependent geometry/Nine Runes collection ownership slice. Code-bearing head `c659234caca0acca75e3a1f02c4addf03b15fd12`, run `48611681522`, merge checkout `f8333b7`: language-core 47/47 (9 new hostile-mutation tests) and kernel-core 86/86, zero failures/errors/skips. Artifact ZIP SHA-256: language `3f25dc23eb7b4aafdc9c3ac656b8ed6f1556ad37aae4c2a7425040a5301a9d58`; kernel `95a7fb88fe54d40b0b151cd0e83d7f862735ec4f22fab62348a6704ae4e1a259`. All seven language XML hashes match the manifest; kernel XML reports were parsed and summed.
+- PR #56 current head `f4fd942366b6ce046c4d29a825d9e6eb14dcc82c` is a documentation-only follow-up after the tested code-bearing head. No merge or promotion occurred.
+- PR #52 and PR #54 are closed superseded attempts; PR #53 and PR #55/#56 remain draft.
+
+PR #56 closes the remaining collection ownership surfaces found in `GeometricProtocol.kt` and `NineRunes.kt`: lattice point atlas, stroke point sets, validation results, glyph strokes/canonical strokes, canonical rune atlas map, atomic constituent lists, tokenizer output, and cipher artifact unresolved portions. `RuneCompositionGraph` and `UnicodeSequenceSnapshot` remain separate previously tested slices; no graph topology or Unicode snapshot encoding was changed in PR #56.
