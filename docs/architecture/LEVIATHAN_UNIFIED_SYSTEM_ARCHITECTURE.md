@@ -953,6 +953,25 @@ Arbitration evaluates a design against explicit constraints and declared criteri
 
 Do not assign this laboratory to MEM-LINEAGE L1–L6, the seven-layer organism map, or the six-plane registry until a source-backed crosswalk establishes its placement. Keep creation, arbitration, verification, admission, authorization, and execution as distinct responsibilities.
 
+**Scientific discovery and mathematical invention lane:** the Reactor is also the scheme-development environment through which ReGenesis can develop candidate science, mathematics, algorithms, and cross-disciplinary inventions. This lane is part of the existing creation workflow; it does not replace the blueprint, arbitration, Crucible, or authorization boundaries.
+
+`OBSERVE → PRESERVE SOURCE/DATA → IDENTIFY PATTERN → HYPOTHESIZE → MATHEMATIZE / DERIVE → COMPUTATIONAL CHECK / SIMULATE → DESIGN EXPERIMENT → OBSERVE → COUNTER / FALSIFY → REPLICATE → QUALIFY → DOCUMENT`
+
+Use typed result states rather than one undifferentiated “discovery” label:
+
+- **Observed pattern:** a relationship noticed in a stated dataset or source.
+- **Hypothesis / conjecture:** a candidate explanation or mathematical proposition.
+- **Derivation / proof:** a result supported by an explicit derivation or proof under stated assumptions.
+- **Computational result:** output from a named algorithm, implementation, dataset, and reproducible run.
+- **Simulation result:** a model-dependent prediction, not an experimental observation.
+- **Experimental observation:** a recorded outcome with apparatus, protocol, calibration, uncertainty and raw-data provenance.
+- **Replicated result:** an independently repeated result under a stated replication protocol.
+- **Qualified invention/design:** a versioned specification that meets declared engineering acceptance criteria; this does not itself prove manufacture, deployment, or safe operation.
+
+The laboratory may explore mathematical structures, computational geometry, physical and materials models, chemistry, biology, information theory, AI methods, energy systems, robotics, and hybrid engineering schemes. Domain-specific tools, empirical datasets, scientific review, safety controls and experiments are required where the claim depends on them; their availability or successful implementation must not be inferred from the architecture description.
+
+Novelty is not truth; a plausible equation is not a proof; a proof is only as sound as its definitions and assumptions; a simulation is not experimental confirmation; and an internally qualified blueprint is not an authorization to build or deploy. Preserve raw observations, source references, units, uncertainty, assumptions, derivation steps, code/model versions, parameter sets, counterexamples, failed runs, experimental protocols, results, replication records and revision lineage.
+
 ### 18.9 Legacy creation-lab ancestry — blueprint persistence, transmutation and code-generation claims
 
 The user-directed Alchemic Fusion Reactor role must be traced through the legacy components without treating their names or UI claims as proof of a complete creation engine.
