@@ -172,3 +172,41 @@ The AVINYA validator follow-up is in draft [PR #53](https://github.com/auraframe
 PR #51 remains a draft workflow-isolation change stacked on PR #34. Its exact head `99f8e66797933f38e17716cba54be9aee8c5fa7a` passed runs `48609151254` (kernel) and `48609151752` (language) in generated merge checkout `30e2166`: kernel 86/86 across 10 JUnit suites; language 33/33 across 5 reports; zero failures/errors/skips. Artifact ZIP SHA-256 values: kernel `b97ac49596ded09ad3d8e27b4453b05a5487fc99ee5bffa345aa169d8b4bc399`, language `05f8632781b53db98bb454e1ad60821b65188eb75c400896bd39e2f834a92a02`; all language XML hashes match the embedded manifest. The PR diff contains only the two workflow files, and `CognitiveBrainTest.kt` is unchanged from the PR #34-head base blob `26712045f956c10cd33f0e5541e45d6f76afcf00`.
 
 Main remains at `ce55de180007656c91f76af585fd01a3e554817d`. PR #12 baseline and PR #13 remediation retain distinct exact-head evidence; PR #14 retains its inherited compile failure. No `:app` module is registered, so `:app:testDebugUnitTest` remains unavailable in the current Gradle settings.
+
+## Later engineering handoff — 2026-12-10
+
+### Current draft PR checkpoints
+
+| PR | Current branch/head | Verified state |
+|---|---|---|
+| #49 | `recovery/totality-source-repo-integration-2026-12-09` / `0590ca6b...` | Source-recovery and architecture documentation only; no exact-head CI |
+| #50 | `docs/continuity-delta-2026-12-10` / current branch head | Continuity documentation only; no exact-head CI |
+| #51 | `fix/pr34-language-only-ci-restore-kernel-tests-2026-12-10` / `99f8e667...` | Exact-head runs 48609151254 (kernel) and 48609151752 (language) succeeded; 86/86 and 33/33 tests respectively. Kernel admission test file is byte-identical to PR #34 head blob `26712045f956c10cd33f0e5541e45d6f76afcf00`. PR #51 changes only the two workflow files; branch-scoped guard protects that baseline. |
+| #52 | `fix/mt-reg-validator-guard-and-schema-contract-2026-12-10` / `9d1a2a9e...` | Exact-head run 48607295929 passed 13 validator + 20 language-core tests; artifacts verified. This is a duplicate/less complete validator branch pending supersession by #53. |
+| #53 | `integration/avin-ya-registry-shape-dec001-2026-12-10` / `2444042d...` | Validator job in run 48609082206 passed 18/18 tests. Language-core job hit Maven Central HTTP 429 before compilation/tests; failed job was rerun only, retry pending. Validator artifact SHA-256 `4f16acbba13bd310772ab823efe6ecc76cbc881cd7c0a1486f1c92eae2e6a494`. |
+| #54 | `fix/language-core-ast-immutable-ownership-r2-2026-12-10` | Closed as superseded; no code merged. |
+| #55 | `fix/language-core-ast-immutable-ownership-pr34-2026-12-10` / `ba401c33...` | Exact-head run 48608480024 passed 38 language-core + 86 inherited kernel tests. Language-core artifact SHA-256 `3a69e020444e2dd50f3a214f52977221e99771cf9de543ea4a889be2bdc6e929`; six internal manifest checks passed. Five new AST immutability tests cover constructor inputs, exposed collections and copy paths. |
+
+### Important scope and lineage distinctions
+
+- PR #51 is a workflow-isolation change, not a kernel admission rewrite. It preserves the exact PR #34 head test file and moves kernel-core testing into a separate workflow. The exact test blob is `26712045f956c10cd33f0e5541e45d6f76afcf00`; the older PR #34 parent blob `2fd0679492d8f0eae870a530ad25d41d02c9c9c3` is incompatible with the current kernel API and must not be restored into this branch.
+- PR #34's kernel admission-contract questions remain separate review work: exact verified-payload revalidation, strongly typed action representation, execution-state separation, and a distinct positive admission path. PR #51 does not resolve or ratify them.
+- PR #55 converts collection-bearing AST result carriers to defensive-owning value classes while preserving equals/hashCode/toString/copy/component behavior. It does not change Unicode identity, glyph rules, lexical meaning, semantic interpretation, or kernel code.
+- PR #53 now combines the AVINYA/PR #33 lineage with nested typed schema constraints, a closed registry root, open nested extension points, non-coercing unresolved record validation, and preservation of the provisional `GRCHNMOILUBA` source record. Do not close #52 until #53's language-core retry succeeds.
+- PR #30/#31 remain divergent; PR #33 remains their integration context. The 18-declared/15-listed counterpart discrepancy and 132/127 count declarations remain source findings, not values to normalize.
+
+### Recovered creation-lab lineage
+
+The Alchemic Fusion Reactor is the user-directed blueprinting, arbitration and scheme-development laboratory. The legacy build contains partial ancestors, not a complete implementation: AtomicFusionReactor visualization, FusionBuildEngine orchestration, BlueprintSaver's mutable/in-memory persistence path, Transmutation returning Dormant, CodeGenForgePanel UI text without a generator call, and RealitymorphismEngine vector routines with placeholder accelerator/monitor/sentinel/chain collaborators. Exact source paths and blob SHAs are recorded in `LEGACY_REGENESIS_ARCHIVE_DEEP_INTAKE_2026-12-10.md` and `LEVIATHAN_UNIFIED_SYSTEM_ARCHITECTURE.md`.
+
+The Russian PDF is a separate 2024 Kazakhstani school-construction resource schedule, not an A.U.R.A.K.A.I. research paper or reactor blueprint. It contains 1,521 material entries and 928 equipment entries; its item/specification/unit/quantity/price structure may inform a future BOM/cost input model only. No procurement, delivery, payment or construction is established by the supplied unsigned copy.
+
+### Still-open validation checkpoints
+
+- PR #12 baseline and PR #13 remediation remain separate; #12 run 46770678159 and #13 run 46501331208 each passed 100/100 tests on their own exact heads. Do not repeat the already-delivered #13 alert for run 46491597918 / SHA `554f6c920905dad700774c8323bf723a4087159b`.
+- PR #14 run 46490470277 remains an inherited `:kernel-core:compileKotlin` failure (unresolved `merkleRoot`, reassignment of `val`, unresolved `inc`), before tests.
+- PR #34 run 47671664521 succeeded in its generated merge context, but its AST immutability review findings are the subject of #55.
+- PR #35 run 47680310381 passed 21/21 language-core tests; artifact SHA-256 `5abeef2bacc343adacc37a1bd8f412c8d5c0e249272c73d3a695a723e2803d37`.
+- `:app:testDebugUnitTest` is unavailable in the inspected project settings: no `:app` module is registered. Current modules are `:kernel-core`, `:language-core`, and `:desktop-bridge`.
+
+No PR has been merged. No Stage 3 seal, canonical receipt, promotion, or architectural ratification has occurred. CI success remains test evidence for the exact tested inputs only.
