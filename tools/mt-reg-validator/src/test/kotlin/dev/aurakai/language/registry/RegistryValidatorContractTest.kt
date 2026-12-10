@@ -122,4 +122,84 @@ class RegistryValidatorContractTest {
         assertEquals(first.findings, second.findings)
         assertEquals(first.disposition, second.disposition)
     }
+
+    private fun replaceYamlList(source: String, field: String, replacement: String): String {
+        val block = Regex("(?ms)^    " + Regex.escape(field) + ":\\n(?:      - .*\\n)+")
+        assertTrue(block.containsMatchIn(source), "Expected source list field was not found: $field")
+        return source.replaceFirst(block, replacement)
+    }
+
+    @Test
+    fun dec001GuardCollectionShapeIsReportedWithoutCoercion() {
+        val source = registry()
+        val cases = listOf(
+            "" to "missing",
+            "    unicode_case_guards_dec_001: null\\n" to "null",
+            "    unicode_case_guards_dec_001: \"not-an-array\"\\n" to "string",
+            "    unicode_case_guards_dec_001: {}\\n" to "object",
+            "    unicode_case_guards_dec_001: 7\\n" to "number",
+            "    unicode_case_guards_dec_001: true\\n" to "boolean",
+        )
+        cases.forEach { (replacement, observed) ->
+            val malformed = replaceYamlList(source, "unicode_case_guards_dec_001", replacement)
+            val finding = validate(malformed).findings.single { it.id == "UNICODE-GUARD-ARRAY-001" }
+            assertEquals(observed, finding.observed)
+            assertEquals(FindingSeverity.ERROR, finding.severity)
+            assertEquals("NONE", finding.authorityEffect)
+        }
+    }
+
+    @Test
+    fun unresolvedCollectionShapeIsReportedWithoutInferringSymbols() {
+        val source = registry()
+        val cases = listOf(
+            "" to "missing",
+            "    unresolved_and_proposed_tokens: null\\n" to "null",
+            "    unresolved_and_proposed_tokens: \"not-an-array\"\\n" to "string",
+            "    unresolved_and_proposed_tokens: {}\\n" to "object",
+            "    unresolved_and_proposed_tokens: 7\\n" to "number",
+            "    unresolved_and_proposed_tokens: true\\n" to "boolean",
+        )
+        cases.forEach { (replacement, observed) ->
+            val malformed = replaceYamlList(source, "unresolved_and_proposed_tokens", replacement)
+            val finding = validate(malformed).findings.single { it.id == "SEM-UNRESOLVED-SHAPE-001" }
+            assertEquals(observed, finding.observed)
+            assertEquals(FindingSeverity.ERROR, finding.severity)
+            assertEquals("NONE", finding.authorityEffect)
+        }
+    }
+
+    @Test
+    fun malformedUnresolvedRecordsAreNotCoercedIntoSymbolsOrStatuses() {
+        val malformed = replaceYamlList(
+            registry(),
+            "unresolved_and_proposed_tokens",
+            """    unresolved_and_proposed_tokens:
+      - {token: 123, status: "UNRESOLVED"}
+      - {token: "Ò", status: 7}
+"""
+        )
+        val findings = validate(malformed).findings
+        assertTrue(findings.any {
+            it.id == "SEM-UNRESOLVED-TOKEN-001" && it.observed == "number"
+        })
+        assertTrue(findings.any {
+            it.id == "SEM-UNRESOLVED-STATUS-002" && it.observed == "number"
+        })
+        assertFalse(findings.any { it.id == "SEM-UNRESOLVED-001" })
+    }
+
+    @Test
+    fun knownExtensionFieldsRemainAllowedWhileKnownFieldsAreTyped() {
+        val extended = registry().replaceFirst(
+            "  schema_version: \"1.1-draft\"",
+            "  schema_version: \"1.1-draft\"\\n  recovery_extension: \"retain-verbatim\""
+        )
+        val report = validate(extended)
+        assertFalse(report.findings.any { it.id.startsWith("STRUCT-SCHEMA-") })
+        assertTrue(report.findings.any { it.id == "REG-COUNTERPART-001" })
+        assertTrue(report.findings.any { it.id == "SEM-PROVENANCE-001" })
+        assertEquals("NONE", report.authorityEffect)
+    }
+
 }
