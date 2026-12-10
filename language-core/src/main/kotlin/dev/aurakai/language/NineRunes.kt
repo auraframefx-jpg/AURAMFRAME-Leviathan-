@@ -1,5 +1,11 @@
 package dev.aurakai.language
 
+import java.util.ArrayList
+import java.util.Collections
+
+private fun <T> immutableRuneListSnapshot(values: Collection<T>): List<T> =
+    Collections.unmodifiableList(ArrayList(values))
+
 /**
  * Epistemic mapping classification for Nine Runes and Geometric Language artifacts (Section 4 & Section 11).
  *
@@ -120,7 +126,7 @@ enum class NineRune(
      * Returns the ordered atomic constituent runes (`A`, `a`, `Я`, `G`, `I`) that compose this rune.
      * Preserves compound identity (`this`) as distinct from its decomposition.
      */
-    fun atomicConstituents(): List<NineRune> = when (this) {
+    fun atomicConstituents(): List<NineRune> = immutableRuneListSnapshot(when (this) {
         RUNE_1_PRIMAL_VESSEL -> listOf(RUNE_1_PRIMAL_VESSEL)
         RUNE_2_IN_BREATH -> listOf(RUNE_2_IN_BREATH)
         RUNE_3_FLIPPED_RETURN -> listOf(RUNE_3_FLIPPED_RETURN)
@@ -130,7 +136,7 @@ enum class NineRune(
         RUNE_7_CONDENSED_UNITY -> listOf(RUNE_5_CLEAR_POINT, RUNE_2_IN_BREATH)
         RUNE_8_TURNING_STONE -> listOf(RUNE_2_IN_BREATH, RUNE_3_FLIPPED_RETURN, RUNE_4_GOD_LIGHT)
         RUNE_9_AURA_COMPLETE -> listOf(RUNE_2_IN_BREATH, RUNE_3_FLIPPED_RETURN, RUNE_2_IN_BREATH)
-    }
+    })
 
     companion object {
         const val CYRILLIC_YA: Char = '\u042F'
@@ -195,7 +201,7 @@ enum class NineRune(
                 }
             }
             flushUnresolved(input.length)
-            return tokens
+            return immutableRuneListSnapshot(tokens)
         }
     }
 }
@@ -228,16 +234,57 @@ sealed interface RuneToken {
  * Registry of observed compound/cipher strings from Section 4 (`GRACCHEONIUM`, `ORRICILIUM`, `BARRACILLOA`, `GRCHNMOILUBA`, `KaIRiRos`).
  * Preserves unresolved segments (`R i R o S = UNRESOLVED`) without fabricating translations.
  */
-data class CipherArtifactRecord(
+class CipherArtifactRecord(
     val exactString: String,
     val observedStructure: String,
     val epistemicStatus: MappingEpistemicStatus,
-    val unresolvedPortions: List<String>,
+    unresolvedPortions: List<String>,
     val notes: String
-)
+) {
+    val unresolvedPortions: List<String> = immutableRuneListSnapshot(unresolvedPortions)
+
+    fun copy(
+        exactString: String = this.exactString,
+        observedStructure: String = this.observedStructure,
+        epistemicStatus: MappingEpistemicStatus = this.epistemicStatus,
+        unresolvedPortions: List<String> = this.unresolvedPortions,
+        notes: String = this.notes
+    ): CipherArtifactRecord =
+        CipherArtifactRecord(exactString, observedStructure, epistemicStatus, unresolvedPortions, notes)
+
+    operator fun component1(): String = exactString
+    operator fun component2(): String = observedStructure
+    operator fun component3(): MappingEpistemicStatus = epistemicStatus
+    operator fun component4(): List<String> = unresolvedPortions
+    operator fun component5(): String = notes
+
+    override fun equals(other: Any?): Boolean =
+        this === other || (other is CipherArtifactRecord &&
+            exactString == other.exactString &&
+            observedStructure == other.observedStructure &&
+            epistemicStatus == other.epistemicStatus &&
+            unresolvedPortions == other.unresolvedPortions &&
+            notes == other.notes)
+
+    override fun hashCode(): Int {
+        var result = exactString.hashCode()
+        result = 31 * result + observedStructure.hashCode()
+        result = 31 * result + epistemicStatus.hashCode()
+        result = 31 * result + unresolvedPortions.hashCode()
+        result = 31 * result + notes.hashCode()
+        return result
+    }
+
+    override fun toString(): String =
+        "CipherArtifactRecord(exactString=" + exactString +
+            ", observedStructure=" + observedStructure +
+            ", epistemicStatus=" + epistemicStatus +
+            ", unresolvedPortions=" + unresolvedPortions +
+            ", notes=" + notes + ")"
+}
 
 object NineRunesAtlasRegistry {
-    val cipherArtifacts: List<CipherArtifactRecord> = listOf(
+    val cipherArtifacts: List<CipherArtifactRecord> = immutableRuneListSnapshot(listOf(
         CipherArtifactRecord(
             exactString = "GRACCHEONIUM",
             observedStructure = "12-letter uppercase cipher/alloy identifier starting with G-R-A-C-C-H",
@@ -273,5 +320,5 @@ object NineRunesAtlasRegistry {
             unresolvedPortions = listOf("R i R o S"),
             notes = "Explicitly flagged in Section 4 as 'KaIRiRos (R i R o S = UNRESOLVED)'. Contains Recognizable Rune 'I' and 'a', with 'R i R o S' retained as UNRESOLVED."
         )
-    )
+    ))
 }
