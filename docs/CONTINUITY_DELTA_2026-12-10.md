@@ -249,3 +249,14 @@ These findings require a separately scoped kernel contract decision: what exact 
 - PR #52 and PR #54 are closed superseded attempts; PR #53 and PR #55/#56 remain draft.
 
 PR #56 closes the remaining collection ownership surfaces found in `GeometricProtocol.kt` and `NineRunes.kt`: lattice point atlas, stroke point sets, validation results, glyph strokes/canonical strokes, canonical rune atlas map, atomic constituent lists, tokenizer output, and cipher artifact unresolved portions. `RuneCompositionGraph` and `UnicodeSequenceSnapshot` remain separate previously tested slices; no graph topology or Unicode snapshot encoding was changed in PR #56.
+
+
+## ReGenesis creation-lab and scientific invention integration — 2026-12-10
+
+The source-preserving recovery is tracked in [PR #49](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/pull/49), current exact documentation head `29aadd38b76e16fabf38bc59cd3aac17a187125f`.
+
+- The Alchemic Fusion Reactor is the user-directed blueprinting, arbiter-of-creation, and scheme-development laboratory within ReGenesis. Its scientific/mathematical lane now distinguishes observed patterns, hypotheses/conjectures, derivations/proofs, computational results, simulations, experimental observations, replicated results, and qualified invention/design records.
+- Workflow: OBSERVE → PRESERVE SOURCE/DATA → IDENTIFY PATTERN → HYPOTHESIZE → MATHEMATIZE/DERIVE → COMPUTATIONAL CHECK/SIMULATE → DESIGN EXPERIMENT → OBSERVE → COUNTER/FALSIFY → REPLICATE → QUALIFY → DOCUMENT.
+- Legacy ancestors are partial: FusionBuildEngine orchestration, AgentWebExplorationService static research stub, AtomicFusionReactor Compose visualization, BlueprintSaver with mutable/in-memory persistence gaps, Transmutation returning Dormant, presentation-only CodeGenForgePanel, and RealitymorphismEngine vector routines with placeholder hardware/metrics. No complete arbiter/scientific validator or verified hardware performance is established.
+- The Russian 136-page 2024 construction schedule is separate from the project. Its two sequences are 1,521 material entries and 928 contractor-supplied equipment entries (2,449 total); it is a BOM/resource/cost schema example, not scientific evidence or a Reactor blueprint. Its displayed whole-tenge subtotals exceed the grand total by ₸0.56; preserve the printed precision discrepancy.
+- PR #49's new exact documentation head has no associated pull-request workflow run. No legacy code was imported, no legacy build was run, and no scientific/engineering claim was promoted to runtime fact.
