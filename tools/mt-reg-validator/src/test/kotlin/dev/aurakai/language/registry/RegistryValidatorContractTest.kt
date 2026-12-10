@@ -202,4 +202,15 @@ class RegistryValidatorContractTest {
         assertEquals("NONE", report.authorityEffect)
     }
 
+
+    @Test
+    fun provisionalReductionWithoutResultRemainsExplicitAndSchemaValid() {
+        val source = registry()
+        assertTrue(source.contains("source: \"GRCHNMOILUBA\", status: \"provisional\""))
+        val report = validate(source)
+        assertFalse(report.findings.any { it.id.startsWith("STRUCT-SCHEMA-") })
+        assertTrue(report.findings.any { it.id == "SEM-PROVENANCE-001" })
+        assertEquals("NONE", report.authorityEffect)
+    }
+
 }
