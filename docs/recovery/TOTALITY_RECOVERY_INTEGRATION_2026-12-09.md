@@ -724,3 +724,47 @@ Historical Google Drive references supplied in conversation:
 - PHOENIX amendment Markdown: `15_m-u0Q-TRundXyS9D-MM7lyELBOox51`
 
 Original sources remain authoritative for their own wording and version. This integration file is a map, not a substitute.
+
+## 12. Supplemental source examination — Russian resource schedule
+
+**Library artifact:** Свод.ведом.матер.и_оборуд._от_16.08(1).pdf  
+**SHA-256:** c8c810bbeb609728594580cbe9f9779ef5eedab38d1ac384b84ec081a8c459a1  
+**Size:** 1,709,538 bytes  
+**PDF:** 136 pages, landscape pages  
+**Metadata:** author Алия Нурахимова; creator/producer Microsoft Excel 2016; created 2024-08-16 15:57:10 +05:00; modified 2024-08-16 18:09:46 +05:00.
+
+The Russian title translates as **“Consolidated statement of material resources and equipment.”** This is a construction resource/equipment estimate generated with АВС software, edition 2024.7—not an academic research paper.
+
+The stated project is construction of a school for 300 students in Shayan village, Baidibek district, Turkestan region, excluding external engineering networks. The estimate uses current prices for 2024 and Kazakhstani tenge (KZT).
+
+### 12.1 Document structure and totals
+
+The PDF contains two separately numbered schedules:
+- **1,521 material-resource entries**, ending on PDF page 83.
+- **928 contractor-supplied equipment entries**, beginning on PDF page 84 and ending on page 136.
+- **2,449 numbered entries total** across the two schedules.
+
+Reported totals:
+- Material resources: ₸1,355,569,799.
+- Contractor-supplied equipment: ₸506,486,559.
+- Overall schedule: ₸1,862,056,357.44.
+
+The two displayed whole-tenge subtotals sum to ₸1,862,056,358, which is ₸0.56 above the displayed overall total. The PDF does not state the rounding rule; retain this as a minor arithmetic/display discrepancy rather than silently correcting it.
+
+The material schedule includes a final negative-quantity line (item 1521: −0.5011 kg, total −₸710.56) and preceding zero-cost or dash-valued entries. These may be adjustments or source-data conditions, but the document does not explain them. Preserve them as source observations.
+
+The final page prints signature lines for a project chief engineer and the head of the estimate department; the supplied copy shows blank signature lines. The PDF metadata and printed lines do not independently establish approval, procurement, construction, or completion.
+
+### 12.2 Relevance to the creation laboratory
+
+This artifact can serve as an example input for a blueprint resource schedule or bill-of-materials model because it contains:
+- resource codes and descriptions;
+- technical specifications and referenced standards;
+- units and quantities;
+- unit prices and extended costs;
+- separate material and contractor-supplied equipment categories;
+- a stated price year and currency.
+
+It is **not** itself a design blueprint, scientific experiment, material-property database, or proof that the listed items were purchased or installed. It contains no demonstrated A.U.R.A.K.A.I. relationship. Keep it as a separate external planning artifact that may inform the Alchemic Fusion Reactor's resource/cost-estimation capability, not as legacy ReGenesis source or scientific validation.
+
+**Evidence boundary:** PDF bytes and extracted page text were inspected. No external project records, signatures, procurement records, site records, or price-source databases were checked.
