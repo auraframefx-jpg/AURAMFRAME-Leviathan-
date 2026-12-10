@@ -3,7 +3,7 @@
 **Record:** AVINYA-REGISTRY-REPLAY-001  
 **Base:** PR #33 exact head `b0241fb144bba057a34a3b2dc25987493848f7d2`  
 **Branch:** `integration/avin-ya-registry-shape-dec001-2026-12-10`  
-**Status:** DRAFT INTEGRATION / CI SUCCESS FOR CODE-BEARING HEAD / DOC-ONLY FOLLOW-UP  
+**Status:** DRAFT INTEGRATION / EXACT-HEAD CI SUCCESS / HOLD  
 **Authority effect:** NONE
 
 ## 1. Purpose
@@ -62,3 +62,13 @@ Both ZIP digests match GitHub artifact metadata and independently downloaded byt
 Gradle's console output does not print aggregate test counts; the totals above come from parsed JUnit XML. The workflow used generated merge-context execution, not a detached branch-only checkout.
 
 This Markdown evidence update is subsequent to the tested code-bearing commit. It changes no validator, schema, test or workflow source. Do not claim run `48607202145` executed a later documentation-only head.
+
+
+## 7. Documentation-only exact-head follow-up — 2026-12-10
+
+The branch's documentation update at head `1d88d4553e963cd81ddb8e7173e30ca43479c613` was also exercised by [run 48610048386](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/48610048386), in generated merge checkout `009ad21` against PR #33 base `b0241fb144bba057a34a3b2dc25987493848f7d2`.
+
+- Registry validator: `BUILD SUCCESSFUL`, 4 actionable tasks; 18 tests, 0 failures/errors/skips. Artifact ID `16434363162`; ZIP SHA-256 `12d68a37434d92b15be7159d52dbb3425aff14c979964b02344347084280ef55`; XML SHA-256 `5473f282710d44a8f449dc6977bc0e6d9aa9fba06c88dfe287376c7d4ad4aec0` matches the embedded manifest.
+- Language core: `BUILD SUCCESSFUL`, 6 actionable tasks; 20 tests, 0 failures/errors/skips. Artifact ID `16433269770`; ZIP SHA-256 `c0ad0f3c8668064784da7f48bbdaec65c75df6be4e54192606129af126e3081b`; all three XML hashes match the embedded manifest.
+
+Both ZIP hashes match GitHub artifact metadata and independently downloaded bytes. This run validates the documentation-updated head; it does not change the code-bearing implementation already tested at `2444042d1d63fec27e7fbad49bf6bd6845f83f30`. The earlier statement that the workflow path filter would skip the documentation-only change was incorrect: the changed validator document is included in the workflow path filter, so CI ran again.
