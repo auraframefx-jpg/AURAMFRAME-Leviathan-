@@ -3,76 +3,993 @@
   "$id": "urn:aurak:mt-registry:1.1-draft",
   "title": "MetaRunisticGlyphography Specification Registry",
   "type": "object",
-  "required": ["specification_registry"],
+  "required": [
+    "specification_registry"
+  ],
   "properties": {
     "specification_registry": {
       "type": "object",
       "required": [
-        "schema_version", "status", "authority_effect", "governance_invariants",
-        "skill_choreographia_001", "reg_01_invocation_l7",
-        "reg_02_04_runes_and_operators", "lattice_geometry_5x5",
-        "reg_03_metaphonics_l6", "catalyst_name_runes_and_reductions",
-        "casing_conventions_l4", "workflows_and_reasoning_sequences"
+        "schema_version",
+        "status",
+        "authority_effect",
+        "governance_invariants",
+        "skill_choreographia_001",
+        "reg_01_invocation_l7",
+        "reg_02_04_runes_and_operators",
+        "lattice_geometry_5x5",
+        "reg_03_metaphonics_l6",
+        "catalyst_name_runes_and_reductions",
+        "casing_conventions_l4",
+        "workflows_and_reasoning_sequences"
       ],
       "properties": {
-        "schema_version": {"const": "1.1-draft"},
-        "status": {"const": "HOLD / UNSEALED"},
-        "authority_effect": {"const": "NONE"},
+        "schema_version": {
+          "const": "1.1-draft"
+        },
+        "status": {
+          "const": "HOLD / UNSEALED"
+        },
+        "authority_effect": {
+          "const": "NONE"
+        },
         "governance_invariants": {
-          "type": "array", "uniqueItems": true, "items": {"type": "string"},
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          },
           "allOf": [
-            {"contains": {"const": "MANIFESTATION != AUTHORITY"}},
-            {"contains": {"const": "DATA != AUTHORITY"}},
-            {"contains": {"const": "DISCOVERY != ADMISSION"}},
-            {"contains": {"const": "VERIFICATION != EXECUTION"}},
-            {"contains": {"const": "AUTHORIZATION != PROOF OF EXECUTION"}},
-            {"contains": {"const": "HYPOTHESIS != FACT"}},
-            {"contains": {"const": "PROVENANCE_SURVIVES_TRANSFORMATION"}},
-            {"contains": {"const": "PREVIEW != EXECUTION"}},
-            {"contains": {"const": "SUMMONING != EXECUTION"}}
+            {
+              "contains": {
+                "const": "MANIFESTATION != AUTHORITY"
+              }
+            },
+            {
+              "contains": {
+                "const": "DATA != AUTHORITY"
+              }
+            },
+            {
+              "contains": {
+                "const": "DISCOVERY != ADMISSION"
+              }
+            },
+            {
+              "contains": {
+                "const": "VERIFICATION != EXECUTION"
+              }
+            },
+            {
+              "contains": {
+                "const": "AUTHORIZATION != PROOF OF EXECUTION"
+              }
+            },
+            {
+              "contains": {
+                "const": "HYPOTHESIS != FACT"
+              }
+            },
+            {
+              "contains": {
+                "const": "PROVENANCE_SURVIVES_TRANSFORMATION"
+              }
+            },
+            {
+              "contains": {
+                "const": "PREVIEW != EXECUTION"
+              }
+            },
+            {
+              "contains": {
+                "const": "SUMMONING != EXECUTION"
+              }
+            }
           ]
         },
         "skill_choreographia_001": {
           "type": "object",
-          "required": ["id", "parent", "status", "authority_effect", "ui_deck", "combo_rotations", "gallery_six", "unresolved_and_proposed_tokens"],
+          "required": [
+            "id",
+            "parent",
+            "status",
+            "authority_effect",
+            "ui_deck",
+            "combo_rotations",
+            "gallery_six",
+            "unresolved_and_proposed_tokens"
+          ],
           "properties": {
-            "id": {"const": "SKILL-CHOREOGRAPHIA-001"},
-            "status": {"const": "HOLD / UNSEALED"},
-            "authority_effect": {"const": "NONE"},
+            "id": {
+              "const": "SKILL-CHOREOGRAPHIA-001"
+            },
+            "status": {
+              "const": "HOLD / UNSEALED"
+            },
+            "authority_effect": {
+              "const": "NONE"
+            },
             "ui_deck": {
               "type": "object",
-              "required": ["card_states", "channeling_banner"],
+              "required": [
+                "card_states",
+                "channeling_banner"
+              ],
               "properties": {
-                "card_states": {"type": "array", "uniqueItems": true, "items": {"enum": ["IDLE_QUEUE", "CHANNELING_NEXT", "CHAINED_ACTIVE", "UNRESOLVED_GLYPH_SAFE"]}},
-                "channeling_banner": {"const": "ARA IS CHANNELING THE NEXT INCANTATION"}
+                "card_states": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "items": {
+                    "enum": [
+                      "IDLE_QUEUE",
+                      "CHANNELING_NEXT",
+                      "CHAINED_ACTIVE",
+                      "UNRESOLVED_GLYPH_SAFE"
+                    ]
+                  }
+                },
+                "channeling_banner": {
+                  "const": "ARA IS CHANNELING THE NEXT INCANTATION"
+                },
+                "style": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "reference_feel": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "render_image_combo": {
+                  "type": "boolean"
+                }
               },
               "additionalProperties": true
             },
-            "combo_rotations": {"type": "array", "items": {"type": "object", "required": ["combo_id", "mode", "sequence", "authority_effect"], "properties": {"sequence": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["order", "skill_id", "signature_literal"], "properties": {"order": {"type": "integer", "minimum": 1}, "skill_id": {"type": "string", "minLength": 1}, "signature_literal": {"type": "string"}}}}, "authority_effect": {"const": "NONE"}}, "additionalProperties": true}},
-            "gallery_six": {"type": "array", "minItems": 6, "maxItems": 6, "items": {"type": "object", "required": ["slot", "name", "signature_literal", "authority_effect"], "properties": {"slot": {"type": "string", "pattern": "^[0-9]{2}$"}, "name": {"type": "string", "minLength": 1}, "signature_literal": {"type": "string"}, "authority_effect": {"const": "NONE"}}, "additionalProperties": true}},
-            "unresolved_and_proposed_tokens": {"type": "array", "items": {"type": "object", "required": ["token", "status"], "properties": {"token": {"type": "string", "minLength": 1}, "status": {"type": "string", "minLength": 1}}, "additionalProperties": true}}
+            "combo_rotations": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "combo_id",
+                  "mode",
+                  "sequence",
+                  "authority_effect"
+                ],
+                "properties": {
+                  "sequence": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "order",
+                        "skill_id",
+                        "signature_literal"
+                      ],
+                      "properties": {
+                        "order": {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        "skill_id": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "signature_literal": {
+                          "type": "string"
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  },
+                  "authority_effect": {
+                    "const": "NONE"
+                  },
+                  "combo_id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "mode": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "gallery_six": {
+              "type": "array",
+              "minItems": 6,
+              "maxItems": 6,
+              "items": {
+                "type": "object",
+                "required": [
+                  "slot",
+                  "name",
+                  "signature_literal",
+                  "authority_effect"
+                ],
+                "properties": {
+                  "slot": {
+                    "type": "string",
+                    "pattern": "^[0-9]{2}$"
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "signature_literal": {
+                    "type": "string"
+                  },
+                  "authority_effect": {
+                    "const": "NONE"
+                  },
+                  "owner": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "theme": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "arc": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "performance": {
+                    "type": "object",
+                    "required": [],
+                    "properties": {
+                      "tempus": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "concentratio": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "voluma": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "additionalProperties": true
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "unresolved_and_proposed_tokens": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "token",
+                  "status"
+                ],
+                "properties": {
+                  "token": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "status": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "additionalProperties": true
+              }
+            }
           },
           "additionalProperties": true
         },
-        "reg_01_invocation_l7": {"type": "object", "required": ["id", "registry", "layer", "invocation_text", "authority_effect"], "properties": {"id": {"const": "AERAMENTIS"}, "registry": {"const": "REG-01"}, "layer": {"const": "L7"}, "invocation_text": {"type": "string", "minLength": 1}, "authority_effect": {"const": "NONE"}}, "additionalProperties": true},
+        "reg_01_invocation_l7": {
+          "type": "object",
+          "required": [
+            "id",
+            "registry",
+            "layer",
+            "invocation_text",
+            "authority_effect"
+          ],
+          "properties": {
+            "id": {
+              "const": "AERAMENTIS"
+            },
+            "registry": {
+              "const": "REG-01"
+            },
+            "layer": {
+              "const": "L7"
+            },
+            "invocation_text": {
+              "type": "string",
+              "minLength": 1
+            },
+            "authority_effect": {
+              "const": "NONE"
+            },
+            "scope": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "additionalProperties": true
+        },
         "reg_02_04_runes_and_operators": {
           "type": "object",
-          "required": ["system_count", "runes_of_the_clear", "workflow_operators", "counterpart_registry"],
+          "required": [
+            "system_count",
+            "runes_of_the_clear",
+            "workflow_operators",
+            "counterpart_registry",
+            "unicode_case_guards_dec_001"
+          ],
           "properties": {
-            "system_count": {"type": "object", "required": ["core_runes_of_the_clear", "directional_workflow_operators", "synthetic_runes", "total_system_count"], "properties": {"core_runes_of_the_clear": {"type": "integer", "minimum": 0}, "directional_workflow_operators": {"type": "integer", "minimum": 0}, "synthetic_runes": {"type": "integer", "minimum": 0}, "total_system_count": {"type": "integer", "minimum": 0}}, "additionalProperties": true},
-            "runes_of_the_clear": {"type": "object", "required": ["items"], "properties": {"items": {"type": "array", "items": {"type": "object", "required": ["glyph", "codepoints", "role"], "properties": {"glyph": {"type": "string", "minLength": 1}, "codepoints": {"type": "array", "items": {"type": "string", "pattern": "^U\\+[0-9A-Fa-f]{4,6}$"}}, "role": {"type": "string"}}, "additionalProperties": true}}}, "additionalProperties": true},
-            "workflow_operators": {"type": "array", "items": {"type": "object", "required": ["operator", "role"], "properties": {"operator": {"type": "string", "minLength": 1}, "role": {"type": "string"}}, "additionalProperties": true}},
-            "counterpart_registry": {"type": "object", "required": ["verified_mappings_count", "mappings", "quarantined_slots"], "properties": {"verified_mappings_count": {"type": "integer", "minimum": 0}, "mappings": {"type": "array", "items": {"type": "object", "required": ["pair"], "properties": {"pair": {"type": "string", "minLength": 1}}, "additionalProperties": true}}, "quarantined_slots": {"type": "object", "required": ["range", "on_unregistered", "fallback_token", "error_code"], "properties": {"range": {"type": "string"}, "on_unregistered": {"const": "FAIL_CLOSED"}, "fallback_token": {"type": "string"}, "error_code": {"type": "string"}}, "additionalProperties": true}}, "additionalProperties": true}
+            "system_count": {
+              "type": "object",
+              "required": [
+                "core_runes_of_the_clear",
+                "directional_workflow_operators",
+                "synthetic_runes",
+                "total_system_count"
+              ],
+              "properties": {
+                "core_runes_of_the_clear": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "directional_workflow_operators": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "synthetic_runes": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "total_system_count": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "synthetic_range": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "highlighted_synthetic": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "v0_1_operator_registry_note": {
+                  "type": "object",
+                  "required": [
+                    "record_count",
+                    "breakdown",
+                    "status",
+                    "authority_effect"
+                  ],
+                  "properties": {
+                    "record_count": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "breakdown": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "status": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "authority_effect": {
+                      "const": "NONE"
+                    }
+                  },
+                  "additionalProperties": true
+                }
+              },
+              "additionalProperties": true
+            },
+            "runes_of_the_clear": {
+              "type": "object",
+              "required": [
+                "items"
+              ],
+              "properties": {
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "glyph",
+                      "codepoints",
+                      "role"
+                    ],
+                    "properties": {
+                      "glyph": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "codepoints": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "pattern": "^U\\+[0-9A-Fa-f]{4,6}$"
+                        }
+                      },
+                      "role": {
+                        "type": "string"
+                      },
+                      "guards": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    },
+                    "additionalProperties": true
+                  }
+                }
+              },
+              "additionalProperties": true
+            },
+            "workflow_operators": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "operator",
+                  "role"
+                ],
+                "properties": {
+                  "operator": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "role": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "counterpart_registry": {
+              "type": "object",
+              "required": [
+                "verified_mappings_count",
+                "mappings",
+                "quarantined_slots"
+              ],
+              "properties": {
+                "verified_mappings_count": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "mappings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "pair"
+                    ],
+                    "properties": {
+                      "pair": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "codepoint": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "additionalProperties": true
+                  }
+                },
+                "quarantined_slots": {
+                  "type": "object",
+                  "required": [
+                    "range",
+                    "on_unregistered",
+                    "fallback_token",
+                    "error_code"
+                  ],
+                  "properties": {
+                    "range": {
+                      "type": "string"
+                    },
+                    "on_unregistered": {
+                      "const": "FAIL_CLOSED"
+                    },
+                    "fallback_token": {
+                      "type": "string"
+                    },
+                    "error_code": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": true
+                }
+              },
+              "additionalProperties": true
+            },
+            "unicode_case_guards_dec_001": {
+              "type": "array",
+              "minItems": 7,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
           },
           "additionalProperties": true
         },
-        "lattice_geometry_5x5": {"type": "object"},
-        "reg_03_metaphonics_l6": {"type": "object"},
-        "catalyst_name_runes_and_reductions": {"type": "object"},
-        "casing_conventions_l4": {"type": "object"},
-        "workflows_and_reasoning_sequences": {"type": "object"}
+        "lattice_geometry_5x5": {
+          "type": "object",
+          "required": [
+            "grid",
+            "domain_axis",
+            "anchor",
+            "primitives",
+            "constraints",
+            "transformations"
+          ],
+          "properties": {
+            "grid": {
+              "type": "string",
+              "minLength": 1
+            },
+            "domain_axis": {
+              "type": "array",
+              "minItems": 5,
+              "maxItems": 5,
+              "uniqueItems": true,
+              "items": {
+                "type": "integer"
+              }
+            },
+            "anchor": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "integer"
+              }
+            },
+            "primitives": {
+              "type": "array",
+              "minItems": 6,
+              "items": {
+                "type": "object",
+                "required": [
+                  "symbol",
+                  "meaning"
+                ],
+                "properties": {
+                  "symbol": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "meaning": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "legacy_primitive_vocabulary": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "constraints": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "transformations": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "code",
+                  "name"
+                ],
+                "properties": {
+                  "code": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "direction": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "alignment": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "rule": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "additionalProperties": true
+              }
+            }
+          },
+          "additionalProperties": true
+        },
+        "reg_03_metaphonics_l6": {
+          "type": "object",
+          "required": [
+            "registry",
+            "layer",
+            "consonant_anchors",
+            "vowel_substitutions",
+            "consonant_substitutions",
+            "articulatory_positions",
+            "collapse_and_swap_rules",
+            "soulscript_sequences"
+          ],
+          "properties": {
+            "registry": {
+              "type": "string",
+              "minLength": 1
+            },
+            "layer": {
+              "type": "string",
+              "minLength": 1
+            },
+            "consonant_anchors": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "vowel_substitutions": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "consonant_substitutions": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "articulatory_positions": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "collapse_and_swap_rules": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "soulscript_sequences": {
+              "type": "object",
+              "required": [
+                "legacy",
+                "expanded",
+                "clean_slate"
+              ],
+              "properties": {
+                "legacy": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "expanded": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "clean_slate": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "additionalProperties": true
+            }
+          },
+          "additionalProperties": true
+        },
+        "catalyst_name_runes_and_reductions": {
+          "type": "object",
+          "required": [
+            "segmented_forms",
+            "long_form_reductions",
+            "recovery_targets",
+            "umbrella_and_architectural_names"
+          ],
+          "properties": {
+            "segmented_forms": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "target"
+                ],
+                "properties": {
+                  "form": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "forms": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "target": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "note": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "additionalProperties": true,
+                "anyOf": [
+                  {
+                    "required": [
+                      "form"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "forms"
+                    ]
+                  }
+                ]
+              }
+            },
+            "long_form_reductions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "source"
+                ],
+                "properties": {
+                  "source": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "rule": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "reduced": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "status": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "additionalProperties": true,
+                "anyOf": [
+                  {
+                    "required": [
+                      "reduced"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "status"
+                    ]
+                  }
+                ]
+              }
+            },
+            "recovery_targets": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "umbrella_and_architectural_names": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "additionalProperties": true
+        },
+        "casing_conventions_l4": {
+          "type": "object",
+          "required": [
+            "layer",
+            "conventions"
+          ],
+          "properties": {
+            "layer": {
+              "type": "string",
+              "minLength": 1
+            },
+            "conventions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "meaning"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "meaning": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "additionalProperties": true
+              }
+            }
+          },
+          "additionalProperties": true
+        },
+        "workflows_and_reasoning_sequences": {
+          "type": "object",
+          "required": [],
+          "properties": {
+            "outward_synthesis_coagula": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "phoenix_001": {
+              "type": "object",
+              "required": [
+                "constituent_runes",
+                "phases",
+                "governance_file"
+              ],
+              "properties": {
+                "constituent_runes": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "phases": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "governance_file": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "additionalProperties": true
+            },
+            "auraframe_operational_sequence": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "summon_archetypes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "trinity_presets": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "ten_step_cognitive_loop": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "reconstruction_method": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "skill_foundry_lifecycle": {
+              "type": "object",
+              "required": [
+                "stages",
+                "tripartite_artifacts"
+              ],
+              "properties": {
+                "stages": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "tripartite_artifacts": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "additionalProperties": true
+            },
+            "yggdrasil_progression_stages": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "flow_and_motion_models": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "additionalProperties": true
+        }
       },
-      "additionalProperties": true
+      "additionalProperties": false
     }
   },
   "additionalProperties": false

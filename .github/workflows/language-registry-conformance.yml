@@ -47,7 +47,26 @@ jobs:
           java-version: "21"
       - uses: gradle/actions/setup-gradle@v4
       - name: Run registry validator tests
-        run: ./gradlew :tools:mt-reg-validator:test --no-daemon --stacktrace
+        run: ./gradlew :tools:mt-reg-validator:test --no-daemon --stacktrace --console=plain
+      - name: Generate validator JUnit SHA-256 manifest
+        if: always()
+        run: |
+          mkdir -p build/mt-reg-validator-evidence
+          if [ -d tools/mt-reg-validator/build/test-results/test ]; then
+            find tools/mt-reg-validator/build/test-results/test -type f -name '*.xml' -print0 | sort -z | xargs -0 -r sha256sum > build/mt-reg-validator-evidence/junit-sha256.txt
+          else
+            : > build/mt-reg-validator-evidence/junit-sha256.txt
+          fi
+      - name: Upload validator JUnit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mt-reg-validator-junit-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            tools/mt-reg-validator/build/test-results/test/*.xml
+            build/mt-reg-validator-evidence/junit-sha256.txt
+          if-no-files-found: warn
+          retention-days: 14
 
   language-core:
     name: language-core unit and conformance tests
@@ -61,4 +80,23 @@ jobs:
           java-version: "21"
       - uses: gradle/actions/setup-gradle@v4
       - name: Run language-core tests
-        run: ./gradlew :language-core:test --no-daemon --stacktrace
+        run: ./gradlew :language-core:test --no-daemon --stacktrace --console=plain
+      - name: Generate language-core JUnit SHA-256 manifest
+        if: always()
+        run: |
+          mkdir -p build/language-core-evidence
+          if [ -d language-core/build/test-results/test ]; then
+            find language-core/build/test-results/test -type f -name '*.xml' -print0 | sort -z | xargs -0 -r sha256sum > build/language-core-evidence/junit-sha256.txt
+          else
+            : > build/language-core-evidence/junit-sha256.txt
+          fi
+      - name: Upload language-core JUnit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: language-core-junit-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            language-core/build/test-results/test/*.xml
+            build/language-core-evidence/junit-sha256.txt
+          if-no-files-found: warn
+          retention-days: 14
