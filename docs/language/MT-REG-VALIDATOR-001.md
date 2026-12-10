@@ -66,8 +66,21 @@ Run from the repository root:
 ./gradlew :tools:mt-reg-validator:test --no-daemon --stacktrace
 ```
 
-A GitHub Actions workflow is defined at `.github/workflows/mt-reg-validator.yml` to run this exact module test task when the workflow is active on the base branch. The workflow definition itself is not execution evidence.
+A GitHub Actions workflow is defined at `.github/workflows/language-registry-conformance.yml` to run this exact module test task when the workflow is active on the base branch. The workflow definition itself is not execution evidence. It uploads validator and language-core JUnit XML plus SHA-256 manifests on success or failure.
 
 Contract tests cover supplied-draft parsing, preserved discrepancy/provenance findings, Cyrillic `Я` versus Latin `R`, non-`NONE` authority rejection, unresolved-token retention, malformed YAML rejection, deterministic findings/digest, and authority-free report models.
 
 A successful test run must be recorded against the exact commit and environment. No Gradle execution has yet been observed for this revision.
+
+## Source-shape and nested-schema contract — 2026-12-10
+
+- The registry root is closed: unknown properties directly under specification_registry are rejected.
+- Known nested geometry, metaphonics, rune, casing, workflow, skill, and unresolved-record fields have explicit types and required shapes. Nested additionalProperties extension points remain open so unknown source annotations are retained rather than rejected.
+- DEC-001 guard collection reports missing, null, object, string, number, boolean, and other non-array shapes at its exact source path. Guard entries are compared as literal strings; non-text values are not coerced.
+- The unresolved/proposed-token collection reports the same shape distinctions. Each entry must be an object with a non-empty literal token and non-empty textual status. Malformed values are reported, never coerced into symbols or statuses.
+- An unresolved warning is emitted only for a non-empty literal token whose explicit textual status begins with UNRESOLVED. Proposed/recovered statuses are preserved.
+- The long-form reduction GRCHNMOILUBA is source-declared provisional and has no reduced output. The schema permits source plus either reduced output or status; it does not invent a reduction.
+- The schema does not force the 18-declared / 15-listed counterpart discrepancy to reconcile. The separate 132 and 127 count declarations remain distinct.
+- Per-record provenance remains absent from the supplied draft and continues to produce SEM-PROVENANCE-001. The validator does not fabricate provenance.
+
+The schema validates known shapes while preserving source discrepancies and nested extensions. It does not normalize Unicode, assign lexical meaning, promote unresolved symbols, or grant authority.
