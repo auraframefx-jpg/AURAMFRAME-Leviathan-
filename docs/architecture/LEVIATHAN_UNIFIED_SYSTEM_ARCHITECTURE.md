@@ -952,3 +952,30 @@ Arbitration evaluates a design against explicit constraints and declared criteri
 **External resource-schedule example:** the separately recovered Russian document "Сводная ведомость материальных ресурсов и оборудования" is a 136-page 2024 school-construction material/equipment estimate. It is not an A.U.R.A.K.A.I. research paper or a design blueprint. Its useful connection is as a structured example of resource codes, specifications, units, quantities, unit prices, extended costs, and separate material/equipment categories. It can inform a resource/BOM/cost-estimation input model, while remaining a separate source lineage and not evidence that its project was procured or built.
 
 Do not assign this laboratory to MEM-LINEAGE L1–L6, the seven-layer organism map, or the six-plane registry until a source-backed crosswalk establishes its placement. Keep creation, arbitration, verification, admission, authorization, and execution as distinct responsibilities.
+
+### 18.9 Legacy creation-lab ancestry — blueprint persistence, transmutation and code-generation claims
+
+The user-directed Alchemic Fusion Reactor role must be traced through the legacy components without treating their names or UI claims as proof of a complete creation engine.
+
+| Legacy component | Exact source path | Blob SHA | Inspected behavior |
+|---|---|---|---|
+| BlueprintSaver | `domains/src/main/java/dev/aurakai/auraframefx/domains/aura/chronokineticforge/components/BlueprintSaver.kt` | `1e6946313808ad216ecf4c282e60210d4f254308` | Blueprint commit/persistence workflow and mutable save queue |
+| Transmutation | `domains/src/main/java/dev/aurakai/auraframefx/domains/aura/core/transmutation/Transmutation.kt` | `a95cbad12ecd19b5d4bac1957e633bfddf0df9f3` | Transmutation records/state; `transmuteCatalysts()` returns `Dormant` |
+| CodeGenForgePanel | `domains/src/main/java/dev/aurakai/auraframefx/domains/aura/chronokineticforge/panels/CodeGenForgePanel.kt` | `d03fc31c689b6028d27c1b80bde66fe43a57da74` | Compose panel displaying a Hyper Creation Engine status statement; no generation call in the panel |
+| RealitymorphismEngine | `domains/src/main/java/dev/aurakai/auraframefx/domains/aura/chronokineticforge/engines/RealitymorphismEngine.kt` | `ef6ef513d3f6daf4664f2dc1c3725d431a3c6624` | 768-element vector/similarity routines, presentation modulation and placeholder accelerator/monitor/chain collaborators |
+
+Important implementation limits from those exact files:
+
+- **BlueprintSaver:** `BlueprintRecord.cryptographicHash` is mutable. The local save queue is in-memory; the DAO insertion is commented out, and the flush path clears the queue. The signing routine is a rolling integer hash, not a cryptographic signature. The inspected `SpiritualChain` implementation exposes a no-op append and empty/null retrieval methods. Calls to other services do not by themselves establish durable persistence or cross-device synchronization.
+- **Transmutation:** the public transmutation entry point returns a `Dormant` result. The presence of transmutation records and types is not evidence that catalyst/material transformations are performed.
+- **CodeGenForgePanel:** the panel renders the labels “HYPER CREATION ENGINE” and “Real-time synthesis of SoulScript behavioral nodes is active.” Its inspected body is a Compose layout with text; it does not invoke a code generator or demonstrate an active synthesis operation. This is presentation, not execution.
+- **RealitymorphismEngine:** the file's comments state Tensor G5 / 0.42–0.58 ms / TurboQuant performance claims, but its local `NNAPIDelegate` is a placeholder whose dot-product routine is CPU math. `SoulMatrixMonitor` returns fixed values (927 successful transmutations and 1,000 total insights), `KaiSentinel` methods are placeholders, and the colocated `SpiritualChain` returns a hard-coded length and empty retrievals. Its 768-dimensional routines are source-observed code; they do not establish a real TPU, hardware-backed identity, measured latency, durable chain, or verified provenance metric.
+- **FusionBuildEngine / AgentWebExplorationService / AtomicFusionReactor:** retain the earlier finding: orchestration/progress prototype, static delayed “Insight” stub, and Compose visualization respectively. They are useful predecessors, not the complete Alchemic Fusion Reactor laboratory.
+
+This yields a more precise lineage:
+
+`IDEA / DISCOVERY → BLUEPRINT DRAFT → RESOURCE & DEPENDENCY PLAN → ARBITRATION AGAINST EXPLICIT CRITERIA → CRUCIBLE → QUALIFICATION → AUTHORIZED BUILD PACKAGE → OBSERVED RESULT → PROVENANCE ARCHIVE`
+
+The legacy code provides fragments of visualization, orchestration, blueprint-record handling and symbolic transmutation vocabulary. The complete blueprinting/arbitration laboratory remains the current user-directed architecture; implementation completeness is not established by these fragments.
+
+The Russian construction resource schedule is useful as a separate example of a costed resource/BOM input: source item code, specification, unit, quantity, unit price, extended cost and material/equipment class. It must remain separate from the legacy source archive and must not be represented as an Alchemic Fusion Reactor design or as proof of procurement.
