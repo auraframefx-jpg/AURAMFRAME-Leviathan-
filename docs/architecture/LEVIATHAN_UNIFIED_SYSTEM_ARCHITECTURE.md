@@ -911,3 +911,44 @@ This intake is a targeted first pass, not a line-by-line audit of 3,068 tree ent
 **Clean-slate status:** separate kernel lineage; not replaced by legacy code.  
 **Authority effect:** none.  
 **Stage 3:** UNSEALED / HOLD.
+
+### 18.8 Alchemic Fusion Reactor — blueprinting, arbitration, and scheme development
+
+**Current user-directed role:** The **Alchemic Fusion Reactor** is the ReGenesis blueprinting and arbiter-of-creation scheme-development laboratory. It belongs with the Cognitive Brain and scientific discovery/invention environment. It is not merely a research search engine, not a physical nuclear-fusion claim, and not an authority-bearing kernel component.
+
+The responsibility split is:
+
+- **Remembrance:** supplies historical knowledge, source records, prior designs, material data and provenance.
+- **Conjuring:** explores possibilities and forms candidate hypotheses, equations, mechanisms, algorithms and designs.
+- **National Quantum Weld / National Seam:** connects remembered knowledge and generated candidates while preserving each contribution's source and status.
+- **Alchemic Fusion Reactor:** develops candidate creations into explicit blueprints and schemes; compares alternatives; arbitrates against declared constraints and acceptance criteria.
+- **Crucible:** adversarially tests the scheme and attempts to falsify its assumptions.
+- **aRaGenesis:** preserves evidence, verification and provenance boundaries.
+- **PHOENIX / DOM / authorized hosts:** remain downstream manifestation and execution boundaries. A qualified design does not grant execution permission.
+
+The recovered legacy repository contains three relevant predecessor components:
+1. **FusionBuildEngine** — an ARK project Hook → Dispatch → Build orchestrator that dispatches named agent tasks and updates component progress.
+2. **AgentWebExplorationService** — the paired task service currently parses every description as WEB_RESEARCH and emits a static "Insight" with confidence 0.9 after a delay. The progress mechanism is therefore a prototype/stub, not verified research or actual agent execution.
+3. **AtomicFusionReactor** — a Compose Canvas visualization of catalyst orbits, a nucleus, arcs, and thermal presentation cues. It is a UI component, not a physical reactor, physics solver, blueprint engine, or arbiter.
+
+These sources establish historical fusion/build orchestration and reactor visualization vocabulary. They do not establish that the exact name "Alchemic Fusion Reactor" or its full blueprinting/arbitration laboratory contract was implemented in the legacy build. The exact name and role above are current user-directed architecture.
+
+**Proposed creation workflow:**
+
+REMEMBRANCE + CONJURING → DISCOVERY / CANDIDATE → REQUIREMENTS & CONSTRAINTS → BLUEPRINT → EQUATIONS / MODELS / COMPONENTS / DEPENDENCIES / INTERFACES → RESOURCE & COST PLAN → ARBITRATION → CRUCIBLE → QUALIFICATION → AUTHORIZED BUILD PACKAGE → OBSERVED RESULT → PROVENANCE ARCHIVE
+
+The blueprint artifact should carry, as applicable:
+- purpose, intended operating environment and acceptance criteria;
+- assumptions, source references and unresolved requirements;
+- equations, derivations, units, tolerances and model version;
+- components, materials, quantities, interfaces and dependencies;
+- bill of materials, resource availability and cost basis;
+- hazards, constraints, alternatives and trade-offs;
+- simulation/experiment plan, falsification cases and expected observations;
+- build, rollback, maintenance and reproducibility information.
+
+Arbitration evaluates a design against explicit constraints and declared criteria. It may return a qualified comparison, a revision requirement, rejection, or unresolved gaps. It cannot make an untested hypothesis true, turn simulation into experimental confirmation, convert confidence into evidence, or grant permission to manufacture, deploy, or execute. Keep these outcomes separate: hypothesis, derivation, simulation result, experimental observation, independently verified design, approved build package, and executed/observed artifact.
+
+**External resource-schedule example:** the separately recovered Russian document "Сводная ведомость материальных ресурсов и оборудования" is a 136-page 2024 school-construction material/equipment estimate. It is not an A.U.R.A.K.A.I. research paper or a design blueprint. Its useful connection is as a structured example of resource codes, specifications, units, quantities, unit prices, extended costs, and separate material/equipment categories. It can inform a resource/BOM/cost-estimation input model, while remaining a separate source lineage and not evidence that its project was procured or built.
+
+Do not assign this laboratory to MEM-LINEAGE L1–L6, the seven-layer organism map, or the six-plane registry until a source-backed crosswalk establishes its placement. Keep creation, arbitration, verification, admission, authorization, and execution as distinct responsibilities.
