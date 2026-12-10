@@ -186,3 +186,51 @@ No legacy application build or test run was executed during this intake. No lega
 - Full legacy audit: OPEN.
 - Authority effect: NONE.
 - Release posture: HOLD / UNSEALED.
+
+## 8.5 Creation-lab ancestry — exact additional source blobs
+
+The following files were inspected directly on `AuraFrameFxDev/A.u.r.a.K.a.i_ReGensis`, branch `LDO-A.U.R.A.K.A.I.-001`:
+
+| Exact path | Git blob SHA | Observation |
+|---|---|---|
+| `domains/src/main/java/dev/aurakai/auraframefx/domains/aura/chronokineticforge/components/BlueprintSaver.kt` | `1e6946313808ad216ecf4c282e60210d4f254308` | Blueprint record/commit and save-queue path |
+| `domains/src/main/java/dev/aurakai/auraframefx/domains/aura/core/transmutation/Transmutation.kt` | `a95cbad12ecd19b5d4bac1957e633bfddf0df9f3` | Transmutation record/state vocabulary |
+| `domains/src/main/java/dev/aurakai/auraframefx/domains/aura/chronokineticforge/panels/CodeGenForgePanel.kt` | `d03fc31c689b6028d27c1b80bde66fe43a57da74` | Compose status/presentation panel |
+| `domains/src/main/java/dev/aurakai/auraframefx/domains/aura/chronokineticforge/engines/RealitymorphismEngine.kt` | `ef6ef513d3f6daf4664f2dc1c3725d431a3c6624` | 768-vector routines and placeholder hardware/monitor/chain collaborators |
+
+### BlueprintSaver — record creation versus durable persistence
+
+The inspected `BlueprintSaver` has a mutable blueprint hash field and an in-memory save queue. The DAO insert call is commented out; its flush path clears the queue. Its signing routine is a rolling integer hash, not a cryptographic signature. It calls the legacy SpiritualChain, NexusMemoryCore and KaiSentinel interfaces, but those calls do not independently establish durable storage, a cryptographically authenticated receipt, or successful cross-device replication.
+
+The colocated legacy `SpiritualChain` implementation in `RealitymorphismEngine.kt` exposes `appendToSpiritualChain` as a no-op, returns a fixed chain length of 42, returns null for blueprint lookup, and returns empty lists for full/recent retrieval. Treat this as placeholder behavior, not an operational immutable archive.
+
+### Transmutation — dormant state
+
+The inspected `Transmutation.kt` defines records and states, but its `transmuteCatalysts()` entry point returns `Dormant`. The presence of transmutation vocabulary and data types is not evidence of an executed transformation.
+
+### Code generation — presentation versus execution
+
+`CodeGenForgePanel.kt` renders a Compose panel labeled “HYPER CREATION ENGINE” and displays a statement that real-time SoulScript synthesis is active. Its inspected body only renders UI text and does not invoke a generator. The label is a presentation claim, not proof of active code generation.
+
+### Realitymorphism — vector code versus hardware and provenance claims
+
+`RealitymorphismEngine.kt` contains 768-element vector construction, cosine similarity, rate calculation and visual modulation. Its source comments state Tensor G5, 0.42–0.58 ms, and TurboQuant 3-bit cache claims. The inspected local `NNAPIDelegate` is a placeholder class whose `computeDotProduct` method performs CPU math. `SoulMatrixMonitor` returns fixed values (927 and 1,000), `KaiSentinel` is a set of placeholder methods, and the colocated SpiritualChain methods are placeholders. These files do not establish a live Tensor G5 TPU, measured benchmark, hardware-backed identity, or durable provenance chain.
+
+### Architectural conclusion
+
+These components are meaningful legacy ancestors for the user-directed Alchemic Fusion Reactor: blueprint records, save workflow, transmutation vocabulary, vector/cognitive calculations, visual forge presentation and build orchestration. They do not establish a complete blueprint compiler, arbitration engine, scientific model validator, material transformation engine, durable archive, or authorized creation pipeline.
+
+Preserve the Alchemic Fusion Reactor as the blueprinting, arbitration and scheme-development laboratory in current architecture. Preserve the legacy fragments as source history with their actual implementation limits; do not promote UI labels, comments, fixed metrics or placeholder calls to runtime facts.
+
+## 8.6 Inventory count conventions and unresolved arithmetic
+
+The independent archive counts are intentionally reported with their counting units:
+
+- 3,069 ZIP entries = 2,090 file entries + 979 directory entries.
+- The Git tree inventory count of 3,068 is a different enumeration and is not interchangeable with ZIP entry count.
+- 42 Gradle include/includeModule declarations; 38 referenced module directories are present; four conditional include targets are absent from the extracted directory inventory.
+- 155 Kotlin test-source files = 146 under `src/test` + 9 under `src/androidTest`.
+- 48 Gradle build scripts and 50 files under the broader filename count that also includes `settings.gradle` / `settings.gradle.kts). Retain the two counts with their conventions rather than calling either a correction.
+- Kotlin source lines: 175,170 in the historical handoff; 175,171 using Python `splitlines()`; 175,132 when counting literal LF delimiters. These are distinct counting conventions, not interchangeable code-size claims.
+
+The archive is byte-identical across the two stored ZIP copies. These inventory counts do not imply that every file was individually reviewed or that the legacy project was built or tested.
