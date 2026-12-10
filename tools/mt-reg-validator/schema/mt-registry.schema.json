@@ -785,8 +785,7 @@
               "items": {
                 "type": "object",
                 "required": [
-                  "source",
-                  "reduced"
+                  "source"
                 ],
                 "properties": {
                   "source": {
@@ -806,7 +805,19 @@
                     "minLength": 1
                   }
                 },
-                "additionalProperties": true
+                "additionalProperties": true,
+                "anyOf": [
+                  {
+                    "required": [
+                      "reduced"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "status"
+                    ]
+                  }
+                ]
               }
             },
             "recovery_targets": {
