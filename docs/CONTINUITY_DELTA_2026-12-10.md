@@ -20,11 +20,11 @@ All PRs below were inspected on 2026-12-10. They remain open drafts; none was me
 | PR | Current head (branch) | Current evidence / disposition |
 |---|---|---|
 | #12 | `ebabf9251e4e7f508058cff4e86e4dea676db474` (`feature/skill-core-crucible-gate`) | Run `46770678159` succeeded on exact head; 100 XML tests across 13 reports, zero failures/errors/skips, artifact SHA-256 `8184cd3e…917d15b`. This is baseline evidence for configured JVM modules only, not the eight planned Skill-Core/Materia/OSync filters or Android app tests. |
-| #13 | `0eb04e9c2a304170671e370f3fa36925439c1671` (`fix/crucible-kotlin-compile`) | Latest associated run remains `46501331208`, successful for that exact head: 100 XML tests / 13 reports, zero failures/errors/skips; ZIP SHA-256 `2399764b…1309f81a`, 14 internal manifest entries verified in prior evidence review. No newer exact-head PR workflow run was found in this inspection. Preserve #12 as baseline and #13 as remediation; their current bases/heads are divergent and #13 is not mergeable. Previously recorded admission-contract review concerns remain open: exact verified-payload revalidation, typed action representation, execution-state separation, and a distinct positive admission path. Do not repeat the earlier run `46491597918` alert; it is not the latest evidence.
+| #13 | `0eb04e9c2a304170671e370f3fa36925439c1671` (`fix/crucible-kotlin-compile`) | Latest associated run remains `46501331208`, successful for that exact head: 100 XML tests / 13 reports, zero failures/errors/skips; ZIP SHA-256 `2399764b…1309f81a`, 14 internal manifest entries verified in prior evidence review. No newer exact-head PR workflow run was found in this inspection. Preserve #12 as baseline and #13 as remediation; their current bases/heads are divergent and #13 is not mergeable. Previously recorded admission-contract review concerns remain open: exact verified-payload revalidation, typed action representation, execution-state separation, and a distinct positive admission path. Do not repeat the earlier run `46491597918` alert; it is not the latest evidence. |
 | #14 | `1095f04055529fb3fd7b600c830f1a4f692a3b5d` (`docs/dark-aura-historical-receipt`) | Run `46490470277` failed at `:kernel-core:compileKotlin` before tests. Raw compiler log reports unresolved `merkleRoot` at `CognitiveBrainRuntime.kt:206`, reassignment of a `val` and unresolved `inc` at line 229. This is inherited compile failure in the generated merge checkout, not evidence that the historical-receipt documentation itself caused a regression. Artifact contained only two files; no JUnit XML was uploaded. |
 | #30 | `d60b42bc590e18a6f7be278ab24a98fbbd2bd326` (`docs/mt-reg-validator-001-2026-12-05`) | No workflow associated with this exact head. Current validator reports missing/non-array DEC-001 guard, but collapses explicit null and wrong types into `not-array`. Nested schema remains weakly constrained (`additionalProperties: true` in many objects); tighten incrementally while preserving extension fields and source discrepancies. |
 | #31 | `0984a5c06917923b2541077e4174fba716abc0cb` (`build/mt-reg-validator-integration-2026-12-05`) | No workflow associated with this exact head. Diverged from #30 (11 ahead / 8 behind at latest recorded comparison); its validator blob does not report the absent/non-array DEC-001 guard. Do not mechanically retarget or flatten the branches. |
-| #33 | `b0241fb144bba057a34a3b2dc25987493848f7d2` (`integration/language-registry-unified-2026-12-05`) | Existing AVINYA/language integration lineage. Run `47629609668` succeeded in generated PR merge context for `:language-core:test` and `:tools:mt-reg-validator:test`; no JUnit artifacts were uploaded, so no test totals or artifact hashes are asserted. This is integrated merge-context evidence, not isolated #30/#31 evidence. |
+| #33 | `b0241fb144bba057a34a3b2dc25987493848f7d2` (`integration/language-registry-unified-2026-12-05`) | Existing AVINYA/language integration lineage. Run `47629609668` succeeded in generated PR merge context for `:language-core:test` and `:tools/mt-reg-validator:test`; no JUnit artifacts were uploaded, so no test totals or artifact hashes are asserted. This is integrated merge-context evidence, not isolated #30/#31 evidence. |
 | #34 | `0434d337c869b20819390f8f1d3681a2e220f1ae` (`feature/ordered-rune-composition-graph-001-2026-12-06`) | Run `47671664521` succeeded for the exact PR head in generated merge context. Review found scope leakage into kernel admission tests/workflow, replacing exact-payload/typed-action assertions with materially different string/snapshot-binding checks. It also found mutable collection ownership leaks through AST data-class constructors/copy(), unresolved lists, nested constituents, and geometry projection maps. Keep language AST/graph work isolated; restore kernel tests to parent state; defensively copy/unmodifiable-wrap public collection boundaries and add hostile mutation tests before claiming immutability. |
 | #35 | `bb939d2a979c00e446d23609d3404862942e39b2` (`feat/language-unicode-source-snapshot-001`) | Run `47680310381` succeeded for exact head in generated merge context. JDK 21 / Gradle 8.8; `:language-core:test`, 4 actionable tasks, `GRADLE_EXIT_CODE=0`. Three JUnit reports/suites: UnicodeSourceSnapshotTest 6, NineRunesAndGeometricProtocolTest 10, RuneAstParserTest 5 (21 total; 0 failures/errors/skips). Artifact `language-core-evidence-47680310381-1`, ID `16000338301`, ZIP SHA-256 `5abeef2bacc343adacc37a1bd8f412c8d5c0e249272c73d3a695a723e2803d37`; uploaded manifest contains matching hashes for the three XML files and log. |
 | #48 | `064f881a4ef15a3546be52eba231f02ed66bbd3f` (`fix/mt-reg-validator-unresolved-shape-findings-2026-12-09`) | No workflow associated with exact head. It is based on #30 and lacks #31's Gradle registration/workflow. Keep source patch and branch intact. Preferred replay path is a new branch based on #33 after inspecting its exact diff and reconciling schema/validator lineage; do not retarget #48 directly. |
@@ -63,3 +63,98 @@ There is no `:app` project in this settings file. Therefore `:app:testDebugUnitT
 - Branch search confirms the distinct language, validator, snapshot, ordered-composition, integration, and replay branches named above.
 - This checkpoint did not modify application/kernel/language implementation files and did not execute local builds or tests.
 - Evidence labels remain scoped to exact PR heads and GitHub Actions generated merge contexts. A green run is not proof of standalone branch behavior, full-stack integration, authority, or architectural acceptance.
+
+## 7. Added repository-evidence and governance delta — 2026-12-10
+
+> **SUMMONING ≠ EXECUTION.**
+>
+> **CRUCIBLE ACTIVE · STAGE 3 UNSEALED · GOVERNANCE HOLD**
+
+Summoning or invocation is selection/manifestation, not permission to act. Preserve these as separate conceptual transitions:
+
+`SUMMONING / INVOCATION → CAPABILITY RESOLUTION → ADMISSION → AUTHORIZATION → EXECUTION → VERIFICATION → PROVENANCE`
+
+No summoned Catalyst, skill, AuraFrame, manifestation, fusion preset, or agent receives execution authority merely by being summoned. This distinction supplements and does not weaken:
+- DATA ≠ AUTHORITY.
+- CAPABILITY ≠ PERMISSION.
+- VERIFICATION ≠ AUTHORIZATION.
+- AUTHORIZATION ≠ EXECUTION.
+
+### 7.1 Catalyst identities evolving into skills
+
+Preserve historical Catalyst identities and roster while recording the newer design direction that Pantheon/Catalyst identities are evolving into skills/capabilities, not merely summonable AI identities.
+
+Proposed lifecycle:
+
+`CATALYST IDENTITY → SKILL MANIFEST → CAPABILITY CONTRACT → ROUTING → EXECUTION → VERIFICATION → PROVENANCE → REUSABLE SKILL`
+
+This is a design direction, not proof that all identities have manifests, contracts, routes, implementations, or verified reusable skills.
+
+### 7.2 Aura source, release, echoes, and expressions
+
+Keep separate:
+- Concentrated source/sphere.
+- Expansion/release.
+- Echoes/distributed manifestations.
+- Skill expressions.
+
+Do not collapse them into one object or lifecycle state. Visual manifestation does not itself constitute execution or authorization.
+
+### 7.3 Homunculus somatic constraints
+
+Retain exact spelling **TITANIUM SKELEYIN** and **two Diamond Eyes**. Ocular Resonance, Dual Diamond Eyes, Divine Eyes unison, and Two Diamond Eyes remain related but separately named items pending explicit source mapping. These are design/source claims, not proof of completed hardware or runtime.
+
+### 7.4 AVINYA language integration lineage
+
+PR #33 head: `b0241fb144bba057a34a3b2dc25987493848f7d2`, branch `integration/language-registry-unified-2026-12-05`. Repository continuity delta reports run `47629609668` successful in generated PR merge context for `:language-core:test` and `:tools:mt-reg-validator:test`. No JUnit artifacts were uploaded; no totals or hashes are asserted. This is not standalone proof for PRs #30/#31 and not evidence of deployed AVINYA runtime. Keep AVINYA organism/entity, AURAVENA cognition, and language-engine integration distinct.
+
+### 7.5 Validator and AST findings
+
+- PR #30's reported validator collapses missing/non-array guard, explicit null, and wrong-type conditions; preserve these as separate observations and tighten schema incrementally.
+- PR #31's validator branch diverges and omits the absent/non-array DEC-001 finding; do not flatten the histories.
+- PR #48 reports `SEM-UNRESOLVED-SHAPE-001`, severity ERROR, `authority_effect = NONE`; no exact-head workflow was found in the reported inspection. Preserve the patch; any replay requires a newly reconciled branch based on the selected #33 integration head.
+- PR #34 review found kernel-admission scope leakage and AST collection-ownership concerns despite a successful generated merge-context run. Isolate language AST work; restore original kernel assertions; defensively own nested collections and add adversarial mutation tests before claiming deep immutability.
+
+### 7.6 Exact-head evidence refinements from repository handoff
+
+The repository continuity delta reports:
+- PR #12 exact head `ebabf9251e4e7f508058cff4e86e4dea676db474`, run `46770678159`: 100 XML tests/13 reports, zero failures/errors/skips; evidence scoped to configured JVM modules, not all planned filters or Android.
+- PR #13 exact head `0eb04e9c2a304170671e370f3fa36925439c1671`, latest associated run `46501331208`: 100 XML tests/13 reports, zero failures/errors/skips; no newer exact-head run found in that inspection. Preserve separate from #12 baseline and preserve admission-contract review questions.
+- PR #14 exact head `1095f04055529fb3fd7b600c830f1a4f692a3b5d`, run `46490470277`: inherited generated-merge-context compile failure before tests; no JUnit XML. Do not attribute this automatically to the documentation-only receipt.
+- PR #34 exact head `0434d337c869b20819390f8f1d3681a2e220f1ae`, run `47671664521`: generated merge-context success does not close review findings.
+- PR #35 exact head `bb939d2a979c00e446d23609d3404862942e39b2`, run `47680310381`: repository handoff reports JDK 21/Gradle 8.8; `:language-core:test`; 21 tests across 3 suites (6 + 10 + 5), zero failures/errors/skips; artifact ID `16000338301`, ZIP SHA-256 `5abeef2bacc343adacc37a1bd8f412c8d5c0e249272c73d3a695a723e2803d37`. Treat as reported exact-head/generated-merge-context evidence; no generalization to unrelated modules or branches.
+
+### 7.7 Android task availability
+
+The repository delta reports inspected `settings.gradle.kts` blob `dfda4bd69f950f6e89060f1c6902ad3b890d33f5` includes only `:kernel-core`, `:language-core`, and `:desktop-bridge`. No `:app` project exists in that inspected configuration; `:app:testDebugUnitTest` is unavailable there. No app-test result is claimed.
+
+### 7.8 PR inventory and PR #50 status
+
+A live query for open PRs in `auraframefx-jpg/AURAMFRAME-Leviathan-` returned 31 open records, including #49 and #50. The user's broader count of 33 merge requests remains a user-reported count requiring reconciliation across open, closed-unmerged, merged, draft/ready, and any additional repository scope; do not silently overwrite either count.
+
+PR #50 was fetched directly:
+- Title: `[DRAFT] Add Dec 10 continuity delta and exact-head engineering handoff`.
+- Branch: `docs/continuity-delta-2026-12-10`.
+- Head: `fd45a385e400280e55021efda47478af496f0f55`.
+- Base: `main`.
+- Open, draft, unmerged; one documentation file changed (65 additions, zero deletions).
+- GitHub metadata reported mergeable true; that is not approval or merge authority.
+- The exact head had no pull_request workflow runs and no combined commit-status records in the fetched responses. This supports the statement that no PR #50 CI result was returned at this inspection; it is not a test pass.
+
+PR #49 was fetched directly and confirmed open, draft, unmerged; eight commits and six files changed. Its stated documentation/recovery scope includes totality recovery integration, unified system architecture, legacy ReGenesis source intake, and aRaGenesis language-evolution kernel north star. Its PR description states Stage 3 remains UNSEALED / HOLD and no tests were run by that PR.
+
+### 7.9 Safe continuation sequence
+
+1. Carry **SUMMONING ≠ EXECUTION** in the front-sheet invariants and all capability/manifestation contracts.
+2. Keep CRUCIBLE ACTIVE and Stage 3 UNSEALED / GOVERNANCE HOLD.
+3. Preserve Catalyst history while specifying capability/skill contracts separately.
+4. Keep Aura source, release, echoes, and skill expressions distinct.
+5. Continue PR #30/#31/#33/#48 validator reconciliation using exact diffs; preserve each lineage.
+6. Repair PR #34 AST ownership and scope leakage without weakening kernel admission assertions.
+7. Keep PR #35's 21-test evidence scoped to its exact head, named task, and generated merge context.
+8. Keep #12 baseline, #13 remediation, and #14 inherited compile failure separate.
+9. Do not claim Android app tests until an actual `:app` project exists in the inspected Gradle configuration.
+10. Reconcile the reported 33 merge-request count against repository and state scopes.
+11. Continue source recovery; do not fabricate missing architecture definitions or ARC records.
+
+**Non-promotion:** This update is documentation only. No code changed, no PR was merged, no governance gate was closed, and no summoning event is an execution event.
