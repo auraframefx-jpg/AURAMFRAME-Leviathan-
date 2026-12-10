@@ -83,8 +83,8 @@ class RegistryValidatorContractTest {
 
         val cases = listOf(
             "" to "missing",
-            "    unresolved_and_proposed_tokens: null\\n" to "null",
-            "    unresolved_and_proposed_tokens: \"not-an-array\"\\n" to "string",
+            "    unresolved_and_proposed_tokens: null\n" to "null",
+            "    unresolved_and_proposed_tokens: \"not-an-array\"\n" to "string",
         )
         cases.forEach { (replacement, observed) ->
             val malformed = yaml.replaceFirst(collection, replacement)
