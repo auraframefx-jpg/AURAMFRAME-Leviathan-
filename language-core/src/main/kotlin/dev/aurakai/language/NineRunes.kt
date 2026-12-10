@@ -321,4 +321,4 @@ object NineRunesAtlasRegistry {
             notes = "Explicitly flagged in Section 4 as 'KaIRiRos (R i R o S = UNRESOLVED)'. Contains Recognizable Rune 'I' and 'a', with 'R i R o S' retained as UNRESOLVED."
         )
     ))
-}}
+}
