@@ -71,3 +71,17 @@ A GitHub Actions workflow is defined at `.github/workflows/mt-reg-validator.yml`
 Contract tests cover supplied-draft parsing, preserved discrepancy/provenance findings, Cyrillic `Я` versus Latin `R`, non-`NONE` authority rejection, unresolved-token retention, malformed YAML rejection, deterministic findings/digest, and authority-free report models.
 
 A successful test run must be recorded against the exact commit and environment. No Gradle execution has yet been observed for this revision.
+
+## Shape and schema refinement — 2026-12-10
+
+This remediation is based on the PR #33 language/registry integration head and is deliberately stacked on that integration branch.
+
+- DEC-001 guard collection shape now produces a dedicated Unicode finding for missing, null, object, string, number, boolean, or other non-array values. Exact guard strings are compared only as text; no scalar coercion is used.
+- The unresolved/proposed-token collection now produces a semantic shape finding for missing or non-array values.
+- Each unresolved-token record must be an object with a non-empty literal token string and non-empty textual epistemic status. Malformed records are reported by shape; they are not coerced into symbols or statuses.
+- A warning with ID prefix SEM-UNRESOLVED is emitted only when both literal token and textual status are present and the status explicitly begins with UNRESOLVED. Proposed and recovered statuses are not rewritten into unresolved status.
+- The Draft 2020-12 schema now types known geometry, metaphonics, rune, casing, workflow, skill, and unresolved-record fields. Nested extension points remain open through additionalProperties: true; unknown source fields are not silently rejected.
+- The schema deliberately does not require verified_mappings_count to equal the number of mappings. The source discrepancy (18 declared mappings versus 15 listed) remains a semantic finding. The 9 + 9 + 114 = 132 system count and the separate 127-record operator note are likewise retained as distinct source declarations.
+- Per-record provenance remains absent in the supplied draft and continues to produce SEM-PROVENANCE-001. The validator does not fabricate provenance fields.
+
+**Current validation status:** implementation and contract tests updated on the stacked branch; exact-head GitHub Actions evidence is pending. No local build or test execution is claimed. Authority effect remains NONE; status remains HOLD / UNSEALED.
