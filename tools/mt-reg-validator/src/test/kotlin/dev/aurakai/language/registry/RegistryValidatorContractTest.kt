@@ -155,9 +155,17 @@ class RegistryValidatorContractTest {
     }
 
     @Test
-    fun `non-array DEC-001 guard collection is reported`() {
-        val report = validate(replaceGuardCollection("    unicode_case_guards_dec_001: wrong-type\n"))
-        assertEquals("type=STRING", report.findings.single { it.id == "UNICODE-GUARD-ARRAY-001" }.observed)
+    fun `non-array DEC-001 guard collection shapes are distinguished`() {
+        val cases = listOf(
+            "    unicode_case_guards_dec_001: wrong-type\n" to "string",
+            "    unicode_case_guards_dec_001: {}\n" to "object",
+            "    unicode_case_guards_dec_001: 7\n" to "number",
+            "    unicode_case_guards_dec_001: true\n" to "boolean",
+        )
+        cases.forEach { (replacement, observed) ->
+            val report = validate(replaceGuardCollection(replacement))
+            assertEquals(observed, report.findings.single { it.id == "UNICODE-GUARD-ARRAY-001" }.observed)
+        }
     }
 
     @Test
@@ -186,6 +194,9 @@ class RegistryValidatorContractTest {
             "" to "missing",
             "    unresolved_and_proposed_tokens: null\n" to "null",
             "    unresolved_and_proposed_tokens: \"not-an-array\"\n" to "string",
+            "    unresolved_and_proposed_tokens: {}\n" to "object",
+            "    unresolved_and_proposed_tokens: 7\n" to "number",
+            "    unresolved_and_proposed_tokens: true\n" to "boolean",
         )
         cases.forEach { (replacement, observed) ->
             val malformed = yaml.replaceFirst(collection, replacement)
@@ -239,6 +250,47 @@ class RegistryValidatorContractTest {
             it.pass == ValidationPass.STRUCTURAL
         }
         assertTrue(rejection.sourcePath.contains("specification_registry"))
+        assertEquals("NONE", report.authorityEffect)
+    }
+
+
+    @Test
+    fun malformedUnresolvedRecordsAreNotCoercedIntoSymbolsOrStatuses() {
+        val malformed = replaceUnresolvedCollection(
+            """    unresolved_and_proposed_tokens:
+      - {token: 123, status: "UNRESOLVED"}
+      - {token: "Ò", status: 7}
+"""
+        )
+        val findings = validate(malformed).findings
+        assertTrue(findings.any {
+            it.id == "SEM-UNRESOLVED-TOKEN-001" && it.observed == "number"
+        })
+        assertTrue(findings.any {
+            it.id == "SEM-UNRESOLVED-STATUS-002" && it.observed == "number"
+        })
+        assertFalse(findings.any { it.id == "SEM-UNRESOLVED-001" })
+    }
+
+    @Test
+    fun nestedExtensionFieldsRemainAllowedWhileRegistryRootRemainsClosed() {
+        val extended = registry().replaceFirst(
+            "  skill_choreographia_001:\\n",
+            "  skill_choreographia_001:\\n    future_source_extension: \"retain-verbatim\"\\n"
+        )
+        val report = validate(extended)
+        assertFalse(report.findings.any { it.id.startsWith("STRUCT-SCHEMA-") })
+        assertTrue(report.findings.any { it.id == "SEM-PROVENANCE-001" })
+        assertEquals("NONE", report.authorityEffect)
+    }
+
+    @Test
+    fun provisionalReductionWithoutResultRemainsExplicitAndSchemaValid() {
+        val source = registry()
+        assertTrue(source.contains("source: \"GRCHNMOILUBA\", status: \"provisional\""))
+        val report = validate(source)
+        assertFalse(report.findings.any { it.id.startsWith("STRUCT-SCHEMA-") })
+        assertTrue(report.findings.any { it.id == "SEM-PROVENANCE-001" })
         assertEquals("NONE", report.authorityEffect)
     }
 
