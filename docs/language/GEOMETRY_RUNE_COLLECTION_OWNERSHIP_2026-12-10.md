@@ -3,7 +3,7 @@
 **Record:** LANG-IMMUTABLE-002  
 **Base:** PR #55 exact head `ba401c33bcfb94cd25f1ec3fa604bc9972342004`  
 **Branch:** `fix/language-core-geometric-rune-immutable-ownership-2026-12-10`  
-**Status:** DRAFT / EXACT-HEAD CI PENDING  
+**Status:** DRAFT / EXACT-HEAD CI PASS  
 **Authority effect:** NONE
 
 ## 1. Scope
@@ -47,3 +47,13 @@ The tests assert both defensive input snapshots and mutation rejection on return
 - The graph and Unicode snapshot slices remain separate. No graph topology or snapshot encoding is changed here.
 
 CI must validate the exact PR head and upload JUnit XML/hash evidence. No local build/test is claimed. This draft creates no authority, admission, execution, or canonicalization effect.
+
+
+## 6. Exact-head CI evidence — 2026-12-10
+
+The code-bearing head `c659234caca0acca75e3a1f02c4addf03b15fd12` passed [run 48611681522](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/48611681522) in generated merge checkout `f8333b7`, against PR #55 base `ba401c33bcfb94cd25f1ec3fa604bc9972342004`.
+
+- `:language-core:test`: `BUILD SUCCESSFUL`, 6 actionable tasks; 47 tests, 0 failures/errors/skips. This includes 9 new hostile-mutation tests. Artifact ID `16434154944`; ZIP SHA-256 `3f25dc23eb7b4aafdc9c3ac656b8ed6f1556ad37aae4c2a7425040a5301a9d58`; all seven XML hashes match the embedded manifest.
+- `:kernel-core:test`: `BUILD SUCCESSFUL`, 4 actionable tasks; 86 tests, 0 failures/errors/skips. Artifact ID `16437335687`; ZIP SHA-256 `95a7fb88fe54d40b0b151cd0e83d7f862735ec4f22fab62348a6704ae4e1a259`; ten XML reports were parsed and summed.
+
+Both ZIP digests match GitHub artifact metadata and independently downloaded bytes. No local build/test is claimed. This is conformance evidence for the tested code-bearing head, not architectural ratification.
