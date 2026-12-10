@@ -1,5 +1,19 @@
 package dev.aurakai.language
 
+import java.util.ArrayList
+import java.util.Collections
+import java.util.LinkedHashMap
+import java.util.LinkedHashSet
+
+private fun <T> immutableListSnapshot(values: Collection<T>): List<T> =
+    Collections.unmodifiableList(ArrayList(values))
+
+private fun <T> immutableSetSnapshot(values: Collection<T>): Set<T> =
+    Collections.unmodifiableSet(LinkedHashSet(values))
+
+private fun <K, V> immutableMapSnapshot(values: Map<K, V>): Map<K, V> =
+    Collections.unmodifiableMap(LinkedHashMap(values))
+
 /**
  * Geometric Rewriting Protocol v0.2 & Spec Reconciliation Engine (Section 4).
  *
@@ -61,13 +75,13 @@ data class LatticePoint(val x: Int, val y: Int) : Comparable<LatticePoint> {
 
         val ORIGIN = LatticePoint(0, 0)
 
-        val ALL_5X5_POINTS: Set<LatticePoint> = buildSet {
+        val ALL_5X5_POINTS: Set<LatticePoint> = immutableSetSnapshot(buildSet {
             for (x in MIN_COORD..MAX_COORD) {
                 for (y in MIN_COORD..MAX_COORD) {
                     add(LatticePoint(x, y))
                 }
             }
-        }
+        })
     }
 }
 
@@ -182,7 +196,7 @@ data class PlacedStroke(
                 // Endpoint anchor set
             }
         }
-        pts.toSet()
+        immutableSetSnapshot(pts)
     }
 
     fun flip(): PlacedStroke = createCanonical(
@@ -256,25 +270,69 @@ enum class GeometricConstraint {
     ROTATION
 }
 
-data class ConstraintValidationResult(
+class ConstraintValidationResult(
     val isValid: Boolean,
-    val violatedConstraints: Set<GeometricConstraint>,
-    val diagnosticMessages: List<String>
-)
+    violatedConstraints: Set<GeometricConstraint>,
+    diagnosticMessages: List<String>
+) {
+    val violatedConstraints: Set<GeometricConstraint> = immutableSetSnapshot(violatedConstraints)
+    val diagnosticMessages: List<String> = immutableListSnapshot(diagnosticMessages)
+
+    fun copy(
+        isValid: Boolean = this.isValid,
+        violatedConstraints: Set<GeometricConstraint> = this.violatedConstraints,
+        diagnosticMessages: List<String> = this.diagnosticMessages
+    ): ConstraintValidationResult = ConstraintValidationResult(isValid, violatedConstraints, diagnosticMessages)
+
+    operator fun component1(): Boolean = isValid
+    operator fun component2(): Set<GeometricConstraint> = violatedConstraints
+    operator fun component3(): List<String> = diagnosticMessages
+
+    override fun equals(other: Any?): Boolean =
+        this === other || (other is ConstraintValidationResult &&
+            isValid == other.isValid &&
+            violatedConstraints == other.violatedConstraints &&
+            diagnosticMessages == other.diagnosticMessages)
+
+    override fun hashCode(): Int {
+        var result = isValid.hashCode()
+        result = 31 * result + violatedConstraints.hashCode()
+        result = 31 * result + diagnosticMessages.hashCode()
+        return result
+    }
+
+    override fun toString(): String =
+        "ConstraintValidationResult(isValid=" + isValid +
+            ", violatedConstraints=" + violatedConstraints +
+            ", diagnosticMessages=" + diagnosticMessages + ")"
+}
 
 /**
  * A complete geometric glyph on the 5x5 lattice.
  * Stores strokes in canonical sorted order for deterministic equality, hashing, and encoding.
  */
-data class LatticeGlyph(
+class LatticeGlyph(
     val id: String,
-    val strokes: List<PlacedStroke>,
+    strokes: List<PlacedStroke>,
     val associatedRune: NineRune? = null
 ) {
-    val canonicalStrokes: List<PlacedStroke> = strokes
-        .map { PlacedStroke.createCanonical(it.primitive, it.canonicalStart, it.canonicalEnd) }
-        .distinct()
-        .sorted()
+    val strokes: List<PlacedStroke> = immutableListSnapshot(strokes)
+    val canonicalStrokes: List<PlacedStroke> = immutableListSnapshot(
+        this.strokes
+            .map { PlacedStroke.createCanonical(it.primitive, it.canonicalStart, it.canonicalEnd) }
+            .distinct()
+            .sorted()
+    )
+
+    fun copy(
+        id: String = this.id,
+        strokes: List<PlacedStroke> = this.strokes,
+        associatedRune: NineRune? = this.associatedRune
+    ): LatticeGlyph = LatticeGlyph(id, strokes, associatedRune)
+
+    operator fun component1(): String = id
+    operator fun component2(): List<PlacedStroke> = strokes
+    operator fun component3(): NineRune? = associatedRune
 
     override fun equals(other: Any?): Boolean {
         if (this === other) return true
@@ -290,6 +348,9 @@ data class LatticeGlyph(
         result = 31 * result + (associatedRune?.hashCode() ?: 0)
         return result
     }
+
+    override fun toString(): String =
+        "LatticeGlyph(id=" + id + ", strokes=" + strokes + ", associatedRune=" + associatedRune + ")"
 }
 
 /**
@@ -517,7 +578,7 @@ object GeometricRewritingEngine {
      * Every canonical rune glyph satisfies all 5 geometric constraints and has a unique, collision-free
      * stroke signature on M = {-2,-1,0,1,2}^2.
      */
-    val canonicalNineRuneGlyphs: Map<NineRune, LatticeGlyph> = mapOf(
+    val canonicalNineRuneGlyphs: Map<NineRune, LatticeGlyph> = immutableMapSnapshot(mapOf(
         // 1. A (Primal Vessel): Apex at (0,2), ascending/descending legs to (-2,-2) and (2,-2), crossbar H at (-1,0)->(1,0)
         NineRune.RUNE_1_PRIMAL_VESSEL to LatticeGlyph(
             id = "rune-1-A",
@@ -613,5 +674,6 @@ object GeometricRewritingEngine {
                 PlacedStroke.createCanonical(ConcretePrimitive.DIAG_DESC, LatticePoint(-2, 2), LatticePoint(2, -2))
             )
         )
-    )
+    ))
+}
 }
