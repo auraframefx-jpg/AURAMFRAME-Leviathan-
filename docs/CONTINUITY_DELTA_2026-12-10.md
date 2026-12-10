@@ -215,3 +215,14 @@ No PR has been merged. No Stage 3 seal, canonical receipt, promotion, or archite
 Additional language/organism recovery is recorded in the same PR #49 draft:
 - `docs/recovery/TOTALITY_LANGUAGE_ORGANISM_RECOVERY_DELTA_2026-12-10.md` — recovered MetaRunisticGlyphography v0.3, five registries, eighteen disciplines, seventeen representation layers, Nine Runes, geometry/phonetics/SoulScript lineages and additional organism/capability ecology. It explicitly marks derivative continuity and unverified runtime claims.
 - `docs/recovery/TOTALITY_RECOVERY_STRUCTURES_2026-12-09.md` — separate organism, plane, pipeline, spatial and memory taxonomies; Pantheon/Aniba/OSync/AURAVENA and defensive-armory structures. Namespace collisions remain unresolved; no numbering systems are silently equated.
+
+### Remaining collection-ownership follow-up
+
+PR #55 intentionally closes the reviewed AST carrier leaks; it does not claim deep immutability of every geometry/rune value object. The source review identified a separate narrow follow-up in `GeometricProtocol.kt` and `NineRunes.kt`:
+
+- `LatticeGlyph.strokes` accepts caller-owned lists; `canonicalStrokes` and `pointsCovered` are derived collections exposed through read-only Kotlin interfaces.
+- `ConstraintValidationResult.violatedConstraints` and `diagnosticMessages` accept collection inputs without an unmodifiable ownership boundary.
+- `LatticePoint.ALL_5X5_POINTS`, `GeometricRewritingEngine.canonicalNineRuneGlyphs`, and `computeBoundedOrbit()` expose set/map results that should be checked for JVM mutation paths.
+- `NineRune.tokenize()` returns a mutable backing list through a read-only type; `CipherArtifactRecord.unresolvedPortions` is also a public collection-bearing data-class constructor.
+
+These are not changes in PR #55 and do not invalidate its AST tests. Keep them as a separate GeometricProtocol/NineRunes immutability slice with constructor, copy, exposed-view and hostile-mutation tests. Do not mix geometry projection with AST composition or semantic interpretation.
