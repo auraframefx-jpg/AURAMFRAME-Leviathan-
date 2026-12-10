@@ -128,13 +128,13 @@ class RegistryValidatorContractTest {
 
     private fun replaceGuardCollection(replacement: String): String =
         registry().replace(
-            Regex("(?ms)^    unicode_case_guards_dec_001:\\n(?:      - .*\\n)+"),
+            Regex("(?ms)^    unicode_case_guards_dec_001:\n(?:      - .*\n)+"),
             replacement
         )
 
     private fun replaceUnresolvedCollection(replacement: String): String =
         registry().replace(
-            Regex("(?ms)^    unresolved_and_proposed_tokens:\\n(?:      - .*\\n)+"),
+            Regex("(?ms)^    unresolved_and_proposed_tokens:\n(?:      - .*\n)+"),
             replacement
         )
 
@@ -187,7 +187,7 @@ class RegistryValidatorContractTest {
     @Test
     fun `unresolved collection shape is explicitly reported as missing null or wrong type`() {
         val yaml = registry()
-        val collection = Regex("(?ms)^    unresolved_and_proposed_tokens:\\n(?:      - .*\\n)+")
+        val collection = Regex("(?ms)^    unresolved_and_proposed_tokens:\n(?:      - .*\n)+")
         assertTrue(collection.containsMatchIn(yaml))
 
         val cases = listOf(
@@ -275,8 +275,8 @@ class RegistryValidatorContractTest {
     @Test
     fun nestedExtensionFieldsRemainAllowedWhileRegistryRootRemainsClosed() {
         val extended = registry().replaceFirst(
-            "  skill_choreographia_001:\\n",
-            "  skill_choreographia_001:\\n    future_source_extension: \"retain-verbatim\"\\n"
+            "  skill_choreographia_001:\n",
+            "  skill_choreographia_001:\n    future_source_extension: \"retain-verbatim\"\n"
         )
         val report = validate(extended)
         assertFalse(report.findings.any { it.id.startsWith("STRUCT-SCHEMA-") })
