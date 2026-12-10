@@ -242,3 +242,13 @@ Thermal declarations also differ:
 No inspected source establishes that these are wired to a trusted physical sensor, a live thermal controller, or an enforced fail-safe. Preserve the thresholds and their different source roles; do not merge them into one verified thermal contract.
 
 **Verification limit:** archive integrity, file inventory, selected source contents, and Git blob identity were inspected. No legacy Gradle build, Android runtime, device benchmark, or legacy test suite was executed in this pass.
+
+
+## 9. Supplemental source documents — 2026-12-10
+
+Two focused addenda preserve the detailed archive and external-document examinations without replacing this intake:
+
+- `docs/recovery/LEGACY_REGENESIS_ARCHIVE_DEEP_INTAKE_2026-12-10.md` — complete ZIP-member inventory, exact duplicate hashes, module/count reconciliation, twelve selected Git-blob matches, Alchemic Fusion Reactor user-directed role, legacy creation/restoration source behavior, and implementation gaps.
+- `docs/recovery/RUSSIAN_RESOURCE_SCHEDULE_EXAMINATION_2026-12-10.md` — separate 136-page Russian construction resource/equipment schedule examination, exact PDF SHA-256, 1,521 material entries, 928 contractor-supplied equipment entries, financial presentation precision, and bounded BOM/cost-planning relevance.
+
+The Russian schedule remains a separate source with no established project connection. Its resource table may inform a future Reactor BOM/cost schema; it is not scientific evidence or a current project estimate.
