@@ -158,3 +158,17 @@ PR #49 was fetched directly and confirmed open, draft, unmerged; eight commits a
 11. Continue source recovery; do not fabricate missing architecture definitions or ARC records.
 
 **Non-promotion:** This update is documentation only. No code changed, no PR was merged, no governance gate was closed, and no summoning event is an execution event.
+
+
+## Dec 10 follow-on recovery and validation
+
+The additional legacy/current materials have been inspected and recorded in the draft recovery integration [PR #49](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/pull/49):
+
+- `docs/recovery/LEGACY_REGENESIS_ARCHIVE_DEEP_INTAKE_2026-12-10.md` — two byte-identical legacy ReGenesis ZIP copies; SHA-256 `875bdf08bbf8f5927c31f27ed67b0cb2ab53cd2b829509793aeef31964cd4ff0`; 2,090 file entries; twelve selected source blobs match the legacy GitHub branch. The Alchemic Fusion Reactor is recorded as the user-directed blueprinting, arbitration and scheme-development laboratory. Legacy `AtomicFusionReactor`, `BlueprintSaver`, `FusionBuildEngine`, ChronoKinetic Forge and Transmutation components are treated as partial ancestors, not a complete implementation.
+- `docs/recovery/RUSSIAN_RESOURCE_SCHEDULE_EXAMINATION_2026-12-10.md` — 136-page Russian construction resource/equipment schedule, 1,521 material entries plus 928 contractor-supplied equipment entries. It may inform a future BOM/cost-planning schema; no A.U.R.A.K.A.I. connection or scientific finding is established.
+
+The AVINYA validator follow-up is in draft [PR #53](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/pull/53), based on PR #33. Code-bearing head `86da7853add22371ea86043c8ded33da43d19f4a` passed run `48607202145` in generated merge context: validator 15/15 and language-core 20/20, zero failures/errors/skips. Both artifact ZIP hashes and embedded JUnit manifests were independently checked; the PR body and replay handoff document contain the exact digests.
+
+PR #51 remains a draft workflow-isolation change stacked on PR #34. Its current head is `665fd70111833d4198e806f553de1ebdccd94ab3`; exact-head language and kernel workflows are pending. The old parent `CognitiveBrainTest.kt` snapshot was found incompatible with the current kernel API and is not treated as a valid baseline; PR #51 leaves the PR #34 head test file unchanged.
+
+Main remains at `ce55de180007656c91f76af585fd01a3e554817d`. PR #12 baseline and PR #13 remediation retain distinct exact-head evidence; PR #14 retains its inherited compile failure. No `:app` module is registered, so `:app:testDebugUnitTest` remains unavailable in the current Gradle settings.
