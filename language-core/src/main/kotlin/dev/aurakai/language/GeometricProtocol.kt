@@ -676,4 +676,3 @@ object GeometricRewritingEngine {
         )
     ))
 }
-}
