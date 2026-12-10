@@ -39,14 +39,14 @@ jobs:
           java-version: "21"
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
-      - name: Assert PR51 admission-test baseline
+      - name: Assert PR51 PR34-head test baseline
         if: ${{ github.event_name == 'pull_request' && github.head_ref == 'fix/pr34-language-only-ci-restore-kernel-tests-2026-12-10' }}
         env:
           EXPECTED_BLOB: 26712045f956c10cd33f0e5541e45d6f76afcf00
         run: |
           actual="$(git hash-object kernel-core/src/test/kotlin/dev/aurakai/kernel/brain/CognitiveBrainTest.kt)"
           if [ "$actual" != "$EXPECTED_BLOB" ]; then
-            echo "::error::PR51 must preserve the exact PR34-parent CognitiveBrainTest.kt blob."
+            echo "::error::PR51 must preserve the exact PR #34-head CognitiveBrainTest.kt blob."
             echo "expected=$EXPECTED_BLOB"
             echo "actual=$actual"
             exit 1
