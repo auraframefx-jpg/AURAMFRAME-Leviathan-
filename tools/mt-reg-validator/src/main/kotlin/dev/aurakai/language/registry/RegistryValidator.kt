@@ -101,8 +101,21 @@ class MtRegistryValidator(
             }
         }
 
-        val guards = root.at("/specification_registry/reg_02_04_runes_and_operators/unicode_case_guards_dec_001")
-        if (guards.isArray) {
+        val guardsPath = "/specification_registry/reg_02_04_runes_and_operators/unicode_case_guards_dec_001"
+        val guards = root.at(guardsPath)
+        if (!guards.isArray) {
+            val observed = when {
+                guards.isMissingNode -> "missing"
+                guards.isNull -> "null"
+                else -> "type=${guards.nodeType}"
+            }
+            findings += finding(
+                "UNICODE-GUARD-ARRAY-001", ValidationPass.UNICODE,
+                FindingSeverity.ERROR, guardsPath, observed,
+                "array of exact DEC-001 guard strings",
+                "DEC-001 guard collection is absent or is not an array; source value was preserved."
+            )
+        } else {
             val required = listOf(
                 "A (U+0041) != a (U+0061)",
                 "Я (U+042F) != R (U+0052)",
@@ -199,8 +212,24 @@ class MtRegistryValidator(
     }
 
     private fun validateSemantic(root: JsonNode, findings: MutableList<ValidationFinding>) {
-        val unresolved = root.at("/specification_registry/skill_choreographia_001/unresolved_and_proposed_tokens")
-        if (unresolved.isArray) unresolved.forEachIndexed { index, token ->
+        val unresolvedPath = "/specification_registry/skill_choreographia_001/unresolved_and_proposed_tokens"
+        val unresolved = root.at(unresolvedPath)
+        if (!unresolved.isArray) {
+            val observed = when {
+                unresolved.isMissingNode -> "missing"
+                unresolved.isNull -> "null"
+                unresolved.isObject -> "object"
+                unresolved.isTextual -> "string"
+                unresolved.isNumber -> "number"
+                unresolved.isBoolean -> "boolean"
+                else -> "wrong-type"
+            }
+            findings += finding(
+                "SEM-UNRESOLVED-SHAPE-001", ValidationPass.SEMANTIC, FindingSeverity.ERROR,
+                unresolvedPath, observed, "array of source token records",
+                "Unresolved-token collection is absent or has an invalid shape; no symbols were inferred or discarded."
+            )
+        } else unresolved.forEachIndexed { index, token ->
             val status = token.path("status").asText("")
             val tokenText = token.path("token").asText("")
             if (status.startsWith("UNRESOLVED")) findings += finding(
