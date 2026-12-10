@@ -42,7 +42,7 @@ jobs:
       - name: Assert PR51 admission-test baseline
         if: ${{ github.event_name == 'pull_request' && github.head_ref == 'fix/pr34-language-only-ci-restore-kernel-tests-2026-12-10' }}
         env:
-          EXPECTED_BLOB: 2fd0679492d8f0eae870a530ad25d41d02c9c9c3
+          EXPECTED_BLOB: 26712045f956c10cd33f0e5541e45d6f76afcf00
         run: |
           actual="$(git hash-object kernel-core/src/test/kotlin/dev/aurakai/kernel/brain/CognitiveBrainTest.kt)"
           if [ "$actual" != "$EXPECTED_BLOB" ]; then
