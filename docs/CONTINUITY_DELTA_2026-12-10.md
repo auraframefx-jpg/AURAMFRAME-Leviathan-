@@ -210,3 +210,8 @@ The Russian PDF is a separate 2024 Kazakhstani school-construction resource sche
 - `:app:testDebugUnitTest` is unavailable in the inspected project settings: no `:app` module is registered. Current modules are `:kernel-core`, `:language-core`, and `:desktop-bridge`.
 
 No PR has been merged. No Stage 3 seal, canonical receipt, promotion, or architectural ratification has occurred. CI success remains test evidence for the exact tested inputs only.
+
+
+Additional language/organism recovery is recorded in the same PR #49 draft:
+- `docs/recovery/TOTALITY_LANGUAGE_ORGANISM_RECOVERY_DELTA_2026-12-10.md` — recovered MetaRunisticGlyphography v0.3, five registries, eighteen disciplines, seventeen representation layers, Nine Runes, geometry/phonetics/SoulScript lineages and additional organism/capability ecology. It explicitly marks derivative continuity and unverified runtime claims.
+- `docs/recovery/TOTALITY_RECOVERY_STRUCTURES_2026-12-09.md` — separate organism, plane, pipeline, spatial and memory taxonomies; Pantheon/Aniba/OSync/AURAVENA and defensive-armory structures. Namespace collisions remain unresolved; no numbering systems are silently equated.
