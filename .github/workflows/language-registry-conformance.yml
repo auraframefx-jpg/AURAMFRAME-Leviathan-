@@ -48,6 +48,14 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Run registry validator tests
         run: ./gradlew :tools:mt-reg-validator:test --no-daemon --stacktrace
+      - name: Upload registry validator JUnit XML
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mt-reg-validator-junit-${{ github.run_id }}
+          path: tools/mt-reg-validator/build/test-results/test/*.xml
+          if-no-files-found: warn
+          retention-days: 14
 
   language-core:
     name: language-core unit and conformance tests
@@ -62,3 +70,11 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Run language-core tests
         run: ./gradlew :language-core:test --no-daemon --stacktrace
+      - name: Upload language-core JUnit XML
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: language-core-junit-${{ github.run_id }}
+          path: language-core/build/test-results/test/*.xml
+          if-no-files-found: warn
+          retention-days: 14
