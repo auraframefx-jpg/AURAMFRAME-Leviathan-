@@ -139,7 +139,7 @@ class RegistryValidatorContractTest {
         )
 
     @Test
-    fun \`missing DEC-001 guard collection is reported\`() {
+    fun `missing DEC-001 guard collection is reported`() {
         val report = validate(replaceGuardCollection(""))
         val finding = report.findings.single { it.id == "UNICODE-GUARD-ARRAY-001" }
         assertEquals("/specification_registry/reg_02_04_runes_and_operators/unicode_case_guards_dec_001", finding.sourcePath)
@@ -149,19 +149,19 @@ class RegistryValidatorContractTest {
     }
 
     @Test
-    fun \`null DEC-001 guard collection is reported\`() {
+    fun `null DEC-001 guard collection is reported`() {
         val report = validate(replaceGuardCollection("    unicode_case_guards_dec_001: null\n"))
         assertEquals("null", report.findings.single { it.id == "UNICODE-GUARD-ARRAY-001" }.observed)
     }
 
     @Test
-    fun \`non-array DEC-001 guard collection is reported\`() {
+    fun `non-array DEC-001 guard collection is reported`() {
         val report = validate(replaceGuardCollection("    unicode_case_guards_dec_001: wrong-type\n"))
         assertEquals("type=STRING", report.findings.single { it.id == "UNICODE-GUARD-ARRAY-001" }.observed)
     }
 
     @Test
-    fun \`missing guard finding is deterministic and source remains unchanged\`() {
+    fun `missing guard finding is deterministic and source remains unchanged`() {
         val original = registry()
         val fractured = replaceGuardCollection("")
         val first = validate(fractured)
@@ -177,7 +177,7 @@ class RegistryValidatorContractTest {
     }
 
     @Test
-    fun \`unresolved collection shape is explicitly reported as missing null or wrong type\`() {
+    fun `unresolved collection shape is explicitly reported as missing null or wrong type`() {
         val yaml = registry()
         val collection = Regex("(?ms)^    unresolved_and_proposed_tokens:\\n(?:      - .*\\n)+")
         assertTrue(collection.containsMatchIn(yaml))
@@ -203,7 +203,7 @@ class RegistryValidatorContractTest {
     }
 
     @Test
-    fun \`unresolved findings are deterministic and retain source locations\`() {
+    fun `unresolved findings are deterministic and retain source locations`() {
         val first = validate()
         val second = validate()
         val unresolved = first.findings.filter { it.id.startsWith("SEM-UNRESOLVED-") }
@@ -220,7 +220,7 @@ class RegistryValidatorContractTest {
     }
 
     @Test
-    fun \`unknown specification registry root field is rejected by schema\`() {
+    fun `unknown specification registry root field is rejected by schema`() {
         val yaml = registry()
         val schemaText = schema()
         val validator = MtRegistryValidator()
