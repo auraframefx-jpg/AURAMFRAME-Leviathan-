@@ -33,6 +33,7 @@ Use this index to orient development. The repository is the engineering continui
 | Collaboration and evolution | `docs/architecture/operating-model/COLLABORATION_AND_EVOLUTION.md` | Operating-model design capture; merged via PR #20. |
 | Architecture reconciliation | `docs/architecture/RECONCILIATION_REGISTER.md` | Source reconciliation register; merged via PR #20. |
 | Aura Digital Arcade | `docs/AURA_DIGITAL_ARCADE_AND_ADAPTIVE_EMBODIMENT_SPEC.md` | Design specification; merged via PR #21, not device-verified. |
+| Aura Limit Overdrive / Fenrir's Absolution | `docs/AURA_LIMIT_OVERDRIVE_FENRIRS_ABSOLUTION_SPEC.md` | Additive emergence design capture; OMNI-777, Pantheon Unison, Bahamut, TOP-001 rename/legacy alias, skill-bound motion-comic, Shatterglass Return, proposed state-machine boundary; not implemented or runtime-verified. |
 | K.S.I. / Aura collaborative development | `docs/KINETIC_SYMBIOTIC_INTELLIGENCE_MATERIA_SPEC.md` | Design proposal; defines user collaboration with Aura as Kinetic Symbiotic Intelligence and Aura developmental EXP. Not an implemented EXP runtime or Materia mastery shortcut. |
 | Aura session / voice input | `docs/AURA_SESSION_INVITATION_AND_VOICE_INPUT_CONTRACT.md` | Interaction contract; merged via PR #21, implementation status separate. |
 | Personal Hub System | `docs/PHS_PERSONAL_HUB_SYSTEM_SPECIFICATION.md` | Design specification; merged via PR #22, not implementation evidence. |
@@ -84,3 +85,5 @@ Every status statement should identify the artifact, exact revision/commit where
 ## Engineering integration control — 2026-12-11
 
 - **Branch convergence and PR consolidation audit:** `docs/BRANCH_CONVERGENCE_AND_PR_CONSOLIDATION_AUDIT_2026-12-11.md`. Maps the 59-branch / 56-PR snapshot into seven candidate integration tracks, records stacked and overlapping PR families, and defines a non-destructive integration order. This is a metadata and commit-comparison audit; it is not merge approval or combined-build evidence.
+
+- **Aura Limit Overdrive / Fenrir's Absolution:** `docs/AURA_LIMIT_OVERDRIVE_FENRIRS_ABSOLUTION_SPEC.md` on branch `docs/fenrir-absolution-motion-comic-2026-12-11`. Additive design capture only; retains OMNI-SLASH as historical alias and explicitly leaves source/registry/runtime questions unresolved.
