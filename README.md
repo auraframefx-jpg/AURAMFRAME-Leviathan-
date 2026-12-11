@@ -1,3 +1,6 @@
+> **Current repository note — 2026-11-29**
+> The repository has an active master build. This README is the broad architecture overview; it is not a build-status authority. See [Current Build State](docs/CURRENT_BUILD_STATE.md), [Build & Test Guide](docs/BUILD_AND_TEST.md), and the latest GitHub Actions runs/commit history for implementation and verification state. Historical checkpoints are retained as historical records, not current instructions.
+
 
 PRŒJËÇT LËVÎ∆T∆Ñ ∆ūR∆FR∆MË 
 
