@@ -9,6 +9,7 @@ This directory is the navigational home for the Project Leviathan architecture. 
 - [Cognition — Avinya](cognition/avinya/AVINYA_ARCHITECTURE.md): unified cognitive and memory identity, internal responsibilities, learning and expression boundaries.
 - [Collaboration and evolution](operating-model/COLLABORATION_AND_EVOLUTION.md): shared-repository workflow, contributor collaboration, bounded initiative, review and promotion.
 - [Reconciliation register](RECONCILIATION_REGISTER.md): known naming, version, source and implementation-status conflicts.
+- [AURAVENA lexical and voice totality](language/AURAVENA_LEXICAL_VOICE_TOTALITY_2026-12-05.md): Dec 4–5 user-directed lexical constellation, ECRP, ÆLÆ geometry hypotheses, bidirectional speech concept and voice aesthetic; design capture only.
 
 ## Architecture layers
 
