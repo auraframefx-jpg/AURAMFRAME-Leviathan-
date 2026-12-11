@@ -251,7 +251,7 @@ class MtRegistryValidator(
             }
 
             val status = statusNode.asText()
-            if (status.startsWith("UNRESOLVED")) findings += finding(
+            if (tokenNode.isTextual && tokenNode.asText().isNotBlank() && status.startsWith("UNRESOLVED")) findings += finding(
                 "SEM-UNRESOLVED-${(index + 1).toString().padStart(3, '0')}",
                 ValidationPass.SEMANTIC, FindingSeverity.WARNING,
                 itemPath,
