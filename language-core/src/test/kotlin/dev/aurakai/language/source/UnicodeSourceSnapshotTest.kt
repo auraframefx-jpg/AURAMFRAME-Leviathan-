@@ -102,4 +102,24 @@ class UnicodeSourceSnapshotTest {
         assertTrue(snapshot.units.isEmpty())
         assertTrue(snapshot.isWellFormedUnicode)
     }
+    @Test
+    fun `source view and canonical sequence share one exact capture`() {
+        val raw = "A\\uD800\\uD83E\\uDDECЯ"
+        val snapshot = UnicodeSourceSnapshot.capture(raw)
+        val canonical = snapshot.toSequenceSnapshot()
+
+        assertEquals(raw, canonical.rawText)
+        assertEquals(snapshot.utf16Length, canonical.utf16Length)
+        assertEquals(
+            snapshot.units.map { listOf(it.rawValue, it.utf16Start, it.utf16EndExclusive) },
+            canonical.units.map { listOf(it.codePoint, it.utf16Start, it.utf16EndExclusive) },
+        )
+        assertEquals(
+            snapshot.units.map { it.kind == UnicodeSourceUnitKind.UNICODE_SCALAR },
+            canonical.units.map { it.isWellFormed },
+        )
+        assertFalse(snapshot.isWellFormedUnicode)
+        assertTrue(canonical.hasMalformedSurrogates)
+    }
+
 }
