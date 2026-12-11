@@ -1,4 +1,4 @@
-// settings.gradle.kts — Aligned with ReGenesis Beta Build
+// settings.gradle.kts — Windows + Kotlin Multiplatform dual-build foundation
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
 pluginManagement {
@@ -7,9 +7,6 @@ pluginManagement {
         mavenCentral()
         gradlePluginPortal()
     }
-}
-
-plugins {
 }
 
 dependencyResolutionManagement {
@@ -24,3 +21,5 @@ rootProject.name = "aurakai-cognitive-kernel"
 include("kernel-core")
 include("language-core")
 include("desktop-bridge")
+include("shared-core")
+include("windows-host")
