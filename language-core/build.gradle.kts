@@ -6,9 +6,8 @@ group = "dev.aurakai"
 version = "0.2.0-SNAPSHOT"
 
 // Constitutional Rule 12 & 13:
-// Keep language-core deterministic, platform-independent, and zero-external-dependency.
+// Keep language-core deterministic, platform-independent, and independent of kernel-core.
 dependencies {
-    implementation(project(":kernel-core"))
     testImplementation(kotlin("test"))
     testImplementation(libs.junit.jupiter)
 }
