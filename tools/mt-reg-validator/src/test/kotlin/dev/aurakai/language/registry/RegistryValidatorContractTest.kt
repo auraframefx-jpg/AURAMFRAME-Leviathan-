@@ -69,5 +69,97 @@ class RegistryValidatorContractTest {
         assertEquals(FindingSeverity.ERROR, finding.severity)
     }
 
+
+    private fun sourceYaml(): String = Files.readString(Path.of(
+        "tools/mt-reg-validator/registry/metarunistic-glyphography-1.1-draft.yaml"
+    ))
+
+    private fun sourceSchema(): String = Files.readString(Path.of(
+        "tools/mt-reg-validator/schema/mt-registry.schema.json"
+    ))
+
+    private fun replaceUnresolvedBlock(replacement: String): String {
+        val yaml = sourceYaml()
+        val block = Regex("(?ms)^    unresolved_and_proposed_tokens:\\n(?:      - .*\\n)+")
+        return yaml.replace(block, replacement).also {
+            require(it != yaml) { "Unresolved token fixture block was not found" }
+        }
+    }
+
+    @Test
+    fun `unresolved collection shape is reported for missing null scalar and object values`() {
+        val missing = sourceYaml().replace(
+            Regex("(?ms)^    unresolved_and_proposed_tokens:\\n(?:      - .*\\n)+"),
+            ""
+        )
+        val variants = listOf(
+            "missing" to missing,
+            "null" to replaceUnresolvedBlock("    unresolved_and_proposed_tokens: null\\n"),
+            "string" to replaceUnresolvedBlock("    unresolved_and_proposed_tokens: unresolved\\n"),
+            "object" to replaceUnresolvedBlock(
+                "    unresolved_and_proposed_tokens:\\n      token: \"Ò\"\\n      status: \"UNRESOLVED\"\\n"
+            ),
+        )
+
+        variants.forEach { (expected, yaml) ->
+            val finding = MtRegistryValidator().validate(yaml, sourceSchema()).findings
+                .single { it.id == "SEM-UNRESOLVED-ARRAY-001" }
+            assertEquals(expected, finding.observed)
+            assertEquals(
+                "/specification_registry/skill_choreographia_001/unresolved_and_proposed_tokens",
+                finding.sourcePath
+            )
+            assertEquals(FindingSeverity.ERROR, finding.severity)
+        }
+    }
+
+    @Test
+    fun `non object unresolved entry is reported without dropping its source position`() {
+        val yaml = replaceUnresolvedBlock(
+            "    unresolved_and_proposed_tokens:\\n      - \"Ò\"\\n"
+        )
+        val finding = MtRegistryValidator().validate(yaml, sourceSchema()).findings
+            .single { it.id == "SEM-TOKEN-SHAPE-001" }
+
+        assertEquals(
+            "/specification_registry/skill_choreographia_001/unresolved_and_proposed_tokens/0",
+            finding.sourcePath
+        )
+        assertEquals("string", finding.observed)
+        assertEquals(FindingSeverity.ERROR, finding.severity)
+    }
+
+    @Test
+    fun `missing null and non textual statuses are not silently accepted`() {
+        val variants = listOf(
+            "missing" to "      - {token: \"Ò\"}\\n",
+            "null" to "      - {token: \"Ò\", status: null}\\n",
+            "number" to "      - {token: \"Ò\", status: 7}\\n",
+        )
+
+        variants.forEach { (expected, entry) ->
+            val yaml = replaceUnresolvedBlock("    unresolved_and_proposed_tokens:\\n$entry")
+            val finding = MtRegistryValidator().validate(yaml, sourceSchema()).findings
+                .single { it.id == "SEM-TOKEN-STATUS-001" }
+            assertEquals(expected, finding.observed)
+            assertEquals(FindingSeverity.ERROR, finding.severity)
+        }
+    }
+
+    @Test
+    fun `non textual token identity is reported independently of status`() {
+        val yaml = replaceUnresolvedBlock(
+            "    unresolved_and_proposed_tokens:\\n      - {token: 42, status: \"UNRESOLVED\"}\\n"
+        )
+        val finding = MtRegistryValidator().validate(yaml, sourceSchema()).findings
+            .single { it.id == "SEM-TOKEN-VALUE-001" }
+
+        assertEquals("number", finding.observed)
+        assertEquals(
+            "/specification_registry/skill_choreographia_001/unresolved_and_proposed_tokens/0/token",
+            finding.sourcePath
+        )
+    }
+
 }
 
