@@ -80,3 +80,7 @@ Use these labels consistently:
 - **HISTORICAL** — prior snapshot; not current operational state.
 
 Every status statement should identify the artifact, exact revision/commit where applicable, evidence, and timestamp. Historical records should be preserved; update current status in a new checkpoint rather than silently rewriting history.
+
+## Engineering integration control — 2026-12-11
+
+- **Branch convergence and PR consolidation audit:** `docs/BRANCH_CONVERGENCE_AND_PR_CONSOLIDATION_AUDIT_2026-12-11.md`. Maps the 59-branch / 56-PR snapshot into seven candidate integration tracks, records stacked and overlapping PR families, and defines a non-destructive integration order. This is a metadata and commit-comparison audit; it is not merge approval or combined-build evidence.
