@@ -144,7 +144,7 @@ class RegistryValidatorContractTest {
         )
 
         variants.forEach { (expected, entry) ->
-            val yaml = replaceUnresolvedBlock("    unresolved_and_proposed_tokens:\\n" + entry)
+            val yaml = replaceUnresolvedBlock("    unresolved_and_proposed_tokens:\n" + entry)
             val finding = MtRegistryValidator().validate(yaml, sourceSchema()).findings
                 .single { it.id == "SEM-TOKEN-STATUS-001" }
             assertEquals(expected, finding.observed)
