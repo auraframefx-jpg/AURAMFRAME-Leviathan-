@@ -94,11 +94,14 @@ class RegistryValidatorContractTest {
         )
         val variants = listOf(
             "missing" to missing,
-            "null" to replaceUnresolvedBlock("    unresolved_and_proposed_tokens: null\\n"),
-            "string" to replaceUnresolvedBlock("    unresolved_and_proposed_tokens: unresolved\\n"),
-            "object" to replaceUnresolvedBlock(
-                "    unresolved_and_proposed_tokens:\\n      token: \"Ò\"\\n      status: \"UNRESOLVED\"\\n"
-            ),
+            "null" to replaceUnresolvedBlock("""    unresolved_and_proposed_tokens: null
+"""),
+            "string" to replaceUnresolvedBlock("""    unresolved_and_proposed_tokens: unresolved
+"""),
+            "object" to replaceUnresolvedBlock("""    unresolved_and_proposed_tokens:
+      token: "Ò"
+      status: "UNRESOLVED"
+"""),
         )
 
         variants.forEach { (expected, yaml) ->
@@ -115,9 +118,9 @@ class RegistryValidatorContractTest {
 
     @Test
     fun `non object unresolved entry is reported without dropping its source position`() {
-        val yaml = replaceUnresolvedBlock(
-            "    unresolved_and_proposed_tokens:\\n      - \"Ò\"\\n"
-        )
+        val yaml = replaceUnresolvedBlock("""    unresolved_and_proposed_tokens:
+      - "Ò"
+""")
         val finding = MtRegistryValidator().validate(yaml, sourceSchema()).findings
             .single { it.id == "SEM-TOKEN-SHAPE-001" }
 
@@ -132,13 +135,16 @@ class RegistryValidatorContractTest {
     @Test
     fun `missing null and non textual statuses are not silently accepted`() {
         val variants = listOf(
-            "missing" to "      - {token: \"Ò\"}\\n",
-            "null" to "      - {token: \"Ò\", status: null}\\n",
-            "number" to "      - {token: \"Ò\", status: 7}\\n",
+            "missing" to """      - {token: "Ò"}
+""",
+            "null" to """      - {token: "Ò", status: null}
+""",
+            "number" to """      - {token: "Ò", status: 7}
+""",
         )
 
         variants.forEach { (expected, entry) ->
-            val yaml = replaceUnresolvedBlock("    unresolved_and_proposed_tokens:\\n$entry")
+            val yaml = replaceUnresolvedBlock("    unresolved_and_proposed_tokens:\\n" + entry)
             val finding = MtRegistryValidator().validate(yaml, sourceSchema()).findings
                 .single { it.id == "SEM-TOKEN-STATUS-001" }
             assertEquals(expected, finding.observed)
@@ -148,9 +154,9 @@ class RegistryValidatorContractTest {
 
     @Test
     fun `non textual token identity is reported independently of status`() {
-        val yaml = replaceUnresolvedBlock(
-            "    unresolved_and_proposed_tokens:\\n      - {token: 42, status: \"UNRESOLVED\"}\\n"
-        )
+        val yaml = replaceUnresolvedBlock("""    unresolved_and_proposed_tokens:
+      - {token: 42, status: "UNRESOLVED"}
+""")
         val finding = MtRegistryValidator().validate(yaml, sourceSchema()).findings
             .single { it.id == "SEM-TOKEN-VALUE-001" }
 
