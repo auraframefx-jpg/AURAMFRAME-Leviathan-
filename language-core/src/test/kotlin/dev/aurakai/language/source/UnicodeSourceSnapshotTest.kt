@@ -15,14 +15,8 @@ class UnicodeSourceSnapshotTest {
         assertEquals(source, snapshot.rawText)
         assertEquals(4, snapshot.utf16Length)
         assertTrue(snapshot.isWellFormedUnicode)
-        assertEquals(
-            listOf(0x0041, 0x1F9EC, 0x042F),
-            snapshot.units.map { it.rawValue },
-        )
-        assertEquals(
-            listOf(0 to 1, 1 to 3, 3 to 4),
-            snapshot.units.map { it.utf16Start to it.utf16EndExclusive },
-        )
+        assertEquals(listOf(0x0041, 0x1F9EC, 0x042F), snapshot.units.map { it.rawValue })
+        assertEquals(listOf(0 to 1, 1 to 3, 3 to 4), snapshot.units.map { it.utf16Start to it.utf16EndExclusive })
         assertTrue(snapshot.units.all { it.kind == UnicodeSourceUnitKind.UNICODE_SCALAR })
     }
 
@@ -33,15 +27,12 @@ class UnicodeSourceSnapshotTest {
 
         assertEquals(source, snapshot.rawText)
         assertFalse(snapshot.isWellFormedUnicode)
-        assertEquals(
-            listOf(
-                UnicodeSourceUnitKind.UNICODE_SCALAR,
-                UnicodeSourceUnitKind.UNPAIRED_HIGH_SURROGATE,
-                UnicodeSourceUnitKind.UNICODE_SCALAR,
-                UnicodeSourceUnitKind.UNPAIRED_LOW_SURROGATE,
-            ),
-            snapshot.units.map { it.kind },
-        )
+        assertEquals(listOf(
+            UnicodeSourceUnitKind.UNICODE_SCALAR,
+            UnicodeSourceUnitKind.UNPAIRED_HIGH_SURROGATE,
+            UnicodeSourceUnitKind.UNICODE_SCALAR,
+            UnicodeSourceUnitKind.UNPAIRED_LOW_SURROGATE,
+        ), snapshot.units.map { it.kind })
         assertEquals(listOf(0x0041, 0xD800, 0x0042, 0xDC00), snapshot.units.map { it.rawValue })
         assertEquals(listOf(0, 1, 2, 3), snapshot.units.map { it.utf16Start })
         assertEquals(listOf(1, 2, 3, 4), snapshot.units.map { it.utf16EndExclusive })
@@ -79,15 +70,13 @@ class UnicodeSourceSnapshotTest {
         val attemptedMutation = snapshot.units as MutableList<UnicodeSourceUnit>
 
         assertThrows(UnsupportedOperationException::class.java) {
-            attemptedMutation.add(
-                UnicodeSourceUnit(
-                    ordinal = 2,
-                    rawValue = 0x0042,
-                    kind = UnicodeSourceUnitKind.UNICODE_SCALAR,
-                    utf16Start = 2,
-                    utf16EndExclusive = 3,
-                )
-            )
+            attemptedMutation.add(UnicodeSourceUnit(
+                ordinal = 2,
+                rawValue = 0x0042,
+                kind = UnicodeSourceUnitKind.UNICODE_SCALAR,
+                utf16Start = 2,
+                utf16EndExclusive = 3,
+            ))
         }
         assertEquals(2, snapshot.units.size)
         assertEquals(listOf(0, 1), snapshot.units.map { it.ordinal })
@@ -96,15 +85,15 @@ class UnicodeSourceSnapshotTest {
     @Test
     fun `empty input produces an empty well formed snapshot`() {
         val snapshot = UnicodeSourceSnapshot.capture("")
-
         assertEquals("", snapshot.rawText)
         assertEquals(0, snapshot.utf16Length)
         assertTrue(snapshot.units.isEmpty())
         assertTrue(snapshot.isWellFormedUnicode)
     }
+
     @Test
-    fun `source view and canonical sequence share one exact capture`() {
-        val raw = "A\\uD800\\uD83E\\uDDECЯ"
+    fun `source view and canonical sequence share one exact malformed capture`() {
+        val raw = "A\uD800\uD83E\uDDECЯ"
         val snapshot = UnicodeSourceSnapshot.capture(raw)
         val canonical = snapshot.toSequenceSnapshot()
 
@@ -121,5 +110,4 @@ class UnicodeSourceSnapshotTest {
         assertFalse(snapshot.isWellFormedUnicode)
         assertTrue(canonical.hasMalformedSurrogates)
     }
-
 }
