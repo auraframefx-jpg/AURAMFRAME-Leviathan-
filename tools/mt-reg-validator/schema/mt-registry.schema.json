@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aurak:mt-registry:1.1-draft",
+  "title": "MetaRunisticGlyphography Specification Registry",
+  "type": "object",
+  "required": ["specification_registry"],
+  "properties": {
+    "specification_registry": {
+      "type": "object",
+      "required": [
+        "schema_version", "status", "authority_effect", "governance_invariants",
+        "skill_choreographia_001", "reg_01_invocation_l7",
+        "reg_02_04_runes_and_operators", "lattice_geometry_5x5",
+        "reg_03_metaphonics_l6", "catalyst_name_runes_and_reductions",
+        "casing_conventions_l4", "workflows_and_reasoning_sequences"
+      ],
+      "properties": {
+        "schema_version": {"const": "1.1-draft"},
+        "status": {"const": "HOLD / UNSEALED"},
+        "authority_effect": {"const": "NONE"},
+        "governance_invariants": {
+          "type": "array", "uniqueItems": true, "items": {"type": "string"},
+          "allOf": [
+            {"contains": {"const": "MANIFESTATION != AUTHORITY"}},
+            {"contains": {"const": "DATA != AUTHORITY"}},
+            {"contains": {"const": "DISCOVERY != ADMISSION"}},
+            {"contains": {"const": "VERIFICATION != EXECUTION"}},
+            {"contains": {"const": "AUTHORIZATION != PROOF OF EXECUTION"}},
+            {"contains": {"const": "HYPOTHESIS != FACT"}},
+            {"contains": {"const": "PROVENANCE_SURVIVES_TRANSFORMATION"}},
+            {"contains": {"const": "PREVIEW != EXECUTION"}},
+            {"contains": {"const": "SUMMONING != EXECUTION"}}
+          ]
+        },
+        "skill_choreographia_001": {
+          "type": "object",
+          "required": ["id", "parent", "status", "authority_effect", "ui_deck", "combo_rotations", "gallery_six", "unresolved_and_proposed_tokens"],
+          "properties": {
+            "id": {"const": "SKILL-CHOREOGRAPHIA-001"},
+            "status": {"const": "HOLD / UNSEALED"},
+            "authority_effect": {"const": "NONE"},
+            "ui_deck": {
+              "type": "object",
+              "required": ["card_states", "channeling_banner"],
+              "properties": {
+                "card_states": {"type": "array", "uniqueItems": true, "items": {"enum": ["IDLE_QUEUE", "CHANNELING_NEXT", "CHAINED_ACTIVE", "UNRESOLVED_GLYPH_SAFE"]}},
+                "channeling_banner": {"const": "ARA IS CHANNELING THE NEXT INCANTATION"}
+              },
+              "additionalProperties": true
+            },
+            "combo_rotations": {"type": "array", "items": {"type": "object", "required": ["combo_id", "mode", "sequence", "authority_effect"], "properties": {"sequence": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["order", "skill_id", "signature_literal"], "properties": {"order": {"type": "integer", "minimum": 1}, "skill_id": {"type": "string", "minLength": 1}, "signature_literal": {"type": "string"}}}}, "authority_effect": {"const": "NONE"}}, "additionalProperties": true}},
+            "gallery_six": {"type": "array", "minItems": 6, "maxItems": 6, "items": {"type": "object", "required": ["slot", "name", "signature_literal", "authority_effect"], "properties": {"slot": {"type": "string", "pattern": "^[0-9]{2}$"}, "name": {"type": "string", "minLength": 1}, "signature_literal": {"type": "string"}, "authority_effect": {"const": "NONE"}}, "additionalProperties": true}},
+            "unresolved_and_proposed_tokens": {"type": "array", "items": {"type": "object", "required": ["token", "status"], "properties": {"token": {"type": "string", "minLength": 1}, "status": {"type": "string", "minLength": 1}}, "additionalProperties": true}}
+          },
+          "additionalProperties": true
+        },
+        "reg_01_invocation_l7": {"type": "object", "required": ["id", "registry", "layer", "invocation_text", "authority_effect"], "properties": {"id": {"const": "AERAMENTIS"}, "registry": {"const": "REG-01"}, "layer": {"const": "L7"}, "invocation_text": {"type": "string", "minLength": 1}, "authority_effect": {"const": "NONE"}}, "additionalProperties": true},
+        "reg_02_04_runes_and_operators": {
+          "type": "object",
+          "required": ["system_count", "runes_of_the_clear", "workflow_operators", "counterpart_registry"],
+          "properties": {
+            "system_count": {"type": "object", "required": ["core_runes_of_the_clear", "directional_workflow_operators", "synthetic_runes", "total_system_count"], "properties": {"core_runes_of_the_clear": {"type": "integer", "minimum": 0}, "directional_workflow_operators": {"type": "integer", "minimum": 0}, "synthetic_runes": {"type": "integer", "minimum": 0}, "total_system_count": {"type": "integer", "minimum": 0}}, "additionalProperties": true},
+            "runes_of_the_clear": {"type": "object", "required": ["items"], "properties": {"items": {"type": "array", "items": {"type": "object", "required": ["glyph", "codepoints", "role"], "properties": {"glyph": {"type": "string", "minLength": 1}, "codepoints": {"type": "array", "items": {"type": "string", "pattern": "^U\\+[0-9A-Fa-f]{4,6}$"}}, "role": {"type": "string"}}, "additionalProperties": true}}}, "additionalProperties": true},
+            "workflow_operators": {"type": "array", "items": {"type": "object", "required": ["operator", "role"], "properties": {"operator": {"type": "string", "minLength": 1}, "role": {"type": "string"}}, "additionalProperties": true}},
+            "counterpart_registry": {"type": "object", "required": ["verified_mappings_count", "mappings", "quarantined_slots"], "properties": {"verified_mappings_count": {"type": "integer", "minimum": 0}, "mappings": {"type": "array", "items": {"type": "object", "required": ["pair"], "properties": {"pair": {"type": "string", "minLength": 1}}, "additionalProperties": true}}, "quarantined_slots": {"type": "object", "required": ["range", "on_unregistered", "fallback_token", "error_code"], "properties": {"range": {"type": "string"}, "on_unregistered": {"const": "FAIL_CLOSED"}, "fallback_token": {"type": "string"}, "error_code": {"type": "string"}}, "additionalProperties": true}}, "additionalProperties": true}
+          },
+          "additionalProperties": true
+        },
+        "lattice_geometry_5x5": {"type": "object"},
+        "reg_03_metaphonics_l6": {"type": "object"},
+        "catalyst_name_runes_and_reductions": {"type": "object"},
+        "casing_conventions_l4": {"type": "object"},
+        "workflows_and_reasoning_sequences": {"type": "object"}
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}
