@@ -79,3 +79,18 @@ Use these labels consistently:
 - **HISTORICAL** — prior snapshot; not current operational state.
 
 Every status statement should identify the artifact, exact revision/commit where applicable, evidence, and timestamp. Historical records should be preserved; update current status in a new checkpoint rather than silently rewriting history.
+
+
+## December 6, 2026 — TOC placements
+
+| Workstream | Primary document | Purpose / status |
+|---|---|---|
+| Project-wide cognition and recovery | `TOC/01-Cognition/PROJECT_SYNTHESIS_2026-12-06.md` | Source-preserving synthesis of the conference-room, architecture, language and CI material; working, not sealed. |
+| Architecture decision history | `TOC/02-Architecture/ADR-001-MULTI-MODULE-ARCHITECTURE.md` | Preserves the CodeRabbit / Kai / Aura / Genesis module-structure debate; exact original review remains to be recovered. |
+| Invigorator / procedural language | `TOC/03-Language/INVIGORATOR_PROCEDURAL_COMPOSITION_CAPTURE.md` | Captures user-described “quantum condensed procedure macros”; conceptual only, no executable grammar or approved schema. |
+| Build and CI incidents | `TOC/04-Engineering/AURAOS-GRADLE-CI-INCIDENT-2026-12-06.md` | Separates observed Gradle, Android, Material, JDK and Python failure classes; root causes remain to be verified. |
+| Recovery checkpoint | `TOC/05-Refinement/CHECKPOINT_007_PROJECT_SYNTHESIS.md` | Records the captured scope, evidence posture and documentation-only boundary. |
+| Conference-room operating model | `docs/architecture/operating-model/COLLABORATION_AND_EVOLUTION.md` §10 | Existing maintained operating-model document, cross-linked from the synthesis. |
+| Architecture reconciliation | `docs/architecture/RECONCILIATION_REGISTER.md` | Existing maintained reconciliation register, cross-linked from the synthesis. |
+
+The root-level `TOC/README.md` is the primary reading-order guide. Categories follow **COGNITION BEFORE REFINEMENT**. Existing subsystem documents and the original recovery archive remain in their established locations; this TOC does not duplicate or overwrite them.
