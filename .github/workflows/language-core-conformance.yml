@@ -1,0 +1,83 @@
+name: Language Core Conformance
+
+on:
+  pull_request:
+    paths:
+      - "language-core/**"
+      - "settings.gradle.kts"
+      - "build.gradle.kts"
+      - "gradle/**"
+      - "gradlew"
+      - ".github/workflows/language-core-conformance.yml"
+  push:
+    branches:
+      - "feat/language-unicode-source-snapshot-001"
+    paths:
+      - "language-core/**"
+      - "settings.gradle.kts"
+      - "build.gradle.kts"
+      - "gradle/**"
+      - "gradlew"
+      - ".github/workflows/language-core-conformance.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: language-core-conformance-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  language-core-tests:
+    name: Language Core JVM Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Configure Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Run language-core tests
+        shell: bash
+        run: |
+          mkdir -p build/language-core-evidence
+          set +e
+          set -o pipefail
+          ./gradlew :language-core:test --no-daemon --stacktrace --console=plain 2>&1 | tee build/language-core-evidence/gradle.log
+          gradle_status=${PIPESTATUS[0]}
+          echo "GRADLE_EXIT_CODE=${gradle_status}" | tee -a build/language-core-evidence/gradle.log
+          exit "${gradle_status}"
+
+      - name: Generate evidence manifest
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p build/language-core-evidence
+          {
+            echo "# Language Core JUnit and log SHA-256"
+            if [[ -f build/language-core-evidence/gradle.log ]]; then
+              sha256sum build/language-core-evidence/gradle.log
+            fi
+            find language-core/build/test-results/test -type f -name '*.xml' -print0 2>/dev/null | sort -z | xargs -0 -r sha256sum
+          } > build/language-core-evidence/sha256.txt
+          cat build/language-core-evidence/sha256.txt
+
+      - name: Upload language-core evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: language-core-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            build/language-core-evidence/gradle.log
+            build/language-core-evidence/sha256.txt
+            language-core/build/test-results/test/**/*.xml
