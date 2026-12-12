@@ -64,13 +64,23 @@ class NineRuneTokenizerSurrogatePreservationTest {
         assertEquals(listOf(0, 1, 2, 3, 4), snapshot.units.map { it.utf16Start })
         assertEquals(listOf(1, 2, 3, 4, 5), snapshot.units.map { it.utf16EndExclusive })
         assertEquals(listOf(false, false, true, false, false), snapshot.units.map { it.isWellFormed })
-        assertEquals(listOf("\uD800\uD800", "A", "\uDC00\uDC00"), tokens.map { it.surface })
-        assertEquals(listOf(0 to 2, 2 to 3, 3 to 5), tokens.map { it.startIndex to it.endIndex })
+        assertEquals(
+            listOf("\uD800", "\uD800", "A", "\uDC00", "\uDC00"),
+            tokens.map { it.surface }
+        )
+        assertEquals(
+            listOf(0 to 1, 1 to 2, 2 to 3, 3 to 4, 4 to 5),
+            tokens.map { it.startIndex to it.endIndex }
+        )
         assertIs<RuneToken.UnresolvedSegment>(tokens[0])
-        assertIs<RuneToken.RecognizedRune>(tokens[1])
-        assertIs<RuneToken.UnresolvedSegment>(tokens[2])
+        assertIs<RuneToken.UnresolvedSegment>(tokens[1])
+        assertIs<RuneToken.RecognizedRune>(tokens[2])
+        assertIs<RuneToken.UnresolvedSegment>(tokens[3])
+        assertIs<RuneToken.UnresolvedSegment>(tokens[4])
         assertEquals(MappingEpistemicStatus.UNRESOLVED, tokens[0].status)
-        assertEquals(MappingEpistemicStatus.UNRESOLVED, tokens[2].status)
+        assertEquals(MappingEpistemicStatus.UNRESOLVED, tokens[1].status)
+        assertEquals(MappingEpistemicStatus.UNRESOLVED, tokens[3].status)
+        assertEquals(MappingEpistemicStatus.UNRESOLVED, tokens[4].status)
         assertEquals(source, tokens.joinToString(separator = ""))
     }
 }
