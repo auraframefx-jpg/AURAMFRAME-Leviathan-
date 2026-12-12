@@ -83,7 +83,7 @@ class RegistryValidatorContractTest {
         val schema = Files.readString(Path.of(
             "tools/mt-reg-validator/schema/mt-registry.schema.json"
         ))
-        val withNull = replaceGuardCollection(yaml, "    unicode_case_guards_dec_001: null\\n")
+        val withNull = replaceGuardCollection(yaml, "    unicode_case_guards_dec_001: null\n")
 
         val finding = MtRegistryValidator().validate(withNull, schema).findings
             .single { it.id == "UNICODE-GUARD-ARRAY-001" }
@@ -104,7 +104,7 @@ class RegistryValidatorContractTest {
         val schema = Files.readString(Path.of(
             "tools/mt-reg-validator/schema/mt-registry.schema.json"
         ))
-        val withWrongType = replaceGuardCollection(yaml, "    unicode_case_guards_dec_001: wrong-type\\n")
+        val withWrongType = replaceGuardCollection(yaml, "    unicode_case_guards_dec_001: wrong-type\n")
 
         val finding = MtRegistryValidator().validate(withWrongType, schema).findings
             .single { it.id == "UNICODE-GUARD-ARRAY-001" }
