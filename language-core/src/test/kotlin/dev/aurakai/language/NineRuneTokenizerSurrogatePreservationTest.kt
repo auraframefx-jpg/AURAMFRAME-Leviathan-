@@ -9,9 +9,9 @@ class NineRuneTokenizerSurrogatePreservationTest {
 
     @Test
     fun preservesSupplementaryScalarsAndMalformedSurrogateCodeUnitsWithUtf16Offsets() {
-        val isolatedHigh = "\\uD800"
-        val supplementary = "\\uD83D\\uDE00"
-        val isolatedLow = "\\uDC00"
+        val isolatedHigh = "\uD800"
+        val supplementary = "\uD83D\uDE00"
+        val isolatedLow = "\uDC00"
         val source = isolatedHigh + "A" + supplementary + "a" + isolatedLow
 
         val tokens = NineRune.tokenize(source)
@@ -37,11 +37,14 @@ class NineRuneTokenizerSurrogatePreservationTest {
     }
 
     @Test
-    fun preservesAdjacentMalformedSurrogatesAsDistinctCodeUnits() {
-        // D800 DC00 is a well-formed supplementary scalar, not malformed UTF-16.
-        val source = "\\uD800\\uDC00"
+    fun preservesWellFormedAdjacentSurrogatePairAsOneSupplementaryScalar() {
+        val source = "\uD800\uDC00"
+        val snapshot = UnicodeSequenceSnapshot.capture(source)
         val tokens = NineRune.tokenize(source)
 
+        assertEquals(listOf(0x10000), snapshot.codePoints)
+        assertEquals(listOf(0 to 2), snapshot.units.map { it.utf16Start to it.utf16EndExclusive })
+        assertEquals(listOf(true), snapshot.units.map { it.isWellFormed })
         assertEquals(listOf(source), tokens.map { it.surface })
         assertEquals(0, tokens.single().startIndex)
         assertEquals(2, tokens.single().endIndex)
