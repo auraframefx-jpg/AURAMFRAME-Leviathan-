@@ -47,15 +47,17 @@ class RuneAstCompositionSeparationTest {
 
     @Test
     fun `composition accepts supplementary and malformed source without replacement`() {
-        val raw = "\uD83D\uDE00\uD800"
+        val supplementary = "\uD83D\uDE00"
+        val malformed = "\uD800"
+        val raw = supplementary + malformed
         val source = UnicodeSequenceSnapshot.capture(raw)
         val composition = RuneAstComposer.compose(source)
-        val unresolved = composition.unresolvedSegments.single()
 
         assertEquals(raw, source.rawText)
         assertTrue(source.hasMalformedSurrogates)
-        assertEquals(raw, unresolved.rawText)
-        assertEquals(0 until 3, unresolved.span)
+        assertEquals(listOf(supplementary, malformed), composition.unresolvedSegments.map { it.rawText })
+        assertEquals(listOf(0 until 2, 2 until 3), composition.unresolvedSegments.map { it.span })
+        assertEquals(raw, composition.unresolvedSegments.joinToString("") { it.rawText })
     }
 
     @Test
