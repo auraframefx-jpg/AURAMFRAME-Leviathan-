@@ -3,7 +3,6 @@ package dev.aurakai.language
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
-import kotlin.test.assertFalse
 
 class NineRuneTokenizerSurrogatePreservationTest {
 
@@ -54,8 +53,6 @@ class NineRuneTokenizerSurrogatePreservationTest {
 
     @Test
     fun preservesRepeatedUnpairedHighAndLowSurrogatesIndividually() {
-        // The recognized ASCII rune separates unpaired high and low units,
-        // preventing either side from accidentally forming a valid surrogate pair.
         val source = "\uD800\uD800" + "A" + "\uDC00\uDC00"
         val snapshot = UnicodeSequenceSnapshot.capture(source)
         val tokens = NineRune.tokenize(source)
@@ -81,6 +78,6 @@ class NineRuneTokenizerSurrogatePreservationTest {
         assertEquals(MappingEpistemicStatus.UNRESOLVED, tokens[1].status)
         assertEquals(MappingEpistemicStatus.UNRESOLVED, tokens[3].status)
         assertEquals(MappingEpistemicStatus.UNRESOLVED, tokens[4].status)
-        assertEquals(source, tokens.joinToString(separator = ""))
+        assertEquals(source, tokens.joinToString(separator = "") { it.surface })
     }
 }
