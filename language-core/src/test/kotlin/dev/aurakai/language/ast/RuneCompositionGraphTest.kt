@@ -64,18 +64,21 @@ class RuneCompositionGraphTest {
 
     @Test
     fun `supplementary and malformed surrogate source units are preserved`() {
-        val source = "\uD83D\uDE00\uD800"
-        val composition = RuneAstComposer.compose(source)
+        val supplementary = "\uD83D\uDE00"
+        val malformed = "\uD800"
+        val sourceText = supplementary + malformed
+        val composition = RuneAstComposer.compose(sourceText)
         val graph = RuneCompositionGraphBuilder.build(composition.source, composition.program)
-        val unresolved = graph.nodes.single {
+        val unresolved = graph.nodes.filter {
             it.kind == CompositionNodeKind.UNRESOLVED_SEGMENT
         }
 
-        assertEquals(source, graph.source.rawText)
+        assertEquals(sourceText, graph.source.rawText)
         assertEquals(listOf(0x1F600, 0xD800), graph.source.codePoints)
         assertTrue(graph.source.hasMalformedSurrogates)
-        assertEquals(source, unresolved.rawText)
-        assertEquals(SourceSpan(0, 3), unresolved.span)
+        assertEquals(listOf(supplementary, malformed), unresolved.map { it.rawText })
+        assertEquals(listOf(SourceSpan(0, 2), SourceSpan(2, 3)), unresolved.map { it.span })
+        assertEquals(sourceText, unresolved.joinToString("") { it.rawText })
     }
 
     @Test
