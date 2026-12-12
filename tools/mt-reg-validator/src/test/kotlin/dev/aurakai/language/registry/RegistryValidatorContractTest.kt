@@ -69,5 +69,53 @@ class RegistryValidatorContractTest {
         assertEquals(FindingSeverity.ERROR, finding.severity)
     }
 
+    private fun replaceGuardCollection(yaml: String, replacement: String): String =
+        yaml.replace(
+            Regex("(?ms)^    unicode_case_guards_dec_001:\\n(?:      - .*\\n)+"),
+            replacement
+        )
+
+    @Test
+    fun `explicit null DEC-001 guard collection is reported distinctly`() {
+        val yaml = Files.readString(Path.of(
+            "tools/mt-reg-validator/registry/metarunistic-glyphography-1.1-draft.yaml"
+        ))
+        val schema = Files.readString(Path.of(
+            "tools/mt-reg-validator/schema/mt-registry.schema.json"
+        ))
+        val withNull = replaceGuardCollection(yaml, "    unicode_case_guards_dec_001: null\n")
+
+        val finding = MtRegistryValidator().validate(withNull, schema).findings
+            .single { it.id == "UNICODE-GUARD-ARRAY-001" }
+        assertEquals("null", finding.observed)
+        assertEquals(
+            "/specification_registry/reg_02_04_runes_and_operators/unicode_case_guards_dec_001",
+            finding.sourcePath
+        )
+        assertEquals(FindingSeverity.ERROR, finding.severity)
+        assertEquals("NONE", finding.authorityEffect)
+    }
+
+    @Test
+    fun `wrong-type DEC-001 guard collection reports its observed node type`() {
+        val yaml = Files.readString(Path.of(
+            "tools/mt-reg-validator/registry/metarunistic-glyphography-1.1-draft.yaml"
+        ))
+        val schema = Files.readString(Path.of(
+            "tools/mt-reg-validator/schema/mt-registry.schema.json"
+        ))
+        val withWrongType = replaceGuardCollection(yaml, "    unicode_case_guards_dec_001: wrong-type\n")
+
+        val finding = MtRegistryValidator().validate(withWrongType, schema).findings
+            .single { it.id == "UNICODE-GUARD-ARRAY-001" }
+        assertEquals("type=STRING", finding.observed)
+        assertEquals(
+            "/specification_registry/reg_02_04_runes_and_operators/unicode_case_guards_dec_001",
+            finding.sourcePath
+        )
+        assertEquals(FindingSeverity.ERROR, finding.severity)
+        assertEquals("NONE", finding.authorityEffect)
+    }
+
 }
 

@@ -20,4 +20,8 @@ application {
     mainClass.set("dev.aurakai.language.registry.MainKt")
 }
 
-tasks.test { useJUnitPlatform() }
+tasks.test {
+    useJUnitPlatform()
+    // Contract fixtures are repository-relative; keep test execution anchored at the checkout root.
+    workingDir = rootProject.projectDir
+}
