@@ -195,7 +195,7 @@ class RegistryValidatorContractTest {
         )
 
     @Test
-    fun \`unresolved collection shape is reported without coercion\`() {
+    fun `unresolved collection shape is reported without coercion`() {
         val yaml = registry()
         val collection = Regex("""(?ms)^    unresolved_and_proposed_tokens:\n(?:      - .*\n)+""")
         assertTrue(collection.containsMatchIn(yaml))
@@ -222,7 +222,7 @@ class RegistryValidatorContractTest {
     }
 
     @Test
-    fun \`malformed unresolved records are not coerced into symbols or statuses\`() {
+    fun `malformed unresolved records are not coerced into symbols or statuses`() {
         val malformed = replaceUnresolvedCollection(
             """    unresolved_and_proposed_tokens:
       - {token: 123, status: "UNRESOLVED"}
