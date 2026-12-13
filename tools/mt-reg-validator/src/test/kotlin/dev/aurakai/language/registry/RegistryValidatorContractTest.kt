@@ -140,4 +140,51 @@ class RegistryValidatorContractTest {
         assertEquals(first.findings, second.findings)
         assertEquals(first.disposition, second.disposition)
     }
+    private fun replaceGuardCollection(yaml: String, replacement: String): String =
+        yaml.replace(
+            Regex("(?ms)^    unicode_case_guards_dec_001:\\n(?:      - .*\\n)+"),
+            replacement
+        )
+
+    @Test
+    fun `missing DEC-001 guard collection is reported explicitly`() {
+        val withoutGuards = replaceGuardCollection(registry(), "")
+        assertTrue(withoutGuards != registry())
+        val finding = validate(withoutGuards).findings
+            .single { it.id == "UNICODE-GUARD-ARRAY-001" }
+        assertEquals("missing", finding.observed)
+        assertEquals(
+            "/specification_registry/reg_02_04_runes_and_operators/unicode_case_guards_dec_001",
+            finding.sourcePath
+        )
+        assertEquals(FindingSeverity.ERROR, finding.severity)
+        assertEquals("NONE", finding.authorityEffect)
+    }
+
+    @Test
+    fun `explicit null DEC-001 guard collection is reported distinctly`() {
+        val withNull = replaceGuardCollection(
+            registry(),
+            "    unicode_case_guards_dec_001: null\\n"
+        )
+        val finding = validate(withNull).findings
+            .single { it.id == "UNICODE-GUARD-ARRAY-001" }
+        assertEquals("null", finding.observed)
+        assertEquals(FindingSeverity.ERROR, finding.severity)
+        assertEquals("NONE", finding.authorityEffect)
+    }
+
+    @Test
+    fun `wrong-type DEC-001 guard collection reports observed node type`() {
+        val withWrongType = replaceGuardCollection(
+            registry(),
+            "    unicode_case_guards_dec_001: wrong-type\\n"
+        )
+        val finding = validate(withWrongType).findings
+            .single { it.id == "UNICODE-GUARD-ARRAY-001" }
+        assertEquals("type=STRING", finding.observed)
+        assertEquals(FindingSeverity.ERROR, finding.severity)
+        assertEquals("NONE", finding.authorityEffect)
+    }
+
 }
