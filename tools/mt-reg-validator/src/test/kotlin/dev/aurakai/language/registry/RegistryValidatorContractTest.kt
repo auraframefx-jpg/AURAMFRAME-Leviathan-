@@ -187,4 +187,55 @@ class RegistryValidatorContractTest {
         assertEquals("NONE", finding.authorityEffect)
     }
 
+
+    private fun replaceUnresolvedCollection(yaml: String, replacement: String): String =
+        yaml.replace(
+            Regex("(?ms)^    unresolved_and_proposed_tokens:\\n(?:      - .*\\n)+"),
+            replacement
+        )
+
+    @Test
+    fun `unresolved collection shape is reported without coercion`() {
+        val yaml = registry()
+        val collection = Regex("(?ms)^    unresolved_and_proposed_tokens:\\n(?:      - .*\\n)+")
+        assertTrue(collection.containsMatchIn(yaml))
+        val cases = listOf(
+            "" to "missing",
+            "    unresolved_and_proposed_tokens: null\\n" to "null",
+            "    unresolved_and_proposed_tokens: \\"not-an-array\\"\\n" to "string",
+            "    unresolved_and_proposed_tokens: {}\\n" to "object",
+            "    unresolved_and_proposed_tokens: 7\\n" to "number",
+            "    unresolved_and_proposed_tokens: true\\n" to "boolean",
+        )
+        cases.forEach { (replacement, observed) ->
+            val malformed = yaml.replaceFirst(collection, replacement.replace("\\n", "\n"))
+            assertTrue(malformed != yaml)
+            val finding = validate(malformed).findings.single { it.id == "SEM-UNRESOLVED-SHAPE-001" }
+            assertEquals(observed, finding.observed)
+            assertEquals(FindingSeverity.ERROR, finding.severity)
+            assertEquals("NONE", finding.authorityEffect)
+            assertEquals(
+                "/specification_registry/skill_choreographia_001/unresolved_and_proposed_tokens",
+                finding.sourcePath
+            )
+        }
+    }
+
+    @Test
+    fun `malformed unresolved records are not coerced into symbols or statuses`() {
+        val malformed = replaceUnresolvedCollection(
+            """    unresolved_and_proposed_tokens:
+      - {token: 123, status: "UNRESOLVED"}
+      - {token: "Ò", status: 7}
+      - "unparsed-record"
+"""
+        )
+        val findings = validate(malformed).findings
+        assertTrue(findings.any { it.id == "SEM-UNRESOLVED-TOKEN-001" && it.observed == "number" })
+        assertTrue(findings.any { it.id == "SEM-UNRESOLVED-STATUS-002" && it.observed == "number" })
+        assertTrue(findings.any { it.id == "SEM-UNRESOLVED-RECORD-003" && it.observed == "string" })
+        assertFalse(findings.any { it.id in setOf("SEM-UNRESOLVED-001", "SEM-UNRESOLVED-002", "SEM-UNRESOLVED-003") })
+        assertTrue(findings.any { it.id == "SEM-PROVENANCE-001" })
+    }
+
 }
