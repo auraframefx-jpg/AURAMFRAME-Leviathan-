@@ -142,7 +142,7 @@ class RegistryValidatorContractTest {
     }
     private fun replaceGuardCollection(yaml: String, replacement: String): String =
         yaml.replace(
-            Regex("(?ms)^    unicode_case_guards_dec_001:\\n(?:      - .*\\n)+"),
+            Regex("(?ms)^    unicode_case_guards_dec_001:\n(?:      - .*\n)+"),
             replacement
         )
 
@@ -165,7 +165,7 @@ class RegistryValidatorContractTest {
     fun `explicit null DEC-001 guard collection is reported distinctly`() {
         val withNull = replaceGuardCollection(
             registry(),
-            "    unicode_case_guards_dec_001: null\\n"
+            "    unicode_case_guards_dec_001: null\n"
         )
         val finding = validate(withNull).findings
             .single { it.id == "UNICODE-GUARD-ARRAY-001" }
@@ -178,7 +178,7 @@ class RegistryValidatorContractTest {
     fun `wrong-type DEC-001 guard collection reports observed node type`() {
         val withWrongType = replaceGuardCollection(
             registry(),
-            "    unicode_case_guards_dec_001: wrong-type\\n"
+            "    unicode_case_guards_dec_001: wrong-type\n"
         )
         val finding = validate(withWrongType).findings
             .single { it.id == "UNICODE-GUARD-ARRAY-001" }
