@@ -190,25 +190,25 @@ class RegistryValidatorContractTest {
 
     private fun replaceUnresolvedCollection(yaml: String, replacement: String): String =
         yaml.replace(
-            Regex("(?ms)^    unresolved_and_proposed_tokens:\\n(?:      - .*\\n)+"),
+            Regex("""(?ms)^    unresolved_and_proposed_tokens:\n(?:      - .*\n)+"""),
             replacement
         )
 
     @Test
-    fun `unresolved collection shape is reported without coercion`() {
+    fun \`unresolved collection shape is reported without coercion\`() {
         val yaml = registry()
-        val collection = Regex("(?ms)^    unresolved_and_proposed_tokens:\\n(?:      - .*\\n)+")
+        val collection = Regex("""(?ms)^    unresolved_and_proposed_tokens:\n(?:      - .*\n)+""")
         assertTrue(collection.containsMatchIn(yaml))
         val cases = listOf(
             "" to "missing",
-            "    unresolved_and_proposed_tokens: null\\n" to "null",
-            "    unresolved_and_proposed_tokens: \\"not-an-array\\"\\n" to "string",
-            "    unresolved_and_proposed_tokens: {}\\n" to "object",
-            "    unresolved_and_proposed_tokens: 7\\n" to "number",
-            "    unresolved_and_proposed_tokens: true\\n" to "boolean",
+            "    unresolved_and_proposed_tokens: null\n" to "null",
+            "    unresolved_and_proposed_tokens: \"not-an-array\"\n" to "string",
+            "    unresolved_and_proposed_tokens: {}\n" to "object",
+            "    unresolved_and_proposed_tokens: 7\n" to "number",
+            "    unresolved_and_proposed_tokens: true\n" to "boolean",
         )
         cases.forEach { (replacement, observed) ->
-            val malformed = yaml.replaceFirst(collection, replacement.replace("\\n", "\n"))
+            val malformed = yaml.replaceFirst(collection, replacement)
             assertTrue(malformed != yaml)
             val finding = validate(malformed).findings.single { it.id == "SEM-UNRESOLVED-SHAPE-001" }
             assertEquals(observed, finding.observed)
@@ -222,7 +222,7 @@ class RegistryValidatorContractTest {
     }
 
     @Test
-    fun `malformed unresolved records are not coerced into symbols or statuses`() {
+    fun \`malformed unresolved records are not coerced into symbols or statuses\`() {
         val malformed = replaceUnresolvedCollection(
             """    unresolved_and_proposed_tokens:
       - {token: 123, status: "UNRESOLVED"}
