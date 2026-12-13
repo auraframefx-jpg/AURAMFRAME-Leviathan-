@@ -2,6 +2,7 @@ package dev.aurakai.language
 
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertThrows
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
@@ -64,4 +65,37 @@ class UnicodeSequenceSnapshotTest {
         assertTrue(snapshot.codePoints.isEmpty())
         assertFalse(snapshot.hasMalformedSurrogates)
     }
+    @Test
+    fun `rejects surrogate values mislabeled as well formed scalars`() {
+        assertThrows(IllegalArgumentException::class.java) {
+            UnicodeCodePointUnit(0xD800, 0, 1, true)
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            UnicodeCodePointUnit(0xDC00, 0, 1, true)
+        }
+    }
+
+    @Test
+    fun `rejects malformed units that are not single surrogate code units`() {
+        assertThrows(IllegalArgumentException::class.java) {
+            UnicodeCodePointUnit(0x41, 0, 1, false)
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            UnicodeCodePointUnit(0xD800, 0, 2, false)
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            UnicodeCodePointUnit(0x1F600, 0, 2, false)
+        }
+    }
+
+    @Test
+    fun `rejects scalar spans whose UTF16 width does not match their value`() {
+        assertThrows(IllegalArgumentException::class.java) {
+            UnicodeCodePointUnit(0x41, 0, 2, true)
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            UnicodeCodePointUnit(0x1F600, 0, 1, true)
+        }
+    }
+
 }
