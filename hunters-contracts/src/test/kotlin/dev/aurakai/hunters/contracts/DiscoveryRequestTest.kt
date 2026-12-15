@@ -20,7 +20,7 @@ class DiscoveryRequestTest {
                 authorizationBasisRef = "basis:synthetic",
                 retentionPolicyRef = "retention:7d",
                 permittedProviders = setOf(ProviderId.APIFY),
-                requestedFieldCodes = setOf("business.name"),
+                requestedFieldCodes = setOf(DiscoveryFieldCode.BUSINESS_NAME),
                 createdAt = created,
                 expiresAt = expires
             )
@@ -36,7 +36,7 @@ class DiscoveryRequestTest {
             authorizationBasisRef = "basis:approved-fixture",
             retentionPolicyRef = "retention:7d",
             permittedProviders = setOf(ProviderId.APIFY),
-            requestedFieldCodes = setOf("business.name", "business.domain"),
+            requestedFieldCodes = setOf(DiscoveryFieldCode.BUSINESS_NAME, DiscoveryFieldCode.BUSINESS_DOMAIN),
             createdAt = created,
             expiresAt = expires
         )
@@ -92,12 +92,12 @@ class DiscoveryRequestTest {
             expiresAt = expires
         )
         providers.clear()
-        fields.add("business.address")
+        fields.add(DiscoveryFieldCode.BUSINESS_DOMAIN)
 
         assertTrue(request.permittedProviders.contains(ProviderId.APIFY))
-        assertFalse(request.requestedFieldCodes.contains("business.address"))
+        assertFalse(request.requestedFieldCodes.contains(DiscoveryFieldCode.BUSINESS_DOMAIN))
         assertFailsWith<UnsupportedOperationException> {
-            (request.requestedFieldCodes as MutableSet<String>).add("business.address")
+            (request.requestedFieldCodes as MutableSet<String>).add(DiscoveryFieldCode.BUSINESS_DOMAIN)
         }
     }
 
