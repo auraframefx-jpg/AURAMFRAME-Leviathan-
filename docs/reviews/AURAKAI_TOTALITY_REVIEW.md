@@ -491,7 +491,7 @@ Draft PR #73, [Bind composition graph nodes to exact Unicode surface identity](h
 
 This is an identity-binding change only. It does not add lexical meaning, normalization, geometry, admission, or execution. The AST composer and geometric projector remain separate.
 
-Exact-head Actions lookup for child SHA `56ec815b694445d14f65d237c3eadf210d78dc4f` returned no pull_request workflow run at the time of this refresh. No test result is claimed. PR #73 remains DRAFT / HOLD and its mergeability is currently false pending GitHub recalculation/base integration. No rebase or merge was attempted.
+Exact-head Actions lookup for child SHA `56ec815b694445d14f65d237c3eadf210d78dc4f` subsequently returned run [49565481364](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/49565481364), workflow `Language Core Conformance`. Both `language-core unit and conformance tests` (job 152616399671) and `kernel-core unit tests` (job 152616400097) were in progress at the latest poll; Java 21/Gradle setup and checkout completed, test steps were still running, and JUnit uploads were pending. No test result is claimed yet. PR #73 remains DRAFT / HOLD. No rebase or merge was attempted.
 
 ### Current engineering disposition
 
