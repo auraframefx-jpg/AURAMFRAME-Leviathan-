@@ -58,7 +58,7 @@ class RegistryValidatorContractTest {
     @Test
     fun `DEC-001 missing collection is reported distinctly`() {
         val fractured = registry().replace(
-            Regex("(?m)^    unicode_case_guards_dec_001:\\n(?:      - .*\\n)+"),
+            Regex("(?m)^    unicode_case_guards_dec_001:\n(?:      - .*\n)+"),
             ""
         )
         val report = validate(fractured)
@@ -73,8 +73,8 @@ class RegistryValidatorContractTest {
     @Test
     fun `DEC-001 explicit null is not conflated with missing`() {
         val fractured = registry().replace(
-            Regex("(?m)^    unicode_case_guards_dec_001:\\n(?:      - .*\\n)+"),
-            "    unicode_case_guards_dec_001: null\\n"
+            Regex("(?m)^    unicode_case_guards_dec_001:\n(?:      - .*\n)+"),
+            "    unicode_case_guards_dec_001: null\n"
         )
         val report = validate(fractured)
         val finding = report.findings.single { it.id == "UNICODE-GUARD-ARRAY-NULL-001" }
@@ -84,8 +84,8 @@ class RegistryValidatorContractTest {
     @Test
     fun `DEC-001 wrong type is reported with observed type`() {
         val fractured = registry().replace(
-            Regex("(?m)^    unicode_case_guards_dec_001:\\n(?:      - .*\\n)+"),
-            "    unicode_case_guards_dec_001: false\\n"
+            Regex("(?m)^    unicode_case_guards_dec_001:\n(?:      - .*\n)+"),
+            "    unicode_case_guards_dec_001: false\n"
         )
         val report = validate(fractured)
         val finding = report.findings.single { it.id == "UNICODE-GUARD-ARRAY-TYPE-001" }
