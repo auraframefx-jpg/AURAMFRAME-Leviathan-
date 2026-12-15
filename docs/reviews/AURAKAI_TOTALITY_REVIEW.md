@@ -540,3 +540,48 @@ Current PR #30 head `d60b42bc590e18a6f7be278ab24a98fbbd2bd326` has `RegistryVali
 Main `settings.gradle.kts` blob `dfda4bd69f950f6e89060f1c6902ad3b890d33f5` registers only `kernel-core`, `language-core`, and `desktop-bridge`; `:app:testDebugUnitTest` is unavailable on main. PR #72 and #73 have no inline review threads or submitted reviews; their CodeRabbit issue comments explicitly state draft PRs are not automatically reviewed. PR #30/#31 have no inline review threads; their conversation contains the source-discrepancy history above.
 
 No source implementation, local build/test, merge, rebase, canonical promotion, receipt, execution authorization, or Stage 3 sealing occurred in this refresh. DRAFT / HOLD remains.
+
+
+## 17. Engineering evidence refresh — 2026-12-15 09:34 local
+
+### PR #73 exact identity consistency follow-up
+
+At the previously validated PR #73 head `62d8298f7755bec8bda4a1b846781b39960a17f7`, source review identified a constructor/copy integrity gap: `CompositionGraphNode` derived `exactSurfaceIdentity` from `rawText` by default, but its public data-class constructor allowed a caller to supply an identity for different text, and generated `copy(rawText = ...)` retained the old identity by default.
+
+A focused correction was committed on the existing PR #73 branch:
+
+- Graph implementation commit: `a1bf171e75c387e2dd50bacab1ddd82a984bda46`.
+- Focused tests commit: `759fb798d09a7024e6920ca0328ff84877e3cd55`.
+- Test identifier correction commit: `172eda83ab508cbd9006afbce378280c10020988`.
+- Current PR #73 head: `172eda83ab508cbd9006afbce378280c10020988`.
+- PR remains draft, open, and mergeable according to current metadata.
+- Exact-head pull_request run lookup for this new head returned no run at refresh time. Do not transfer the prior 40/40 language and 86/86 kernel result to this new head.
+
+The constructor now requires the optional exact identity to equal the identity captured from non-empty `rawText`; empty text requires null identity. Tests cover mismatched explicit identity and data-class copy behavior. An attempted source write briefly contained a malformed test identifier; it was corrected in a subsequent commit before any new CI claim. No local tests were run. The corrected current head awaits Actions evidence.
+
+This correction enforces only the binding between a node's own exact raw surface and its exact identity value. It does not couple that value to Rune recognition, lexical claims, geometry, or epistemic status.
+
+### Fresh workflow and artifact metadata reconciliation
+
+Commit-SHA workflow queries returned:
+- PR #12 current head `ebabf9251e4e7f508058cff4e86e4dea676db474`: run [46770678159](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/46770678159), success.
+- PR #13 current head `0eb04e9c2a304170671e370f3fa36925439c1671`: run [46501331208](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/46501331208), success; no newer run.
+- PR #14 current head `1095f04055529fb3fd7b600c830f1a4f692a3b5d`: run [46490470277](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/46490470277), failure.
+- PR #72 head `b4db40a1159dc948becaba4e27af3000e9965de7`: run [49541679858](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/49541679858), success.
+- PR #73 prior head `62d8298f7755bec8bda4a1b846781b39960a17f7`: run [49565865418](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/49565865418), success. It is historical evidence for the prior head only.
+
+Raw logs for both PR #73 prior-head jobs confirm BUILD SUCCESSFUL; the kernel job executed four actionable tasks and uploaded 10 XML reports, and the language job executed six actionable tasks and uploaded six XML reports. The artifact metadata and upload logs report the same independently verified digests recorded in Section 16. The corrected PR #73 head has not yet been validated.
+
+Raw PR #13 gate log confirms BUILD SUCCESSFUL and 12 actionable tasks; artifact metadata reports ZIP SHA-256 `2399764b5d243e48e4648962ec95cad670b9f2d2c89c250532e452ff1309f81a`. Its 13 JUnit reports aggregate to 100 tests (84 kernel, 15 language, 1 desktop), zero failures/errors/skips, matching the Gradle success summary. This remains exact-head historical remediation evidence; PR #13 is still non-mergeable and its current-base integration and admission-contract findings remain open.
+
+PR #14 raw gate log again confirms BUILD FAILED before test execution, with unresolved `merkleRoot`, illegal `val` reassignment, and unresolved `inc`. The uploaded artifact contains no JUnit reports. Do not classify it as a test-suite failure.
+
+### Current review and architecture status
+
+PR #73's conversation contains only CodeRabbit's automated notice that draft PRs are not automatically reviewed. No submitted human review or inline review thread was returned. PR #72 has the same draft-review notice and no inline threads. PR #34's source/architecture discussion remains in conversation history; no new source change was made there.
+
+The current PR inventory includes open draft PRs #73 through #68 and the older active language/validator lineages, including #67, #65, #63, #62, #61, #60, #58, #56, #55, #53, #34, #33, #32, #31, and #30. PR #73 remains stacked on PR #67; PR #72 remains stacked on PR #31. No retargeting, merge, or history rewrite occurred.
+
+Main `settings.gradle.kts` still registers only `kernel-core`, `language-core`, and `desktop-bridge`; `:app:testDebugUnitTest` remains unavailable on main. The PR #30/#31 source discrepancy and divergence remain unresolved; #72's child result does not validate either parent. PR #34's AST ownership lineage remains separate from PR #73's exact-surface consistency work.
+
+No local build/test, merge, rebase, canonical promotion, receipt issuance, execution authorization, or Stage 3 sealing occurred. DRAFT / HOLD remains.
