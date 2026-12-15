@@ -104,6 +104,36 @@ class RuneCompositionGraphTest {
     }
 
     @Test
+    fun `copy cannot detach exact identity from changed source text`() {
+        val composition = RuneAstComposer.compose("Я")
+        val graph = RuneCompositionGraphBuilder.build(composition.source, composition.program)
+        val node = graph.node("program/statement-0")!!
+
+        assertThrows(IllegalArgumentException::class.java) {
+            node.copy(rawText = "R")
+        }
+        val explicitly recaptured = node.copy(
+            rawText = "R",
+            exactSurfaceIdentity = RuneSymbolIdentity.capture("R")
+        )
+        assertEquals("R", explicitly recaptured.exactSurfaceIdentity?.rawSurface)
+    }
+
+    @Test
+    fun `constructor rejects an identity for a different exact surface`() {
+        assertThrows(IllegalArgumentException::class.java) {
+            CompositionGraphNode(
+                id = "mismatch",
+                kind = CompositionNodeKind.UNRESOLVED_SEGMENT,
+                rawText = "Я",
+                span = SourceSpan(0, 1),
+                epistemicStatus = MappingEpistemicStatus.UNRESOLVED,
+                exactSurfaceIdentity = RuneSymbolIdentity.capture("R")
+            )
+        }
+    }
+
+    @Test
     fun `graph collections are immutable snapshots`() {
         val source = "A · aЯ"
         val graph = RuneCompositionGraphBuilder.build(
