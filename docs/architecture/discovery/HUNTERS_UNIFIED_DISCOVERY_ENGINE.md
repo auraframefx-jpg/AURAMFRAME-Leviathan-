@@ -143,12 +143,14 @@ Required fields:
 - `requester_ref`
 - `purpose_code` and human-readable purpose
 - `scope` (subject or entity scope, geography, fields, and time window)
-- `authorization_basis_ref` and consent/notice state where applicable
+- `authorization_basis_ref` and consent/notice state where applicable;
+- `admission_state` and `admission_review_ref` from the separate purpose/authorization review gate;
+- `requested_item_count`, bounded by each provider manifest's `max_items_per_request`;
 - `permitted_provider_refs`
 - `retention_policy_ref`
 - `created_at`, `expires_at`, and request status
 
-A request without an admissible purpose, scope, and retention rule is rejected before provider dispatch.
+A request without an admissible purpose, scope, retention rule, explicit `APPROVED_FOR_PURPOSE` admission state, and external review reference is rejected before provider dispatch. The local eligibility check verifies the presence and consistency of references only; it does not independently prove the underlying authorization or perform a provider call.
 
 ### `ProviderCapabilityManifest`
 
