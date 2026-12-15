@@ -21,12 +21,12 @@ class DiscoveryRequest(
     val createdAt: Instant,
     val expiresAt: Instant
 ) {
-    val requestId: String = requestId.requireNonBlank("requestId")
-    val purposeCode: String = purposeCode.requireNonBlank("purposeCode")
-    val subjectScopeRef: String = subjectScopeRef.requireNonBlank("subjectScopeRef")
+    val requestId: String = requireNonBlank(requestId, "requestId")
+    val purposeCode: String = requireNonBlank(purposeCode, "purposeCode")
+    val subjectScopeRef: String = requireNonBlank(subjectScopeRef, "subjectScopeRef")
     val authorizationBasisRef: String =
-        authorizationBasisRef.requireNonBlank("authorizationBasisRef")
-    val retentionPolicyRef: String = retentionPolicyRef.requireNonBlank("retentionPolicyRef")
+        requireNonBlank(authorizationBasisRef, "authorizationBasisRef")
+    val retentionPolicyRef: String = requireNonBlank(retentionPolicyRef, "retentionPolicyRef")
     val permittedProviders: Set<ProviderId> =
         immutableSet(permittedProviders)
     val requestedFieldCodes: Set<DiscoveryFieldCode> =
@@ -58,7 +58,7 @@ class DiscoveryRequest(
     }
 }
 
-private fun String.requireNonBlank(field: String): String {
-    require(isNotBlank()) { "$field must be non-blank" }
-    return this
+private fun requireNonBlank(value: String?, field: String): String {
+    require(!value.isNullOrBlank()) { "$field must be non-blank" }
+    return value
 }
