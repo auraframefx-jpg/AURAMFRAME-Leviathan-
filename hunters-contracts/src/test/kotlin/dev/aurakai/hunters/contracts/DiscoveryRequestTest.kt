@@ -68,12 +68,20 @@ class DiscoveryRequestTest {
                 "actor:not-allowlisted"
             )
         )
-        assertFalse(
-            request.permits(
-                manifest.copyForTest(providerId = ProviderId.MELISSA_PERSONATOR_IDENTITY),
-                ProviderOperation.CHECK
-            )
+        val melissaManifest = ProviderCapabilityManifest(
+            providerId = ProviderId.MELISSA_PERSONATOR_IDENTITY,
+            productId = "personator-identity",
+            admissionState = ProviderAdmissionState.APPROVED_FOR_PURPOSE,
+            allowedOperations = setOf(ProviderOperation.CHECK),
+            permittedPurposeCodes = setOf("APPROVED_BUSINESS_RESEARCH"),
+            allowedSourceRefs = emptySet(),
+            providerContractRef = "contract:melissa",
+            licenseRef = "license:fixture",
+            permittedUseReviewRef = "review:fixture",
+            retentionPolicyRef = "retention:7d",
+            maxItemsPerRequest = 10
         )
+        assertFalse(request.permits(melissaManifest, ProviderOperation.CHECK))
     }
 
     @Test
@@ -97,7 +105,7 @@ class DiscoveryRequestTest {
         assertTrue(request.permittedProviders.contains(ProviderId.APIFY))
         assertFalse(request.requestedFieldCodes.contains(DiscoveryFieldCode.BUSINESS_DOMAIN))
         assertFailsWith<UnsupportedOperationException> {
-            (request.requestedFieldCodes as MutableSet<String>).add(DiscoveryFieldCode.BUSINESS_DOMAIN)
+            (request.requestedFieldCodes as MutableSet<DiscoveryFieldCode>).add(DiscoveryFieldCode.BUSINESS_DOMAIN)
         }
     }
 
@@ -111,31 +119,10 @@ class DiscoveryRequestTest {
                 authorizationBasisRef = "basis:fixture",
                 retentionPolicyRef = "retention:7d",
                 permittedProviders = setOf(ProviderId.APIFY),
-                requestedFieldCodes = setOf("business.name"),
+                requestedFieldCodes = setOf(DiscoveryFieldCode.BUSINESS_NAME),
                 createdAt = expires,
                 expiresAt = created
             )
         }
     }
 }
-
-private fun ProviderCapabilityManifest.copyForTest(
-    providerId: ProviderId
-): ProviderCapabilityManifest =
-    ProviderCapabilityManifest(
-        providerId = providerId,
-        productId = productId,
-        admissionState = admissionState,
-        allowedOperations = if (providerId == ProviderId.MELISSA_PERSONATOR_IDENTITY) {
-            setOf(ProviderOperation.CHECK)
-        } else {
-            allowedOperations
-        },
-        permittedPurposeCodes = permittedPurposeCodes,
-        allowedSourceRefs = allowedSourceRefs,
-        providerContractRef = providerContractRef,
-        licenseRef = if (providerId == ProviderId.MELISSA_PERSONATOR_IDENTITY) "license:fixture" else licenseRef,
-        permittedUseReviewRef = permittedUseReviewRef,
-        retentionPolicyRef = retentionPolicyRef,
-        maxItemsPerRequest = maxItemsPerRequest
-    )
