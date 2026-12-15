@@ -6,7 +6,7 @@ group = "dev.aurakai.hunters"
 version = "0.1.0-alpha"
 
 dependencies {
-    testImplementation(kotlin("test"))
+    testImplementation(kotlin("test-junit5"))
     testImplementation("org.junit.jupiter:junit-jupiter:5.11.0")
 }
 
