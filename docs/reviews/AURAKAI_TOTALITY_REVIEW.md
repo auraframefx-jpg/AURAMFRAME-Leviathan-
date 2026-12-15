@@ -452,3 +452,26 @@ No source-code edit, local build/test, merge, rebase, branch retarget, canonical
 
 ### Governance
 No local builds/tests were run in this automation pass. No merges, rebases, branch retargets, canonical promotions, receipts, execution authorizations, or Stage 3 sealing occurred. PR #72 is DRAFT/HOLD pending exact-head CI. Preserve source discrepancies and all provenance, authority, verification, and execution distinctions.
+
+
+## 14. Exact-head validator remediation evidence — 2026-12-15
+
+Draft PR #72 is open on `fix/mt-reg-validator-dec001-shape-states-2026-12-15`, three commits ahead and zero behind its exact PR #31 base `0984a5c06917923b2541077e4174fba716abc0cb`. Code head: `b4db40a1159dc948becaba4e27af3000e9965de7`. The PR #31 parent history is not merged or rewritten.
+
+Actions run [49541679858](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/49541679858) is associated by the workflow-run artifact metadata with that exact head and branch. Its generated checkout is merge commit `d6bd78e9fdd723887aee86fd4d8862a23a6cbe44`, merging the child into PR #31 base. Job `152532236971` completed successfully. Raw log: Java 21, Gradle 8.8, `./gradlew :tools:mt-reg-validator:test --no-daemon --stacktrace`, `BUILD SUCCESSFUL`, four actionable tasks executed.
+
+Downloaded artifact `mt-reg-validator-junit-49541679858-1`, ID `16878194721`, contains one JUnit XML report with 12 tests, zero failures, zero errors, zero skipped. Independently computed ZIP SHA-256 is `d21e0d635457840d08b8c2ef0bd219591ef88e56907e700cfb86a4c1801c04da`, matching GitHub artifact metadata and the raw upload log. The extracted XML SHA-256 `362933e2e22575c7a37dbd6ca1ed9d6df62d07f8c93a1d34c0e9f8e62f41142d` matches the embedded manifest and independently computed XML bytes.
+
+The exact validator source at this head reports distinct `UNICODE-GUARD-ARRAY-MISSING-001`, `UNICODE-GUARD-ARRAY-NULL-001`, and `UNICODE-GUARD-ARRAY-TYPE-001` findings at the DEC-001 guard path. The wrong-type observation includes the Jackson node type and rendered value. Three focused tests cover absent, explicit-null, and Boolean wrong-type fixtures. The supplied YAML is not changed; fixtures are modified in memory. The report remains authority-neutral (`authorityEffect=NONE`). This validates PR #72 in generated merge context only; it does not validate PR #30 or #31 parent heads, reconcile their divergent histories, or grant registry admission.
+
+### Language source inspection refresh
+
+Re-fetched PR #34's exact source ref `0434d337c869b20819390f8f1d3681a2e220f1ae`: `NineRunes.kt` blob `0122f72395c54ff08cf0c4529a371ad1a894d679`; `GeometricProtocol.kt` blob `e154a1c967fe394a0871d53514fb254b25d0ca95`; `RuneAst.kt` blob `9e27dd3480a56aceffe219a338743ce5e991e6c5`; `RuneAstParserTest.kt` blob `a3b4ec31125ef28bdbf9d5a62a15da89480bd839`. The source still combines lexical gloss/operational meaning with Rune identity in the `NineRune` enum. The AST types retain caller-supplied list/map references through Kotlin read-only interfaces and generated data-class copy paths; this remains attributed to PR #34, with PR #55 a separate defensive-ownership remediation. AST composition and geometric projection remain separate entry points. No language source edits were made in this refresh.
+
+### Crucible raw evidence recheck
+
+Downloaded ZIPs were independently SHA-256 hashed again. PR #12 baseline run 46770678159: 84 kernel + 15 language + 1 desktop tests = 100, all passing; 13 XML reports; digest `8184cd3ec535ff22b1e65661d59ae0f486a619dd5502e7cf40681c248917d15b`. PR #13 remediation run 46501331208: same 100-test totals and 13 XML reports, all passing; digest `2399764b5d243e48e4648962ec95cad670b9f2d2c89c250532e452ff1309f81a`. No newer exact-head #13 run was returned. PR #14 run 46490470277 fails compilation before tests, with unresolved `merkleRoot`, illegal `val` reassignment, and unresolved `inc`; zero JUnit reports; digest `3ee23ed9ac8baea30cc0c3c18404b963a9e1f2ed9f5f55ba0712268db9beee63`. Each ZIP digest matches GitHub metadata and raw upload log. PR #12 remains baseline; #13 remains remediation; #14 remains inherited failure.
+
+Main `settings.gradle.kts` remains at blob `dfda4bd69f950f6e89060f1c6902ad3b890d33f5`, registering only `kernel-core`, `language-core`, and `desktop-bridge`; `:app:testDebugUnitTest` remains unavailable on main.
+
+**Disposition:** PR #72 exact-head CI and artifact evidence are now established in merge context. No local build/test, merge, rebase, canonical promotion, receipt, execution authorization, or Stage 3 sealing occurred. DRAFT / HOLD remains.
