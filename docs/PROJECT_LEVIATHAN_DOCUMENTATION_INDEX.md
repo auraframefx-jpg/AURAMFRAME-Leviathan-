@@ -36,6 +36,7 @@ Use this index to orient development. The repository is the engineering continui
 | K.S.I. / Aura collaborative development | `docs/KINETIC_SYMBIOTIC_INTELLIGENCE_MATERIA_SPEC.md` | Design proposal; defines user collaboration with Aura as Kinetic Symbiotic Intelligence and Aura developmental EXP. Not an implemented EXP runtime or Materia mastery shortcut. |
 | Aura session / voice input | `docs/AURA_SESSION_INVITATION_AND_VOICE_INPUT_CONTRACT.md` | Interaction contract; merged via PR #21, implementation status separate. |
 | Personal Hub System | `docs/PHS_PERSONAL_HUB_SYSTEM_SPECIFICATION.md` | Design specification; merged via PR #22, not implementation evidence. |
+| Hunters — unified discovery engine | `docs/architecture/discovery/HUNTERS_UNIFIED_DISCOVERY_ENGINE.md` | Proposed provider-neutral discovery/correlation architecture; provider admission, privacy review, and implementation remain HOLD / UNVERIFIED. |
 | PHS / AURA-PULSE reconciliation | `docs/PR22_PHS_AURAPULSE_INDEPENDENT_RECONCILIATION.md` | Boundary reconciliation record; merged via PR #22. |
 | Recovery source archive | `docs/archive/recovery/2026-12-03/00_README.md` and related files | Preserved source package; merged via PR #19. See archive README for inventory and provenance. |
 
