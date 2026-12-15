@@ -336,3 +336,38 @@ Current `main/settings.gradle.kts` blob `dfda4bd69f950f6e89060f1c6902ad3b890d33f
 
 ### Disposition
 No source edits, tests, merges, rebases, canonical promotions, receipts, or Stage 3 sealing occurred in this checkpoint. Next safe language action: address PR #34 defensive ownership at public constructor boundaries (including data-class copy pathways) with hostile-cast tests, on a dedicated child branch; keep Unicode snapshot, exact rune identity, lexical claims/provenance, unresolved status, graph structure, and geometric projection distinct. PR #35's successful exact-head workflow is a positive source-capture checkpoint, but its detailed XML/artifact verification remains outstanding.
+
+
+## Engineering checkpoint refresh — 2026-12-15 02:34 America/Phoenix
+
+This additive note records the current automation inspection. It supersedes no earlier historical entry.
+
+### PR inventory and governance
+- PRs #12, #13, #14, #30, #31, #34, #35, #55, #67, #70, and #71 were inspected through GitHub issue/PR metadata. All inspected PRs remain open drafts; no merge or promotion occurred.
+- Recent commit search returned the repository's latest indexed commits dated 2026-12-11. Branch inventory confirms dedicated language, registry, Crucible reconciliation, and Totality Review branches.
+- Current `main/settings.gradle.kts` registers only `:kernel-core`, `:language-core`, and `:desktop-bridge`. Fetching `app/build.gradle.kts` returned 404. Therefore `:app:testDebugUnitTest` is not configured on main; no Android test result is claimed.
+
+### Crucible
+- PR #12 remains the separate baseline: head `ebabf9251e4e7f508058cff4e86e4dea676db474`, run [46770678159](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/46770678159), successful 100-test JVM gate. Preserve as baseline only.
+- PR #13 remains remediation: head `0eb04e9c2a304170671e370f3fa36925439c1671`, run [46501331208](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/46501331208), successful historical exact-head association. Fresh Actions lookup again returns only this run for the exact head. Its artifact metadata digest `2399764b5d243e48e4648962ec95cad670b9f2d2c89c250532e452ff1309f81a` matches the raw upload log. Four contract findings and branch divergence remain open. Do not repeat the previously delivered alert for run 46491597918 / SHA 554f6c920905dad700774c8323bf723a4087159b.
+- PR #14 remains a documentation-only historical receipt with failed run [46490470277](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/46490470277). The raw artifact upload log confirms two files only, digest `3ee23ed9ac8baea30cc0c3c18404b963a9e1f2ed9f5f55ba0712268db9beee63`, and no JUnit reports. Retain inherited compile-context failure classification; no test totals inferred.
+
+### Language source capture: PR #35 artifact independently reconciled
+- Exact PR-head association: `bb939d2a979c00e446d23609d3404862942e39b2`; run [47680310381](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/47680310381); job `146179579479`, successful. Raw log reports `./gradlew :language-core:test --no-daemon --stacktrace --console=plain`, `BUILD SUCCESSFUL`, four actionable tasks, exit 0.
+- Downloaded artifact `language-core-evidence-47680310381-1`, ID `16000338301`, ZIP SHA-256 `5abeef2bacc343adacc37a1bd8f412c8d5c0e249272c73d3a695a723e2803d37`, matching GitHub artifact metadata.
+- Independently parsed three JUnit XML reports: NineRunes/geometric 10, AST parser 5, Unicode snapshot 6; total 21 tests, zero failures/errors/skips. All four embedded manifest hashes (Gradle log plus three XML reports) match extracted bytes.
+- This validates the exact-head-associated generated merge-context run, not a detached branch-only run or resolution of the PR #32/#35 ownership overlap. No local test execution is claimed.
+
+### PR #34 defensive ownership: review finding has a child remediation
+- PR #34 review submissions identified mutable backing collection exposure in AST constructor/copy paths and geometry projection results.
+- PR #55, `[DRAFT] Defensively own AST collections and projection results`, is the deliberate child branch based on PR #34 head `0434d337c869b20819390f8f1d3681a2e220f1ae`. Its documented exact-head run [48608480024](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/48608480024) reports 38 language-core tests and 86 kernel-core tests, zero failures/errors/skips; artifact manifests and ZIP hashes are recorded in PR #55.
+- The child remediation snapshots and wraps ProgramNode statements, compound constituents, unresolved segments, geometry projection maps, and pipeline projection/unresolved collections. It preserves value behavior including copy/component methods and adds hostile-mutation tests.
+- Accordingly, the earlier PR #34 collection-ownership review finding is addressed in a separate draft child PR, not by changing PR #34 itself. Keep PR #34 open/unmerged and retain any independent graph/semantic boundary findings separately. PR #55 remains DRAFT/HOLD.
+
+### Registry and exact Rune identity
+- PR #30 and #31 remain divergent parent histories. PR #31's live body records the corrected source distinction: PR #30 validator blob `2f64b7cf97812dc639caebc16ef75790adebe707`; PR #31 blob `7520149dcb0af6c8d53cfe44ee09deefa6cb03f1`. Missing/null/wrong-type DEC-001 guard collection behavior remains unreconciled between parents; child PR evidence is not retroactive parent validation.
+- PR #70 exact head `938c8b8bce23c3657b6d14da3be2efc5308201c1`, run [49455485556](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/49455485556), successful; artifact metadata digest `3cb3ddfa612e2417b5769b38371aa6ec7fd9a1b514a90e1305f4c79e0b792e76`. The PR description records 16 tests, zero failures/errors/skips, strict known-shape schema only; source YAML remains unchanged.
+- PR #67 exact head `6b05ce0fd9ca6c9f43613d4ac468fbf435432d1f`, run [49452635001](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/49452635001), successful. Two jobs passed; artifacts: language-core digest `69a4f9ddc0f61b96b112cd2ee886628d6fb9bd49e57b705574c3c03073e80248`; kernel-core digest `dd81bb6eb237dd5b923a5c1dba4a9aed261ec76d23ffe0aee615da7479911667`. The documented totals remain 39 language-core and 86 kernel-core tests, 125 combined. Exact symbol identity remains distinct from lexical mapping and authority.
+
+### Disposition
+No source-code edit, local build/test, merge, rebase, branch retarget, canonical promotion, receipt, or Stage 3 sealing occurred. The newly verified PR #35 artifact and the PR #55 remediation lineage are additive evidence. Continue preserving `DATA ≠ AUTHORITY`, `PROVENANCE SURVIVES TRANSFORMATION`, and the separation of AST composition, geometry projection, lexical interpretation, admission, execution, and evidence.
