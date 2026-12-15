@@ -502,3 +502,41 @@ Exact-head run [49565481364](https://github.com/auraframefx-jpg/AURAMFRAME-Levia
 - PR #34's immutability findings remain attributed to #34; PR #55 is the separate remediation child. PR #73 is another distinct child of #67 and does not replace #55.
 
 No local builds/tests, merges, rebases, canonical promotions, receipts, execution authorizations, or Stage 3 sealing occurred in this refresh.
+
+
+## 16. Engineering evidence refresh — 2026-12-15 08:34 local
+
+### PR #73 exact-surface identity child — current head and corrected CI
+
+Current PR metadata identifies head `62d8298f7755bec8bda4a1b846781b39960a17f7` on `feat/composition-graph-exact-surface-identity-2026-12-15`, based on PR #67 head `6b05ce0fd9ca6c9f43613d4ac468fbf435432d1f`. The earlier child SHA `56ec815b694445d14f65d237c3eadf210d78dc4f` in section 15 is the pre-correction implementation commit; the current head includes the stable structural-ID test correction.
+
+- Exact-head pull_request workflow [49565865418](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/49565865418): success.
+- Kernel job `152617776130`: BUILD SUCCESSFUL, 4 actionable tasks; 10 JUnit XML files, 86 tests, zero failures/errors/skips.
+- Language job `152617776743`: BUILD SUCCESSFUL, 6 actionable tasks; 6 JUnit XML files, 40 tests, zero failures/errors/skips.
+- Downloaded language artifact `16893113518`: independently computed ZIP SHA-256 `2f60a0694ea8a8121cde45281694e3c495eba0077209e1e623c7c4906666700e`, matching Actions metadata and raw upload log.
+- Downloaded kernel artifact `16892724210`: independently computed ZIP SHA-256 `c9d0ac127dd8219e140c66fa44c956809546050e23ebeab4d394ae4b3f2e5e8c`, matching Actions metadata and raw upload log.
+- The prior run [49565481364](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/49565481364) failed only the language test suite (40 tests, 1 failure) due to ambiguous `single()` selection among repeated rune surfaces; kernel suite passed (86/86). The test now selects nodes by stable structural IDs. No production semantics were changed to address that test defect.
+- Current PR #73 changed files remain only `RuneCompositionGraph.kt` and `RuneCompositionGraphTest.kt`. No inline review threads or submitted reviews were returned; CodeRabbit's conversation comment says draft PRs are not automatically reviewed.
+
+### PR #72 DEC-001 validator child — downloaded evidence
+
+Current head `b4db40a1159dc948becaba4e27af3000e9965de7`, based on PR #31 exact head `0984a5c06917923b2541077e4174fba716abc0cb`. Exact-head workflow [49541679858](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/49541679858) succeeded. Raw job `152532236971` confirms BUILD SUCCESSFUL and four actionable tasks. Downloaded artifact `16878194721` contains one JUnit XML report: 12 tests, zero failures/errors/skips, plus its SHA manifest. Independently computed ZIP SHA-256 `d21e0d635457840d08b8c2ef0bd219591ef88e56907e700cfb86a4c1801c04da` matches Actions metadata and raw upload log. Embedded XML SHA-256 `362933e2e22575c7a37dbd6ca1ed9d6df62d07f8c93a1d34c0e9f8e62f41142d` matches extracted report and manifest. This is child merge-context evidence only, not parent #30/#31 validation or registry admission.
+
+### Crucible artifacts — current downloaded bytes
+
+Current exact-head associations remain: PR #12 baseline SHA `ebabf9251e4e7f508058cff4e86e4dea676db474`, run [46770678159](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/46770678159); PR #13 remediation SHA `0eb04e9c2a304170671e370f3fa36925439c1671`, run [46501331208](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/46501331208); PR #14 historical failure SHA `1095f04055529fb3fd7b600c830f1a4f692a3b5d`, run [46490470277](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/46490470277). Fresh commit-SHA workflow queries returned only these same runs.
+
+- PR #12: raw gate log says BUILD SUCCESSFUL, 12 actionable tasks; downloaded ZIP has 13 JUnit XML reports totaling 100 tests, 0 failures/errors/skips. Independently computed ZIP SHA-256 `8184cd3ec535ff22b1e65661d59ae0f486a619dd5502e7cf40681c248917d15b`.
+- PR #13: raw gate log says BUILD SUCCESSFUL, 12 actionable tasks; downloaded ZIP has 13 JUnit XML reports totaling 100 tests, 0 failures/errors/skips. Independently computed ZIP SHA-256 `2399764b5d243e48e4648962ec95cad670b9f2d2c89c250532e452ff1309f81a`. No new exact-head run was returned. Outstanding admission-contract findings and PR #13 non-mergeable status remain.
+- PR #14: raw gate log says BUILD FAILED before tests, including unresolved `merkleRoot`, unresolved `inc` operator, and illegal reassignment of `val`; downloaded ZIP has no JUnit XML. Independently computed ZIP SHA-256 `3ee23ed9ac8baea30cc0c3c18404b963a9e1f2ed9f5f55ba0712268db9beee63`.
+- All three computed ZIP hashes match GitHub artifact metadata and raw upload-log digests. PR #12 remains baseline; #13 remains remediation; #14 remains inherited compile failure. The previously delivered PR #13 alert is not repeated.
+
+### Parent validator discrepancy remains open
+
+Current PR #30 head `d60b42bc590e18a6f7be278ab24a98fbbd2bd326` has `RegistryValidator.kt` blob `2f64b7cf97812dc639caebc16ef75790adebe707`; current PR #31 head `0984a5c06917923b2541077e4174fba716abc0cb` has blob `7520149dcb0af6c8d53cfe44ee09deefa6cb03f1`. These are different source blobs. #30 emits a missing/non-array guard finding but collapses null and wrong type; #31 validates guard members only when the node is an array. Exact-head pull_request workflow queries returned no runs for either parent SHA. Their histories remain divergent and PR #31 remains non-mergeable. PR #72 is a focused child of #31 and must not be treated as reconciling #30/#31. Preserve MISSING, NULL, WRONG_TYPE as distinct observations and retain malformed-record/unresolved-token findings independently of schema findings.
+
+### Android and review status
+
+Main `settings.gradle.kts` blob `dfda4bd69f950f6e89060f1c6902ad3b890d33f5` registers only `kernel-core`, `language-core`, and `desktop-bridge`; `:app:testDebugUnitTest` is unavailable on main. PR #72 and #73 have no inline review threads or submitted reviews; their CodeRabbit issue comments explicitly state draft PRs are not automatically reviewed. PR #30/#31 have no inline review threads; their conversation contains the source-discrepancy history above.
+
+No source implementation, local build/test, merge, rebase, canonical promotion, receipt, execution authorization, or Stage 3 sealing occurred in this refresh. DRAFT / HOLD remains.
