@@ -112,11 +112,11 @@ class RuneCompositionGraphTest {
         assertThrows(IllegalArgumentException::class.java) {
             node.copy(rawText = "R")
         }
-        val explicitly recaptured = node.copy(
+        val explicitlyRecaptured = node.copy(
             rawText = "R",
             exactSurfaceIdentity = RuneSymbolIdentity.capture("R")
         )
-        assertEquals("R", explicitly recaptured.exactSurfaceIdentity?.rawSurface)
+        assertEquals("R", explicitlyRecaptured.exactSurfaceIdentity?.rawSurface)
     }
 
     @Test
