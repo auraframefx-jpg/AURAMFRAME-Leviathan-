@@ -585,3 +585,12 @@ The current PR inventory includes open draft PRs #73 through #68 and the older a
 Main `settings.gradle.kts` still registers only `kernel-core`, `language-core`, and `desktop-bridge`; `:app:testDebugUnitTest` remains unavailable on main. The PR #30/#31 source discrepancy and divergence remain unresolved; #72's child result does not validate either parent. PR #34's AST ownership lineage remains separate from PR #73's exact-surface consistency work.
 
 No local build/test, merge, rebase, canonical promotion, receipt issuance, execution authorization, or Stage 3 sealing occurred. DRAFT / HOLD remains.
+
+
+## Section 18 — PR #73 exact-head integrity verification (2026-12-15)
+
+PR #73 head `172eda83ab508cbd9006afbce378280c10020988`, base PR #67 head `6b05ce0fd9ca6c9f43613d4ac468fbf435432d1f`. Pull-request workflow run [49591602925](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/49591602925) completed successfully and is associated by GitHub with that exact PR head and base context. Both jobs succeeded: language-core unit/conformance and kernel-core unit tests. Raw job logs report `BUILD SUCCESSFUL` in each. Language JUnit archive ID 16904993957, 6 XML reports, 42 tests, 0 failures/errors/skips; SHA-256 `53a4308fb46e9c82ac691866acfe7a7fde60beae2f1858fb80ccc258bc23b52d`. Kernel archive ID 16904987815, 10 XML reports, 86 tests, 0 failures/errors/skips; SHA-256 `fc90d2cd79768e1f76608cde38f2d5e2877c4ca8201e0880cf32a289682dfe78`. Both hashes independently recomputed from downloaded ZIP bytes and match GitHub artifact metadata and raw upload log digests. Aggregate: 128 tests, 0 failures/errors/skips. Note: CI setup logs identify Gradle 8.8 running on Java 22 despite workflow step label “Set up Java 21”; preserve observed runtime fact, do not relabel it Java 21. PR #73 remains draft/unmerged.
+
+PR #13 current exact code head remains `0eb04e9c2a304170671e370f3fa36925439c1671`; its only associated PR workflow run remains historical run 46501331208, conclusion success. No new exact-head PR #13 run was found. PR #12 remains baseline only; PR #14 remains a historical pre-test compilation failure. No merge or promotion.
+
+Current main head observed as `40e24df1f7df327f8b103c6f286d881896b63c25`. PR #12 historical baseline run must not be treated as current-main validation. Android module checkpoint remains unavailable on main; do not claim `:app:testDebugUnitTest` exists.
