@@ -58,14 +58,16 @@ class DiscoveryRequestTest {
             request.permits(
                 manifest,
                 ProviderOperation.RUN_ACTOR,
-                "actor:approved-fixture"
+                at = created.plusSeconds(30),
+                sourceRef = "actor:approved-fixture"
             )
         )
         assertFalse(
             request.permits(
                 manifest,
                 ProviderOperation.RUN_ACTOR,
-                "actor:not-allowlisted"
+                at = created.plusSeconds(30),
+                sourceRef = "actor:not-allowlisted"
             )
         )
         val melissaManifest = ProviderCapabilityManifest(
@@ -81,7 +83,7 @@ class DiscoveryRequestTest {
             retentionPolicyRef = "retention:7d",
             maxItemsPerRequest = 10
         )
-        assertFalse(request.permits(melissaManifest, ProviderOperation.CHECK))
+        assertFalse(request.permits(melissaManifest, ProviderOperation.CHECK, at = created.plusSeconds(30)))
     }
 
     @Test
@@ -107,6 +109,44 @@ class DiscoveryRequestTest {
         assertFailsWith<UnsupportedOperationException> {
             (request.requestedFieldCodes as MutableSet<DiscoveryFieldCode>).add(DiscoveryFieldCode.BUSINESS_DOMAIN)
         }
+    }
+
+
+    @Test
+    fun expiredRequestCannotPermitDispatch() {
+        val request = DiscoveryRequest(
+            requestId = "req-005",
+            purposeCode = "APPROVED_BUSINESS_RESEARCH",
+            subjectScopeRef = "scope:synthetic",
+            authorizationBasisRef = "basis:fixture",
+            retentionPolicyRef = "retention:7d",
+            permittedProviders = setOf(ProviderId.APIFY),
+            requestedFieldCodes = setOf(DiscoveryFieldCode.BUSINESS_NAME),
+            createdAt = created,
+            expiresAt = expires
+        )
+        val manifest = ProviderCapabilityManifest(
+            providerId = ProviderId.APIFY,
+            productId = "apify-api-v2",
+            admissionState = ProviderAdmissionState.APPROVED_FOR_PURPOSE,
+            allowedOperations = setOf(ProviderOperation.RUN_ACTOR),
+            permittedPurposeCodes = setOf("APPROVED_BUSINESS_RESEARCH"),
+            allowedSourceRefs = setOf("actor:approved-fixture"),
+            providerContractRef = "contract:apify-v2",
+            licenseRef = null,
+            permittedUseReviewRef = "review:fixture",
+            retentionPolicyRef = "retention:7d",
+            maxItemsPerRequest = 10
+        )
+
+        assertFalse(
+            request.permits(
+                manifest,
+                ProviderOperation.RUN_ACTOR,
+                at = expires,
+                sourceRef = "actor:approved-fixture"
+            )
+        )
     }
 
     @Test
