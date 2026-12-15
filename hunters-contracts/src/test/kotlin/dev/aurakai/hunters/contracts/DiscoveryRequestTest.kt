@@ -37,6 +37,8 @@ class DiscoveryRequestTest {
             retentionPolicyRef = "retention:7d",
             permittedProviders = setOf(ProviderId.APIFY),
             requestedFieldCodes = setOf(DiscoveryFieldCode.BUSINESS_NAME, DiscoveryFieldCode.BUSINESS_DOMAIN),
+            admissionState = RequestAdmissionState.APPROVED_FOR_PURPOSE,
+            admissionReviewRef = "review:request-approved",
             createdAt = created,
             expiresAt = expires
         )
@@ -122,6 +124,8 @@ class DiscoveryRequestTest {
             retentionPolicyRef = "retention:7d",
             permittedProviders = setOf(ProviderId.APIFY),
             requestedFieldCodes = setOf(DiscoveryFieldCode.BUSINESS_NAME),
+            admissionState = RequestAdmissionState.APPROVED_FOR_PURPOSE,
+            admissionReviewRef = "review:request-approved",
             createdAt = created,
             expiresAt = expires
         )
@@ -147,6 +151,102 @@ class DiscoveryRequestTest {
                 sourceRef = "actor:approved-fixture"
             )
         )
+    }
+
+
+    @Test
+    fun pendingRequestCannotPermitDispatch() {
+        val request = DiscoveryRequest(
+            requestId = "req-006",
+            purposeCode = "APPROVED_BUSINESS_RESEARCH",
+            subjectScopeRef = "scope:synthetic",
+            authorizationBasisRef = "basis:fixture",
+            retentionPolicyRef = "retention:7d",
+            permittedProviders = setOf(ProviderId.APIFY),
+            requestedFieldCodes = setOf(DiscoveryFieldCode.BUSINESS_NAME),
+            createdAt = created,
+            expiresAt = expires
+        )
+        val manifest = ProviderCapabilityManifest(
+            providerId = ProviderId.APIFY,
+            productId = "apify-api-v2",
+            admissionState = ProviderAdmissionState.APPROVED_FOR_PURPOSE,
+            allowedOperations = setOf(ProviderOperation.RUN_ACTOR),
+            permittedPurposeCodes = setOf("APPROVED_BUSINESS_RESEARCH"),
+            allowedSourceRefs = setOf("actor:approved-fixture"),
+            providerContractRef = "contract:apify-v2",
+            licenseRef = null,
+            permittedUseReviewRef = "review:fixture",
+            retentionPolicyRef = "retention:7d",
+            maxItemsPerRequest = 10
+        )
+
+        assertFalse(
+            request.permits(
+                manifest,
+                ProviderOperation.RUN_ACTOR,
+                at = created.plusSeconds(30),
+                sourceRef = "actor:approved-fixture"
+            )
+        )
+    }
+
+    @Test
+    fun requestCannotExceedProviderItemLimit() {
+        val request = DiscoveryRequest(
+            requestId = "req-007",
+            purposeCode = "APPROVED_BUSINESS_RESEARCH",
+            subjectScopeRef = "scope:synthetic",
+            authorizationBasisRef = "basis:fixture",
+            retentionPolicyRef = "retention:7d",
+            permittedProviders = setOf(ProviderId.APIFY),
+            requestedFieldCodes = setOf(DiscoveryFieldCode.BUSINESS_NAME),
+            requestedItemCount = 11,
+            admissionState = RequestAdmissionState.APPROVED_FOR_PURPOSE,
+            admissionReviewRef = "review:request-approved",
+            createdAt = created,
+            expiresAt = expires
+        )
+        val manifest = ProviderCapabilityManifest(
+            providerId = ProviderId.APIFY,
+            productId = "apify-api-v2",
+            admissionState = ProviderAdmissionState.APPROVED_FOR_PURPOSE,
+            allowedOperations = setOf(ProviderOperation.RUN_ACTOR),
+            permittedPurposeCodes = setOf("APPROVED_BUSINESS_RESEARCH"),
+            allowedSourceRefs = setOf("actor:approved-fixture"),
+            providerContractRef = "contract:apify-v2",
+            licenseRef = null,
+            permittedUseReviewRef = "review:fixture",
+            retentionPolicyRef = "retention:7d",
+            maxItemsPerRequest = 10
+        )
+
+        assertFalse(
+            request.permits(
+                manifest,
+                ProviderOperation.RUN_ACTOR,
+                at = created.plusSeconds(30),
+                sourceRef = "actor:approved-fixture"
+            )
+        )
+    }
+
+    @Test
+    fun approvedRequestRequiresAnExternalReviewReference() {
+        assertFailsWith<IllegalArgumentException> {
+            DiscoveryRequest(
+                requestId = "req-008",
+                purposeCode = "APPROVED_BUSINESS_RESEARCH",
+                subjectScopeRef = "scope:synthetic",
+                authorizationBasisRef = "basis:fixture",
+                retentionPolicyRef = "retention:7d",
+                permittedProviders = setOf(ProviderId.APIFY),
+                requestedFieldCodes = setOf(DiscoveryFieldCode.BUSINESS_NAME),
+                admissionState = RequestAdmissionState.APPROVED_FOR_PURPOSE,
+                createdAt = created,
+                expiresAt = expires
+            )
+        }
     }
 
     @Test
