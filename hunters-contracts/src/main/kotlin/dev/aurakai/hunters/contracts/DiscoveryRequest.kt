@@ -47,9 +47,12 @@ class DiscoveryRequest(
     fun permits(
         manifest: ProviderCapabilityManifest,
         operation: ProviderOperation,
+        at: Instant,
         sourceRef: String? = null
     ): Boolean =
-        manifest.providerId in permittedProviders &&
+        !at.isBefore(createdAt) &&
+            at.isBefore(expiresAt) &&
+            manifest.providerId in permittedProviders &&
             manifest.canDispatch(operation, purposeCode, sourceRef)
 
     companion object {
