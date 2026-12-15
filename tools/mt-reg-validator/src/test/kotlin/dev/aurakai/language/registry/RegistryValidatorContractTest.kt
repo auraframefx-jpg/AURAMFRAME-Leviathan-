@@ -41,10 +41,12 @@ class RegistryValidatorContractTest {
         assertFalse(original.contains("unregistered_probe"))
 
         val report = validate(mutated)
-        assertTrue(report.findings.any {
-            it.id.startsWith("STRUCT-SCHEMA-") &&
-                it.sourcePath.contains("unregistered_probe")
-        })
+        val structuralFindings = report.findings.filter { it.id.startsWith("STRUCT-SCHEMA-") }
+        assertTrue(structuralFindings.isNotEmpty(), report.findings.toString())
+        assertTrue(
+            structuralFindings.any { it.observed.contains("unregistered_probe") },
+            structuralFindings.toString()
+        )
         assertTrue(report.sourceSha256 != originalReport.sourceSha256)
         assertTrue(original.contains("parent: \"MetaRunisticGlyphography\""))
         assertEquals("NONE", report.authorityEffect)
