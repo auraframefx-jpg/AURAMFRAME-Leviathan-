@@ -20,6 +20,37 @@ class RegistryValidatorContractTest {
     private fun validate(yaml: String = registry()) =
         MtRegistryValidator().validate(yaml, schema())
 
+
+    @Test
+    fun `strict Choreographia and REG-01 schemas accept the complete supplied source shape`() {
+        val report = validate()
+
+        assertFalse(report.findings.any { it.id.startsWith("STRUCT-SCHEMA-") })
+        assertTrue(report.findings.any { it.id == "SEM-PROVENANCE-001" })
+    }
+
+    @Test
+    fun `unknown fields are reported without rewriting source or losing source digest`() {
+        val original = registry()
+        val originalReport = validate(original)
+        val mutated = original.replaceFirst(
+            "    parent: \"MetaRunisticGlyphography\"",
+            "    parent: \"MetaRunisticGlyphography\"\\n    unregistered_probe: \"retain-me\""
+        )
+        assertTrue(mutated != original)
+        assertFalse(original.contains("unregistered_probe"))
+
+        val report = validate(mutated)
+        assertTrue(report.findings.any {
+            it.id.startsWith("STRUCT-SCHEMA-") &&
+                it.sourcePath.contains("unregistered_probe")
+        })
+        assertTrue(report.sourceSha256 != originalReport.sourceSha256)
+        assertTrue(original.contains("parent: \"MetaRunisticGlyphography\""))
+        assertEquals("NONE", report.authorityEffect)
+        assertTrue(report.findings.all { it.authorityEffect == "NONE" })
+    }
+
     @Test
     fun `report model never grants authority`() {
         val finding = ValidationFinding(
