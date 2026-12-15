@@ -475,3 +475,30 @@ Downloaded ZIPs were independently SHA-256 hashed again. PR #12 baseline run 467
 Main `settings.gradle.kts` remains at blob `dfda4bd69f950f6e89060f1c6902ad3b890d33f5`, registering only `kernel-core`, `language-core`, and `desktop-bridge`; `:app:testDebugUnitTest` remains unavailable on main.
 
 **Disposition:** PR #72 exact-head CI and artifact evidence are now established in merge context. No local build/test, merge, rebase, canonical promotion, receipt, execution authorization, or Stage 3 sealing occurred. DRAFT / HOLD remains.
+
+
+## 15. Language composition exact-surface identity child — 2026-12-15
+
+Draft PR #73, [Bind composition graph nodes to exact Unicode surface identity](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/pull/73), is a two-file language-core child of PR #67.
+
+- Base PR #67 exact head: `6b05ce0fd9ca6c9f43613d4ac468fbf435432d1f`.
+- Current child head: `56ec815b694445d14f65d237c3eadf210d78dc4f`.
+- Changed files: `RuneCompositionGraph.kt` and `RuneCompositionGraphTest.kt`.
+- The graph node adds `exactSurfaceIdentity: RuneSymbolIdentity?` separately from `runeIdentity: NineRune?`.
+- The new property is appended after existing constructor parameters to preserve positional constructor argument order.
+- Non-empty node raw surfaces are captured verbatim; an empty program surface has no symbol identity.
+- Tests cover Cyrillic Я U+042F versus Latin R U+0052, compound aЯ, unresolved surfaces, supplementary U+1F600, and an isolated high surrogate U+D800.
+
+This is an identity-binding change only. It does not add lexical meaning, normalization, geometry, admission, or execution. The AST composer and geometric projector remain separate.
+
+Exact-head Actions lookup for child SHA `56ec815b694445d14f65d237c3eadf210d78dc4f` returned no pull_request workflow run at the time of this refresh. No test result is claimed. PR #73 remains DRAFT / HOLD and its mergeability is currently false pending GitHub recalculation/base integration. No rebase or merge was attempted.
+
+### Current engineering disposition
+
+- PR #72's exact-head run `49541679858` remains successful: 12 tests, 0 failures/errors/skips, Gradle 8.8 / Java 21, 4 actionable tasks. ZIP SHA-256 `d21e0d635457840d08b8c2ef0bd219591ef88e56907e700cfb86a4c1801c04da` independently verified against downloaded bytes, GitHub metadata, and raw upload log. Embedded JUnit XML hash `362933e2e22575c7a37dbd6ca1ed9d6df62d07f8c93a1d34c0e9f8e62f41142d` matches extracted XML and manifest.
+- PR #12/#13/#14 exact-head workflow associations remain unchanged; no new PR #13 exact-head run exists. Baseline/remediation/inherited-failure distinctions remain.
+- Main `settings.gradle.kts` still registers only `kernel-core`, `language-core`, and `desktop-bridge`; `:app:testDebugUnitTest` is unavailable on main.
+- PR #30/#31 parent histories remain divergent. PR #72 validates only its own child merge context and does not reconcile either parent.
+- PR #34's immutability findings remain attributed to #34; PR #55 is the separate remediation child. PR #73 is another distinct child of #67 and does not replace #55.
+
+No local builds/tests, merges, rebases, canonical promotions, receipts, execution authorizations, or Stage 3 sealing occurred in this refresh.
