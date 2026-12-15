@@ -101,24 +101,45 @@ class MtRegistryValidator(
             }
         }
 
-        val guards = root.at("/specification_registry/reg_02_04_runes_and_operators/unicode_case_guards_dec_001")
-        if (guards.isArray) {
-            val required = listOf(
-                "A (U+0041) != a (U+0061)",
-                "Я (U+042F) != R (U+0052)",
-                "I != lowercase l",
-                "G != 6",
-                "aЯ != Яa",
-                "Ia != IA",
-                "ᴀ (U+1D00) distinct from ASCII/Latin forms",
+        val guardPath = "/specification_registry/reg_02_04_runes_and_operators/unicode_case_guards_dec_001"
+        val guards = root.at(guardPath)
+        when {
+            guards.isMissingNode -> findings += finding(
+                "UNICODE-GUARD-ARRAY-MISSING-001", ValidationPass.UNICODE,
+                FindingSeverity.ERROR, guardPath, "missing",
+                "array containing all DEC-001 identity guards",
+                "DEC-001 identity guard collection is missing."
             )
-            required.filterNot { expected -> guards.any { it.asText() == expected } }.forEach { missing ->
-                findings += finding(
-                    "UNICODE-GUARD-${stableId(missing)}", ValidationPass.UNICODE,
-                    FindingSeverity.ERROR, "/specification_registry/reg_02_04_runes_and_operators/unicode_case_guards_dec_001",
-                    "missing: $missing", "all DEC-001 identity guards retained",
-                    "A required exact-identity guard is missing."
+            guards.isNull -> findings += finding(
+                "UNICODE-GUARD-ARRAY-NULL-001", ValidationPass.UNICODE,
+                FindingSeverity.ERROR, guardPath, "null",
+                "array containing all DEC-001 identity guards",
+                "DEC-001 identity guard collection is explicitly null."
+            )
+            !guards.isArray -> findings += finding(
+                "UNICODE-GUARD-ARRAY-TYPE-001", ValidationPass.UNICODE,
+                FindingSeverity.ERROR, guardPath, "wrong-type:${guards.nodeType}: ${guards}",
+                "array containing all DEC-001 identity guards",
+                "DEC-001 identity guard collection has the wrong type."
+            )
+            else -> {
+                val required = listOf(
+                    "A (U+0041) != a (U+0061)",
+                    "Я (U+042F) != R (U+0052)",
+                    "I != lowercase l",
+                    "G != 6",
+                    "aЯ != Яa",
+                    "Ia != IA",
+                    "ᴀ (U+1D00) distinct from ASCII/Latin forms",
                 )
+                required.filterNot { expected -> guards.any { it.isTextual && it.asText() == expected } }.forEach { missing ->
+                    findings += finding(
+                        "UNICODE-GUARD-${stableId(missing)}", ValidationPass.UNICODE,
+                        FindingSeverity.ERROR, guardPath,
+                        "missing: $missing", "all DEC-001 identity guards retained",
+                        "A required exact-identity guard is missing."
+                    )
+                }
             }
         }
     }
