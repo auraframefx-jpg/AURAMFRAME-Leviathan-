@@ -6,6 +6,7 @@ This directory is the navigational home for the Project Leviathan architecture. 
 
 ## System map
 
+- [Hunters — unified discovery engine](discovery/HUNTERS_UNIFIED_DISCOVERY_ENGINE.md): proposed provider-neutral discovery, source provenance, correlation, privacy, and provider-admission contracts; HOLD pending provider access and permitted-use review.
 - [Cognition — Avinya](cognition/avinya/AVINYA_ARCHITECTURE.md): unified cognitive and memory identity, internal responsibilities, learning and expression boundaries.
 - [Collaboration and evolution](operating-model/COLLABORATION_AND_EVOLUTION.md): shared-repository workflow, contributor collaboration, bounded initiative, review and promotion.
 - [Reconciliation register](RECONCILIATION_REGISTER.md): known naming, version, source and implementation-status conflicts.
