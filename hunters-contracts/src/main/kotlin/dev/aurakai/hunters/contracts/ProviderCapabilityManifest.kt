@@ -48,17 +48,17 @@ class ProviderCapabilityManifest(
     val retentionPolicyRef: String,
     val maxItemsPerRequest: Int
 ) {
-    val productId: String = productId.requireNonBlank("productId")
+    val productId: String = requireNonBlank(productId, "productId")
     val allowedOperations: Set<ProviderOperation> =
         immutableSet(allowedOperations)
     val permittedPurposeCodes: Set<String> =
-        immutableSet(permittedPurposeCodes.map { it.requireNonBlank("purpose code") }.toSet())
+        immutableSet(permittedPurposeCodes.map { requireNonBlank(it, "purpose code") }.toSet())
     val allowedSourceRefs: Set<String> =
-        immutableSet(allowedSourceRefs.map { it.requireNonBlank("source reference") }.toSet())
+        immutableSet(allowedSourceRefs.map { requireNonBlank(it, "source reference") }.toSet())
 
     init {
         require(maxItemsPerRequest > 0) { "maxItemsPerRequest must be positive" }
-        retentionPolicyRef.requireNonBlank("retentionPolicyRef")
+        requireNonBlank(retentionPolicyRef, "retentionPolicyRef")
 
         val supported = when (providerId) {
             ProviderId.SPOKEO -> setOf(ProviderOperation.DISCOVER)
@@ -77,7 +77,7 @@ class ProviderCapabilityManifest(
         }
 
         if (admissionState != ProviderAdmissionState.UNVERIFIED) {
-            providerContractRef.requireNonBlank("providerContractRef")
+            requireNonBlank(providerContractRef, "providerContractRef")
         }
         if (providerId == ProviderId.MELISSA_PERSONATOR_IDENTITY &&
             admissionState in setOf(
@@ -85,7 +85,7 @@ class ProviderCapabilityManifest(
                 ProviderAdmissionState.APPROVED_FOR_PURPOSE
             )
         ) {
-            licenseRef.requireNonBlank("licenseRef")
+            requireNonBlank(licenseRef, "licenseRef")
         }
         if (admissionState == ProviderAdmissionState.APPROVED_FOR_PURPOSE) {
             permittedUseReviewRef.requireNonBlank("permittedUseReviewRef")
@@ -119,18 +119,13 @@ class ProviderCapabilityManifest(
         return true
     }
 
-    private fun String?.requireNonBlank(field: String): String {
-        require(!this.isNullOrBlank()) { "$field must be non-blank" }
-        return this
-    }
-
     companion object {
         private fun <T> immutableSet(values: Collection<T>): Set<T> =
             Collections.unmodifiableSet(LinkedHashSet(values))
     }
 }
 
-private fun String.requireNonBlank(field: String): String {
-    require(isNotBlank()) { "$field must be non-blank" }
-    return this
+private fun requireNonBlank(value: String?, field: String): String {
+    require(!value.isNullOrBlank()) { "$field must be non-blank" }
+    return value
 }
