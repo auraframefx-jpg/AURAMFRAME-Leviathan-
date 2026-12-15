@@ -88,15 +88,9 @@ class RuneCompositionGraphTest {
         val source = "ЯR aЯ"
         val composition = RuneAstComposer.compose(source)
         val graph = RuneCompositionGraphBuilder.build(composition.source, composition.program)
-        val cyrillic = graph.nodes.single {
-            it.kind == CompositionNodeKind.ATOMIC_RUNE && it.rawText == "Я"
-        }
-        val latin = graph.nodes.single {
-            it.kind == CompositionNodeKind.UNRESOLVED_SEGMENT && it.rawText == "R"
-        }
-        val compound = graph.nodes.single {
-            it.kind == CompositionNodeKind.COMPOUND_RUNE
-        }
+        val cyrillic = graph.node("program/statement-0")!!
+        val latin = graph.node("program/statement-1")!!
+        val compound = graph.node("program/statement-2")!!
 
         assertEquals(NineRune.RUNE_3_FLIPPED_RETURN, cyrillic.runeIdentity)
         assertEquals("Я", cyrillic.exactSurfaceIdentity?.rawSurface)
