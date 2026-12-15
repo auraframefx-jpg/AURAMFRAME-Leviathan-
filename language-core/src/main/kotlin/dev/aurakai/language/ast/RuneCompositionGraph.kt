@@ -39,7 +39,16 @@ data class CompositionGraphNode(
     /** Exact source identity; independent of recognition, lexical claims, geometry, or status. */
     val exactSurfaceIdentity: RuneSymbolIdentity? =
         rawText.takeIf { it.isNotEmpty() }?.let { RuneSymbolIdentity.capture(it) }
-)
+) {
+    init {
+        val expectedIdentity = rawText
+            .takeIf { it.isNotEmpty() }
+            ?.let { RuneSymbolIdentity.capture(it) }
+        require(exactSurfaceIdentity == expectedIdentity) {
+            "Exact surface identity must match rawText; non-empty surfaces require an identity."
+        }
+    }
+}
 
 data class CompositionGraphEdge(
     val fromNodeId: String,
