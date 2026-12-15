@@ -232,3 +232,64 @@ This artifact does **not** claim:
 - that this review is canonical architecture or an implementation acceptance receipt.
 
 **Disposition: DRAFT / HOLD.** No merge, canonical promotion, gate closure, Stage seal, or execution authorization is implied by this document.
+
+
+---
+
+## 13. Live repository evidence refresh — 2026-12-15
+
+This refresh inspected exact PR heads, current draft/mergeability state, exact-head Actions associations, selected raw job logs, artifact metadata, changed-file inventories, review discussions, main settings.gradle.kts, and recent commits. Historical evidence remains tied to its original SHA and merge context.
+
+### 13.1 Crucible checkpoints
+
+| PR | Exact head | State | Exact-head workflow |
+|---|---|---|---|
+| #12 baseline | ebabf9251e4e7f508058cff4e86e4dea676db474 | Open / draft / mergeable | 46770678159 success |
+| #13 remediation | 0eb04e9c2a304170671e370f3fa36925439c1671 | Open / draft / not mergeable | 46501331208 success |
+| #14 historical receipt | 1095f04055529fb3fd7b600c830f1a4f692a3b5d | Open / draft / mergeable | 46490470277 failure |
+
+PR #12 remains the independent baseline: 100 tests, 0 failures/errors/skips, 13 XML reports; artifact SHA-256 8184cd3ec535ff22b1e65661d59ae0f486a619dd5502e7cf40681c248917d15b.
+
+PR #13 remains the separate compile remediation: historical exact-head evidence is 100 tests, 0 failures/errors/skips, 13 XML reports; artifact SHA-256 2399764b5d243e48e4648962ec95cad670b9f2d2c89c250532e452ff1309f81a. Fresh exact-head Actions lookup returned only run 46501331208; no newer run exists. The branch remains non-mergeable and its base relationship divergent. No new exact-head evidence alert is issued.
+
+PR #14's raw job 142101380393 confirms the generated merge context failed before test discovery at kernel-core compilation: CognitiveBrainRuntime.kt:206:55 unresolved merkleRoot; line 229 val reassignment; line 229 unresolved inc for ++. Gate output: GRADLE_EXIT_CODE=1, zero XML reports, TOTAL tests=0 failures=0 errors=0 skipped=0. Artifact 15411277994 SHA-256 3ee23ed9ac8baea30cc0c3c18404b963a9e1f2ed9f5f55ba0712268db9beee63 matches raw upload log and GitHub metadata. This is an inherited merge-context failure, not a documentation-diff failure.
+
+### 13.2 Android target
+
+The refreshed main/settings.gradle.kts blob is dfda4bd69f950f6e89060f1c6902ad3b890d33f5. It registers only kernel-core, language-core, and desktop-bridge. No :app project exists in the main settings, so :app:testDebugUnitTest is not currently an available main-branch target. No Android module was fabricated and no Android dependencies were added to kernel-core.
+
+### 13.3 Registry validator
+
+PR #30 remains at d60b42bc590e18a6f7be278ab24a98fbbd2bd326. PR #31 remains at 0984a5c06917923b2541077e4174fba716abc0cb, based on pinned SHA 2e58bb76b61658c846c65e035ef832e0dd55a3f4; it is open/draft and not mergeable. No pull_request workflow is associated with the exact #31 head. The #30 and #31 RegistryValidator.kt blobs differ: #30 reports missing/non-array DEC-001 guard shapes, while #31 validates members only when the value is an array. Missing, null, and wrong-type states must remain distinct in a reconciled child branch; do not silently select one history.
+
+PR #70 remains open/draft at 938c8b8bce23c3657b6d14da3be2efc5308201c1. Run 49455485556 succeeded with one JUnit report, 16 tests, zero failures/errors/skips. Artifact 16840426741 SHA-256 3cb3ddfa612e2417b5769b38371aa6ec7fd9a1b514a90e1305f4c79e0b792e76 matches raw upload log and GitHub metadata. This validates only the strict-schema slice.
+
+### 13.4 Unicode and composition lineage
+
+PR #32 head is 061819f11d8f373421c93c98b515ff449b94209b. PR #34 head is 0434d337c869b20819390f8f1d3681a2e220f1ae and its base SHA is 1755edbcab573ef16f08b09f6f466582a2ea12a2, not #32's current head. The branches are divergent; the #32-only test change is not inherited automatically. PR #35 is a separate main-based snapshot branch at bb939d2a979c00e446d23609d3404862942e39b2. PR #67 is stacked on #34 at 6b05ce0fd9ca6c9f43613d4ac468fbf435432d1f.
+
+PR #67 exact-head run 49452635001 succeeded: language-core 39 tests and kernel-core 86 tests, 125 total, zero failures/errors/skips. Language artifact SHA-256 69a4f9ddc0f61b96b112cd2ee886628d6fb9bd49e57b705574c3c03073e80248; kernel artifact SHA-256 dd81bb6eb237dd5b923a5c1dba4a9aed261ec76d23ffe0aee615da7479911667. Both match raw upload logs and GitHub artifact metadata.
+
+PR #34 exact-head run 47671664521 succeeded in its pinned base context. The raw language-core log confirms :language-core:test, BUILD SUCCESSFUL, six actionable tasks. No language-core JUnit artifact was uploaded, so per-test totals are unavailable. Kernel artifact 15997241254 SHA-256 854bab84f6b3f66918898db92e2e377f555bb2d97583ea083bf4fc6a0262b161. This does not reconcile #32's later test commit into #34.
+
+### 13.5 Source-level architecture findings
+
+The exact PR #34 source files were fetched and reviewed: NineRunes.kt blob 0122f72395c54ff08cf0c4529a371ad1a894d679; GeometricProtocol.kt blob e154a1c967fe394a0871d53514fb254b25d0ca95; RuneAst.kt blob 9e27dd3480a56aceffe219a338743ce5e991e6c5; RuneCompositionGraph.kt blob 53e3ebff2457b573dcbb41b39862dc7b20728743; RuneCompositionGraphTest.kt blob 99b9adccba5c2d3966c9a21a360b4ae5417d781b.
+
+NineRune still co-locates exact surface form, canonical title, operational meaning, compound flag, and epistemic status. RuneSourceCitation exists but is not attached to each lexical claim. RuneCompositionGraph is described as structural-only, yet nodes carry rune identity and MappingEpistemicStatus; a separate lexical-claim/provenance model is still needed. AST composition and geometric projection already have separate entry points; preserve that boundary. Ordered constituent and operand edges are present.
+
+The #32/#34 and #35 Unicode snapshot types live on distinct branch lineages. Both preserve raw text, supplementary scalar values, malformed surrogate code units, and UTF-16 offsets. Do not merge these APIs until compatibility and ancestry are deliberately reconciled.
+
+### 13.6 Next independently testable slice
+
+Introduce a narrow exact-identity/lexical-claim separation in a child branch rather than rewriting NineRune wholesale. Tests should prove: exact identity resolves without admitting a gloss; lexical claims carry independent source citations and status; compound identity remains distinct from ordered constituents; unresolved text remains raw and unresolved; supplementary/malformed UTF-16 is preserved; graph edges do not imply semantic equivalence; and geometry remains an explicitly invoked projection.
+
+No source implementation changed during this refresh. These are inspected findings and next-slice requirements, not completed implementation claims.
+
+### 13.7 Governance
+
+No merge, promotion, Stage 3 sealing, canonical receipt, or architectural ratification occurred. Historical runs remain bound to their exact SHA and original merge/base context. No local build or test execution is claimed.
+
+The proposed Totality Review pipeline remains a cross-document proposal only: SOURCE CAPTURE → IDENTITY & COMPOSITION GRAPH → INVIGORATOR / SOULSCRIPT → SKILL FOUNDRY → EXTERNAL ADMISSION / AUTHORIZATION → TRUST GATE → ROYAL GUARD / ARCANium CHAINS → EXECUTION EVIDENCE & PROVENANCE.
+
+Reconstruction principle: Let cognition discover the relationship before architecture assigns it a place.
