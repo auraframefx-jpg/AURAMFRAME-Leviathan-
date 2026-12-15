@@ -17,7 +17,7 @@ class DiscoveryRequest(
     authorizationBasisRef: String,
     retentionPolicyRef: String,
     permittedProviders: Set<ProviderId>,
-    requestedFieldCodes: Set<String>,
+    requestedFieldCodes: Set<DiscoveryFieldCode>,
     val createdAt: Instant,
     val expiresAt: Instant
 ) {
@@ -29,8 +29,8 @@ class DiscoveryRequest(
     val retentionPolicyRef: String = retentionPolicyRef.requireNonBlank("retentionPolicyRef")
     val permittedProviders: Set<ProviderId> =
         immutableSet(permittedProviders)
-    val requestedFieldCodes: Set<String> =
-        immutableSet(requestedFieldCodes.map { it.requireNonBlank("field code") }.toSet())
+    val requestedFieldCodes: Set<DiscoveryFieldCode> =
+        immutableSet(requestedFieldCodes)
 
     init {
         require(this.permittedProviders.isNotEmpty()) {
