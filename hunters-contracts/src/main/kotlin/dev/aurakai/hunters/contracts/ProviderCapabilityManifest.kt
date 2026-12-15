@@ -88,7 +88,7 @@ class ProviderCapabilityManifest(
             requireNonBlank(licenseRef, "licenseRef")
         }
         if (admissionState == ProviderAdmissionState.APPROVED_FOR_PURPOSE) {
-            permittedUseReviewRef.requireNonBlank("permittedUseReviewRef")
+            requireNonBlank(permittedUseReviewRef, "permittedUseReviewRef")
             require(this.allowedOperations.isNotEmpty()) {
                 "Approved providers must declare at least one operation"
             }
