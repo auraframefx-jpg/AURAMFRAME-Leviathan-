@@ -56,6 +56,43 @@ class RegistryValidatorContractTest {
     }
 
     @Test
+    fun `DEC-001 missing collection is reported distinctly`() {
+        val fractured = registry().replace(
+            Regex("(?m)^    unicode_case_guards_dec_001:\\n(?:      - .*\\n)+"),
+            ""
+        )
+        val report = validate(fractured)
+        val finding = report.findings.single { it.id == "UNICODE-GUARD-ARRAY-MISSING-001" }
+        assertEquals("missing", finding.observed)
+        assertEquals(
+            "/specification_registry/reg_02_04_runes_and_operators/unicode_case_guards_dec_001",
+            finding.sourcePath
+        )
+    }
+
+    @Test
+    fun `DEC-001 explicit null is not conflated with missing`() {
+        val fractured = registry().replace(
+            Regex("(?m)^    unicode_case_guards_dec_001:\\n(?:      - .*\\n)+"),
+            "    unicode_case_guards_dec_001: null\\n"
+        )
+        val report = validate(fractured)
+        val finding = report.findings.single { it.id == "UNICODE-GUARD-ARRAY-NULL-001" }
+        assertEquals("null", finding.observed)
+    }
+
+    @Test
+    fun `DEC-001 wrong type is reported with observed type`() {
+        val fractured = registry().replace(
+            Regex("(?m)^    unicode_case_guards_dec_001:\\n(?:      - .*\\n)+"),
+            "    unicode_case_guards_dec_001: false\\n"
+        )
+        val report = validate(fractured)
+        val finding = report.findings.single { it.id == "UNICODE-GUARD-ARRAY-TYPE-001" }
+        assertTrue(finding.observed.startsWith("wrong-type:BOOLEAN"))
+    }
+
+    @Test
     fun `Cyrillic Ya cannot be silently replaced with Latin R`() {
         val fractured = registry().replaceFirst(
             """glyph: "Я"""",
