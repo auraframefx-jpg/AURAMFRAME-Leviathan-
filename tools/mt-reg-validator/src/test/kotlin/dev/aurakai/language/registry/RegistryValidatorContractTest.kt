@@ -35,7 +35,7 @@ class RegistryValidatorContractTest {
         val originalReport = validate(original)
         val mutated = original.replaceFirst(
             "    parent: \"MetaRunisticGlyphography\"",
-            "    parent: \"MetaRunisticGlyphography\"\\n    unregistered_probe: \"retain-me\""
+            "    parent: \"MetaRunisticGlyphography\"\n    unregistered_probe: \"retain-me\""
         )
         assertTrue(mutated != original)
         assertFalse(original.contains("unregistered_probe"))
