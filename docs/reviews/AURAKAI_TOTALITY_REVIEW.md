@@ -371,3 +371,28 @@ This additive note records the current automation inspection. It supersedes no e
 
 ### Disposition
 No source-code edit, local build/test, merge, rebase, branch retarget, canonical promotion, receipt, or Stage 3 sealing occurred. The newly verified PR #35 artifact and the PR #55 remediation lineage are additive evidence. Continue preserving `DATA ≠ AUTHORITY`, `PROVENANCE SURVIVES TRANSFORMATION`, and the separation of AST composition, geometry projection, lexical interpretation, admission, execution, and evidence.
+
+
+## Live engineering refresh — 2026-12-15 03:34 UTC
+
+### Crucible exact-head recheck
+- PR #12 baseline exact head `ebabf9251e4e7f508058cff4e86e4dea676db474` remains associated with successful run [46770678159](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/46770678159). Preserve as baseline, not remediation evidence.
+- PR #13 remediation exact head `0eb04e9c2a304170671e370f3fa36925439c1671` remains associated with successful run [46501331208](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/46501331208); fresh Actions lookup returned only that run. Raw job log reports Gradle exit 0, 12 actionable tasks, kernel-core 84 tests, language-core 15, desktop-bridge 1; total 100, zero failures/errors/skips. JUnit report totals agree. Artifact 15418501766 digest is `2399764b5d243e48e4648962ec95cad670b9f2d2c89c250532e452ff1309f81a`, matching raw upload log and GitHub metadata. This is generated PR merge-checkout evidence associated with exact PR head, not detached head execution.
+- PR #14 documentation receipt exact head `1095f04055529fb3fd7b600c830f1a4f692a3b5d` remains associated with failed run [46490470277](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/46490470277). Raw log confirms compile errors in `CognitiveBrainRuntime.kt`: unresolved `merkleRoot` at 206:55, illegal reassignment of `val` at 229:13, unresolved `inc` for `++` at 229:33; Gradle exit 1 and zero tests executed. Artifact 15411277994 digest `3ee23ed9ac8baea30cc0c3c18404b963a9e1f2ed9f5f55ba0712268db9beee63` matches upload log and metadata; artifact has no JUnit XML. This is inherited generated merge-context failure, not a documentation-caused test failure.
+- No new PR #13 run was found. Do not reissue the previously delivered run 46491597918 alert.
+
+### Android checkpoint
+Current default-branch `settings.gradle.kts` blob `dfda4bd69f950f6e89060f1c6902ad3b890d33f5` includes only `kernel-core`, `language-core`, and `desktop-bridge`. `:app:testDebugUnitTest` remains unavailable on this default branch; no Android module was added and no kernel dependency boundary was changed.
+
+### New Hunters architecture and contract descendants
+- Draft PR #68, [Hunters unified discovery and correlation architecture](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/pull/68), adds a provider-neutral proposal, source observations, field-level provenance, correlation review, retention/deletion controls, and provider admission states. It records Spokeo as HOLD/UNVERIFIED pending official contract; Melissa licensed capability boundaries; Apify Actor/source allowlists. No live collection, scraping, adapter, identity merge, or kernel integration is claimed. Documentation/workflow parent; no build/test claim.
+- Draft PR #69, [Purpose-bound Hunters provider contracts](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/pull/69), exact head `b8b86f6ab6c14092cbe47420eabf45eb073e468f`, is stacked on #68. Exact-head-associated run [49454581968](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/49454581968) completed successfully; raw log shows `./gradlew :hunters-contracts:test --no-daemon --stacktrace`, four actionable tasks and `BUILD SUCCESSFUL`. Artifact 16839013800 digest `0c77ab5024c5245c731c8746bc1aca940192a1cfe8dd30821c831470bc54d4a3` matches raw upload log and GitHub metadata. PR description reports 14 tests across two JUnit XML reports, zero failures/errors/skips. This is provider-neutral JVM contract evidence, not a provider integration or identity verification.
+- Both PRs remain DRAFT/HOLD; no credentials, external provider calls, or raw personal-data collection were used.
+
+### Registry source discrepancy remains explicit
+PR #31's latest body correction confirms PR #30 and #31 validator source blobs differ. PR #30 reports missing/non-array DEC-001 guard collection, conflating explicit null with other wrong types; PR #31 only validates when the node is already an array and silently emits no corresponding shape finding for missing/null/wrong-type. PR #31 is 11 ahead / 8 behind PR #30. No exact-head pull_request runs are associated with either current parent head. Child PR #61's six-test pass is on its own branch and does not validate either parent. Next safe slice: reconciled child with explicit MISSING, NULL, and WRONG_TYPE distinctions and source-preserving tests; do not mechanically merge or rewrite the source YAML.
+
+### Review and history refresh
+PR #34's two submitted reviews were re-read. They document AST constructor/copy collection ownership risks; child PR #55 records a separate defensive-ownership remediation, so keep the finding attributed to #34 and remediation to #55. Recent default-branch commit search returned December 11 history (latest listed `40e24df1f7df327f8b103c6f286d881896b63c25`, “Add files via upload”); open PRs contain newer December 15 updates, which must not be mistaken for default-branch commits.
+
+No implementation changes, local builds/tests, merges, rebases, canonical promotions, receipts, or Stage 3 sealing occurred in this refresh. Evidence above remains tied to its exact head and generated merge context.
