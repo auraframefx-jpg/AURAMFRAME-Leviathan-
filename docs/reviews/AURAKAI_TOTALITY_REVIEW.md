@@ -594,3 +594,55 @@ PR #73 head `172eda83ab508cbd9006afbce378280c10020988`, base PR #67 head `6b05ce
 PR #13 current exact code head remains `0eb04e9c2a304170671e370f3fa36925439c1671`; its only associated PR workflow run remains historical run 46501331208, conclusion success. No new exact-head PR #13 run was found. PR #12 remains baseline only; PR #14 remains a historical pre-test compilation failure. No merge or promotion.
 
 Current main head observed as `40e24df1f7df327f8b103c6f286d881896b63c25`. PR #12 historical baseline run must not be treated as current-main validation. Android module checkpoint remains unavailable on main; do not claim `:app:testDebugUnitTest` exists.
+
+## Section 19 — Engineering refresh: source/claim separation and validation lineage (2026-12-15 13:34 local)
+
+### Exact-head and open-PR refresh
+
+Fresh PR metadata confirms these open drafts and exact heads:
+- #12 `ebabf9251e4e7f508058cff4e86e4dea676db474`, base `41c9f7889fa001453d3c53478c4dc5ec9e07e2a2`, mergeable.
+- #13 `0eb04e9c2a304170671e370f3fa36925439c1671`, base `a0098626e436dca6083c2b4223ee44f8eab01432`, non-mergeable.
+- #14 `1095f04055529fb3fd7b600c830f1a4f692a3b5d`, documentation-only historical receipt, mergeable.
+- #30 `d60b42bc590e18a6f7be278ab24a98fbbd2bd326`, mergeable.
+- #31 `0984a5c06917923b2541077e4174fba716abc0cb`, non-mergeable.
+- #34 `0434d337c869b20819390f8f1d3681a2e220f1ae`.
+- #35 `bb939d2a979c00e446d23609d3404862942e39b2`.
+- #73 `172eda83ab508cbd9006afbce378280c10020988`.
+
+Exact-head Actions associations: #12 run 46770678159 success; #13 run 46501331208 success with no newer run; #14 run 46490470277 failure before JUnit; #30/#31 no current-head pull_request runs; #34 run 47671664521 success; #35 run 47680310381 success; #73 run 49591602925 success.
+
+The #12 and #13 artifact metadata and raw upload logs agree with recorded ZIP digests (`8184cd3e…d15b` and `2399764b…f81a`). #14 digest is `3ee23ed9…ee63`; its failed run uploaded no JUnit suite. PR #13 remains historical exact-head evidence from an older generated merge context, not current-base integration proof.
+
+### Crucible scope correction
+
+PR #12 executes only `:kernel-core:test`, `:language-core:test`, and `:desktop-bridge:test`. The eight requested Skill-Core / Materia Blade / OSync filters are recorded but not demonstrated as executed. Main settings register only `kernel-core`, `language-core`, and `desktop-bridge`; `:app:testDebugUnitTest` is not registered. Keep both checkpoints NOT AVAILABLE / NOT EXECUTED.
+
+PR #13's four admission findings remain open: falsification-trace authenticity and semantic observation/payload binding; typed internal action representation; proposal/execution-state separation; and positive-path receipt binding. No new exact-head run was found.
+
+PR #14 is documentation-only. Its failed Actions run belongs to generated merge context and fails compilation before tests; it is not a JUnit failure caused by the historical dossier.
+
+### MetaRunisticGlyphography parent discrepancy
+
+Current exact source blobs remain different: #30 `RegistryValidator.kt` blob `2f64b7cf97812dc639caebc16ef75790adebe707`; #31 blob `7520149dcb0af6c8d53cfe44ee09deefa6cb03f1`.
+
+#30 reports a missing/non-array DEC-001 guard shape but collapses explicit null and other wrong types. #31 validates guard members only when the node is already an array and emits no corresponding finding for missing/null/wrong-type collection states. GitHub compare remains diverged by 11 commits ahead / 8 behind from merge base `2e58bb76b61658c846c65e035ef832e0dd55a3f4`. Descendant PRs #61/#63/#65/#72/#70 carry bounded evidence and do not validate either parent head. Preserve both histories and the supplied source.
+
+### Language architecture source review
+
+Fetched exact PR #34 and #35 source files and the PR #73 graph source.
+
+1. `NineRunes.kt` combines exact `surfaceForm`, `canonicalTitle`, `operationalMeaning`, `isCompound`, and `epistemicStatus` in each enum entry. `RuneSourceCitation` exists but is not attached to individual rune entries or lexical claims. Exact recognition therefore carries lexical fields without per-claim source association. A safe next slice should introduce separately addressable claims and zero-or-more citations, preserving missing/conflicting sources without inventing them.
+2. `GeometricProtocol.kt` contains geometric primitives and abstract-equivalent mappings. These are geometry/projection records, not Unicode identity or lexical evidence. A rune's glyph geometry does not prove its meaning.
+3. `RuneAst.kt` separates `RuneAstComposer` from `RuneGeometryProjector`, with a deprecated combined compatibility facade. New APIs preserve separation, but legacy callers can still invoke the combined facade. Migration requires dependency review.
+4. PR #35 adds `dev.aurakai.language.source.UnicodeSourceSnapshot`; the graph/parser lineage uses `dev.aurakai.language.UnicodeSequenceSnapshot`. These are duplicate snapshot contracts with overlapping raw-text, UTF-16 span, supplementary scalar, and malformed-surrogate behavior but different APIs/classifications. PR #35's snapshot is not consumed by PR #34's composer. Avoid a third model; compare contracts and plan a non-destructive adapter/unification slice.
+5. PR #73 binds `CompositionGraphNode.exactSurfaceIdentity` to its own `rawText`, independent of `runeIdentity` and epistemic status. Run 49591602925 remains successful: 42 language tests plus 86 kernel tests, 128 total; ZIP digests match GitHub metadata and raw upload logs. This does not resolve NineRune lexical-claim provenance or duplicate snapshot contracts.
+
+PR #34 has outstanding observations about constructor-level defensive ownership (including data-class copy paths), immutable nested collections/maps, and a fixed 0.5 ms wall-clock assertion that is environment-sensitive. PR #55/#56 address ownership in separate descendants; they do not validate or alter PR #34's exact parent head. PR #34 also touches kernel admission tests, where typed-action/exact-payload/proposal-execution concerns remain separate from language work.
+
+### CI runtime correction
+
+Section 18's statement that PR #73 used Java 22 is incorrect. Raw job logs show `JAVA_HOME` and `JAVA_HOME_21_X64` pointing to Temurin 21.0.13. The Gradle 8.8 welcome banner's Java 22 release-note highlight is not the runtime version. Run 49591602925 used Java 21.0.13.
+
+### Governance / execution boundary
+
+No source YAML was rewritten; no token mapping, normalization, lexical meaning, or provenance was invented. No runtime implementation was changed. No local build/test was run. No merge, rebase, canonical promotion, receipt issuance, execution authorization, or Stage 3 sealing occurred. DRAFT / HOLD remains.
