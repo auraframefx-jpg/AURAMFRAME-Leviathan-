@@ -79,7 +79,7 @@ class DiscoveryRequestTest {
     @Test
     fun collectionsAreDefensivelyCopiedAndUnmodifiable() {
         val providers = linkedSetOf(ProviderId.APIFY)
-        val fields = linkedSetOf("business.name")
+        val fields = linkedSetOf(DiscoveryFieldCode.BUSINESS_NAME)
         val request = DiscoveryRequest(
             requestId = "req-003",
             purposeCode = "APPROVED_BUSINESS_RESEARCH",
