@@ -10,6 +10,13 @@ import java.util.LinkedHashSet
  * Raw names, addresses, phone numbers, emails, credentials, and provider payloads
  * do not belong in this contract.
  */
+enum class RequestAdmissionState {
+    PENDING,
+    APPROVED_FOR_PURPOSE,
+    REJECTED,
+    EXPIRED
+}
+
 class DiscoveryRequest(
     requestId: String,
     purposeCode: String,
@@ -18,6 +25,9 @@ class DiscoveryRequest(
     retentionPolicyRef: String,
     permittedProviders: Set<ProviderId>,
     requestedFieldCodes: Set<DiscoveryFieldCode>,
+    val requestedItemCount: Int = 1,
+    val admissionState: RequestAdmissionState = RequestAdmissionState.PENDING,
+    admissionReviewRef: String? = null,
     val createdAt: Instant,
     val expiresAt: Instant
 ) {
@@ -31,8 +41,14 @@ class DiscoveryRequest(
         immutableSet(permittedProviders)
     val requestedFieldCodes: Set<DiscoveryFieldCode> =
         immutableSet(requestedFieldCodes)
+    val admissionReviewRef: String? =
+        admissionReviewRef?.let { requireNonBlank(it, "admissionReviewRef") }
 
     init {
+        require(requestedItemCount > 0) { "requestedItemCount must be positive" }
+        if (admissionState == RequestAdmissionState.APPROVED_FOR_PURPOSE) {
+            requireNonBlank(this.admissionReviewRef, "admissionReviewRef")
+        }
         require(this.permittedProviders.isNotEmpty()) {
             "At least one provider must be explicitly permitted"
         }
@@ -44,14 +60,21 @@ class DiscoveryRequest(
         }
     }
 
+    /**
+     * Checks local request/manifest eligibility only. It does not independently
+     * verify the referenced authorization record or execute a provider call.
+     */
     fun permits(
         manifest: ProviderCapabilityManifest,
         operation: ProviderOperation,
         at: Instant,
         sourceRef: String? = null
     ): Boolean =
-        !at.isBefore(createdAt) &&
+        admissionState == RequestAdmissionState.APPROVED_FOR_PURPOSE &&
+            !admissionReviewRef.isNullOrBlank() &&
+            !at.isBefore(createdAt) &&
             at.isBefore(expiresAt) &&
+            requestedItemCount <= manifest.maxItemsPerRequest &&
             manifest.providerId in permittedProviders &&
             manifest.canDispatch(operation, purposeCode, sourceRef)
 
