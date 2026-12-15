@@ -139,6 +139,37 @@ class ProviderCapabilityManifestTest {
         }
     }
 
+
+    @Test
+    fun manifestCollectionsAreDefensivelyCopiedAndUnmodifiable() {
+        val operations = linkedSetOf(ProviderOperation.RUN_ACTOR)
+        val purposes = linkedSetOf("APPROVED_BUSINESS_RESEARCH")
+        val sources = linkedSetOf("actor:approved-example-v1")
+        val manifest = ProviderCapabilityManifest(
+            providerId = ProviderId.APIFY,
+            productId = "apify-api-v2",
+            admissionState = ProviderAdmissionState.APPROVED_FOR_PURPOSE,
+            allowedOperations = operations,
+            permittedPurposeCodes = purposes,
+            allowedSourceRefs = sources,
+            providerContractRef = "contract:apify-v2",
+            licenseRef = null,
+            permittedUseReviewRef = "review:fixture",
+            retentionPolicyRef = "retention:7d",
+            maxItemsPerRequest = 10
+        )
+        operations.clear()
+        purposes.clear()
+        sources.clear()
+
+        assertTrue(manifest.allowedOperations.contains(ProviderOperation.RUN_ACTOR))
+        assertTrue(manifest.permittedPurposeCodes.contains("APPROVED_BUSINESS_RESEARCH"))
+        assertTrue(manifest.allowedSourceRefs.contains("actor:approved-example-v1"))
+        assertFailsWith<UnsupportedOperationException> {
+            (manifest.allowedSourceRefs as MutableSet<String>).add("actor:unreviewed")
+        }
+    }
+
     @Test
     fun operationMustBeSupportedByTheProvider() {
         assertFailsWith<IllegalArgumentException> {
