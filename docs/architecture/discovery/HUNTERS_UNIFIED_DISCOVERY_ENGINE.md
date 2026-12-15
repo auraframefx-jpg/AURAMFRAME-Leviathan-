@@ -70,6 +70,31 @@ Provider status is evaluated per product, endpoint, license, geography, and perm
 - Store run IDs, dataset IDs, timestamps, and output digests as provenance. Do not treat the platform's successful run status as validation of the collected content.
 - Use the Authorization header for API tokens; never place secrets in source control, logs, dataset URLs, or user-visible output.
 
+### Endpoint and response-shape map
+
+This is an interface inventory, not permission to call the endpoints. Exact schemas remain versioned by provider documentation and, for Apify, by each Actor.
+
+**Melissa Personator Identity**
+- Base URL: `https://globalpersonator.melissadata.net`.
+- Endpoint: `POST /v1/doContactVerify` (the reference also documents GET JSON).
+- Request is JSON. The documented fields include `TransmissionReference`, `CustomerID`, `Actions`, `FullName`, `PhoneNumber`, `Email`, address fields, and country. The license credential is required.
+- `Actions` distinguishes `check`, `verify`, and `screen`; Check is always performed. Verify returns record-level `KV*` result codes. Screen returns watchlist matches.
+- Response is a JSON object with grouped `Name`, `Address`, `Email`, `Phone`, and `Identity` sections, plus service-level `TransactionID`, `TransmissionReference`, `Results`, and `Version`. Group sections carry their own `Results` codes. `Identity` can include `Confidence`, `Datasources`, and `Watchlists`; preserve these as provider-reported values and do not promote them to a system-wide identity grade.
+- The documented `Privacy` option can redact address, email, name, phone, or all data elements while returning result codes. Prefer redacted output when the purpose needs only result codes. The `Consent` option defaults to `No`; set it to `Yes` only when the request's consent/authority record supports that assertion.
+- Initial adapter scope remains Check/Verify only. Screen, watchlist data, date of birth, national ID, and account-number checks remain excluded pending separate review.
+
+**Apify API v2**
+- Run an approved Actor: `POST /v2/actors/{actorId}/runs`.
+- Inspect the run: `GET /v2/actor-runs/{runId}`.
+- Retrieve structured results: `GET /v2/datasets/{datasetId}/items`, using the `defaultDatasetId` returned by the run.
+- The run response is generally a JSON object wrapped in `data`, with fields such as run `id`, `status`, `defaultDatasetId`, `defaultKeyValueStoreId`, and `defaultRequestQueueId`. Dataset-items responses are the Actor's raw item objects (or JSONL/CSV/XML/other selected format), not a universal identity schema.
+- Actor-specific input/output schemas must be pinned to an Actor ID and version. Record the run ID, build ID, dataset ID, Actor version, timestamps, status, usage/cost limits, and raw output digest.
+- Use documented `fields`/`omit` filters and pagination to minimize returned fields. Authenticate with a Bearer token in the Authorization header, not a query-string token.
+
+**Spokeo**
+- Endpoint inventory: **not available / not verified**. No official developer API contract or response schema was established in this review.
+- No connector or parser should be designed from third-party endpoint descriptions. Until official documentation or a written provider agreement is available, Spokeo remains a blocked discovery lead rather than an automated adapter.
+
 ## 4. Proposed system flow
 
 ```text
@@ -276,9 +301,11 @@ No milestone authorizes unrestricted people search. The first live pilot should 
 - `docs/PHS_PERSONAL_HUB_SYSTEM_SPECIFICATION.md` — sections 1, 6, and acceptance criterion 7 assign contact/prospect/people discovery to Hunters and keep PHS from duplicating the contact system of record.
 
 **Provider documentation reviewed for this proposal**
-- Melissa, [Personator Identity Reference Guide](https://docs.melissa.com/cloud-api/personator-identity/personator-identity-reference-guide.html) — Check, Verify, Screen actions and request parameters.
+- Melissa, [Personator Identity Reference Guide](https://docs.melissa.com/cloud-api/personator-identity/personator-identity-reference-guide.html) — `/v1/doContactVerify`, request parameters, grouped response fields, provider result codes, consent and response-redaction options.
 - Melissa, [Personator Identity Quickstart](https://docs.melissa.com/cloud-api/personator-identity/personator-identity-quickstart.html) — supported verification fields and license-key prerequisite.
-- Apify, [API v2 documentation](https://docs.apify.com/api/v2) — REST API, Actor run workflow, authentication, and dataset retrieval.
+- Apify, [API v2 documentation](https://docs.apify.com/api/v2) — Actor run lifecycle, Bearer authentication, response envelope, and dataset retrieval.
+- Apify, [Run Actor endpoint](https://docs.apify.com/api/v2/actors-runs-post) and [Get Actor run endpoint](https://docs.apify.com/api/v2/actor-run-get) — run response identifiers and default storage IDs.
+- Apify, [Get dataset items endpoint](https://docs.apify.com/api/v2/dataset-items-get) — item formats, fields/omit filtering, and pagination.
 - Apify, [Dataset storage documentation](https://docs.apify.com/storage/dataset) — dataset listing and item retrieval.
 
 No official Spokeo developer/API specification was located in this review. Third-party API references remain unverified leads and are intentionally not used as an implementation contract.
