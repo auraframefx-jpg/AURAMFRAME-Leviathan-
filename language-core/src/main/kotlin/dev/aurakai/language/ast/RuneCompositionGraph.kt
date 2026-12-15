@@ -33,12 +33,12 @@ data class CompositionGraphNode(
     val kind: CompositionNodeKind,
     val rawText: String,
     val span: SourceSpan,
-    /** Exact source identity; independent of recognition, lexical claims, geometry, or status. */
-    val exactSurfaceIdentity: RuneSymbolIdentity? =
-        rawText.takeIf { it.isNotEmpty() }?.let { RuneSymbolIdentity.capture(it) },
     val runeIdentity: NineRune? = null,
     val operator: RuneOperator? = null,
-    val epistemicStatus: MappingEpistemicStatus? = null
+    val epistemicStatus: MappingEpistemicStatus? = null,
+    /** Exact source identity; independent of recognition, lexical claims, geometry, or status. */
+    val exactSurfaceIdentity: RuneSymbolIdentity? =
+        rawText.takeIf { it.isNotEmpty() }?.let { RuneSymbolIdentity.capture(it) }
 )
 
 data class CompositionGraphEdge(
