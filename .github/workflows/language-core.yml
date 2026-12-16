@@ -43,3 +43,10 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
       - name: Run language-core tests
         run: ./gradlew :language-core:test --no-daemon --stacktrace
+      - name: Upload language-core JUnit XML
+        uses: actions/upload-artifact@v4
+        with:
+          name: language-core-junit-xml
+          path: language-core/build/test-results/test/*.xml
+          if-no-files-found: error
+          retention-days: 14
