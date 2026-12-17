@@ -232,6 +232,11 @@ class DefaultMetaInstructPolicyGate(
         } else {
             throw ConstitutionalViolationException("CONSTITUTIONAL VIOLATION: Cannot record unverified or vetoed receipt as verified insight.")
         }
+        // Count each verified receipt identity once, regardless of which public recording
+        // entry point is used. This prevents duplicate calls from inflating the threshold.
+        if (processedReceiptIds.add(receipt.id)) {
+            verifiedInsightCount.incrementAndGet()
+        }
     }
 
     override fun proposeSubstrateEvolution(): EvolutionProposal {
