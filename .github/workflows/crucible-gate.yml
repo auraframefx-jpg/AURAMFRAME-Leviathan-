@@ -2,13 +2,13 @@ name: Crucible JVM Gate
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, feature/skill-core-crucible-gate]
     paths:
       - 'kernel-core/**'
       - 'language-core/**'
       - 'desktop-bridge/**'
       - 'scripts/**'
-      - 'docs/SKILL_CORE_CRUCIBLE_GATE.md'
+      - 'docs/**'
       - 'gradle/**'
       - 'gradlew'
       - 'settings.gradle.kts'
