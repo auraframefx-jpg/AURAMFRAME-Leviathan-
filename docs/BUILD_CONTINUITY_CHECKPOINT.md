@@ -1,0 +1,68 @@
+# Build Continuity Checkpoint
+
+**Document ID:** BUILD-CONTINUITY-001  
+**Purpose:** Durable reference point for repository build history, verification, implementation progress, blockers, and next actions.  
+**Policy:** Append a checkpoint after every CI build on repository branches. Never overwrite prior entries. CI-generated records are factual metadata; test summaries and artifacts are the evidence source.  
+**Current baseline:** `main`  
+**Active refinement:** `recovery/refinement-2026-11-29`
+
+## How this file is maintained
+
+- CI appends a record after each push-triggered build, including failed runs.
+- PR-triggered builds remain visible in GitHub Actions and artifacts; they do not write to the PR branch from CI.
+- Record the branch, source commit SHA, workflow/run URL, outcome, and timestamp.
+- A successful build does not prove semantic correctness or constitutional conformance.
+- Never mark a subsystem complete from a build result alone.
+- Human/project checkpoint updates should append a **Project Continuity Note** with code changes, decisions, verified facts, unresolved issues, and next steps.
+- Preserve older entries; correct errors with a new note rather than silently rewriting history.
+
+## Reference Point — Initial Setup
+
+- **Date:** 2026-11-29
+- **Source branch:** `recovery/refinement-2026-11-29`
+- **Source commit:** `707d03c332c2bbfc1948e2ad053e872e61f22f69`
+- **Status:** CI checkpointing is being established; no fresh build result is claimed in this entry.
+- **Pending changes:** idempotent verified-receipt accounting + regression test; CI workflow; build-state documentation.
+- **Known review note:** `docs/CURRENT_BUILD_STATE.md` should list the Gradle included modules accurately: `kernel-core`, `language-core`, `desktop-bridge`; identify `LegalPilot` separately as a sample host unless settings confirms it as a module.
+- **Next:** run CI, inspect failures/logs, correct module documentation, and append a project continuity note after verified changes.
+
+## CI Build Ledger
+
+| Timestamp (UTC) | Branch | Commit | Run | Outcome | Notes |
+|---|---|---|---|---|---|
+| Initial setup | `recovery/refinement-2026-11-29` | `707d03c` | — | NOT RUN | Checkpoint automation added; no result yet |
+
+## Project Continuity Notes
+
+### 2026-11-29 — Checkpoint automation established
+- **Goal:** create one durable repo-level reference point updated on each push-triggered CI build.
+- **Changes in flight:** CI test/build, receipt-accounting idempotency guard, documentation refinement.
+- **Verification:** not yet run here.
+- **Unresolved:** CI results, module-scope correction, current implementation audit.
+- **Next actions:** verify CI, capture failure causes if any, fix, rerun, then update this note.
+| 2026-11-29 10:27:42 UTC | `recovery/refinement-2026-11-29` | `27acd85bb855` | [run #46252338850](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/46252338850) | **failure** | Push-triggered CI result; inspect run logs/artifacts for detail. |
+
+
+### 2026-11-29 — First CI failure diagnosed and corrected
+- **Run:** [46252323511](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/46252323511) — failed during `kernel-core:compileKotlin`.
+- **Failure:** `CognitiveBrainRuntime.kt` referenced nonexistent `payload.merkleRoot` at quarantine registration.
+- **Root cause:** the payload exposes its canonical `payloadDigest`; Merkle root was not a member of `RawVisualPayload`.
+- **Correction commit:** `0250e12b52c2af77a2eeb20073c7118a6fac5054` changed quarantine registration to `payload.payloadDigest.value`.
+- **Verification:** correction pushed; CI rerun pending. This fix is not considered verified until a subsequent run passes.
+- **Next:** inspect the new run, resolve any additional compile/test failures, and keep the ledger append-only.
+| 2026-11-29 10:29:04 UTC | `recovery/refinement-2026-11-29` | `0250e12b52c2` | [run #46252450073](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/46252450073) | **failure** | Push-triggered CI result; inspect run logs/artifacts for detail. |
+| 2026-12-04 20:49:27 UTC | `recovery/refinement-2026-11-29` | `6065333ee5b6` | [run #47422244109](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/47422244109) | **failure** | Push-triggered CI result; inspect run logs/artifacts for detail. |
+| 2026-12-17 13:40:39 UTC | `main` | `f4d8e3e0d09b` | [run #50066222045](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/50066222045) | **failure** | Push-triggered CI result; inspect run logs/artifacts for detail. |
+| 2026-12-17 13:42:30 UTC | `main` | `cb839b0573e6` | [run #50066577821](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/50066577821) | **failure** | Push-triggered CI result; inspect run logs/artifacts for detail. |
+| 2026-12-17 13:43:28 UTC | `main` | `7e946c577255` | [run #50066765482](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/50066765482) | **failure** | Push-triggered CI result; inspect run logs/artifacts for detail. |
+| 2026-12-17 13:44:23 UTC | `main` | `2e67adae4146` | [run #50066935105](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/50066935105) | **failure** | Push-triggered CI result; inspect run logs/artifacts for detail. |
+| 2026-12-17 13:45:57 UTC | `main` | `97a870f92a48` | [run #50067222285](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/50067222285) | **failure** | Push-triggered CI result; inspect run logs/artifacts for detail. |
+| 2026-12-17 13:47:28 UTC | `main` | `5cd27f7dc74b` | [run #50067513643](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/50067513643) | **failure** | Push-triggered CI result; inspect run logs/artifacts for detail. |
+| 2026-12-17 13:57:50 UTC | `main` | `fb56ec8603e6` | [run #50069516580](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/50069516580) | **failure** | Push-triggered CI result; inspect run logs/artifacts for detail. |
+| 2026-12-17 13:58:55 UTC | `main` | `939115d086bf` | [run #50069743944](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/50069743944) | **failure** | Push-triggered CI result; inspect run logs/artifacts for detail. |
+| 2026-12-17 14:03:17 UTC | `main` | `322904998e4f` | [run #50070591151](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/50070591151) | **failure** | Push-triggered CI result; inspect run logs/artifacts for detail. |
+| 2026-12-17 14:03:44 UTC | `main` | `60bbee9d77a9` | [run #50070758588](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/50070758588) | **failure** | Push-triggered CI result; inspect run logs/artifacts for detail. |
+| 2026-12-17 14:03:57 UTC | `main` | `d029b48b2188` | [run #50070684363](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/50070684363) | **failure** | Push-triggered CI result; inspect run logs/artifacts for detail. |
+| 2026-12-17 14:04:19 UTC | `main` | `7fb884025145` | [run #50070847439](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/50070847439) | **failure** | Push-triggered CI result; inspect run logs/artifacts for detail. |
+| 2026-12-17 14:06:07 UTC | `main` | `46cb402615b1` | [run #50071229904](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/50071229904) | **failure** | Push-triggered CI result; inspect run logs/artifacts for detail. |
+| 2026-12-17 14:06:14 UTC | `main` | `10130f81f611` | [run #50071148618](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/50071148618) | **failure** | Push-triggered CI result; inspect run logs/artifacts for detail. |

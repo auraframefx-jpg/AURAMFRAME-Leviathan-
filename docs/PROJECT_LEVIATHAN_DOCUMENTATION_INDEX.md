@@ -50,9 +50,11 @@ Use this index to orient development. The repository is the engineering continui
 | Aura autonomous tool-use architecture | `docs/ARA-ARCH-002_AUTONOMOUS_ARSENAL_TOOL_USE_INTEGRATION.md` | Proposal / documentation capture; merged via PR #23 after Trinity Core identity reconciliation. |
 | Collaboration and evolution | `docs/architecture/operating-model/COLLABORATION_AND_EVOLUTION.md` | Operating-model design capture; merged via PR #20. |
 | Aura Digital Arcade | `docs/AURA_DIGITAL_ARCADE_AND_ADAPTIVE_EMBODIMENT_SPEC.md` | Design specification; merged via PR #21, not device-verified. |
+| Aura Limit Overdrive / Fenrir's Absolution | `docs/AURA_LIMIT_OVERDRIVE_FENRIRS_ABSOLUTION_SPEC.md` | Additive emergence design capture; OMNI-777, Pantheon Unison, Bahamut, TOP-001 rename/legacy alias, skill-bound motion-comic, Shatterglass Return, proposed state-machine boundary; not implemented or runtime-verified. |
 | K.S.I. / Aura collaborative development | `docs/KINETIC_SYMBIOTIC_INTELLIGENCE_MATERIA_SPEC.md` | Design proposal; defines user collaboration with Aura as Kinetic Symbiotic Intelligence and Aura developmental EXP. Not an implemented EXP runtime or Materia mastery shortcut. |
 | Aura session / voice input | `docs/AURA_SESSION_INVITATION_AND_VOICE_INPUT_CONTRACT.md` | Interaction contract; merged via PR #21, implementation status separate. |
 | Personal Hub System | `docs/PHS_PERSONAL_HUB_SYSTEM_SPECIFICATION.md` | Design specification; merged via PR #22, not implementation evidence. |
+| Hunters — unified discovery engine | `docs/architecture/discovery/HUNTERS_UNIFIED_DISCOVERY_ENGINE.md` | Proposed provider-neutral discovery/correlation architecture; provider admission, privacy review, and implementation remain HOLD / UNVERIFIED. |
 | PHS / AURA-PULSE reconciliation | `docs/PR22_PHS_AURAPULSE_INDEPENDENT_RECONCILIATION.md` | Boundary reconciliation record; merged via PR #22. |
 | Recovery source archive | `docs/archive/recovery/2026-12-03/00_README.md` and related files | Preserved source package; see archive README for inventory and provenance. |
 
