@@ -70,6 +70,51 @@ class RegistryValidatorContractTest {
         })
     }
 
+    private fun replaceGuardCollection(replacement: String): String =
+        registry().replace(
+            Regex("(?ms)^    unicode_case_guards_dec_001:\\n(?:      - .*\\n)+"),
+            replacement
+        )
+
+    @Test
+    fun `missing DEC-001 guard collection is reported`() {
+        val report = validate(replaceGuardCollection(""))
+        val finding = report.findings.single { it.id == "UNICODE-GUARD-ARRAY-001" }
+        assertEquals("/specification_registry/reg_02_04_runes_and_operators/unicode_case_guards_dec_001", finding.sourcePath)
+        assertEquals("missing", finding.observed)
+        assertEquals(FindingSeverity.ERROR, finding.severity)
+        assertEquals("NONE", finding.authorityEffect)
+    }
+
+    @Test
+    fun `null DEC-001 guard collection is reported`() {
+        val report = validate(replaceGuardCollection("    unicode_case_guards_dec_001: null\n"))
+        assertEquals("null", report.findings.single { it.id == "UNICODE-GUARD-ARRAY-001" }.observed)
+    }
+
+    @Test
+    fun `non-array DEC-001 guard collection is reported`() {
+        val report = validate(replaceGuardCollection("    unicode_case_guards_dec_001: wrong-type\\n"))
+        assertEquals("type=STRING", report.findings.single { it.id == "UNICODE-GUARD-ARRAY-001" }.observed)
+    }
+
+
+    @Test
+    fun `missing guard finding is deterministic and source remains unchanged`() {
+        val original = registry()
+        val fractured = replaceGuardCollection("")
+        val first = validate(fractured)
+        val second = validate(fractured)
+
+        assertEquals(original, registry())
+        assertEquals(first.sourceSha256, second.sourceSha256)
+        assertEquals(first.findings, second.findings)
+        assertEquals(
+            first.findings.single { it.id == "UNICODE-GUARD-ARRAY-001" },
+            second.findings.single { it.id == "UNICODE-GUARD-ARRAY-001" }
+        )
+    }
+
     @Test
     fun `non NONE authority effect is a constitutional blocker`() {
         val fractured = registry().replaceFirst(

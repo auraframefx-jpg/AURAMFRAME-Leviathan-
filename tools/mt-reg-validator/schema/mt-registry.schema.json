@@ -72,7 +72,7 @@
         "casing_conventions_l4": {"type": "object"},
         "workflows_and_reasoning_sequences": {"type": "object"}
       },
-      "additionalProperties": true
+      "additionalProperties": false
     }
   },
   "additionalProperties": false
