@@ -116,7 +116,7 @@ class RegistryValidatorContractTest {
     @Test
     fun `missing DEC-001 guard collection is reported`() {
         val report = validate(replaceGuardCollection(""))
-        val finding = report.findings.single { it.id == "UNICODE-GUARD-ARRAY-001" }
+        val finding = report.findings.single { it.id == "UNICODE-GUARD-ARRAY-MISSING-001" }
         assertEquals("/specification_registry/reg_02_04_runes_and_operators/unicode_case_guards_dec_001", finding.sourcePath)
         assertEquals("missing", finding.observed)
         assertEquals(FindingSeverity.ERROR, finding.severity)
@@ -126,13 +126,13 @@ class RegistryValidatorContractTest {
     @Test
     fun `null DEC-001 guard collection is reported`() {
         val report = validate(replaceGuardCollection("    unicode_case_guards_dec_001: null\n"))
-        assertEquals("null", report.findings.single { it.id == "UNICODE-GUARD-ARRAY-001" }.observed)
+        assertEquals("null", report.findings.single { it.id == "UNICODE-GUARD-ARRAY-NULL-001" }.observed)
     }
 
     @Test
     fun `non-array DEC-001 guard collection is reported`() {
         val report = validate(replaceGuardCollection("    unicode_case_guards_dec_001: wrong-type\\n"))
-        assertEquals("type=STRING", report.findings.single { it.id == "UNICODE-GUARD-ARRAY-001" }.observed)
+        assertEquals("wrong-type:STRING", report.findings.single { it.id == "UNICODE-GUARD-ARRAY-TYPE-001" }.observed)
     }
 
 
@@ -147,8 +147,8 @@ class RegistryValidatorContractTest {
         assertEquals(first.sourceSha256, second.sourceSha256)
         assertEquals(first.findings, second.findings)
         assertEquals(
-            first.findings.single { it.id == "UNICODE-GUARD-ARRAY-001" },
-            second.findings.single { it.id == "UNICODE-GUARD-ARRAY-001" }
+            first.findings.single { it.id == "UNICODE-GUARD-ARRAY-MISSING-001" },
+            second.findings.single { it.id == "UNICODE-GUARD-ARRAY-MISSING-001" }
         )
     }
 
@@ -233,7 +233,7 @@ class RegistryValidatorContractTest {
         val withoutGuards = replaceGuardCollection(registry(), "")
         assertTrue(withoutGuards != registry())
         val finding = validate(withoutGuards).findings
-            .single { it.id == "UNICODE-GUARD-ARRAY-001" }
+            .single { it.id == "UNICODE-GUARD-ARRAY-MISSING-001" }
         assertEquals("missing", finding.observed)
         assertEquals(
             "/specification_registry/reg_02_04_runes_and_operators/unicode_case_guards_dec_001",
@@ -250,7 +250,7 @@ class RegistryValidatorContractTest {
             "    unicode_case_guards_dec_001: null\n"
         )
         val finding = validate(withNull).findings
-            .single { it.id == "UNICODE-GUARD-ARRAY-001" }
+            .single { it.id == "UNICODE-GUARD-ARRAY-NULL-001" }
         assertEquals("null", finding.observed)
         assertEquals(FindingSeverity.ERROR, finding.severity)
         assertEquals("NONE", finding.authorityEffect)
@@ -263,8 +263,8 @@ class RegistryValidatorContractTest {
             "    unicode_case_guards_dec_001: wrong-type\n"
         )
         val finding = validate(withWrongType).findings
-            .single { it.id == "UNICODE-GUARD-ARRAY-001" }
-        assertEquals("type=STRING", finding.observed)
+            .single { it.id == "UNICODE-GUARD-ARRAY-TYPE-001" }
+        assertEquals("wrong-type:STRING", finding.observed)
         assertEquals(FindingSeverity.ERROR, finding.severity)
         assertEquals("NONE", finding.authorityEffect)
     }

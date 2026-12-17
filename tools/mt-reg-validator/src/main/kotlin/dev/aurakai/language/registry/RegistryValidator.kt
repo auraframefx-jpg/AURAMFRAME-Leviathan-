@@ -112,23 +112,27 @@ class MtRegistryValidator(
             "Ia != IA",
             "ᴀ (U+1D00) distinct from ASCII/Latin forms",
         )
-        if (!guards.isArray) {
-            findings += finding(
-                "UNICODE-GUARD-ARRAY-001", ValidationPass.UNICODE,
-                FindingSeverity.ERROR, guardPath,
-                if (guards.isMissingNode) "missing" else "not-array",
+        when {
+            guards.isMissingNode -> findings += finding(
+                "UNICODE-GUARD-ARRAY-MISSING-001", ValidationPass.UNICODE,
+                FindingSeverity.ERROR, guardPath, "missing",
                 "array containing all DEC-001 identity guards",
-                "DEC-001 identity guards are absent or have an invalid shape."
+                "DEC-001 identity guard collection is absent."
             )
-        } else {
-            required.filterNot { expected -> guards.any { it.isTextual && it.asText() == expected } }.forEach { missing ->
-                findings += finding(
-                    "UNICODE-GUARD-${stableId(missing)}", ValidationPass.UNICODE,
-                    FindingSeverity.ERROR, guardPath,
-                    "missing: $missing", "all DEC-001 identity guards retained",
-                    "A required exact-identity guard is missing."
-                )
-                required.filterNot { expected -> guards.any { it.isTextual && it.asText() == expected } }.forEach { missing ->
+            guards.isNull -> findings += finding(
+                "UNICODE-GUARD-ARRAY-NULL-001", ValidationPass.UNICODE,
+                FindingSeverity.ERROR, guardPath, "null",
+                "array containing all DEC-001 identity guards",
+                "DEC-001 identity guard collection is explicitly null."
+            )
+            !guards.isArray -> findings += finding(
+                "UNICODE-GUARD-ARRAY-TYPE-001", ValidationPass.UNICODE,
+                FindingSeverity.ERROR, guardPath, "wrong-type:${guards.nodeType.name}",
+                "array containing all DEC-001 identity guards",
+                "DEC-001 identity guard collection has an invalid node type."
+            )
+            else -> required.filterNot { expected -> guards.any { it.isTextual && it.asText() == expected } }
+                .forEach { missing ->
                     findings += finding(
                         "UNICODE-GUARD-${stableId(missing)}", ValidationPass.UNICODE,
                         FindingSeverity.ERROR, guardPath,
@@ -136,7 +140,6 @@ class MtRegistryValidator(
                         "A required exact-identity guard is missing."
                     )
                 }
-            }
         }
     }
 
