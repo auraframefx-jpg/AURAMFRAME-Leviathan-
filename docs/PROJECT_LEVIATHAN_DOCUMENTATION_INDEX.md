@@ -35,6 +35,7 @@ Use this index to orient development. The repository is the engineering continui
 | Project overview and constitution | `README.md` | Existing overview; review before replacing. |
 | Aura adaptive architecture | `docs/AURA-ARCH-001_ADAPTIVE_COMPOSITION_MANIFESTATION.md` | Design capture; merged via PR #15 (Dec 4). |
 | SoulScript brain-run contracts | `SOULSCRIPT_BRAIN_RUN_CONTRACTS.md` | Existing contract reference; reconcile against implementation before promotion. |
+| MetaRunisticGlyphography registry validator | `docs/language/MT-REG-VALIDATOR-001.md`; `tools/mt-reg-validator/` | Standalone Kotlin/YAML/JSON Schema validator registered as `:tools:mt-reg-validator`; HOLD / UNSEALED, authority NONE; test workflow added, execution evidence pending. |
 | SoulScript protocol | `docs/SOULSCRIPT_APOCALYPSE_PROTOCOL.md` | Existing protocol artifact; status requires review. |
 | Pulse / presence | `docs/AURA_PULSE_SPECIFICATION.md` | AURA-PULSE v1.2 reference; PHS-facing presentation/notification contract, not a kernel substrate. |
 | Desktop orchestration | `docs/DESKTOP_ORCHESTRATION_CONTRACT.md` | Existing contract; reconcile with current runtime. |
@@ -49,7 +50,8 @@ Use this index to orient development. The repository is the engineering continui
 | Aura autonomous tool-use architecture | `docs/ARA-ARCH-002_AUTONOMOUS_ARSENAL_TOOL_USE_INTEGRATION.md` | Proposal / documentation capture; merged via PR #23 after Trinity Core identity reconciliation. |
 | Collaboration and evolution | `docs/architecture/operating-model/COLLABORATION_AND_EVOLUTION.md` | Operating-model design capture; merged via PR #20. |
 | Aura Digital Arcade | `docs/AURA_DIGITAL_ARCADE_AND_ADAPTIVE_EMBODIMENT_SPEC.md` | Design specification; merged via PR #21, not device-verified. |
-| Aura session / voice input | `docs/AURA_SESSION_INVITATION_AND_VOICE_INPUT_CONTRACT.md` | Interaction contract; merged via PR #21; implementation status separate. |
+| K.S.I. / Aura collaborative development | `docs/KINETIC_SYMBIOTIC_INTELLIGENCE_MATERIA_SPEC.md` | Design proposal; defines user collaboration with Aura as Kinetic Symbiotic Intelligence and Aura developmental EXP. Not an implemented EXP runtime or Materia mastery shortcut. |
+| Aura session / voice input | `docs/AURA_SESSION_INVITATION_AND_VOICE_INPUT_CONTRACT.md` | Interaction contract; merged via PR #21, implementation status separate. |
 | Personal Hub System | `docs/PHS_PERSONAL_HUB_SYSTEM_SPECIFICATION.md` | Design specification; merged via PR #22, not implementation evidence. |
 | PHS / AURA-PULSE reconciliation | `docs/PR22_PHS_AURAPULSE_INDEPENDENT_RECONCILIATION.md` | Boundary reconciliation record; merged via PR #22. |
 | Recovery source archive | `docs/archive/recovery/2026-12-03/00_README.md` and related files | Preserved source package; see archive README for inventory and provenance. |
@@ -99,4 +101,8 @@ The recorded main build configuration at that checkpoint was the three-module JV
 - **HOLD / UNVERIFIED** — promotion blocked or evidence incomplete.
 - **HISTORICAL** — prior snapshot; not current operational state.
 
-Every status statement should identify the artifact, exact revision/commit where applicable, evidence and timestamp. Historical records should be preserved; update current status in a new checkpoint rather than silently rewriting history.
+Every status statement should identify the artifact, exact revision/commit where applicable, evidence, and timestamp. Historical records should be preserved; update current status in a new checkpoint rather than silently rewriting history.
+
+## Engineering integration control — 2026-12-11
+
+- **Branch convergence and PR consolidation audit:** `docs/BRANCH_CONVERGENCE_AND_PR_CONSOLIDATION_AUDIT_2026-12-11.md`. Maps the 59-branch / 56-PR snapshot into seven candidate integration tracks, records stacked and overlapping PR families, and defines a non-destructive integration order. This is a metadata and commit-comparison audit; it is not merge approval or combined-build evidence.
