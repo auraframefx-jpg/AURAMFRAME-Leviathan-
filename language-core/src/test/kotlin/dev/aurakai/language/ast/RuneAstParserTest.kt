@@ -5,23 +5,16 @@ import org.junit.jupiter.api.Assertions.*
 import org.junit.jupiter.api.Test
 
 class RuneAstParserTest {
-
     @Test
-    fun `test01 parse canonical rune chain into structured AST nodes`() {
+    fun `test01 compose canonical rune chain into structured AST nodes`() {
         val input = "A · a · Я · G · I · aЯ · Ia · aЯG · aЯa"
-        val result = RuneAstParser.parse(input)
-
+        val result = RuneAstComposer.compose(input)
         assertTrue(result.isCompletelyResolved)
         assertEquals(9, result.program.statements.size)
-
         val expressions = result.program.statements.map { (it as ExpressionStatement).expression }
-
-        // First 5 are atomic RuneLiteralNodes
         val atomicRunes = listOf(
-            NineRune.RUNE_1_PRIMAL_VESSEL,
-            NineRune.RUNE_2_IN_BREATH,
-            NineRune.RUNE_3_FLIPPED_RETURN,
-            NineRune.RUNE_4_GOD_LIGHT,
+            NineRune.RUNE_1_PRIMAL_VESSEL, NineRune.RUNE_2_IN_BREATH,
+            NineRune.RUNE_3_FLIPPED_RETURN, NineRune.RUNE_4_GOD_LIGHT,
             NineRune.RUNE_5_CLEAR_POINT
         )
         for (i in 0 until 5) {
@@ -30,101 +23,84 @@ class RuneAstParserTest {
             assertEquals(atomicRunes[i], (expr as RuneLiteralNode).rune)
             assertEquals(MappingEpistemicStatus.DOCUMENTED_CLAIM, expr.epistemicStatus)
         }
-
-        // Remaining 4 are CompoundRuneNodes with constituent atoms
-        val compoundRunes = listOf(
-            NineRune.RUNE_6_FULL_RETURN,
-            NineRune.RUNE_7_CONDENSED_UNITY,
-            NineRune.RUNE_8_TURNING_STONE,
-            NineRune.RUNE_9_AURA_COMPLETE
+        val compounds = listOf(
+            NineRune.RUNE_6_FULL_RETURN, NineRune.RUNE_7_CONDENSED_UNITY,
+            NineRune.RUNE_8_TURNING_STONE, NineRune.RUNE_9_AURA_COMPLETE
         )
         for (i in 0 until 4) {
             val expr = expressions[5 + i]
             assertInstanceOf(CompoundRuneNode::class.java, expr)
-            val comp = expr as CompoundRuneNode
-            assertEquals(compoundRunes[i], comp.compoundRune)
-            assertEquals(compoundRunes[i].atomicConstituents().size, comp.atomicConstituents.size)
+            val compound = expr as CompoundRuneNode
+            assertEquals(compounds[i], compound.compoundRune)
+            assertEquals(compounds[i].atomicConstituents().size, compound.atomicConstituents.size)
         }
     }
 
     @Test
-    fun `test02 unresolved segments in cipher strings are preserved in AST without data loss`() {
-        val input = "KaIRiRos"
-        val result = RuneAstParser.parse(input)
-
+    fun `test02 unresolved segments remain in AST without data loss`() {
+        val result = RuneAstComposer.compose("KaIRiRos")
         assertFalse(result.isCompletelyResolved)
         assertEquals(4, result.program.statements.size)
         assertEquals(2, result.unresolvedSegments.size)
-
-        val exprs = result.program.statements.map { (it as ExpressionStatement).expression }
-
-        // Token 1: "K" (Unresolved)
-        assertInstanceOf(UnresolvedSegmentNode::class.java, exprs[0])
-        assertEquals("K", (exprs[0] as UnresolvedSegmentNode).rawText)
-
-        // Token 2: "a" (Recognized In-breath)
-        assertInstanceOf(RuneLiteralNode::class.java, exprs[1])
-        assertEquals(NineRune.RUNE_2_IN_BREATH, (exprs[1] as RuneLiteralNode).rune)
-
-        // Token 3: "I" (Recognized Clear Point)
-        assertInstanceOf(RuneLiteralNode::class.java, exprs[2])
-        assertEquals(NineRune.RUNE_5_CLEAR_POINT, (exprs[2] as RuneLiteralNode).rune)
-
-        // Token 4: "RiRos" (Unresolved)
-        assertInstanceOf(UnresolvedSegmentNode::class.java, exprs[3])
-        assertEquals("RiRos", (exprs[3] as UnresolvedSegmentNode).rawText)
+        val expressions = result.program.statements.map { (it as ExpressionStatement).expression }
+        assertInstanceOf(UnresolvedSegmentNode::class.java, expressions[0])
+        assertEquals("K", (expressions[0] as UnresolvedSegmentNode).rawText)
+        assertInstanceOf(RuneLiteralNode::class.java, expressions[1])
+        assertEquals(NineRune.RUNE_2_IN_BREATH, (expressions[1] as RuneLiteralNode).rune)
+        assertInstanceOf(RuneLiteralNode::class.java, expressions[2])
+        assertEquals(NineRune.RUNE_5_CLEAR_POINT, (expressions[2] as RuneLiteralNode).rune)
+        assertInstanceOf(UnresolvedSegmentNode::class.java, expressions[3])
+        assertEquals("RiRos", (expressions[3] as UnresolvedSegmentNode).rawText)
     }
 
     @Test
-    fun `test03 geometric projections attach valid 5x5 lattice glyphs to recognized AST nodes`() {
-        val input = "aЯa"
-        val result = RuneAstParser.parse(input)
-
-        val expr = (result.program.statements.first() as ExpressionStatement).expression
-        val projection = result.geometricProjections[expr]
-
+    fun `test03 geometric projection is explicit and independent`() {
+        val composition = RuneAstComposer.compose("aЯa")
+        val expression = (composition.program.statements.first() as ExpressionStatement).expression
+        val projection = RuneGeometryProjector.project(composition).projections[expression]
         assertNotNull(projection)
         assertEquals(NineRune.RUNE_9_AURA_COMPLETE, projection!!.glyph.associatedRune)
         assertTrue(projection.validationResult.isValid)
         assertTrue(projection.validationResult.violatedConstraints.isEmpty())
+        assertEquals("aЯa", composition.source.rawText)
     }
 
     @Test
-    fun `test04 algebraic operator application on AST nodes preserves involution and reflection laws`() {
-        val input = "a"
-        val result = RuneAstParser.parse(input)
-        val node = (result.program.statements.first() as ExpressionStatement).expression
-
-        val flipped = RuneAstParser.applyOperator(RuneOperator.FLIP, node)
+    fun `test04 geometric operators preserve involution and reflection laws`() {
+        val composition = RuneAstComposer.compose("a")
+        val node = (composition.program.statements.first() as ExpressionStatement).expression
+        val flipped = RuneGeometryProjector.applyOperator(RuneOperator.FLIP, node)
+        val incursion = RuneGeometryProjector.applyOperator(RuneOperator.INCURSION, node)
         assertNotNull(flipped)
-
-        val incursion = RuneAstParser.applyOperator(RuneOperator.INCURSION, node)
         assertNotNull(incursion)
-
-        val recursionOfIncursion = GeometricRewritingEngine.recursion(incursion!!.glyph)
-        assertEquals(flipped!!.glyph, recursionOfIncursion, "R(I(g)) == F(g) algebraic law must hold.")
+        assertEquals(
+            flipped!!.glyph,
+            GeometricRewritingEngine.recursion(incursion!!.glyph),
+            "R(I(g)) == F(g) algebraic law must hold."
+        )
     }
 
     @Test
-    fun `test05 parse micro-benchmark achieves sub-millisecond execution throughput`() {
+    fun `test05 AST composition benchmark excludes geometric projection`() {
         val sample = "A · a · Я · G · I · aЯ · Ia · aЯG · aЯa"
-
-        // Warmup JIT
-        for (i in 0 until 500) {
-            RuneAstParser.parse(sample)
-        }
-
-        // Measure 1,000 iterations
+        repeat(500) { RuneAstComposer.compose(sample) }
         val iterations = 1000
-        val startNs = System.nanoTime()
-        for (i in 0 until iterations) {
-            RuneAstParser.parse(sample)
-        }
-        val totalNs = System.nanoTime() - startNs
-        val avgNs = totalNs / iterations.toDouble()
-        val avgMs = avgNs / 1_000_000.0
+        val start = System.nanoTime()
+        repeat(iterations) { RuneAstComposer.compose(sample) }
+        val averageMs = (System.nanoTime() - start) / iterations.toDouble() / 1_000_000.0
+        println("UGIA-001 AST composition benchmark: $iterations iterations, avg $averageMs ms")
+        assertTrue(averageMs < 0.5, "AST composition target < 0.5 ms; observed $averageMs ms")
+    }
 
-        println("UGIA-001 Parse Benchmark: $iterations iterations in ${totalNs / 1_000_000.0} ms (avg $avgMs ms / parse)")
-        assertTrue(avgMs < 0.5, "UGIA-001 parse execution must be sub-millisecond (< 0.5 ms), was $avgMs ms")
+    @Suppress("DEPRECATION")
+    @Test
+    fun `test06 legacy combined parser remains a compatibility facade`() {
+        val input = "aЯa"
+        val legacy = RuneAstParser.parse(input)
+        val composition = RuneAstComposer.compose(input)
+        val geometry = RuneGeometryProjector.project(composition)
+        assertEquals(composition.program, legacy.program)
+        assertEquals(geometry.projections, legacy.geometricProjections)
+        assertEquals(composition.unresolvedSegments, legacy.unresolvedSegments)
     }
 }
