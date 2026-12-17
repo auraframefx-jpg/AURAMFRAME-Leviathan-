@@ -1,0 +1,63 @@
+name: Kernel Core Conformance
+
+on:
+  pull_request:
+    paths:
+      - "kernel-core/**"
+      - "gradle/**"
+      - "gradle/libs.versions.toml"
+      - "gradlew"
+      - "settings.gradle.kts"
+      - "build.gradle.kts"
+      - ".github/workflows/kernel-core.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "kernel-core/**"
+      - "gradle/**"
+      - "gradle/libs.versions.toml"
+      - "gradlew"
+      - "settings.gradle.kts"
+      - "build.gradle.kts"
+      - ".github/workflows/kernel-core.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  kernel-core-tests:
+    name: kernel-core unit and conformance tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Java 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+      - name: Assert PR51 PR34-head test baseline
+        if: ${{ github.event_name == 'pull_request' && github.head_ref == 'fix/pr34-language-only-ci-restore-kernel-tests-2026-12-10' }}
+        env:
+          EXPECTED_BLOB: 26712045f956c10cd33f0e5541e45d6f76afcf00
+        run: |
+          actual="$(git hash-object kernel-core/src/test/kotlin/dev/aurakai/kernel/brain/CognitiveBrainTest.kt)"
+          if [ "$actual" != "$EXPECTED_BLOB" ]; then
+            echo "::error::PR51 must preserve the exact PR #34-head CognitiveBrainTest.kt blob."
+            echo "expected=$EXPECTED_BLOB"
+            echo "actual=$actual"
+            exit 1
+          fi
+      - name: Run kernel-core tests
+        run: ./gradlew :kernel-core:test --no-daemon --stacktrace
+      - name: Upload kernel-core JUnit XML
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kernel-core-junit-${{ github.run_id }}-${{ github.run_attempt }}
+          path: kernel-core/build/test-results/test/*.xml
+          if-no-files-found: warn
+          retention-days: 14
