@@ -11,7 +11,7 @@ version = "0.1.0-alpha"
 
 dependencies {
     testImplementation(kotlin("test"))
-    testImplementation("org.junit.jupiter:junit-jupiter:5.11.0")
+    testImplementation("org.junit.jupiter:junit-jupiter:6.1.3")
 }
 
 tasks.withType<KotlinCompile>().configureEach {
