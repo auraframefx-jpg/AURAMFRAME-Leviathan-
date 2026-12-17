@@ -96,7 +96,7 @@
                     "required": ["glyph", "codepoints", "role"],
                     "properties": {
                       "glyph": {"type": "string", "minLength": 1},
-                      "codepoints": {"type": "array", "items": {"type": "string", "pattern": "^U\\\\+[0-9A-Fa-f]{4,6}$"}},
+                      "codepoints": {"type": "array", "items": {"type": "string", "pattern": "^U\\+[0-9A-Fa-f]{4,6}$"}},
                       "role": {"type": "string"},
                       "guards": {"type": "array", "items": {"type": "string", "minLength": 1}}
                     },
@@ -120,7 +120,7 @@
                     "required": ["pair"],
                     "properties": {
                       "pair": {"type": "string", "minLength": 1},
-                      "codepoint": {"type": "string", "pattern": "^U\\\\+[0-9A-Fa-f]{4,6}$"}
+                      "codepoint": {"type": "string", "pattern": "^U\\+[0-9A-Fa-f]{4,6}$"}
                     },
                     "additionalProperties": true
                   }
