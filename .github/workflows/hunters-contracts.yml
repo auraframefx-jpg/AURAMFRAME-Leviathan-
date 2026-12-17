@@ -32,7 +32,7 @@ jobs:
         run: ./gradlew :hunters-contracts:test --no-daemon --stacktrace
       - name: Upload Hunters JUnit XML
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: hunters-contracts-junit-xml
           path: hunters-contracts/build/test-results/test/*.xml

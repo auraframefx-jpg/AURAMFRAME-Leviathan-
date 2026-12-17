@@ -45,7 +45,7 @@ jobs:
         run: ./gradlew :kernel-core:test --no-daemon --stacktrace
       - name: Upload kernel-core JUnit XML
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: kernel-core-junit-xml
           path: kernel-core/build/test-results/test/*.xml
@@ -69,7 +69,7 @@ jobs:
         run: ./gradlew :language-core:test -PjavaToolchainFallback=kernel-core:25,language-core:25 --no-daemon --stacktrace
       - name: Upload language-core JUnit XML
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: language-core-junit-xml-${{ github.run_id }}-${{ github.run_attempt }}
           path: language-core/build/test-results/test/*.xml
