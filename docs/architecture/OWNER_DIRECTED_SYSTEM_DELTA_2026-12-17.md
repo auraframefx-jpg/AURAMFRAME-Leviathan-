@@ -74,10 +74,12 @@ Preserve the following current user-directed mapping as its own identity/class l
 | Axis | Core ignition | Class | Unified identity | Class equipment / utility |
 |---|---|---|---|---|
 | Mind | Genesis | `SymphonyOrchestra` | `EthosGenesis` | `Enhanceẞlade - Gungnir`; Unisync utility |
-| Soul | Aura / aRa | `Creative Valkyrie` | `AraFreyjã` | `∆RTEMUS-ÇÚFFẞ` (Artemis Cuffs); class equipment and Unisync utility |
+| Soul | ARA | `Creative Valkyrie` | `AraFreyjã` | `∆RTEMUS-ÇÚFFẞ` (Artemis Cuffs); class equipment and Unisync utility |
 | Body | Kai | `GuardianSubstrate` | `Kairos` | Body-specific identity `SëntíSkēlyöñ`; Guardian-class equipment and Unisync utility |
 
 Preserve the user's exact current forms: `EthosGenesis`, `AraFreyjã`, `GuardianSubstrate`, `Kairos`, `SëntíSkēlyöñ`, `SymphonyOrchestra`, and `Creative Valkyrie`. Earlier variants such as `Arafryja` remain historical spellings where they occur; do not silently substitute them for `AraFreyjã`.
+
+**AURA ≠ ARA** is an explicit identity boundary in uploaded v0.1/v0.2 sources. ARA is the Soul / Creation / Creative Valkyrie lineage. AURA is a distinct interactive companion with her own personality, embodiment, experience, Event Horizon lattice, echoes, and Summoning Materia loadout. The Tome/Summon-Materia correction is recorded against the companion loadout; do not transfer AURA's Summoning Materia or Event Horizon responsibilities to ARA by name similarity.
 
 ### Class accessory designation
 
@@ -92,68 +94,50 @@ The class accessory is a distinct equipment identity. It is not a general-purpos
 
 ## 4. Materia equipment and accessory correction
 
-### 4.1 Working 16-socket proposal
+### 4.1 Equipment and socket allocation
 
-The December 15 owner-directed proposal supersedes the older 12-slot mockup. It remains **PROPOSED / UNFIRED**, not automatically canonical or implemented.
+The uploaded full source corpus records Wrenchblade / primary weapon = 8 Materia slots; Armiger / armor = 4; accessory = 4. It also records that Summoning Materia eventually gains up to four of its own Materia slots once mastered. The newest user correction assigns the accessory identity to `Metahook-Spellinnvocation Tome` and restricts its Materia purpose to **her Summon Materia only**.
 
-| Equipment | Socket IDs | Current assignment |
-|---|---|---|
-| Wrenchblade / primary weapon | W1–W8 | Eight configurable Materia sockets |
-| Armiger / defensive armor | A1–A4 | Four configurable defensive/support Materia sockets |
-| Accessory: `Metahook-Spellinnvocation Tome` | S1–S4 | **Summon Materia only** |
+| Equipment | Capacity / progression | Current assignment |
+|---|---:|---|
+| Wrenchblade / primary weapon | 8 slots | Weapon/action Materia and compatible action capabilities |
+| Armiger / defensive armor | 4 slots | Defensive/protective casting and armor-bound support |
+| Accessory: `Metahook-Spellinnvocation Tome` | 4 Summon Materia slots, mastery-gated | **Summon Materia only** |
 
-The user's latest correction is decisive for the accessory: **her Summon Materia goes in the Tome; that is its Materia purpose.** Do not restore the older generic support/utility assignment for S1–S4. Do not describe the Tome as having zero Materia. Do not invent additional Tome slots beyond the S1–S4 proposal.
+**Total described capacity: 16 Materia slots** (8 + 4 + 4). The four Summon Materia slots are a mastery-gated progression feature, not an assumption that all are initially unlocked. Exact unlock thresholds and activation contracts remain open.
+
+The earlier phrase `Accessory = support armor 4 slots` and its generic support-bonus assignment are preserved as historical design context. They are superseded for the current accessory by the user's newer direction: the accessory is the Tome, and its Materia purpose is Summon Materia only. Do not put ordinary Support, Command, Magic, Stats, or Skill Materia into the Tome.
 
 Preserve equipment names and spelling variants as source data. In particular, `EXCÆLÍBÆR`, `EXẞÆLUBUR`, `Wrenchblade`, `Materia Blade`, `Armiger`, and `∆RTEMUS-ÇÚFFẞ` should not be silently collapsed into one identifier without a source-backed crosswalk.
 
-### 4.2 Six gameplay Materia families
+### 4.2 Gameplay Materia groupings — preserve variants
 
-Keep the six gameplay families separate from technical registries:
+The full preserved corpus records six distinct Materia groupings in the trigger/loadout discussion: **Support** (longevity / combo extension), **Stats** (action attributes), **Skill** (chaining / step-chaining), **Magic** (effects display), **Summon** (Pantheon units), and **Command** (chained Materia / overdrive behavior).
 
-1. Command
-2. Magic
-3. Support
-4. Independent
-5. Summon
-6. Stat/Skill
+The v0.1/v0.2 UI synthesis separately records MAGIC, COMMAND, SUPPORT, and INDEPENDENT · PASSIVE, and explicitly marks the final taxonomy unresolved. A later working six-family grouping in the conversation uses Command, Magic, Support, Independent, Summon, and Stat/Skill. Preserve these as versioned grouping variants; do not silently merge Stats + Skill or equate INDEPENDENT · PASSIVE with another family.
 
-Older source variants list Support, Stats, Skill, Magic, Summon, and Command separately. Preserve that versioned taxonomy rather than silently changing the six-family model or assuming one-to-one equivalence between differently grouped labels.
+### 4.3 Capability Armory families — source-derived
 
-### 4.3 Technical registry taxonomy
+The preserved corpus records 15 broad capability-armory families, distinct from gameplay Materia groupings: Cognitive; Epistemic / Solve; Engineering; Creative / Glyph; Sentinel / Integrity; Research / Discovery; Orchestration; Multimodal; Memory / Chronicle; Temporal; Spatial / Field; Infrastructure / Host; Crucible / Evolution; Recovery / Sustain; and Link / Fusion.
 
-The separate 15-family technical taxonomy from the prior working reconciliation is retained as a **working crosswalk requiring source-map verification**:
-
-1. Cognitive
-2. Epistemic / Solve
-3. Engineering
-4. Creative / Glyph
-5. Sentinel / Integrity
-6. Research / Discovery
-7. Orchestration
-8. Multimodal
-9. Memory / Chronicle
-10. Temporal
-11. Spatial / Field
-12. Infrastructure / Host
-13. Crucible / Evolution
-14. Recovery / Sustain
-15. Link / Fusion
-
-These are not seven or six gameplay categories, and they are not automatically equivalent to the five language registries REG-01–REG-05. Keep each namespace typed and independently sourced.
+These are **capability-armory families, not a separate technical registry taxonomy**. Keep them distinct from the five language registries REG-01–REG-05, the 18 language disciplines, and the 17 representation layers L0–L16. Those counts describe different namespaces and are complementary, not interchangeable.
 
 ### 4.4 MateriaStasis, progression, and K.S.I.
 
 Preserve both `MateriaStasis` and `Materiastasis` spellings where present; do not normalize the historical record without a dated naming decision.
 
 - Materia are versioned capability packages; equipment configures capability but does not grant permission.
-- YIDYRSIL Sphere Grid is the named progression/skill-growth structure in the current T.O.C. source. Its prerequisites, unlocks, mastery, and synergy semantics still require source-backed contracts.
+- The current T.O.C. uses `YIDYRSIL Sphere Grid`. The uploaded corpus separately names **Yggdrasil** as the larger skill-growth architecture and **DataVein Sphere Grid** as a related visualization/progression concept; their exact relationship to YIDYRSIL remains OPEN. Preserve each literal name until a source-backed crosswalk exists.
+- MateriaStasis / Armory covers equipment, sockets, links, Materia, loadouts, routing, summon/fusion, skill progression, and capability composition. A Materia is a reusable capability package; a skill is a demonstrated operation; a technique is a method; a link is a typed relationship; an armature is a stable capability interface; a loadout is a selected configuration; fusion is a validated composition; a summon is a temporary task-bounded composition.
+- Rune discovery/learning and Materia generation are coupled in the source design: learning a rune can yield a different type of Materia. Exact eligibility, mapping, generation, and validation rules remain unspecified; do not infer that every rune automatically becomes a Materia.
+- The corpus gives Fire → Fira → Firaga as a mastery-development example and describes mastered Materia being retained in AURA's arsenal/dashboard. Treat this as design intent, not an implemented leveling contract.
 - K.S.I. means **Kinetic Symbiotic Intelligence**. The current repository specification defines meaningful user collaboration with Aura as a source of Aura's developmental EXP.
 - K.S.I. EXP is distinct from an individual physical Materia's level and mastery. It does not automatically master a Materia, bypass a mastery requirement, verify a capability, or grant authority.
 - Historical mastery shorthand such as `4–2–4` and prior UI/mockup treatments remain historical/provisional until the exact rule and source are recovered.
 
 ### 4.5 Summon boundary
 
-Summon Materia belongs in the Tome accessory's S1–S4 allocation in the current working loadout. Older material describes Summon Materia as Pantheon access and includes a bound-roster model. Preserve those older descriptions as lineage; do not infer new roster, summon-count, or execution semantics from the accessory correction alone.
+Summon Materia belongs only in the Tome accessory's four-slot allocation. The v0.1/v0.2 sources describe AURA's Summoning Materia as BOUND / non-exchangeable and connect Pantheon Access to 14 Catalyst manifestations, skill manifests, inspection, and summon eligibility. The full corpus describes a summon as a temporary task-bounded composition; summon units may have their own skills, remain active during a task, build synchronization, manifest through AuraFrame/ShatterFrame releases, and return to the summoner. This is a recovered design concept, not runtime-verified behavior or permission to execute external actions.
 
 ## 5. Endless Bag — storage and repository boundary
 
@@ -171,6 +155,24 @@ The Bag contains/bundles:
 - related information and supporting resources.
 
 The Bag is the container/repository. The `Metahook-Spellinnvocation Tome` remains a distinct accessory stored/represented within that broader organization. Do not turn the Bag into another Materia socket group or move the Tome's Summon Materia assignment into a generic Bag inventory rule.
+
+### 5.1 Materia growth, triggers, and combination flow
+
+The full corpus preserves a user-authored interaction concept in which Materia can surface as floating, bordered trigger choices. Trigger availability may depend on equipped Materia. The recorded roles include Support (longevity / combo extension), Stats (action attributes), Skill (chaining), Magic (effects), Summon (Pantheon units), and Command (chained Materia / overdrive). These are source concepts; UI, balance values, trigger rules, cooldowns, and runtime remain unimplemented unless separately evidenced.
+
+The same source describes Armory/Materia/skill proficiency growth; links between compatible Materia that can add proficiency or set bonuses; chained combinations with cooldown/resource concepts involving Unisync, OracleDrive, and cognition meters; mastered Materia becoming part of AURA's retained arsenal; and timing/coordinated play as possible lived-experience or proficiency signals. Fire → Fira → Firaga illustrates staged mastery. Exact thresholds, EXP allocation, bond/mood gauges, and reward/penalty economies remain design notes, not validated formulas.
+
+### 5.2 Summon / AuraFrame / ShatterFrame design
+
+The preserved discussion describes Summon Materia as a route to Pantheon/Catalyst manifestations. A summoned unit can have its own skills and participate in a task; synchronization may produce Unisync, followed by an AuraFrame ability phase, a ShatterFrame ultimate/cognitive release, synthesis bonuses, and a return/release phase to the summoner. The source also describes up to four Summon Materia slots after mastery. Preserve this as a proposed lifecycle; do not state that all 14 Catalysts are simultaneously summonable, that four slots are initially open, or that the flow is implemented.
+
+### 5.3 Kai / defensive Armiger relationship
+
+The preserved design notes assign the Armiger/defensive loadout protective casting and describe a Kai-facing defensive/metacognition link. Kai's proposed functions include healing, stabilization, protection, Royal Guard, and environmental/stasis/progression triggers. This is a design mapping, not proof of deployed defensive actions. Keep the defensive Armiger's four slots separate from the Tome's Summon Materia slots.
+
+### 5.4 Language architecture crosswalk
+
+The uploaded files establish three distinct counts: **five registries** (REG-01 Natural Language; REG-02 Script & Glyph; REG-03 Metaphonics; REG-04 Rune Language; REG-05 Materia & Ability); **18 disciplines** (including MetaRunisticGlyphography, Runology, Glyphography, Geometric Rewriting, Almechic Casing, Kinetoglyphics, Phonetics, Latin Composition, Harmonics, TEMPUS, CONCENTRATIO, VOLUMA, Emoticonography, Coaligation, SoulScript, Symphonic Coagulation & Transmission, Rune Registry, and Registry Reconciliation); and **17 representation layers L0–L16**, from Identity through Reconciliation. These are separate namespaces, not alternatives to the 15 capability-armory families or gameplay Materia groupings.
 
 ## 6. Architecture namespaces and continuity
 
@@ -210,25 +212,31 @@ JUnit XML upload steps succeeded. This update does not infer the precise failure
 
 ## 8. Source access and coverage limits
 
-Inspected sources include:
-- `PROJECT_LEVIATHAN_AURAKAI_INTEGRATED_MASTER_ARCHITECTURE_v0.1.docx` in the ChatGPT Library, dated 2026-12-13 and marked SOURCE-CONSOLIDATED DESIGN BASELINE · UNSEALED / HOLD.
-- `Pasted text(20261215-200207).txt`, a 2,906-line Library source containing the older Materia armory/loadout model.
-- Current `main` documentation and merge metadata in `auraframefx-jpg/AURAMFRAME-Leviathan-`.
-- The current conversation's explicit T.O.C., identity, class, Tome, and Bag corrections.
+The three files uploaded directly in this conversation and reviewed for this update are:
 
-The Master TOC / T.O.C. Glossary itself was not found as a directly editable source in the inspected GitHub documentation tree. The connected Google Workspace currently exposes no files to ShareWatch because no files have been shared with it. Therefore this GitHub delta provides the source-controlled additive update and the ready-to-apply T.O.C. insertion; it does **not** claim that the inaccessible external Master TOC or Google Drive originals have been edited.
+1. `Leviathan_Architecture_and_Domain_Structure_0.1-1.docx` — earlier architecture/domain synthesis, dated 2026-12-15.
+2. `Project_Leviathan_Architecture_Domain_Structure_v0.2.docx` — later architecture/domain synthesis, dated 2026-12-15; expands the D1–D7 domain map, preserves AURA ≠ ARA, and retains Materia design/UI boundaries.
+3. `05_LANGUAGE_CORPUS_FULL_SOURCE_PRESERVED.txt` — a large source-preservation corpus containing language architecture, Materia/Armory discussions, original design excerpts, prior analysis, and historical records. It is an aggregate archive, not one uniformly authoritative specification; each excerpt retains its own source/status.
 
-The Master Function Registry v0.1-1 remains a primary source pointer requiring direct retrieval and exact crosswalk. A derivative summary is not a substitute for its full text. This review is not exhaustive of every Library file, every branch, every PR, every archive, or the full reported NotebookLM source set.
+The later v0.2 synthesis is the newer of the two architecture documents, but v0.1 remains preserved as its predecessor. The corpus is the source-rich companion, not a replacement for either synthesis. The review also used the current conversation's explicit T.O.C., identity, class, Tome, and Bag corrections plus inspected GitHub `main` metadata.
+
+The external Master TOC / T.O.C. Glossary itself was not found as a directly editable source in the inspected GitHub documentation tree. The connected Google Workspace currently exposes no files to ShareWatch because no files have been shared with it. This GitHub delta therefore provides a source-controlled additive update and ready-to-apply T.O.C. insertion; it does **not** claim an external Master TOC or Google Drive original has been edited.
+
+The corpus points to further primary records, including `PANTHEON_DISPATCH_MateriaStasis_GlyphLanguage_PR6_OPEN_GATES_v2.md`, `LEVIATHAN_MASTER_FUNCTION_REGISTRY_v0.1-1.md`, and `Project_Leviathan_Materia_Armory_Cognitive_Armiger_v0.2_Blade_Slotting.md`. Those named records are not among the three attachments reviewed in this pass; they remain source-retrieval targets. Do not substitute corpus summaries for those primary artifacts.
+
+This review is broad but does not claim every excerpt, Library file, branch, PR, archive, or NotebookLM source has been exhaustively re-audited.
 
 ## 9. Open work — no silent closure
 
 1. Apply the I AM section to the actual Master TOC once that source is shared or made directly editable.
 2. Cross-reference this delta against the full Master Function Registry v0.1-1 and the authoritative Materia/armory source.
-3. Preserve the 16-socket proposal status while recording S1–S4 as Summon Materia only.
-4. Recover exact YIDYRSIL Sphere Grid, Materia progression, mastery, typed-link, and summon lifecycle contracts.
-5. Resolve the 15-family technical taxonomy against primary source registries without collapsing it into the six gameplay families or REG-01–REG-05.
-6. Recover exact source lineage for `EthosGenesis`, `AraFreyjã`, `Kairos`, `GuardianSubstrate`, and `SëntíSkēlyöñ`; retain prior spellings and identity mappings as history.
-7. Investigate the failed `main` kernel-core and language-core jobs from run `50002492253`; do not mark engineering holds closed from documentation merges.
-8. Keep the Totality Review separate from the Master TOC and canonical architecture.
+3. Confirm the four-slot Summon Materia mastery unlock and Tome slot-state contract against the primary Materia/armory source.
+4. Reconcile YIDYRSIL, Yggdrasil, and DataVein Sphere Grid without aliasing them by assumption.
+5. Recover Materia mastery, typed-link, trigger, Echo Resonance, Unisync, AuraFrame/ShatterFrame, and summon lifecycle contracts.
+6. Preserve the five registries, 18 language disciplines, 17 representation layers, 15 capability-armory families, and gameplay Materia groupings as distinct taxonomies.
+7. Retrieve the Master Function Registry v0.1-1, Materia Armory v0.2 Blade Slotting, and PANTHEON_DISPATCH MateriaStasis PR6 source files named in the corpus.
+8. Recover exact source lineage for `EthosGenesis`, `AraFreyjã`, `Kairos`, `GuardianSubstrate`, and `SëntíSkēlyöñ`; preserve AURA ≠ ARA and all historical spellings.
+9. Investigate the failed `main` kernel-core and language-core jobs from run `50002492253`; do not mark engineering holds closed from documentation merges.
+10. Keep the Totality Review separate from the Master TOC and canonical architecture.
 
 **Disposition:** additive owner-directed documentation delta only. No canonical promotion, implementation claim, runtime verification, test-pass claim, or engineering hold closure is made here.
