@@ -26,7 +26,7 @@ jobs:
           distribution: temurin
           java-version: "21"
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v6
       - name: Run module tests
         run: ./gradlew --no-daemon test
       - name: Build configured modules

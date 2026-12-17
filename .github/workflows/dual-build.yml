@@ -33,7 +33,7 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
       - name: Verify shared Kotlin/JVM and Windows host
         shell: pwsh
         run: |
@@ -47,7 +47,7 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
       - name: Verify shared Kotlin/JVM and Windows host compilation
         run: |
           chmod +x ./gradlew
