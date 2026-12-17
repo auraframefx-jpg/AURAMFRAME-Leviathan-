@@ -20,6 +20,39 @@ class RegistryValidatorContractTest {
     private fun validate(yaml: String = registry()) =
         MtRegistryValidator().validate(yaml, schema())
 
+
+    @Test
+    fun `strict Choreographia and REG-01 schemas accept the complete supplied source shape`() {
+        val report = validate()
+
+        assertFalse(report.findings.any { it.id.startsWith("STRUCT-SCHEMA-") })
+        assertTrue(report.findings.any { it.id == "SEM-PROVENANCE-001" })
+    }
+
+    @Test
+    fun `unknown fields are reported without rewriting source or losing source digest`() {
+        val original = registry()
+        val originalReport = validate(original)
+        val mutated = original.replaceFirst(
+            "    parent: \"MetaRunisticGlyphography\"",
+            "    parent: \"MetaRunisticGlyphography\"\n    unregistered_probe: \"retain-me\""
+        )
+        assertTrue(mutated != original)
+        assertFalse(original.contains("unregistered_probe"))
+
+        val report = validate(mutated)
+        val structuralFindings = report.findings.filter { it.id.startsWith("STRUCT-SCHEMA-") }
+        assertTrue(structuralFindings.isNotEmpty(), report.findings.toString())
+        assertTrue(
+            structuralFindings.any { it.observed.contains("unregistered_probe") },
+            structuralFindings.toString()
+        )
+        assertTrue(report.sourceSha256 != originalReport.sourceSha256)
+        assertTrue(original.contains("parent: \"MetaRunisticGlyphography\""))
+        assertEquals("NONE", report.authorityEffect)
+        assertTrue(report.findings.all { it.authorityEffect == "NONE" })
+    }
+
     @Test
     fun `report model never grants authority`() {
         val finding = ValidationFinding(
@@ -185,6 +218,58 @@ class RegistryValidatorContractTest {
         assertEquals("type=STRING", finding.observed)
         assertEquals(FindingSeverity.ERROR, finding.severity)
         assertEquals("NONE", finding.authorityEffect)
+    }
+
+
+    private fun replaceUnresolvedCollection(yaml: String, replacement: String): String =
+        yaml.replace(
+            Regex("""(?ms)^    unresolved_and_proposed_tokens:\n(?:      - .*\n)+"""),
+            replacement
+        )
+
+    @Test
+    fun `unresolved collection shape is reported without coercion`() {
+        val yaml = registry()
+        val collection = Regex("""(?ms)^    unresolved_and_proposed_tokens:\n(?:      - .*\n)+""")
+        assertTrue(collection.containsMatchIn(yaml))
+        val cases = listOf(
+            "" to "missing",
+            "    unresolved_and_proposed_tokens: null\n" to "null",
+            "    unresolved_and_proposed_tokens: \"not-an-array\"\n" to "string",
+            "    unresolved_and_proposed_tokens: {}\n" to "object",
+            "    unresolved_and_proposed_tokens: 7\n" to "number",
+            "    unresolved_and_proposed_tokens: true\n" to "boolean",
+        )
+        cases.forEach { (replacement, observed) ->
+            val malformed = yaml.replaceFirst(collection, replacement)
+            assertTrue(malformed != yaml)
+            val finding = validate(malformed).findings.single { it.id == "SEM-UNRESOLVED-SHAPE-001" }
+            assertEquals(observed, finding.observed)
+            assertEquals(FindingSeverity.ERROR, finding.severity)
+            assertEquals("NONE", finding.authorityEffect)
+            assertEquals(
+                "/specification_registry/skill_choreographia_001/unresolved_and_proposed_tokens",
+                finding.sourcePath
+            )
+        }
+    }
+
+    @Test
+    fun `malformed unresolved records are not coerced into symbols or statuses`() {
+        val malformed = replaceUnresolvedCollection(
+            registry(),
+            """    unresolved_and_proposed_tokens:
+      - {token: 123, status: "UNRESOLVED"}
+      - {token: "Ò", status: 7}
+      - "unparsed-record"
+"""
+        )
+        val findings = validate(malformed).findings
+        assertTrue(findings.any { it.id == "SEM-UNRESOLVED-TOKEN-001" && it.observed == "number" })
+        assertTrue(findings.any { it.id == "SEM-UNRESOLVED-STATUS-002" && it.observed == "number" })
+        assertTrue(findings.any { it.id == "SEM-UNRESOLVED-RECORD-003" && it.observed == "string" })
+        assertFalse(findings.any { it.id in setOf("SEM-UNRESOLVED-001", "SEM-UNRESOLVED-002", "SEM-UNRESOLVED-003") })
+        assertTrue(findings.any { it.id == "SEM-PROVENANCE-001" })
     }
 
 }

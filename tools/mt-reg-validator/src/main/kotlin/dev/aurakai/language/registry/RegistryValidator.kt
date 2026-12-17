@@ -212,23 +212,59 @@ class MtRegistryValidator(
     }
 
     private fun validateSemantic(root: JsonNode, findings: MutableList<ValidationFinding>) {
-        val unresolved = root.at("/specification_registry/skill_choreographia_001/unresolved_and_proposed_tokens")
-        if (unresolved.isArray) unresolved.forEachIndexed { index, token ->
-            val status = token.path("status").asText("")
-            val tokenText = token.path("token").asText("")
-            if (status.startsWith("UNRESOLVED")) findings += finding(
-                "SEM-UNRESOLVED-${(index + 1).toString().padStart(3, '0')}",
-                ValidationPass.SEMANTIC, FindingSeverity.WARNING,
-                "/specification_registry/skill_choreographia_001/unresolved_and_proposed_tokens/$index",
-                "$tokenText | status=$status",
-                "explicit unresolved finding retained without an inferred mapping",
-                "Token is explicitly unresolved; source identity and status are preserved without semantic promotion."
+        val unresolvedPath = "/specification_registry/skill_choreographia_001/unresolved_and_proposed_tokens"
+        val unresolved = root.at(unresolvedPath)
+        if (!unresolved.isArray) {
+            findings += finding(
+                "SEM-UNRESOLVED-SHAPE-001", ValidationPass.SEMANTIC, FindingSeverity.ERROR,
+                unresolvedPath, nodeKind(unresolved), "array of source token records",
+                "Unresolved-token collection is absent or has an invalid shape; no symbols were inferred or discarded."
             )
-            if (status.isBlank()) findings += finding(
-                "SEM-TOKEN-${index + 1}", ValidationPass.SEMANTIC, FindingSeverity.ERROR,
-                "/specification_registry/skill_choreographia_001/unresolved_and_proposed_tokens/$index/status",
-                status, "explicit epistemic status", "Token status is missing."
-            )
+        } else {
+            unresolved.forEachIndexed { index, record ->
+                val recordPath = "$unresolvedPath/$index"
+                if (!record.isObject) {
+                    findings += finding(
+                        "SEM-UNRESOLVED-RECORD-${(index + 1).toString().padStart(3, '0')}",
+                        ValidationPass.SEMANTIC, FindingSeverity.ERROR,
+                        recordPath, nodeKind(record), "object with textual token and status",
+                        "Unresolved-token record is not an object; no token identity or status was inferred."
+                    )
+                } else {
+                    val tokenNode = record.get("token")
+                    val statusNode = record.get("status")
+                    val tokenText = if (tokenNode?.isTextual == true) tokenNode.asText() else ""
+                    val status = if (statusNode?.isTextual == true) statusNode.asText() else ""
+                    val tokenObserved = if (tokenNode?.isTextual == true && tokenText.isEmpty()) "empty-string" else nodeKind(tokenNode)
+                    val statusObserved = if (statusNode?.isTextual == true && status.isEmpty()) "empty-string" else nodeKind(statusNode)
+
+                    if (tokenText.isEmpty()) {
+                        findings += finding(
+                            "SEM-UNRESOLVED-TOKEN-${(index + 1).toString().padStart(3, '0')}",
+                            ValidationPass.SEMANTIC, FindingSeverity.ERROR,
+                            "$recordPath/token", tokenObserved, "non-empty literal token string",
+                            "Token identity is missing or is not a non-empty string; no token was inferred."
+                        )
+                    }
+                    if (status.isEmpty()) {
+                        findings += finding(
+                            "SEM-UNRESOLVED-STATUS-${(index + 1).toString().padStart(3, '0')}",
+                            ValidationPass.SEMANTIC, FindingSeverity.ERROR,
+                            "$recordPath/status", statusObserved, "non-empty epistemic status string",
+                            "Token status is missing or is not a non-empty string; no status was inferred."
+                        )
+                    }
+                    if (tokenText.isNotEmpty() && status.isNotEmpty() && status.startsWith("UNRESOLVED")) {
+                        findings += finding(
+                            "SEM-UNRESOLVED-${(index + 1).toString().padStart(3, '0')}",
+                            ValidationPass.SEMANTIC, FindingSeverity.WARNING,
+                            recordPath, "$tokenText | status=$status",
+                            "explicit unresolved finding retained without an inferred mapping",
+                            "Token is explicitly unresolved; source identity and status are preserved without semantic promotion."
+                        )
+                    }
+                }
+            }
         }
 
         // The current supplied YAML has no per-record provenance fields. Report this limitation;
@@ -239,6 +275,17 @@ class MtRegistryValidator(
             "source/provenance reference on each promotable registry record",
             "Provenance completeness is not yet machine-verifiable for this draft registry."
         )
+    }
+
+    private fun nodeKind(node: JsonNode?): String = when {
+        node == null || node.isMissingNode -> "missing"
+        node.isNull -> "null"
+        node.isArray -> "array"
+        node.isObject -> "object"
+        node.isTextual -> "string"
+        node.isNumber -> "number"
+        node.isBoolean -> "boolean"
+        else -> "other"
     }
 
     private fun validateConstitution(root: JsonNode, findings: MutableList<ValidationFinding>) {
