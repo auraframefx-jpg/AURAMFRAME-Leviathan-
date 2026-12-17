@@ -22,6 +22,6 @@ application {
 
 tasks.test {
     useJUnitPlatform()
-    // Fixtures are repository-relative in both standalone and included Gradle execution.
+    // Resolve checked-in fixtures from the repository root in local and CI runs.
     workingDir = rootProject.projectDir
 }

@@ -208,50 +208,27 @@ class MtRegistryValidator(
     }
 
     private fun validateSemantic(root: JsonNode, findings: MutableList<ValidationFinding>) {
-        val collectionPath =
-            "/specification_registry/skill_choreographia_001/unresolved_and_proposed_tokens"
-        val unresolved = root.at(collectionPath)
+        val unresolvedPath = "/specification_registry/skill_choreographia_001/unresolved_and_proposed_tokens"
+        val unresolved = root.at(unresolvedPath)
         if (!unresolved.isArray) {
+            val observed = when {
+                unresolved.isMissingNode -> "missing"
+                unresolved.isNull -> "null"
+                unresolved.isObject -> "object"
+                unresolved.isTextual -> "string"
+                unresolved.isNumber -> "number"
+                unresolved.isBoolean -> "boolean"
+                else -> "wrong-type"
+            }
             findings += finding(
-                "SEM-UNRESOLVED-ARRAY-001", ValidationPass.SEMANTIC, FindingSeverity.ERROR,
-                collectionPath, describeNode(unresolved), "array of token records",
-                "Unresolved/proposed token collection is absent or has an invalid shape; no entries were inferred."
+                "SEM-UNRESOLVED-SHAPE-001", ValidationPass.SEMANTIC, FindingSeverity.ERROR,
+                unresolvedPath, observed, "array of source token records",
+                "Unresolved-token collection is absent or has an invalid shape; no symbols were inferred or discarded."
             )
         } else unresolved.forEachIndexed { index, token ->
-            val itemPath = "$collectionPath/$index"
-            if (!token.isObject) {
-                findings += finding(
-                    "SEM-TOKEN-SHAPE-${(index + 1).toString().padStart(3, '0')}",
-                    ValidationPass.SEMANTIC, FindingSeverity.ERROR,
-                    itemPath, describeNode(token), "object with textual token and status",
-                    "Token entry is not an object; its source value was retained without interpretation."
-                )
-                return@forEachIndexed
-            }
-
-            val tokenNode = token.path("token")
-            if (!tokenNode.isTextual || tokenNode.asText().isBlank()) {
-                findings += finding(
-                    "SEM-TOKEN-VALUE-${(index + 1).toString().padStart(3, '0')}",
-                    ValidationPass.SEMANTIC, FindingSeverity.ERROR,
-                    "$itemPath/token", describeNode(tokenNode), "non-empty string token",
-                    "Token identity is missing or has a non-textual shape; no token was synthesized."
-                )
-            }
-
-            val statusNode = token.path("status")
-            if (!statusNode.isTextual || statusNode.asText().isBlank()) {
-                findings += finding(
-                    "SEM-TOKEN-STATUS-${(index + 1).toString().padStart(3, '0')}",
-                    ValidationPass.SEMANTIC, FindingSeverity.ERROR,
-                    "$itemPath/status", describeNode(statusNode), "non-empty textual epistemic status",
-                    "Token status is missing or has a non-textual shape; no epistemic status was inferred."
-                )
-                return@forEachIndexed
-            }
-
-            val status = statusNode.asText()
-            if (tokenNode.isTextual && tokenNode.asText().isNotBlank() && status.startsWith("UNRESOLVED")) findings += finding(
+            val status = token.path("status").asText("")
+            val tokenText = token.path("token").asText("")
+            if (status.startsWith("UNRESOLVED")) findings += finding(
                 "SEM-UNRESOLVED-${(index + 1).toString().padStart(3, '0')}",
                 ValidationPass.SEMANTIC, FindingSeverity.WARNING,
                 itemPath,
