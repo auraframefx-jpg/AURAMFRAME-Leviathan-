@@ -226,7 +226,9 @@ class DefaultMetaInstructPolicyGate(
 
     override fun recordVerifiedInsight(receipt: VerificationReceipt) {
         if (!receipt.vetoExecuted && receipt.results.values.contains(VerificationStatus.VERIFIED)) {
-            verifiedInsightCount.incrementAndGet()
+            if (processedReceiptIds.add(receipt.id)) {
+                verifiedInsightCount.incrementAndGet()
+            }
         } else {
             throw ConstitutionalViolationException("CONSTITUTIONAL VIOLATION: Cannot record unverified or vetoed receipt as verified insight.")
         }

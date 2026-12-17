@@ -166,10 +166,16 @@ enum class NineRune(
             }
 
             while (index < input.length) {
-                val ch = input[index]
-                if (ch.isWhitespace() || ch == '·') {
+                // Iterate by Unicode code point while retaining JVM UTF-16 offsets.
+                // An isolated surrogate is returned as its own code-point value and
+                // remains an unchanged one-code-unit unresolved segment.
+                val codePoint = input.codePointAt(index)
+                val codeUnitWidth = Character.charCount(codePoint)
+                val nextIndex = index + codeUnitWidth
+
+                if (Character.isWhitespace(codePoint) || codePoint == '·'.code) {
                     flushUnresolved(index)
-                    index++
+                    index = nextIndex
                     continue
                 }
                 val matched = orderedForms.firstOrNull { rune ->
@@ -184,8 +190,8 @@ enum class NineRune(
                     )
                     index += matched.surfaceForm.length
                 } else {
-                    unresolvedBuffer.append(ch)
-                    index++
+                    unresolvedBuffer.append(input, index, nextIndex)
+                    index = nextIndex
                 }
             }
             flushUnresolved(input.length)
