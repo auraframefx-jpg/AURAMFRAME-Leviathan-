@@ -1,8 +1,5 @@
 package dev.aurakai.kernel.domain
 
-import kotlinx.serialization.Serializable
-
-@Serializable
 data class RuntimeReceipt(
     val receiptId: String,
     val codeHash: String,
@@ -14,7 +11,6 @@ data class RuntimeReceipt(
     val sealedAt: Long
 )
 
-@Serializable
 data class CausalReceipt(
     val receiptId: String,
     val baselineL4ReceiptId: String,

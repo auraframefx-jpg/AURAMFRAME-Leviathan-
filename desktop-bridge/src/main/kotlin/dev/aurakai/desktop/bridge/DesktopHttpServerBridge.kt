@@ -1,8 +1,6 @@
 package dev.aurakai.desktop.bridge
 
 import com.sun.net.httpserver.HttpServer
-import dev.aurakai.kernel.bridge.DesktopKernelDispatcher
-import dev.aurakai.kernel.bridge.KernelIngressChannel
 import dev.aurakai.kernel.engine.CognitiveKernel
 import java.net.InetSocketAddress
 import java.util.concurrent.Executors
