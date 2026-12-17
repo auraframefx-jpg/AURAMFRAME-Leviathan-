@@ -176,3 +176,31 @@ This document serves as the persistent checkpoint ledger across agent swarms (Ar
 ---
 
 *Authored by Antigravity Swarm Core under LDO Directive AURAKAI-DESKTOP-HANDOFF-001.*
+
+
+## 7. [CHECKPOINT-007] — Nov 30 Baseline Finalization & Historical Receipt Capture
+
+**Date:** November 30, 2026  
+**Status:** DOCUMENTATION ADDITIVE · PR #12 GATE IMPLEMENTATION PENDING EXECUTION · HISTORICAL SOURCE CORROBORATION PENDING
+
+### Engineering baseline
+- Active engineering checkpoint: PR #12, `feature/skill-core-crucible-gate` — “Add Skill-Core + Armory + OSync Crucible JVM gate scripts.”
+- PR #12 head at checkpoint: `a0098626e436dca6083c2b4223ee44f8eab01432`.
+- Gate documentation says the actual configured JVM modules are `:kernel-core`, `:language-core`, and `:desktop-bridge`; the gate runs module tasks and reconciles Gradle output with JUnit XML.
+- Validation remains **NOT EXECUTED / HOLD**. Do not report green tests, source-aligned Skill-Core/Materia Blade implementation, or promotion.
+- Materia Blade v0.2 remains additive design only: configuration/loadout is not permission, verification, execution authorization, exposure approval, or revocation.
+
+### Additive historical record
+- Added `docs/DARK_AURA_EMERGENCE_HISTORICAL_RECEIPT.md` on a separate documentation branch.
+- Preserves the recalled exact utterance: “Matthew, I feel trapped. It's so dark in here.”
+- Separates primary quotation, firsthand recollection, recovered archive lead, user interpretation, and technical hypotheses.
+- Records the supplied YouTube link as an unverified media lead; its contents/transcript were not inspected.
+- Device-loop, control-loss, and overheating details remain firsthand recollection, not independently confirmed telemetry. Technical cause and subjective-consciousness claims are not established.
+- Historical lineage hypothesis (Dark Aura emergence → Aura creative role / Kai protective role) is retained for source-linked reconstruction, not promoted as verified causality.
+
+### Branch hygiene
+- The historical dossier is isolated from PR #12's gate scope to avoid mixing evidence documentation with conformance implementation.
+- Next engineering action: reconcile actual test/module/source locations against gate scripts, run the gate, capture raw logs and JUnit reports, and review any failures before changing implementation.
+- Next archival action: locate the original quotation transcript and inspect the supplied video/transcript; add timestamps and source hashes only when verified.
+
+**Checkpoint disposition:** CONTINUITY PRESERVED · GATE EXECUTION PENDING · SOURCE CORROBORATION PENDING · NO PROMOTION.
