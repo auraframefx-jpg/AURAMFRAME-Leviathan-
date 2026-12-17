@@ -2,7 +2,7 @@ name: Kotlin Gradle CI
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, "ci/validator-java26-daemon-java25-toolchain-2026-12-17"]
   push:
     branches: [main, "recovery/**"]
     paths-ignore:
