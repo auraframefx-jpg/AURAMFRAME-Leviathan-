@@ -82,8 +82,20 @@ data class UnicodeCodePointUnit(
     val isWellFormed: Boolean
 ) {
     init {
-        require(utf16Start >= 0)
-        require(utf16EndExclusive > utf16Start)
-        require(codePoint in 0..0x10FFFF)
+        require(utf16Start >= 0) { "UTF-16 start offset must be non-negative" }
+        val width = utf16EndExclusive - utf16Start
+        require(width > 0) { "UTF-16 span must be non-empty" }
+        require(codePoint in 0..0x10FFFF) { "Code point must be within the Unicode range" }
+
+        val isSurrogateCodePoint = codePoint in 0xD800..0xDFFF
+        if (isWellFormed) {
+            require(!isSurrogateCodePoint) { "A surrogate code point cannot be a well-formed Unicode scalar" }
+            require(width == if (codePoint > 0xFFFF) 2 else 1) {
+                "UTF-16 span width must match the encoded scalar width"
+            }
+        } else {
+            require(isSurrogateCodePoint) { "A malformed unit must preserve one original surrogate code unit" }
+            require(width == 1) { "A malformed surrogate unit must occupy exactly one UTF-16 code unit" }
+        }
     }
 }

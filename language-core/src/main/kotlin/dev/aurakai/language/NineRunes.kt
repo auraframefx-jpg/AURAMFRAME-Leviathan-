@@ -196,7 +196,18 @@ enum class NineRune(
                     )
                     index += matched.surfaceForm.length
                 } else {
-                    unresolvedBuffer.append(input, index, nextIndex)
+                    if (codePoint in 0xD800..0xDFFF) {
+                        // Preserve each malformed UTF-16 surrogate code unit as its own
+                        // unresolved token; never coalesce distinct malformed units.
+                        flushUnresolved(index)
+                        tokens += RuneToken.UnresolvedSegment(
+                            surface = input.substring(index, nextIndex),
+                            startIndex = index,
+                            endIndex = nextIndex
+                        )
+                    } else {
+                        unresolvedBuffer.append(input, index, nextIndex)
+                    }
                     index = nextIndex
                 }
             }
