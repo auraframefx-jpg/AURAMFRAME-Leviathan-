@@ -203,7 +203,7 @@ class DefaultMetaInstructPolicyGate(
         val grade = corroborator.corroborateContext(assessment, geminiContext, perplexityStream)
         return when (grade) {
             EvidenceGrade.CONTRADICTED -> {
-                QuarantineRegistry.quarantine(payload.merkleRoot.value)
+                QuarantineRegistry.quarantine(payload.payloadDigest.value)
                 EvaluationVerdict.UNRESOLVED_QUARANTINE
             }
             EvidenceGrade.DIRECT, EvidenceGrade.CORROBORATED -> EvaluationVerdict.SNAPSHOT_CURATION
@@ -226,9 +226,16 @@ class DefaultMetaInstructPolicyGate(
 
     override fun recordVerifiedInsight(receipt: VerificationReceipt) {
         if (!receipt.vetoExecuted && receipt.results.values.contains(VerificationStatus.VERIFIED)) {
-            verifiedInsightCount++
+            if (processedReceiptIds.add(receipt.id)) {
+                verifiedInsightCount.incrementAndGet()
+            }
         } else {
             throw ConstitutionalViolationException("CONSTITUTIONAL VIOLATION: Cannot record unverified or vetoed receipt as verified insight.")
+        }
+        // Count each verified receipt identity once, regardless of which public recording
+        // entry point is used. This prevents duplicate calls from inflating the threshold.
+        if (processedReceiptIds.add(receipt.id)) {
+            verifiedInsightCount.incrementAndGet()
         }
     }
 
