@@ -39,7 +39,7 @@ class RegistryValidatorContractTest {
         assertTrue(ValidationDisposition.ACCEPTED_FOR_REVIEW != ValidationDisposition.REJECTED)
         assertTrue(ValidationDisposition.ACCEPTED_WITH_FINDINGS != ValidationDisposition.REJECTED)
     }
-
+    
     @Test
     fun `supplied draft is parsed without repairing its known discrepancies`() {
         val report = validate()
