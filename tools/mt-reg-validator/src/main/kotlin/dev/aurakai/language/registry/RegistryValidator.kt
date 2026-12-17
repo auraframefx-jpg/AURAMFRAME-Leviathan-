@@ -231,15 +231,10 @@ class MtRegistryValidator(
             if (status.startsWith("UNRESOLVED")) findings += finding(
                 "SEM-UNRESOLVED-${(index + 1).toString().padStart(3, '0')}",
                 ValidationPass.SEMANTIC, FindingSeverity.WARNING,
-                "/specification_registry/skill_choreographia_001/unresolved_and_proposed_tokens/$index",
-                "$tokenText | status=$status",
+                itemPath,
+                "${tokenNode.asText()} | status=$status",
                 "explicit unresolved finding retained without an inferred mapping",
                 "Token is explicitly unresolved; source identity and status are preserved without semantic promotion."
-            )
-            if (status.isBlank()) findings += finding(
-                "SEM-TOKEN-${index + 1}", ValidationPass.SEMANTIC, FindingSeverity.ERROR,
-                "/specification_registry/skill_choreographia_001/unresolved_and_proposed_tokens/$index/status",
-                status, "explicit epistemic status", "Token status is missing."
             )
         }
 
@@ -251,6 +246,17 @@ class MtRegistryValidator(
             "source/provenance reference on each promotable registry record",
             "Provenance completeness is not yet machine-verifiable for this draft registry."
         )
+    }
+
+    private fun describeNode(node: JsonNode): String = when {
+        node.isMissingNode -> "missing"
+        node.isNull -> "null"
+        node.isArray -> "array"
+        node.isObject -> "object"
+        node.isTextual -> "string"
+        node.isBoolean -> "boolean"
+        node.isNumber -> "number"
+        else -> node.nodeType.name.lowercase()
     }
 
     private fun validateConstitution(root: JsonNode, findings: MutableList<ValidationFinding>) {
