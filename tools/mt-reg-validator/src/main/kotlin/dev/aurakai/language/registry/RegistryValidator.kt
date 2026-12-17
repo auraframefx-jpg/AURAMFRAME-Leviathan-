@@ -128,6 +128,14 @@ class MtRegistryValidator(
                     "missing: $missing", "all DEC-001 identity guards retained",
                     "A required exact-identity guard is missing."
                 )
+                required.filterNot { expected -> guards.any { it.isTextual && it.asText() == expected } }.forEach { missing ->
+                    findings += finding(
+                        "UNICODE-GUARD-${stableId(missing)}", ValidationPass.UNICODE,
+                        FindingSeverity.ERROR, guardPath,
+                        "missing: $missing", "all DEC-001 identity guards retained",
+                        "A required exact-identity guard is missing."
+                    )
+                }
             }
         }
     }
