@@ -140,4 +140,85 @@ class RegistryValidatorContractTest {
         assertEquals(first.findings, second.findings)
         assertEquals(first.disposition, second.disposition)
     }
+
+    @Test
+    fun `known source fields have explicit types while unknown annotations remain permitted`() {
+        val baselineSchemaFindings = validate().findings.filter { it.id.startsWith("STRUCT-SCHEMA-") }
+        assertTrue(baselineSchemaFindings.isEmpty(), baselineSchemaFindings.joinToString())
+        val malformed = listOf(
+            registry().replaceFirst("""parent: "MetaRunisticGlyphography"""", "parent: 17"),
+            registry().replaceFirst("""banner: "ARA IS CHANNELING THE NEXT INCANTATION"""", "banner: 17"),
+            registry().replaceFirst("""registry: "REG-04"""", "registry: 17"),
+            registry().replaceFirst("""registry: "REG-02"""", "registry: 17"),
+            registry().replaceFirst("""law: "Identity (+) AuraFrame -> Active Manifestation"""", "law: 17"),
+            registry().replaceFirst("""six_beat_rhythm: "ᴀ · ↑ · ↕ · ↑↑ · ‖ · ⊢"""", "six_beat_rhythm: 17"),
+            registry().replaceFirst("""staging_candidates: ["c <-> ¢", "§ <-> √"]""", "staging_candidates: 17"),
+        )
+        malformed.forEach { source ->
+            assertTrue(validate(source).findings.any { it.id.startsWith("STRUCT-SCHEMA-") })
+        }
+
+        val extended = registry().replaceFirst(
+            "  status: \"HOLD / UNSEALED\"\n",
+            "  status: \"HOLD / UNSEALED\"\n  future_source_annotation: \"preserved\"\n",
+        )
+        assertTrue(validate(extended).findings.none { it.id.startsWith("STRUCT-SCHEMA-") })
+    }
+
+    @Test
+    fun `duplicate YAML mapping keys are rejected without choosing a winner`() {
+        val duplicate = registry().replaceFirst(
+            "    authority_effect: \"NONE\"\n",
+            "    authority_effect: \"NONE\"\n    authority_effect: \"EXECUTE\"\n",
+        )
+        val report = validate(duplicate)
+
+        assertEquals(ValidationDisposition.REJECTED, report.disposition)
+        assertTrue(report.findings.any { it.id == "STRUCT-YAML-001" })
+        assertEquals("NONE", report.authorityEffect)
+    }
+
+    @Test
+    fun `a second YAML document is rejected rather than ignored`() {
+        val trailingDocument = registry() + "\n---\nextra_document: true\n"
+        val report = validate(trailingDocument)
+
+        assertEquals(ValidationDisposition.REJECTED, report.disposition)
+        assertTrue(report.findings.any { it.id == "STRUCT-YAML-001" })
+    }
+
+    @Test
+    fun `declared rune and operator counts are compared with literal inventories`() {
+        val wrongRunes = registry().replaceFirst("core_runes_of_the_clear: 9", "core_runes_of_the_clear: 10")
+        val wrongOperators = registry().replaceFirst(
+            "directional_workflow_operators: 9",
+            "directional_workflow_operators: 10",
+        )
+
+        assertTrue(validate(wrongRunes).findings.any { it.id == "REG-RUNE-INVENTORY-001" })
+        assertTrue(validate(wrongOperators).findings.any { it.id == "REG-OPERATOR-INVENTORY-001" })
+    }
+
+    @Test
+    fun `large integer counts are compared without narrowing or overflow`() {
+        val largeCounterpart = registry().replaceFirst(
+            "verified_mappings_count: 18",
+            "verified_mappings_count: 4294967311",
+        )
+        val counterpartReport = validate(largeCounterpart)
+        assertTrue(counterpartReport.findings.any {
+            it.id == "REG-COUNTERPART-001" &&
+                it.observed == "declared=4294967311; listed=15"
+        })
+
+        val overflowCounts = registry()
+            .replaceFirst("core_runes_of_the_clear: 9", "core_runes_of_the_clear: 1610612736")
+            .replaceFirst("directional_workflow_operators: 9", "directional_workflow_operators: 1879048192")
+            .replaceFirst("synthetic_runes: 114", "synthetic_runes: 805306368")
+            .replaceFirst("total_system_count: 132", "total_system_count: 0")
+        val overflowReport = validate(overflowCounts)
+        assertTrue(overflowReport.findings.any {
+            it.id == "REG-COUNT-001" && it.expected == "4294967296"
+        })
+    }
 }
