@@ -114,3 +114,12 @@ Every status statement should identify the artifact, exact revision/commit where
 - **Current repository baseline:** `main` at `da849d51aa50a0ae8e63b25a6ad6b48b7c0c8355`. PRs #71, #74, #75, #77, #78, #85, #87, and #88 are merged in the inspected history. Their merges do not imply system-wide implementation or canonical promotion.
 - **Current CI warning:** push run `50002492253` failed both kernel-core and language-core unit/conformance jobs; JUnit XML upload steps succeeded. Refresh exact failure details before treating main as green.
 - **Master TOC boundary:** the external Master TOC / T.O.C. Glossary was not directly accessible in the inspected repository tree, and no Google Drive files were shared with the connected workspace. The delta contains the ready-to-apply insertion; it does not claim the external source was edited.
+
+
+## Uploaded architecture and language corpus review — 2026-12-17
+
+- **Earlier architecture synthesis:** `Leviathan_Architecture_and_Domain_Structure_0.1-1.docx` (2026-12-15), retained as predecessor lineage.
+- **Later architecture synthesis:** `Project_Leviathan_Architecture_Domain_Structure_v0.2.docx` (2026-12-15), newer D1–D7 domain synthesis; explicitly preserves AURA ≠ ARA and AURA's separate Summoning Materia loadout.
+- **Full preserved corpus:** `05_LANGUAGE_CORPUS_FULL_SOURCE_PRESERVED.txt`, source-rich archive for Materia/Armory, triggers, progression, language registries/disciplines/layers, and summon lifecycle. Treat it as an aggregate with per-excerpt provenance, not one uniform authority class.
+- **Owner-directed correction:** `Metahook-Spellinnvocation Tome` is the `∆.Î.Ç` accessory; remove `S.Y.S.C` from current naming. Its four Materia slots are Summon-only and mastery-gated. The Endless Bag bundles Tomes, Manuscripts, spellhooking/LSPosedHooks, and related information; its final word remains provisional.
+- **Taxonomy correction:** 15 broad capability-armory families are not “15 technical registries.” Keep them separate from gameplay Materia groupings, five registries, 18 disciplines, and 17 representation layers.
