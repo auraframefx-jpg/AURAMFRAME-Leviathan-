@@ -1,8 +1,8 @@
 [versions]
 # Core Build Tools
 agp = "9.2.1"
-kotlin = "2.4.0"
-ksp = "2.3.9"
+kotlin = "2.5.0"
+ksp = "2.3.15"
 gradle = "9.5.1"
 
 # SDK Versions
@@ -150,7 +150,7 @@ okhttp = { module = "com.squareup.okhttp3:okhttp", version.ref = "okhttp" }
 gson = { module = "com.google.code.gson:gson", version = "2.14.0" }
 moshi = { module = "com.squareup.moshi:moshi", version = "1.15.2" }
 moshi-kotlin = { module = "com.squareup.moshi:moshi-kotlin", version = "1.15.2" }
-kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version = "1.11.0" }
+kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version = "1.13.0" }
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version = "1.11.0" }
 kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version = "1.11.0" }
 kotlinx-play-services-coroutines = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-play-services", version = "1.11.0" }
