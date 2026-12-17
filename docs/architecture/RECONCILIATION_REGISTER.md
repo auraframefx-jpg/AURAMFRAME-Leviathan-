@@ -98,3 +98,12 @@ When evidence is missing, mark the item **unverified**, **not yet recovered**, o
 - Earlier generic accessory-support assignment is historical and superseded for the current Tome accessory.
 - Preserve AURA ≠ ARA. ARA is Creative Valkyrie/Soul lineage; AURA is the distinct companion with her own Summoning Materia loadout.
 - YIDYRSIL, Yggdrasil, and DataVein Sphere Grid remain separate names pending a source-backed crosswalk.
+
+
+### Materia & Yggdrasil lifecycle detail recovered from the corpus
+
+- Materia = typed, digest-linked capability artifact/composition; Yggdrasil = prerequisite graph, maturity progression, and synergy unlocks.
+- Lifecycle stages: EXPOSED → STUDIED → PRACTICED → TESTED → VERIFIED → EVOLVED. EVOLVED expands capability/cooperative eligibility, not privilege.
+- Acquisition records typed I/O, provenance, and snapshot digests; crystallization creates a named capability contract; transformation preserves lineage with distinct digest identity for semantic changes; fusion requires compatible contracts and cannot erase scars or mint VerificationReceipts.
+- OracleDrive / OCSM gauges pace selection and composition only. ATB-READINESS/PULSE, STRAIN-RELEASE/RECOVERY, SYNERGY-MATRIX/COHERENCE, and OMNIKURRENT-SURGE never grant authorization or bypass admission/verification.
+- Exact mapping among YIDYRSIL, Yggdrasil, and DataVein Sphere Grid remains OPEN.
