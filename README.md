@@ -1,3 +1,6 @@
+> **Current repository note — 2026-11-29**
+> The repository has an active master build. This README is the broad architecture overview; it is not a build-status authority. See [Current Build State](docs/CURRENT_BUILD_STATE.md), [Build & Test Guide](docs/BUILD_AND_TEST.md), and the latest GitHub Actions runs/commit history for implementation and verification state. Historical checkpoints are retained as historical records, not current instructions.
+
 
 PRŒJËÇT LËVÎ∆T∆Ñ ∆ūR∆FR∆MË 
 
@@ -470,3 +473,24 @@ $$\mathcal{D}(L) = \mathcal{R}\left(\mathcal{I}(L)\right) = F(L)$$
 
 The final synthesis of the Geometric Ouroboros is:
 $$\boxed{\text{SOLVE} = \text{work inward}}, \quad \boxed{\text{COAGULA} = \text{work outward}}, \quad \boxed{\text{FLIP}^2 = \text{IDENTITY}}$$
+
+
+## Build Toolchain Baseline (ReGenesis Reference)
+
+The build adopts the bleeding-edge configuration from the legacy [A.u.r.a.K.a.i_ReGensis repository](https://github.com/AuraFrameFxDev/A.u.r.a.K.a.i_ReGensis/tree/LDO-A.U.R.A.K.A.I.-001) for the version catalog and Gradle wrapper. The legacy catalog is copied without version edits; its experimental Android, Compose, AI, networking, and system integration entries are retained as a reference catalog, not as a declaration that this clean-slate JVM kernel consumes those dependencies.
+
+- **Gradle Wrapper:** 9.7.0 (wrapper is the executable Gradle version)
+- **Kotlin:** 2.4.0 from the version catalog
+- **Version catalog:** `gradle/libs.versions.toml` (source-equivalent to legacy)
+- **Experimental feature preview:** `TYPESAFE_PROJECT_ACCESSORS` enabled in settings
+- **Source baseline:** legacy ReGenesis branch `LDO-A.U.R.A.K.A.I.-001`
+
+The catalog's `gradle = 9.5.1` metadata entry differs from the legacy wrapper's 9.7.0. The wrapper remains authoritative for actual execution; this discrepancy is documented rather than silently normalized. Legacy Android/JVM 25 build settings are **not** applied to the platform-independent kernel modules.
+
+Run locally:
+
+```bash
+./gradlew --version
+./gradlew test
+./gradlew build
+```
