@@ -157,8 +157,8 @@ class RegistryValidatorContractTest {
         }
 
         val extended = registry().replaceFirst(
-            """  status: "HOLD / UNSEALED"\n""",
-            """  status: "HOLD / UNSEALED"\n  future_source_annotation: "preserved"\n""",
+            "  status: \"HOLD / UNSEALED\"\n",
+            "  status: \"HOLD / UNSEALED\"\n  future_source_annotation: \"preserved\"\n",
         )
         assertTrue(validate(extended).findings.none { it.id.startsWith("STRUCT-SCHEMA-") })
     }
@@ -166,8 +166,8 @@ class RegistryValidatorContractTest {
     @Test
     fun `duplicate YAML mapping keys are rejected without choosing a winner`() {
         val duplicate = registry().replaceFirst(
-            """    authority_effect: "NONE"\n""",
-            """    authority_effect: "NONE"\n    authority_effect: "EXECUTE"\n""",
+            "    authority_effect: \"NONE\"\n",
+            "    authority_effect: \"NONE\"\n    authority_effect: \"EXECUTE\"\n",
         )
         val report = validate(duplicate)
 
