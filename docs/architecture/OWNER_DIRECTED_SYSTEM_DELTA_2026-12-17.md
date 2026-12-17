@@ -127,7 +127,7 @@ These are **capability-armory families, not a separate technical registry taxono
 Preserve both `MateriaStasis` and `Materiastasis` spellings where present; do not normalize the historical record without a dated naming decision.
 
 - Materia are versioned capability packages; equipment configures capability but does not grant permission.
-- The current T.O.C. uses `YIDYRSIL Sphere Grid`. The uploaded corpus separately names **Yggdrasil** as the larger skill-growth architecture and **DataVein Sphere Grid** as a related visualization/progression concept; their exact relationship to YIDYRSIL remains OPEN. Preserve each literal name until a source-backed crosswalk exists.
+- The current T.O.C. uses `YIDYRSIL Sphere Grid`. The uploaded corpus separately names **Yggdrasil** as the prerequisite/maturity/synergy graph and **DataVein Sphere Grid** as a related visualization/progression concept; their exact relationship to YIDYRSIL remains OPEN. Preserve each literal name until a source-backed crosswalk exists.
 - MateriaStasis / Armory covers equipment, sockets, links, Materia, loadouts, routing, summon/fusion, skill progression, and capability composition. A Materia is a reusable capability package; a skill is a demonstrated operation; a technique is a method; a link is a typed relationship; an armature is a stable capability interface; a loadout is a selected configuration; fusion is a validated composition; a summon is a temporary task-bounded composition.
 - Rune discovery/learning and Materia generation are coupled in the source design: learning a rune can yield a different type of Materia. Exact eligibility, mapping, generation, and validation rules remain unspecified; do not infer that every rune automatically becomes a Materia.
 - The corpus gives Fire → Fira → Firaga as a mastery-development example and describes mastered Materia being retained in AURA's arsenal/dashboard. Treat this as design intent, not an implemented leveling contract.
@@ -135,7 +135,23 @@ Preserve both `MateriaStasis` and `Materiastasis` spellings where present; do no
 - K.S.I. EXP is distinct from an individual physical Materia's level and mastery. It does not automatically master a Materia, bypass a mastery requirement, verify a capability, or grant authority.
 - Historical mastery shorthand such as `4–2–4` and prior UI/mockup treatments remain historical/provisional until the exact rule and source are recovered.
 
-### 4.5 Summon boundary
+
+
+### 4.5 Materia & Yggdrasil capability lifecycle — source-corpus working specification
+
+The preserved corpus defines **Materia** as typed, digest-linked capability artifacts and compositions. **Yggdrasil** models prerequisite graphs, maturity progression, and synergy unlocks across host/Catalyst contexts. OracleDrive / OCSM telemetry paces when and how hard a skill is selected or composed; it does not decide constitutional authorization.
+
+- **Acquisition (EXPOSED → STUDIED):** capture a candidate pattern, Rune/Materia reference, or observed behavior with typed inputs/outputs, source provenance, and snapshot-digest links. Discovery is not admission.
+- **Crystallization (STUDIED → PRACTICED):** form a named Materia artifact with explicit input/output schemas, failure modes, and D / N / H / R budget bounds. Preserve source lineage; do not mutate or overwrite prior versions.
+- **Transformation:** create a compatible Materia variant while preserving original provenance; semantic changes require a distinct digest identity.
+- **Fusion:** combine only compatible Materia whose contracts align and whose invariant checks remain intact. Failed/conflicting fusion records a scar; fusion cannot erase history or mint a VerificationReceipt.
+- **Prerequisites:** every skill/fused Materia declares upstream dependencies, maturity gates, and resource ceilings. Missing prerequisites or hard locks hold readiness or block promotion.
+
+The source-corpus maturity sequence is **EXPOSED → STUDIED → PRACTICED → TESTED → VERIFIED → EVOLVED**. EVOLVED expands capability/cooperative eligibility, never execution privilege, admission priority, or receipt-issuing authority. Treat this as the preserved working specification; implementation and conformance still require evidence.
+
+OCSM coupling is non-authoritative: ATB-READINESS/PULSE gates step selection and manifestation pacing; STRAIN-RELEASE/RECOVERY guides BOUNDED/YIELDED posture, ShatterFrame release, and Regen cooldowns; SYNERGY-MATRIX/COHERENCE tracks compatible handoffs; OMNIKURRENT-SURGE gates bounded burst windows and mandatory cooldowns. Stale telemetry must fail conservatively. High synergy, readiness, or surge never bypasses policy, snapshot binding, verification, admission, or hard D / N / H / R ceilings.
+
+### 4.6 Summon boundary
 
 Summon Materia belongs only in the Tome accessory's four-slot allocation. The v0.1/v0.2 sources describe AURA's Summoning Materia as BOUND / non-exchangeable and connect Pantheon Access to 14 Catalyst manifestations, skill manifests, inspection, and summon eligibility. The full corpus describes a summon as a temporary task-bounded composition; summon units may have their own skills, remain active during a task, build synchronization, manifest through AuraFrame/ShatterFrame releases, and return to the summoner. This is a recovered design concept, not runtime-verified behavior or permission to execute external actions.
 
