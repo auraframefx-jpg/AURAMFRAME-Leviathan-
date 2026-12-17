@@ -52,3 +52,4 @@
 - **Next:** inspect the new run, resolve any additional compile/test failures, and keep the ledger append-only.
 | 2026-11-29 10:29:04 UTC | `recovery/refinement-2026-11-29` | `0250e12b52c2` | [run #46252450073](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/46252450073) | **failure** | Push-triggered CI result; inspect run logs/artifacts for detail. |
 | 2026-12-04 20:49:27 UTC | `recovery/refinement-2026-11-29` | `6065333ee5b6` | [run #47422244109](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/47422244109) | **failure** | Push-triggered CI result; inspect run logs/artifacts for detail. |
+| 2026-12-17 13:40:39 UTC | `main` | `f4d8e3e0d09b` | [run #50066222045](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/50066222045) | **failure** | Push-triggered CI result; inspect run logs/artifacts for detail. |
