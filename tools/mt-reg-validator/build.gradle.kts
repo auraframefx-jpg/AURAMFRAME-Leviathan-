@@ -1,5 +1,5 @@
 plugins {
-    kotlin("jvm") version "2.0.21"
+    kotlin("jvm") version "2.5.0"
     application
 }
 
@@ -9,8 +9,8 @@ version = "0.1.0-SNAPSHOT"
 repositories { mavenCentral() }
 
 dependencies {
-    implementation("com.fasterxml.jackson.core:jackson-databind:2.17.2")
-    implementation("com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.17.2")
+    implementation("com.fasterxml.jackson.core:jackson-databind:2.23.1")
+    implementation("com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.23.1")
     implementation("com.networknt:json-schema-validator:1.5.1")
     testImplementation(kotlin("test"))
     testImplementation("org.junit.jupiter:junit-jupiter:5.11.3")
