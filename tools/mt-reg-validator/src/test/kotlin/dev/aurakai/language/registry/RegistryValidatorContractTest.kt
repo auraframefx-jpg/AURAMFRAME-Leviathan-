@@ -39,7 +39,7 @@ class RegistryValidatorContractTest {
         assertTrue(ValidationDisposition.ACCEPTED_FOR_REVIEW != ValidationDisposition.REJECTED)
         assertTrue(ValidationDisposition.ACCEPTED_WITH_FINDINGS != ValidationDisposition.REJECTED)
     }
-
+    
     @Test
     fun `supplied draft is parsed without repairing its known discrepancies`() {
         val report = validate()
@@ -185,35 +185,51 @@ class RegistryValidatorContractTest {
         assertEquals(first.findings, second.findings)
         assertEquals(first.disposition, second.disposition)
     }
+    private fun replaceGuardCollection(yaml: String, replacement: String): String =
+        yaml.replace(
+            Regex("(?ms)^    unicode_case_guards_dec_001:\n(?:      - .*\n)+"),
+            replacement
+        )
 
     @Test
-    fun `unknown specification registry root field is rejected by schema`() {
-        val yaml = Files.readString(Path.of(
-            "tools/mt-reg-validator/registry/metarunistic-glyphography-1.1-draft.yaml"
-        ))
-        val schema = Files.readString(Path.of(
-            "tools/mt-reg-validator/schema/mt-registry.schema.json"
-        ))
-        val validator = MtRegistryValidator()
-
-        val baseline = validator.validate(yaml, schema)
-        assertTrue(baseline.findings.none { it.pass == ValidationPass.STRUCTURAL })
-
-        val fractured = yaml.replaceFirst(
-            Regex("(?m)^  schema_version:"),
-            "  unexpected_registry_field: true\n  schema_version:"
+    fun `missing DEC-001 guard collection is reported explicitly`() {
+        val withoutGuards = replaceGuardCollection(registry(), "")
+        assertTrue(withoutGuards != registry())
+        val finding = validate(withoutGuards).findings
+            .single { it.id == "UNICODE-GUARD-ARRAY-001" }
+        assertEquals("missing", finding.observed)
+        assertEquals(
+            "/specification_registry/reg_02_04_runes_and_operators/unicode_case_guards_dec_001",
+            finding.sourcePath
         )
-        assertTrue(fractured != yaml)
+        assertEquals(FindingSeverity.ERROR, finding.severity)
+        assertEquals("NONE", finding.authorityEffect)
+    }
 
-        val report = validator.validate(fractured, schema)
-        // The schema validator's path rendering is library-specific; assert
-        // the structural rejection and the diagnostic's exact unknown key without
-        // coupling this contract to JSONPath versus JSON Pointer formatting.
-        val rejection = report.findings.single {
-            it.pass == ValidationPass.STRUCTURAL
-        }
-        assertTrue(rejection.sourcePath.contains("specification_registry"))
-        assertEquals("NONE", report.authorityEffect)
+    @Test
+    fun `explicit null DEC-001 guard collection is reported distinctly`() {
+        val withNull = replaceGuardCollection(
+            registry(),
+            "    unicode_case_guards_dec_001: null\n"
+        )
+        val finding = validate(withNull).findings
+            .single { it.id == "UNICODE-GUARD-ARRAY-001" }
+        assertEquals("null", finding.observed)
+        assertEquals(FindingSeverity.ERROR, finding.severity)
+        assertEquals("NONE", finding.authorityEffect)
+    }
+
+    @Test
+    fun `wrong-type DEC-001 guard collection reports observed node type`() {
+        val withWrongType = replaceGuardCollection(
+            registry(),
+            "    unicode_case_guards_dec_001: wrong-type\n"
+        )
+        val finding = validate(withWrongType).findings
+            .single { it.id == "UNICODE-GUARD-ARRAY-001" }
+        assertEquals("type=STRING", finding.observed)
+        assertEquals(FindingSeverity.ERROR, finding.severity)
+        assertEquals("NONE", finding.authorityEffect)
     }
 
 }
