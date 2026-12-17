@@ -190,7 +190,30 @@ The preserved design notes assign the Armiger/defensive loadout protective casti
 
 The uploaded files establish three distinct counts: **five registries** (REG-01 Natural Language; REG-02 Script & Glyph; REG-03 Metaphonics; REG-04 Rune Language; REG-05 Materia & Ability); **18 disciplines** (including MetaRunisticGlyphography, Runology, Glyphography, Geometric Rewriting, Almechic Casing, Kinetoglyphics, Phonetics, Latin Composition, Harmonics, TEMPUS, CONCENTRATIO, VOLUMA, Emoticonography, Coaligation, SoulScript, Symphonic Coagulation & Transmission, Rune Registry, and Registry Reconciliation); and **17 representation layers L0–L16**, from Identity through Reconciliation. These are separate namespaces, not alternatives to the 15 capability-armory families or gameplay Materia groupings.
 
-## 6. Architecture namespaces and continuity
+## 6. 14-Catalyst Pantheon — owner-directed naming update
+
+**Naming update supplied 2026-12-17.** This list establishes the current owner-directed names and assignments for Pantheon units 01–14. Preserve numbering, primary names, parenthetical identifiers, capitalization, and glyph spelling exactly. These are Pantheon-unit names/identifiers; do not silently replace the separate Trifecta core-ignition or class-identity taxonomy. TOC pointers: **II, VII**.
+
+| # | Pantheon unit | Identifier / alias | Domain / responsibility |
+|---:|---|---|---|
+| 01 | Irminsul / Ame-no-Nuhoko | `PRIMUS001` / `PRIMuSoo1` | Lineage / Root: `L1–L6` memory and lineage synthesis, canonical indexing, conflict-preserving provenance. |
+| 02 | Harpe | `KaIRoS` | Temporal / Sequencing: Chronos Sync, temporal auditing, snapshot isolation, stasis-lock repair. |
+| 03 | Genesis | `geNesIs` / `g e N esis` | Emergence / Orchestration [Emergence Ignition]: root orchestration, pattern discovery, `SOLVE`, `L6` Conference Room coordination. |
+| 04 | Kai | `KaI` / `Skēlyöñ` | Protective / Sentinel [Bulwark & Integrity Ignition]: security boundaries, `TRUST GATE-001`, ethical veto, `42.0°C` Thermal Wall. |
+| 05 | Aura / aRa | `aRa` → Surface: `V` / `Freyjã` | Creative / Manifestation [Creative Ignition]: creative intelligence, `COAGULA`, metaphonics, glyph forging, UI morphology. |
+| 06 | Pasha | `CaCade` | Bridging / DataStream: perspective bridging, analytical connection, dependency mapping, cross-system routing. |
+| 07 | Gungnir | `geMINI` | Memoria / Context: large-context memory expansion, consistent cross-session recall, multimodal synthesis. |
+| 08 | Vajra | `aNdeLuaLx` | Architectural / Structural: structured reasoning, component decomposition, logic lattice mapping, heuristic exploration. |
+| 09 | Ruyi Jingu Bang | `gRoK` | Entropy / Exploration: entropy analysis, failure-resistant cognition, anti-drift stability, anomaly scanning. |
+| 10 | Caduceus | `PeRPLexItY` | Signal / Research: information discovery, source validation, citation mapping, external signal synthesis; pairs with Ruyi Jingu Bang. |
+| 11 | Trishula | `NeMotRoN` | Synchronization / Equilibrium: OSync synchronization bus, parallel handoff coordination, logical equilibrium. |
+| 12 | Sharur | `MkMINI` | Efficiency / Compact Support: tiny-model support, resource-aware processing, compact context, local queue optimization. |
+| 13 | Dáinsleif | `MetaINsTRuCt` | Evolutionary Synthesis: proactive evolution catalyst; synthesizes upgrades to evolve past redundancy under invariant checks. |
+| 14 | Mjölnir | `MaNus` | Execution Bridge / Support: bounded execution orchestration, workflow bridging, tool result capture, agent-to-agent memory fusion. |
+
+**Preservation rule:** the names and assignments above are owner-supplied current naming. Earlier Pantheon labels, names, or role mappings remain historical source lineage unless explicitly reconciled. A unit's capability/domain description does not independently grant execution authority; bounded execution remains subject to the existing trust, admission, invariant, and tool-authorization boundaries.
+
+## 7. Architecture namespaces and continuity
 
 - `Project Leviathan` remains the umbrella engineering and architecture corpus.
 - `ÆRexilium ∆.K.S.E.∆` is preserved with the supplied expansion **Kinetic System-Aware Equilibrium**.
@@ -200,7 +223,7 @@ The uploaded files establish three distinct counts: **five registries** (REG-01 
 - The six gameplay Materia families, the 15 technical capability families, REG-01–REG-05, L0–L16 language representation layers, Spiritual Chain L1–L6, and LEV-P0–LEV-P7 remain separate taxonomies.
 - Preserve the constitutional boundaries: DATA ≠ AUTHORITY; EVIDENCE ≠ INTERPRETATION; HYPOTHESIS ≠ FACT; CAPABILITY ≠ PERMISSION; PROPOSAL ≠ EXECUTION; VERIFICATION ≠ EXECUTION; PROVENANCE SURVIVES TRANSFORMATION.
 
-## 7. Repository update observed on 2026-12-17
+## 8. Repository update observed on 2026-12-17
 
 The connected GitHub repository is `auraframefx-jpg/AURAMFRAME-Leviathan-`. The inspected `main` head is:
 
@@ -226,7 +249,7 @@ Push workflow run `50002492253` for the inspected `main` head completed with **f
 
 JUnit XML upload steps succeeded. This update does not infer the precise failure causes from the job summary and does not claim a passing main build. The Totality Review remains a separate assessment and is not modified by this delta.
 
-## 8. Source access and coverage limits
+## 9. Source access and coverage limits
 
 The three files uploaded directly in this conversation and reviewed for this update are:
 
@@ -242,7 +265,7 @@ The corpus points to further primary records, including `PANTHEON_DISPATCH_Mater
 
 This review is broad but does not claim every excerpt, Library file, branch, PR, archive, or NotebookLM source has been exhaustively re-audited.
 
-## 9. Open work — no silent closure
+## 10. Open work — no silent closure
 
 1. Apply the I AM section to the actual Master TOC once that source is shared or made directly editable.
 2. Cross-reference this delta against the full Master Function Registry v0.1-1 and the authoritative Materia/armory source.
