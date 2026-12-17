@@ -1,7 +1,7 @@
 # Project Leviathan — Documentation Index & Source-of-Truth Map
 
 **Document ID:** DOC-INDEX-001  
-**Updated:** 2026-12-05  
+**Updated:** 2026-12-17  
 **Status:** Additive documentation control
 
 ## How to use this repository
@@ -106,3 +106,11 @@ Every status statement should identify the artifact, exact revision/commit where
 ## Engineering integration control — 2026-12-11
 
 - **Branch convergence and PR consolidation audit:** `docs/BRANCH_CONVERGENCE_AND_PR_CONSOLIDATION_AUDIT_2026-12-11.md`. Maps the 59-branch / 56-PR snapshot into seven candidate integration tracks, records stacked and overlapping PR families, and defines a non-destructive integration order. This is a metadata and commit-comparison audit; it is not merge approval or combined-build evidence.
+
+
+## Additive system update — 2026-12-17
+
+- **Owner-directed system delta:** `docs/architecture/OWNER_DIRECTED_SYSTEM_DELTA_2026-12-17.md`. Records the I AM section intended for the top of the T.O.C. Glossary; the current Trifecta/class mapping; `∆.Î.Ç` and `Metahook-Spellinnvocation Tome`; Summon Materia-only S1–S4 accessory assignment; Endless Bag contents; six gameplay Materia families vs the separate 15-family technical taxonomy; and source/access limitations. Additive design capture, UNSEALED / HOLD.
+- **Current repository baseline:** `main` at `da849d51aa50a0ae8e63b25a6ad6b48b7c0c8355`. PRs #71, #74, #75, #77, #78, #85, #87, and #88 are merged in the inspected history. Their merges do not imply system-wide implementation or canonical promotion.
+- **Current CI warning:** push run `50002492253` failed both kernel-core and language-core unit/conformance jobs; JUnit XML upload steps succeeded. Refresh exact failure details before treating main as green.
+- **Master TOC boundary:** the external Master TOC / T.O.C. Glossary was not directly accessible in the inspected repository tree, and no Google Drive files were shared with the connected workspace. The delta contains the ready-to-apply insertion; it does not claim the external source was edited.
