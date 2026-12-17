@@ -35,7 +35,7 @@ material = "1.14.0"
 
 # Hilt DI
 hilt = "2.61"
-hilt-ext = "1.4.0-beta01"
+hilt-ext = "1.4.0"
 
 # Firebase & AI
 firebase-bom = "34.15.0"
