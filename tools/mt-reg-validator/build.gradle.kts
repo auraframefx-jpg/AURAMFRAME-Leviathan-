@@ -22,6 +22,6 @@ application {
 
 tasks.test {
     useJUnitPlatform()
-    // Contract fixtures are repository-relative; keep test execution anchored at the checkout root.
+    // Resolve checked-in fixtures from the repository root in local and CI runs.
     workingDir = rootProject.projectDir
 }

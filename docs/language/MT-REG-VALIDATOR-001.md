@@ -2,8 +2,8 @@
 
 **Status:** PROPOSED · HOLD / UNSEALED  
 **Authority effect:** NONE  
-**Execution:** Historical GitHub Actions execution observed; current-head verification pending  
-**Conformance evidence:** Historical predecessor evidence only; updated validator behavior requires fresh exact-head CI  
+**Execution:** TESTED ON EXACT REVISION (see evidence below)  
+**Conformance evidence:** PARTIAL · validator contract suite only  
 **Scope:** language-tooling / registry validation; explicitly outside `kernel-core`.
 
 ## Purpose
@@ -56,24 +56,29 @@ The validator cannot:
 - repair or rewrite the source registry;
 - establish runtime behavior from schema conformance.
 
-## Verification plan
+## Build integration
 
-Run from this directory:
+The standalone tool is registered as the Gradle subproject `:tools:mt-reg-validator` in the root `settings.gradle.kts`. It remains outside `kernel-core` and `language-core`.
+
+Run from the repository root:
 
 ```bash
-gradle test
+./gradlew :tools:mt-reg-validator:test --no-daemon --stacktrace
 ```
 
-A successful test run must be recorded against the exact commit and environment. Historical evidence (not current-head proof): workflow `47581301852` (`MetaRunisticGlyphography Validator`) completed successfully on 2026-12-05 for PR #31 predecessor head `266f20696a3a5d78bef969ce875a8f2f62f7ace0`. The job ran `:tools:mt-reg-validator:test` with Java 21 and Gradle 8.8 and reported `BUILD SUCCESSFUL`. The run predates the unresolved-token reporting repair now present on PR #30 head `5062765e477a739cab0e49855a4cd25f774b9373`; it does not verify that repair. Current PR #30 head has no associated completed workflow result. No local build or test execution is claimed.
+A GitHub Actions workflow is defined at `.github/workflows/mt-reg-validator.yml`.
 
+Contract tests cover supplied-draft parsing, preserved discrepancy/provenance findings, Cyrillic `Я` versus Latin `R`, non-`NONE` authority rejection, unresolved-token retention, malformed YAML rejection, deterministic findings/digest, and authority-free report models.
 
-## Evidence ledger — 2026-12-06
+## Exact-revision CI evidence
 
-- **Integrated validation:** PR #33 head `2db546d23647aec43b771271615e060dda93f01d`, workflow run [47628743551](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/47628743551), generated merge commit `3a3ec9a` (merge of that head into `ce55de180007656c91f76af585fd01a3e554817d`). Both independent jobs succeeded: `:tools:mt-reg-validator:test` (4 actionable tasks) and `:language-core:test` (6 actionable tasks), Java 21 / Gradle 8.8. Raw job logs confirm both `BUILD SUCCESSFUL`.
-- The PR #33 tested validator source and test contain the unresolved-token finding implementation and explicit assertions for `Ò`, `ö`, and `ó`, including warning severity and `authorityEffect = NONE`. This is integrated-merge-context evidence, not isolated PR #30 head evidence.
-- The run returned no downloadable artifacts. JUnit XML files and per-test totals were therefore not independently reconciled for this run.
-- PR #30 current source head at the time of this evidence entry was `5062765e477a739cab0e49855a4cd25f774b9373`; its documentation-only evidence update is tracked separately. Do not describe the PR #33 run as a run on PR #30's head.
+- Workflow: **MetaRunisticGlyphography Validator**
+- Run: [47576728179](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/47576728179)
+- Event: `pull_request`
+- Tested PR head SHA: `7471a0f739c2d0d91f32274f09717ce216641e41`
+- Job: `Kotlin registry validator contract tests`
+- Job conclusion: **SUCCESS**
+- The workflow executed `./gradlew :tools:mt-reg-validator:test --no-daemon --stacktrace`.
 
+This is evidence only for the standalone validator contract-test job at the exact SHA above. It does not establish language-core conformance, application tests, canonical registry validity, semantic correctness, runtime behavior, or governance promotion. The run did not execute the eight Crucible checkpoints.
 
-- **Updated unresolved-status assertion:** PR #33 head `b0241fb144bba057a34a3b2dc25987493848f7d2`, workflow run [47629609668](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/47629609668), generated merge commit `cd7e4c8` into main `ce55de180007656c91f76af585fd01a3e554817d`. Both `:tools:mt-reg-validator:test` (4 actionable tasks) and `:language-core:test` (6 actionable tasks) succeeded on Java 21 / Gradle 8.8. The validator regression asserts the exact unresolved token set, retained `UNRESOLVED` status, warning severity, and no authority effect. Raw logs confirm both `BUILD SUCCESSFUL`; no downloadable JUnit artifacts were produced, so per-test XML totals are unavailable.
-- PR #30's current branch head after this handoff update is tracked by the Git commit that appends this ledger; its validator source remains blob `7520149dcb0af6c8d53cfe44ee09deefa6cb03f1`. PR #31 has the same validator source blob and an expanded deterministic/source-location test, but its current head has no new associated workflow run.
