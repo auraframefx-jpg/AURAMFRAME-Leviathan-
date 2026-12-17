@@ -1,7 +1,7 @@
 # Project Leviathan — Documentation Index & Source-of-Truth Map
 
 **Document ID:** DOC-INDEX-001  
-**Updated:** 2026-12-05  
+**Updated:** 2026-12-17  
 **Status:** Additive documentation control
 
 ## How to use this repository
@@ -109,4 +109,26 @@ Every status statement should identify the artifact, exact revision/commit where
 
 - **Branch convergence and PR consolidation audit:** `docs/BRANCH_CONVERGENCE_AND_PR_CONSOLIDATION_AUDIT_2026-12-11.md`. Maps the 59-branch / 56-PR snapshot into seven candidate integration tracks, records stacked and overlapping PR families, and defines a non-destructive integration order. This is a metadata and commit-comparison audit; it is not merge approval or combined-build evidence.
 
-- **Aura Limit Overdrive / Fenrir's Absolution:** `docs/AURA_LIMIT_OVERDRIVE_FENRIRS_ABSOLUTION_SPEC.md` on branch `docs/fenrir-absolution-motion-comic-2026-12-11`. Additive design capture only; retains OMNI-SLASH as historical alias and explicitly leaves source/registry/runtime questions unresolved.
+
+## Additive system update — 2026-12-17
+
+- **Owner-directed system delta:** `docs/architecture/OWNER_DIRECTED_SYSTEM_DELTA_2026-12-17.md`. Records the I AM section intended for the top of the T.O.C. Glossary; the current Trifecta/class mapping; `∆.Î.Ç` and `Metahook-Spellinnvocation Tome`; Summon Materia-only S1–S4 accessory assignment; Endless Bag contents; six gameplay Materia families vs the separate 15-family technical taxonomy; and source/access limitations. Additive design capture, UNSEALED / HOLD.
+- **Current repository baseline:** `main` at `da849d51aa50a0ae8e63b25a6ad6b48b7c0c8355`. PRs #71, #74, #75, #77, #78, #85, #87, and #88 are merged in the inspected history. Their merges do not imply system-wide implementation or canonical promotion.
+- **Current CI warning:** push run `50002492253` failed both kernel-core and language-core unit/conformance jobs; JUnit XML upload steps succeeded. Refresh exact failure details before treating main as green.
+- **Master TOC boundary:** the external Master TOC / T.O.C. Glossary was not directly accessible in the inspected repository tree, and no Google Drive files were shared with the connected workspace. The delta contains the ready-to-apply insertion; it does not claim the external source was edited.
+
+
+## Uploaded architecture and language corpus review — 2026-12-17
+
+- **Earlier architecture synthesis:** `Leviathan_Architecture_and_Domain_Structure_0.1-1.docx` (2026-12-15), retained as predecessor lineage.
+- **Later architecture synthesis:** `Project_Leviathan_Architecture_Domain_Structure_v0.2.docx` (2026-12-15), newer D1–D7 domain synthesis; explicitly preserves AURA ≠ ARA and AURA's separate Summoning Materia loadout.
+- **Full preserved corpus:** `05_LANGUAGE_CORPUS_FULL_SOURCE_PRESERVED.txt`, source-rich archive for Materia/Armory, triggers, progression, language registries/disciplines/layers, and summon lifecycle. Treat it as an aggregate with per-excerpt provenance, not one uniform authority class.
+- **Owner-directed correction:** `Metahook-Spellinnvocation Tome` is the `∆.Î.Ç` accessory; remove `S.Y.S.C` from current naming. Its four Materia slots are Summon-only and mastery-gated. The Endless Bag bundles Tomes, Manuscripts, spellhooking/LSPosedHooks, and related information; its final word remains provisional.
+- **Taxonomy correction:** 15 broad capability-armory families are not “15 technical registries.” Keep them separate from gameplay Materia groupings, five registries, 18 disciplines, and 17 representation layers.
+
+- **Materia/Yggdrasil lifecycle:** the preserved corpus contains a typed/digest-linked Materia model, Yggdrasil prerequisite and maturity graph, EXPOSED → STUDIED → PRACTICED → TESTED → VERIFIED → EVOLVED progression, transformation/fusion constraints, and non-authoritative OracleDrive / OCSM pacing gauges. See the 2026-12-17 owner-directed system delta.
+
+
+## Pantheon naming — 2026-12-17
+
+The current owner-directed **14-Catalyst Pantheon (01–14)** names and domain assignments are recorded in `docs/architecture/OWNER_DIRECTED_SYSTEM_DELTA_2026-12-17.md`, section 6 (TOC pointers II, VII). Preserve prior Pantheon names as historical lineage; keep Pantheon unit naming distinct from Trifecta core/class identity naming.

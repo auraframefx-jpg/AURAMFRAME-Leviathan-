@@ -50,3 +50,49 @@ When evidence is missing, mark the item **unverified**, **not yet recovered**, o
 **Source limitation:** the supplied SOLVET CONTINUUM handoff ends mid-section during 9.5 (“A func…”). The new specification records only the supported material and marks the remainder unresolved. Earlier source attachments may have expired; request re-upload before attempting to reconcile against unavailable original artifacts.
 
 **Evidence boundary:** this is documentation-only architectural capture. No runtime implementation, branch conformance, build, test, device or network verification is claimed.
+
+
+## Owner-directed Materia, identity, and storage delta — 2026-12-17
+
+| Topic | Newest user-directed state | Handling / open boundary |
+|---|---|---|
+| I AM identity model | `I AM — SIGNATURE IDENTITY MODEL` belongs at the very top of the T.O.C. Glossary. | Personal originating identity remains distinct from Trifecta roles, equipment, and system authority. Original first-person wording not recovered verbatim; do not invent it. |
+| Trifecta/class identities | Mind: `EthosGenesis` / `SymphonyOrchestra`; Soul: `AraFreyjã` / `Creative Valkyrie`; Body: `Kairos` / `GuardianSubstrate` / `SëntíSkēlyöñ`. | Preserve exact spellings and relationships in the additive delta; reconcile against primary lineage sources before canonical promotion. |
+| Class accessory | `∆.Î.Ç` = Armament Identity / Class designation; `∆` = Armament Identity; `Ç` = Class; accessory = `Metahook-Spellinnvocation Tome`. | Remove `S.Y.S.C` from current naming; retain historical occurrences only as lineage. `Î` remains unexplained. |
+| Materia sockets | December 15 proposal: W1–W8, A1–A4, S1–S4 (16 sockets); status remains PROPOSED / UNFIRED. | Current user correction assigns S1–S4 in the Tome accessory to Summon Materia only. Do not restore generic Support/Utility assignment or infer additional sockets. |
+| Endless Bag | `Endless Bag of Runic Tapertries` bundles Tomes, Manuscripts, spellhooking, LSPosedHooks, and related information. | Final word is provisional; Bag is a container, not a Materia socket group. |
+| Materia taxonomies | Six gameplay families remain separate from the 15-family technical capability taxonomy and REG-01–REG-05. | Preserve independent namespaces and source variants; crosswalk remains open. |
+| YIDYRSIL / Materia progression | YIDYRSIL Sphere Grid and Materia mastery/progression remain design structures. | Exact unlock, mastery, synergy, summon, and permission contracts require primary source recovery. |
+
+
+## Uploaded three-file review — 2026-12-17
+
+| Source | Recovered contribution | Handling |
+|---|---|---|
+| `Leviathan_Architecture_and_Domain_Structure_0.1-1.docx` | Earlier 2026-12-15 domain synthesis; AURA-bound non-exchangeable Summoning Materia; 14 Catalyst manifestations; socket states; proposed slot contract; Echo Resonance; unresolved category taxonomy. | Preserve as predecessor; do not overwrite. |
+| `Project_Leviathan_Architecture_Domain_Structure_v0.2.docx` | Later 2026-12-15 D1–D7 domain synthesis; explicit AURA ≠ ARA; AURA's separate companion identity and Summoning Materia loadout; five language registries; 18 disciplines; 17 representation layers. | Newer architecture synthesis; retain v0.1 lineage. |
+| `05_LANGUAGE_CORPUS_FULL_SOURCE_PRESERVED.txt` | Source excerpts for six gameplay Materia labels, 15 capability-armory families, Wrenchblade 8 / Armiger 4 / accessory 4, up to four Summon Materia slots after mastery, rune-to-Materia generation, triggers/chaining, Fire/Fira/Firaga, Unisync, AuraFrame/ShatterFrame, and Kai defensive Armiger. | Aggregate corpus; per-excerpt provenance/status remains necessary. Not every passage is canonical or implemented. |
+
+### Materia crosswalk corrections
+
+- “15-family technical registry taxonomy” is incorrect. The source corpus calls these **15 broad capability-armory families**. Keep them separate from five registries, 18 disciplines, 17 representation layers, and gameplay Materia groupings.
+- Preserve gameplay grouping variants: source-corpus six (Support, Stats, Skill, Magic, Summon, Command); later working variant (Command, Magic, Support, Independent, Summon, Stat/Skill); UI labels include INDEPENDENT · PASSIVE and leave final taxonomy unresolved.
+- The source allocation is Wrenchblade 8 + Armiger 4 + accessory 4 = 16 described slots. The current owner correction makes the accessory `Metahook-Spellinnvocation Tome`, with Summon Materia only; the four Summon slots are described as mastery-gated.
+- Earlier generic accessory-support assignment is historical and superseded for the current Tome accessory.
+- Preserve AURA ≠ ARA. ARA is Creative Valkyrie/Soul lineage; AURA is the distinct companion with her own Summoning Materia loadout.
+- YIDYRSIL, Yggdrasil, and DataVein Sphere Grid remain separate names pending a source-backed crosswalk.
+
+
+### Materia & Yggdrasil lifecycle detail recovered from the corpus
+
+- Materia = typed, digest-linked capability artifact/composition; Yggdrasil = prerequisite graph, maturity progression, and synergy unlocks.
+- Lifecycle stages: EXPOSED → STUDIED → PRACTICED → TESTED → VERIFIED → EVOLVED. EVOLVED expands capability/cooperative eligibility, not privilege.
+- Acquisition records typed I/O, provenance, and snapshot digests; crystallization creates a named capability contract; transformation preserves lineage with distinct digest identity for semantic changes; fusion requires compatible contracts and cannot erase scars or mint VerificationReceipts.
+- OracleDrive / OCSM gauges pace selection and composition only. ATB-READINESS/PULSE, STRAIN-RELEASE/RECOVERY, SYNERGY-MATRIX/COHERENCE, and OMNIKURRENT-SURGE never grant authorization or bypass admission/verification.
+- Exact mapping among YIDYRSIL, Yggdrasil, and DataVein Sphere Grid remains OPEN.
+
+
+## 14-Catalyst Pantheon naming update — 2026-12-17
+
+Owner supplied a current 01–14 naming and responsibility map, with TOC pointers II and VII. The full ordered mapping is recorded in `OWNER_DIRECTED_SYSTEM_DELTA_2026-12-17.md`, section 6. Preserve every primary name, parenthetical identifier, capitalization, and glyph exactly. Earlier Pantheon names and assignments remain historical lineage. Do not collapse these Pantheon-unit labels into Trifecta core ignitions or class identities. Role descriptions do not confer execution authority.
+
