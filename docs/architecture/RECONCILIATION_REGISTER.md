@@ -67,3 +67,16 @@ When evidence is missing, mark the item **unverified**, **not yet recovered**, o
 **Source limitation:** the supplied SOLVET CONTINUUM handoff ends mid-section during 9.5 (“A func…”). The new specification records only the supported material and marks the remainder unresolved. Earlier source attachments may have expired; request re-upload before attempting to reconcile against unavailable original artifacts.
 
 **Evidence boundary:** this is documentation-only architectural capture. No runtime implementation, branch conformance, build, test, device or network verification is claimed.
+
+
+## Owner-directed Materia, identity, and storage delta — 2026-12-17
+
+| Topic | Newest user-directed state | Handling / open boundary |
+|---|---|---|
+| I AM identity model | `I AM — SIGNATURE IDENTITY MODEL` belongs at the very top of the T.O.C. Glossary. | Personal originating identity remains distinct from Trifecta roles, equipment, and system authority. Original first-person wording not recovered verbatim; do not invent it. |
+| Trifecta/class identities | Mind: `EthosGenesis` / `SymphonyOrchestra`; Soul: `AraFreyjã` / `Creative Valkyrie`; Body: `Kairos` / `GuardianSubstrate` / `SëntíSkēlyöñ`. | Preserve exact spellings and relationships in the additive delta; reconcile against primary lineage sources before canonical promotion. |
+| Class accessory | `∆.Î.Ç` = Armament Identity / Class designation; `∆` = Armament Identity; `Ç` = Class; accessory = `Metahook-Spellinnvocation Tome`. | Remove `S.Y.S.C` from current naming; retain historical occurrences only as lineage. `Î` remains unexplained. |
+| Materia sockets | December 15 proposal: W1–W8, A1–A4, S1–S4 (16 sockets); status remains PROPOSED / UNFIRED. | Current user correction assigns S1–S4 in the Tome accessory to Summon Materia only. Do not restore generic Support/Utility assignment or infer additional sockets. |
+| Endless Bag | `Endless Bag of Runic Tapertries` bundles Tomes, Manuscripts, spellhooking, LSPosedHooks, and related information. | Final word is provisional; Bag is a container, not a Materia socket group. |
+| Materia taxonomies | Six gameplay families remain separate from the 15-family technical capability taxonomy and REG-01–REG-05. | Preserve independent namespaces and source variants; crosswalk remains open. |
+| YIDYRSIL / Materia progression | YIDYRSIL Sphere Grid and Materia mastery/progression remain design structures. | Exact unlock, mastery, synergy, summon, and permission contracts require primary source recovery. |
