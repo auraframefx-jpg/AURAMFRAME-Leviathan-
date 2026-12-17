@@ -225,7 +225,11 @@ class DefaultMetaInstructPolicyGate(
     override fun getVerifiedInsightCount(): Long = verifiedInsightCount.get()
 
     override fun recordVerifiedInsight(receipt: VerificationReceipt) {
-        if (receipt.vetoExecuted || !receipt.results.values.contains(VerificationStatus.VERIFIED)) {
+        if (!receipt.vetoExecuted && receipt.results.values.contains(VerificationStatus.VERIFIED)) {
+            if (processedReceiptIds.add(receipt.id)) {
+                verifiedInsightCount.incrementAndGet()
+            }
+        } else {
             throw ConstitutionalViolationException("CONSTITUTIONAL VIOLATION: Cannot record unverified or vetoed receipt as verified insight.")
         }
         // Count each verified receipt identity once, regardless of which public recording
