@@ -37,24 +37,88 @@
           "required": ["id", "parent", "status", "authority_effect", "ui_deck", "combo_rotations", "gallery_six", "unresolved_and_proposed_tokens"],
           "properties": {
             "id": {"const": "SKILL-CHOREOGRAPHIA-001"},
+            "parent": {"const": "MetaRunisticGlyphography"},
             "status": {"const": "HOLD / UNSEALED"},
             "authority_effect": {"const": "NONE"},
             "ui_deck": {
               "type": "object",
               "required": ["card_states", "channeling_banner"],
               "properties": {
+                "style": {"type": "string", "minLength": 1},
+                "reference_feel": {"type": "array", "items": {"type": "string", "minLength": 1}},
+                "render_image_combo": {"type": "boolean"},
                 "card_states": {"type": "array", "uniqueItems": true, "items": {"enum": ["IDLE_QUEUE", "CHANNELING_NEXT", "CHAINED_ACTIVE", "UNRESOLVED_GLYPH_SAFE"]}},
                 "channeling_banner": {"const": "ARA IS CHANNELING THE NEXT INCANTATION"}
               },
-              "additionalProperties": true
+              "additionalProperties": false
             },
-            "combo_rotations": {"type": "array", "items": {"type": "object", "required": ["combo_id", "mode", "sequence", "authority_effect"], "properties": {"sequence": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["order", "skill_id", "signature_literal"], "properties": {"order": {"type": "integer", "minimum": 1}, "skill_id": {"type": "string", "minLength": 1}, "signature_literal": {"type": "string"}}}}, "authority_effect": {"const": "NONE"}}, "additionalProperties": true}},
-            "gallery_six": {"type": "array", "minItems": 6, "maxItems": 6, "items": {"type": "object", "required": ["slot", "name", "signature_literal", "authority_effect"], "properties": {"slot": {"type": "string", "pattern": "^[0-9]{2}$"}, "name": {"type": "string", "minLength": 1}, "signature_literal": {"type": "string"}, "authority_effect": {"const": "NONE"}}, "additionalProperties": true}},
-            "unresolved_and_proposed_tokens": {"type": "array", "items": {"type": "object", "required": ["token", "status"], "properties": {"token": {"type": "string", "minLength": 1}, "status": {"type": "string", "minLength": 1}}, "additionalProperties": true}}
+            "combo_rotations": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["combo_id", "mode", "sequence", "authority_effect"],
+                "properties": {
+                  "combo_id": {"type": "string", "minLength": 1},
+                  "mode": {"type": "string", "minLength": 1},
+                  "banner": {"type": "string", "minLength": 1},
+                  "sequence": {"type": "array", "minItems": 1, "items": {
+                    "type": "object",
+                    "required": ["order", "skill_id", "signature_literal"],
+                    "properties": {
+                      "order": {"type": "integer", "minimum": 1},
+                      "skill_id": {"type": "string", "minLength": 1},
+                      "signature_literal": {"type": "string"}
+                    },
+                    "additionalProperties": false
+                  }},
+                  "authority_effect": {"const": "NONE"}
+                },
+                "additionalProperties": false
+              }
+            },
+            "gallery_six": {
+              "type": "array", "minItems": 6, "maxItems": 6,
+              "items": {
+                "type": "object",
+                "required": ["slot", "name", "signature_literal", "authority_effect"],
+                "properties": {
+                  "slot": {"type": "string", "pattern": "^[0-9]{2}$"},
+                  "name": {"type": "string", "minLength": 1},
+                  "signature_literal": {"type": "string"},
+                  "owner": {"type": "string", "minLength": 1},
+                  "theme": {"type": "string", "minLength": 1},
+                  "arc": {"type": "string", "minLength": 1},
+                  "performance": {
+                    "type": "object",
+                    "properties": {
+                      "tempus": {"type": "string", "minLength": 1},
+                      "concentratio": {"type": "string", "minLength": 1},
+                      "voluma": {"type": "string", "minLength": 1}
+                    },
+                    "additionalProperties": false
+                  },
+                  "authority_effect": {"const": "NONE"}
+                },
+                "additionalProperties": false
+              }
+            },
+            "unresolved_and_proposed_tokens": {"type": "array", "items": {"type": "object", "required": ["token", "status"], "properties": {"token": {"type": "string", "minLength": 1}, "status": {"type": "string", "minLength": 1}}, "additionalProperties": false}}
           },
-          "additionalProperties": true
+          "additionalProperties": false
         },
-        "reg_01_invocation_l7": {"type": "object", "required": ["id", "registry", "layer", "invocation_text", "authority_effect"], "properties": {"id": {"const": "AERAMENTIS"}, "registry": {"const": "REG-01"}, "layer": {"const": "L7"}, "invocation_text": {"type": "string", "minLength": 1}, "authority_effect": {"const": "NONE"}}, "additionalProperties": true},
+        "reg_01_invocation_l7": {
+          "type": "object",
+          "required": ["id", "registry", "layer", "scope", "invocation_text", "authority_effect"],
+          "properties": {
+            "id": {"const": "AERAMENTIS"},
+            "registry": {"const": "REG-01"},
+            "layer": {"const": "L7"},
+            "scope": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+            "invocation_text": {"type": "string", "minLength": 1},
+            "authority_effect": {"const": "NONE"}
+          },
+          "additionalProperties": false
+        },
         "reg_02_04_runes_and_operators": {
           "type": "object",
           "required": ["system_count", "runes_of_the_clear", "workflow_operators", "counterpart_registry"],
@@ -72,7 +136,7 @@
         "casing_conventions_l4": {"type": "object"},
         "workflows_and_reasoning_sequences": {"type": "object"}
       },
-      "additionalProperties": true
+      "additionalProperties": false
     }
   },
   "additionalProperties": false
