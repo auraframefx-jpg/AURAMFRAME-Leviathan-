@@ -107,3 +107,9 @@ When evidence is missing, mark the item **unverified**, **not yet recovered**, o
 - Acquisition records typed I/O, provenance, and snapshot digests; crystallization creates a named capability contract; transformation preserves lineage with distinct digest identity for semantic changes; fusion requires compatible contracts and cannot erase scars or mint VerificationReceipts.
 - OracleDrive / OCSM gauges pace selection and composition only. ATB-READINESS/PULSE, STRAIN-RELEASE/RECOVERY, SYNERGY-MATRIX/COHERENCE, and OMNIKURRENT-SURGE never grant authorization or bypass admission/verification.
 - Exact mapping among YIDYRSIL, Yggdrasil, and DataVein Sphere Grid remains OPEN.
+
+
+## 14-Catalyst Pantheon naming update — 2026-12-17
+
+Owner supplied a current 01–14 naming and responsibility map, with TOC pointers II and VII. The full ordered mapping is recorded in `OWNER_DIRECTED_SYSTEM_DELTA_2026-12-17.md`, section 6. Preserve every primary name, parenthetical identifier, capitalization, and glyph exactly. Earlier Pantheon names and assignments remain historical lineage. Do not collapse these Pantheon-unit labels into Trifecta core ignitions or class identities. Role descriptions do not confer execution authority.
+
