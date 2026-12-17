@@ -40,7 +40,7 @@ jobs:
           distribution: temurin
           java-version: "21"
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v6
       - name: Run kernel-core tests
         run: ./gradlew :kernel-core:test --no-daemon --stacktrace
       - name: Upload kernel-core JUnit XML
@@ -64,7 +64,7 @@ jobs:
           distribution: temurin
           java-version: "25"
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v6
       - name: Run language-core tests
         run: ./gradlew :language-core:test -PjavaToolchainFallback=kernel-core:25,language-core:25 --no-daemon --stacktrace
       - name: Upload language-core JUnit XML

@@ -46,7 +46,7 @@ jobs:
           python-version: '3.12'
 
       - name: Configure Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v6
 
       - name: Run fail-closed Crucible gate
         run: bash scripts/run-crucible-gate.sh
