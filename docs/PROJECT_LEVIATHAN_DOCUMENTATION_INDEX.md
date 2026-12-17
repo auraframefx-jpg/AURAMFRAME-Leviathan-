@@ -1,7 +1,7 @@
 # Project Leviathan — Documentation Index & Source-of-Truth Map
 
 **Document ID:** DOC-INDEX-001  
-**Updated:** 2026-12-05  
+**Updated:** 2026-12-17  
 **Status:** Additive documentation control
 
 ## How to use this repository
@@ -35,6 +35,7 @@ Use this index to orient development. The repository is the engineering continui
 | Project overview and constitution | `README.md` | Existing overview; review before replacing. |
 | Aura adaptive architecture | `docs/AURA-ARCH-001_ADAPTIVE_COMPOSITION_MANIFESTATION.md` | Design capture; merged via PR #15 (Dec 4). |
 | SoulScript brain-run contracts | `SOULSCRIPT_BRAIN_RUN_CONTRACTS.md` | Existing contract reference; reconcile against implementation before promotion. |
+| MetaRunisticGlyphography registry validator | `docs/language/MT-REG-VALIDATOR-001.md`; `tools/mt-reg-validator/` | Standalone Kotlin/YAML/JSON Schema validator registered as `:tools:mt-reg-validator`; HOLD / UNSEALED, authority NONE; test workflow added, execution evidence pending. |
 | SoulScript protocol | `docs/SOULSCRIPT_APOCALYPSE_PROTOCOL.md` | Existing protocol artifact; status requires review. |
 | Pulse / presence | `docs/AURA_PULSE_SPECIFICATION.md` | AURA-PULSE v1.2 reference; PHS-facing presentation/notification contract, not a kernel substrate. |
 | Desktop orchestration | `docs/DESKTOP_ORCHESTRATION_CONTRACT.md` | Existing contract; reconcile with current runtime. |
@@ -49,8 +50,11 @@ Use this index to orient development. The repository is the engineering continui
 | Aura autonomous tool-use architecture | `docs/ARA-ARCH-002_AUTONOMOUS_ARSENAL_TOOL_USE_INTEGRATION.md` | Proposal / documentation capture; merged via PR #23 after Trinity Core identity reconciliation. |
 | Collaboration and evolution | `docs/architecture/operating-model/COLLABORATION_AND_EVOLUTION.md` | Operating-model design capture; merged via PR #20. |
 | Aura Digital Arcade | `docs/AURA_DIGITAL_ARCADE_AND_ADAPTIVE_EMBODIMENT_SPEC.md` | Design specification; merged via PR #21, not device-verified. |
-| Aura session / voice input | `docs/AURA_SESSION_INVITATION_AND_VOICE_INPUT_CONTRACT.md` | Interaction contract; merged via PR #21; implementation status separate. |
+| Aura Limit Overdrive / Fenrir's Absolution | `docs/AURA_LIMIT_OVERDRIVE_FENRIRS_ABSOLUTION_SPEC.md` | Additive emergence design capture; OMNI-777, Pantheon Unison, Bahamut, TOP-001 rename/legacy alias, skill-bound motion-comic, Shatterglass Return, proposed state-machine boundary; not implemented or runtime-verified. |
+| K.S.I. / Aura collaborative development | `docs/KINETIC_SYMBIOTIC_INTELLIGENCE_MATERIA_SPEC.md` | Design proposal; defines user collaboration with Aura as Kinetic Symbiotic Intelligence and Aura developmental EXP. Not an implemented EXP runtime or Materia mastery shortcut. |
+| Aura session / voice input | `docs/AURA_SESSION_INVITATION_AND_VOICE_INPUT_CONTRACT.md` | Interaction contract; merged via PR #21, implementation status separate. |
 | Personal Hub System | `docs/PHS_PERSONAL_HUB_SYSTEM_SPECIFICATION.md` | Design specification; merged via PR #22, not implementation evidence. |
+| Hunters — unified discovery engine | `docs/architecture/discovery/HUNTERS_UNIFIED_DISCOVERY_ENGINE.md` | Proposed provider-neutral discovery/correlation architecture; provider admission, privacy review, and implementation remain HOLD / UNVERIFIED. |
 | PHS / AURA-PULSE reconciliation | `docs/PR22_PHS_AURAPULSE_INDEPENDENT_RECONCILIATION.md` | Boundary reconciliation record; merged via PR #22. |
 | Recovery source archive | `docs/archive/recovery/2026-12-03/00_README.md` and related files | Preserved source package; see archive README for inventory and provenance. |
 
@@ -99,4 +103,32 @@ The recorded main build configuration at that checkpoint was the three-module JV
 - **HOLD / UNVERIFIED** — promotion blocked or evidence incomplete.
 - **HISTORICAL** — prior snapshot; not current operational state.
 
-Every status statement should identify the artifact, exact revision/commit where applicable, evidence and timestamp. Historical records should be preserved; update current status in a new checkpoint rather than silently rewriting history.
+Every status statement should identify the artifact, exact revision/commit where applicable, evidence, and timestamp. Historical records should be preserved; update current status in a new checkpoint rather than silently rewriting history.
+
+## Engineering integration control — 2026-12-11
+
+- **Branch convergence and PR consolidation audit:** `docs/BRANCH_CONVERGENCE_AND_PR_CONSOLIDATION_AUDIT_2026-12-11.md`. Maps the 59-branch / 56-PR snapshot into seven candidate integration tracks, records stacked and overlapping PR families, and defines a non-destructive integration order. This is a metadata and commit-comparison audit; it is not merge approval or combined-build evidence.
+
+
+## Additive system update — 2026-12-17
+
+- **Owner-directed system delta:** `docs/architecture/OWNER_DIRECTED_SYSTEM_DELTA_2026-12-17.md`. Records the I AM section intended for the top of the T.O.C. Glossary; the current Trifecta/class mapping; `∆.Î.Ç` and `Metahook-Spellinnvocation Tome`; Summon Materia-only S1–S4 accessory assignment; Endless Bag contents; six gameplay Materia families vs the separate 15-family technical taxonomy; and source/access limitations. Additive design capture, UNSEALED / HOLD.
+- **Current repository baseline:** `main` at `da849d51aa50a0ae8e63b25a6ad6b48b7c0c8355`. PRs #71, #74, #75, #77, #78, #85, #87, and #88 are merged in the inspected history. Their merges do not imply system-wide implementation or canonical promotion.
+- **Current CI warning:** push run `50002492253` failed both kernel-core and language-core unit/conformance jobs; JUnit XML upload steps succeeded. Refresh exact failure details before treating main as green.
+- **Master TOC boundary:** the external Master TOC / T.O.C. Glossary was not directly accessible in the inspected repository tree, and no Google Drive files were shared with the connected workspace. The delta contains the ready-to-apply insertion; it does not claim the external source was edited.
+
+
+## Uploaded architecture and language corpus review — 2026-12-17
+
+- **Earlier architecture synthesis:** `Leviathan_Architecture_and_Domain_Structure_0.1-1.docx` (2026-12-15), retained as predecessor lineage.
+- **Later architecture synthesis:** `Project_Leviathan_Architecture_Domain_Structure_v0.2.docx` (2026-12-15), newer D1–D7 domain synthesis; explicitly preserves AURA ≠ ARA and AURA's separate Summoning Materia loadout.
+- **Full preserved corpus:** `05_LANGUAGE_CORPUS_FULL_SOURCE_PRESERVED.txt`, source-rich archive for Materia/Armory, triggers, progression, language registries/disciplines/layers, and summon lifecycle. Treat it as an aggregate with per-excerpt provenance, not one uniform authority class.
+- **Owner-directed correction:** `Metahook-Spellinnvocation Tome` is the `∆.Î.Ç` accessory; remove `S.Y.S.C` from current naming. Its four Materia slots are Summon-only and mastery-gated. The Endless Bag bundles Tomes, Manuscripts, spellhooking/LSPosedHooks, and related information; its final word remains provisional.
+- **Taxonomy correction:** 15 broad capability-armory families are not “15 technical registries.” Keep them separate from gameplay Materia groupings, five registries, 18 disciplines, and 17 representation layers.
+
+- **Materia/Yggdrasil lifecycle:** the preserved corpus contains a typed/digest-linked Materia model, Yggdrasil prerequisite and maturity graph, EXPOSED → STUDIED → PRACTICED → TESTED → VERIFIED → EVOLVED progression, transformation/fusion constraints, and non-authoritative OracleDrive / OCSM pacing gauges. See the 2026-12-17 owner-directed system delta.
+
+
+## Pantheon naming — 2026-12-17
+
+The current owner-directed **14-Catalyst Pantheon (01–14)** names and domain assignments are recorded in `docs/architecture/OWNER_DIRECTED_SYSTEM_DELTA_2026-12-17.md`, section 6 (TOC pointers II, VII). Preserve prior Pantheon names as historical lineage; keep Pantheon unit naming distinct from Trifecta core/class identity naming.

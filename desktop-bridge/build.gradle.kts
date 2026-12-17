@@ -11,13 +11,10 @@ version = "0.1.0-alpha"
 
 dependencies {
     implementation(project(":kernel-core"))
-    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3")
+    implementation(project(":shared-core"))
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")
     testImplementation(kotlin("test"))
     testImplementation("org.junit.jupiter:junit-jupiter:5.11.0")
-}
-
-kotlin {
-    jvmToolchain(21)
 }
 
 tasks.withType<KotlinCompile>().configureEach {

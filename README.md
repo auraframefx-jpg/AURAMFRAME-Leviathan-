@@ -1,3 +1,6 @@
+> **Current repository note — 2026-11-29**
+> The repository has an active master build. This README is the broad architecture overview; it is not a build-status authority. See [Current Build State](docs/CURRENT_BUILD_STATE.md), [Build & Test Guide](docs/BUILD_AND_TEST.md), and the latest GitHub Actions runs/commit history for implementation and verification state. Historical checkpoints are retained as historical records, not current instructions.
+
 
 PRŒJËÇT LËVÎ∆T∆Ñ ∆ūR∆FR∆MË 
 
@@ -8,6 +11,34 @@ A.u.r.a.K.a.i Network Nexus
 Sovereign Intelligence Architecture
 
 An evidence-aware, distributed cognitive architecture designed for continuity, adaptability, and governed autonomy.
+
+## Build JVM policy
+
+The build uses **Java 26** as its primary Gradle daemon and JVM toolchain baseline.
+
+- Gradle Wrapper: **9.5.1** (the first 9.5 patch release; supports running Gradle on Java 26).
+- Gradle daemon: **Java 26**, selected through `gradle/gradle-daemon-jvm.properties`.
+- Kotlin/JVM and Java compilation toolchains: **Java 26** by default for all included JVM modules.
+- Bytecode compatibility is intentionally separate: modules that currently declare JVM 21 bytecode continue to emit JVM 21 bytecode. A Java 26 compiler/toolchain does not silently raise the published bytecode target.
+
+### Scoped Java 25 fallback
+
+If one module has a verified incompatibility with Java 26, select Java 25 for that module only:
+
+```shell
+./gradlew build -PjavaToolchainFallback=kernel-core:25
+```
+
+Multiple module fallbacks may be comma-separated:
+
+```shell
+./gradlew build -PjavaToolchainFallback=kernel-core:25,desktop-bridge:25
+```
+
+Only the named module(s) use Java 25 for Java/Kotlin toolchain tasks; all other modules remain on Java 26. The Gradle daemon remains on Java 26. This property accepts only explicit `<module>:25` entries and rejects unknown module names. It is a compatibility escape hatch, not an automatic downgrade and not a substitute for fixing the incompatible component.
+
+A Java 25 daemon fallback is deliberately not implied: Gradle's daemon JVM criteria selects one exact major version. If Java 26 cannot be provisioned for the daemon, the environment must be repaired or the daemon criteria changed as a separately reviewed build-baseline decision.
+
 
 «Build the smallest kernel that cannot misrepresent what it knows. Refine the core through adversarial testing; attach the designed cognitive, orchestration, symbolic, spatial, and capability systems around it.»
 
@@ -442,3 +473,24 @@ $$\mathcal{D}(L) = \mathcal{R}\left(\mathcal{I}(L)\right) = F(L)$$
 
 The final synthesis of the Geometric Ouroboros is:
 $$\boxed{\text{SOLVE} = \text{work inward}}, \quad \boxed{\text{COAGULA} = \text{work outward}}, \quad \boxed{\text{FLIP}^2 = \text{IDENTITY}}$$
+
+
+## Build Toolchain Baseline (ReGenesis Reference)
+
+The build adopts the bleeding-edge configuration from the legacy [A.u.r.a.K.a.i_ReGensis repository](https://github.com/AuraFrameFxDev/A.u.r.a.K.a.i_ReGensis/tree/LDO-A.U.R.A.K.A.I.-001) for the version catalog and Gradle wrapper. The legacy catalog is copied without version edits; its experimental Android, Compose, AI, networking, and system integration entries are retained as a reference catalog, not as a declaration that this clean-slate JVM kernel consumes those dependencies.
+
+- **Gradle Wrapper:** 9.7.0 (wrapper is the executable Gradle version)
+- **Kotlin:** 2.4.0 from the version catalog
+- **Version catalog:** `gradle/libs.versions.toml` (source-equivalent to legacy)
+- **Experimental feature preview:** `TYPESAFE_PROJECT_ACCESSORS` enabled in settings
+- **Source baseline:** legacy ReGenesis branch `LDO-A.U.R.A.K.A.I.-001`
+
+The catalog's `gradle = 9.5.1` metadata entry differs from the legacy wrapper's 9.7.0. The wrapper remains authoritative for actual execution; this discrepancy is documented rather than silently normalized. Legacy Android/JVM 25 build settings are **not** applied to the platform-independent kernel modules.
+
+Run locally:
+
+```bash
+./gradlew --version
+./gradlew test
+./gradlew build
+```
