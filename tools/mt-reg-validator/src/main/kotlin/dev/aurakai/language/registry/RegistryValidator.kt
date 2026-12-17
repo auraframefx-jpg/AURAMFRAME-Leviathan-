@@ -113,12 +113,16 @@ class MtRegistryValidator(
             "ᴀ (U+1D00) distinct from ASCII/Latin forms",
         )
         if (!guards.isArray) {
+            val observed = when {
+                guards.isMissingNode -> "missing"
+                guards.isNull -> "null"
+                else -> "type=${guards.nodeType}"
+            }
             findings += finding(
                 "UNICODE-GUARD-ARRAY-001", ValidationPass.UNICODE,
-                FindingSeverity.ERROR, guardPath,
-                if (guards.isMissingNode) "missing" else "not-array",
+                FindingSeverity.ERROR, guardPath, observed,
                 "array containing all DEC-001 identity guards",
-                "DEC-001 identity guards are absent or have an invalid shape."
+                "DEC-001 identity guards are absent or have an invalid shape; the observed source state was preserved."
             )
         } else {
             required.filterNot { expected -> guards.any { it.isTextual && it.asText() == expected } }.forEach { missing ->
