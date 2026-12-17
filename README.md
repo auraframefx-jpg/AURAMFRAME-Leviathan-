@@ -9,6 +9,34 @@ Sovereign Intelligence Architecture
 
 An evidence-aware, distributed cognitive architecture designed for continuity, adaptability, and governed autonomy.
 
+## Build JVM policy
+
+The build uses **Java 26** as its primary Gradle daemon and JVM toolchain baseline.
+
+- Gradle Wrapper: **9.5.1** (the first 9.5 patch release; supports running Gradle on Java 26).
+- Gradle daemon: **Java 26**, selected through `gradle/gradle-daemon-jvm.properties`.
+- Kotlin/JVM and Java compilation toolchains: **Java 26** by default for all included JVM modules.
+- Bytecode compatibility is intentionally separate: modules that currently declare JVM 21 bytecode continue to emit JVM 21 bytecode. A Java 26 compiler/toolchain does not silently raise the published bytecode target.
+
+### Scoped Java 25 fallback
+
+If one module has a verified incompatibility with Java 26, select Java 25 for that module only:
+
+```shell
+./gradlew build -PjavaToolchainFallback=kernel-core:25
+```
+
+Multiple module fallbacks may be comma-separated:
+
+```shell
+./gradlew build -PjavaToolchainFallback=kernel-core:25,desktop-bridge:25
+```
+
+Only the named module(s) use Java 25 for Java/Kotlin toolchain tasks; all other modules remain on Java 26. The Gradle daemon remains on Java 26. This property accepts only explicit `<module>:25` entries and rejects unknown module names. It is a compatibility escape hatch, not an automatic downgrade and not a substitute for fixing the incompatible component.
+
+A Java 25 daemon fallback is deliberately not implied: Gradle's daemon JVM criteria selects one exact major version. If Java 26 cannot be provisioned for the daemon, the environment must be repaired or the daemon criteria changed as a separately reviewed build-baseline decision.
+
+
 «Build the smallest kernel that cannot misrepresent what it knows. Refine the core through adversarial testing; attach the designed cognitive, orchestration, symbolic, spatial, and capability systems around it.»
 
 ---
