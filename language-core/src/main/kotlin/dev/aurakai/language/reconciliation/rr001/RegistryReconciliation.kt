@@ -122,7 +122,11 @@ class CorrectionProposalOccurrence(
     val alternativeB: String?,
     val reviewChoice: String?,
     val source: SourceArtifactRef?,
+    val snapshotId: String? = null,
+    val sourceOrdinal: Int? = null,
+    capturedFields: Map<String, String> = emptyMap(),
 ) {
+    val capturedFields: Map<String, String> = immutableMap(capturedFields)
     val authorityEffect: AuthorityEffect = AuthorityEffect.NONE
 }
 
@@ -280,7 +284,7 @@ class DefaultRegistryValidator : RegistryValidator {
 
         manifest.recordOccurrences
             .mapNotNull { record ->
-                record.capturedFields["literal"]?.takeIf { it.isNotEmpty() }?.let { it to record }
+                (record.capturedFields["lit"] ?: record.capturedFields["literal"])?.takeIf { it.isNotEmpty() }?.let { it to record }
             }
             .groupBy({ it.first }, { it.second })
             .values
