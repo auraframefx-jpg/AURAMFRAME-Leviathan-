@@ -58,7 +58,7 @@
         "reg_01_invocation_l7": {"type": "object", "required": ["id", "registry", "layer", "invocation_text", "authority_effect"], "properties": {"id": {"const": "AERAMENTIS"}, "registry": {"const": "REG-01"}, "layer": {"const": "L7"}, "invocation_text": {"type": "string", "minLength": 1}, "authority_effect": {"const": "NONE"}}, "additionalProperties": true},
         "reg_02_04_runes_and_operators": {
           "type": "object",
-          "required": ["system_count", "runes_of_the_clear", "workflow_operators", "cadence_and_scores", "counterpart_registry", "staging_candidates"],
+          "required": ["system_count", "runes_of_the_clear", "workflow_operators", "cadence_and_scores", "counterpart_registry"],
           "properties": {
             "system_count": {
               "type": "object",
@@ -125,6 +125,7 @@
                     "additionalProperties": true
                   }
                 },
+                "staging_candidates": {"type": "array", "items": {"type": "string", "minLength": 1}},
                 "quarantined_slots": {
                   "type": "object",
                   "required": ["range", "on_unregistered", "fallback_token", "error_code"],
@@ -149,8 +150,7 @@
                 "kinetic_vectors": {"type": "array", "items": {"type": "string", "minLength": 1}}
               },
               "additionalProperties": true
-            },
-            "staging_candidates": {"type": "array", "items": {"type": "string", "minLength": 1}}
+            }
           },
           "additionalProperties": true
         },
