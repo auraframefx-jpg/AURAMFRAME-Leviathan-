@@ -1,8 +1,5 @@
 package dev.aurakai.kernel.domain
 
-import kotlinx.serialization.Serializable
-
-@Serializable
 enum class EpistemicLevel(val rank: Int) {
     L1_DOCUMENTED(1),
     L2_CORROBORATED(2),
@@ -39,7 +36,6 @@ enum class RelationshipHint {
     NONE
 }
 
-@Serializable
 data class RawEvidenceItem(
     val id: String,
     val rawContent: String,

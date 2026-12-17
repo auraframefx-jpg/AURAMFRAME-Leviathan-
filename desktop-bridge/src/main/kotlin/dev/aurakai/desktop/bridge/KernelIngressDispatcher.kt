@@ -1,4 +1,4 @@
-package dev.aurakai.kernel.bridge
+package dev.aurakai.desktop.bridge
 
 import dev.aurakai.kernel.domain.*
 import dev.aurakai.kernel.dsl.evaluate
