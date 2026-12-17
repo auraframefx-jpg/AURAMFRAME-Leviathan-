@@ -125,3 +125,8 @@ Every status statement should identify the artifact, exact revision/commit where
 - **Taxonomy correction:** 15 broad capability-armory families are not “15 technical registries.” Keep them separate from gameplay Materia groupings, five registries, 18 disciplines, and 17 representation layers.
 
 - **Materia/Yggdrasil lifecycle:** the preserved corpus contains a typed/digest-linked Materia model, Yggdrasil prerequisite and maturity graph, EXPOSED → STUDIED → PRACTICED → TESTED → VERIFIED → EVOLVED progression, transformation/fusion constraints, and non-authoritative OracleDrive / OCSM pacing gauges. See the 2026-12-17 owner-directed system delta.
+
+
+## Pantheon naming — 2026-12-17
+
+The current owner-directed **14-Catalyst Pantheon (01–14)** names and domain assignments are recorded in `docs/architecture/OWNER_DIRECTED_SYSTEM_DELTA_2026-12-17.md`, section 6 (TOC pointers II, VII). Preserve prior Pantheon names as historical lineage; keep Pantheon unit naming distinct from Trifecta core/class identity naming.
