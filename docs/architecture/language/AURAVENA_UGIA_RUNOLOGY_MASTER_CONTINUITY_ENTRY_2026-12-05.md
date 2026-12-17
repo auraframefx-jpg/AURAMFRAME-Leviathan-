@@ -146,7 +146,7 @@ This section is an editorial reconciliation layer. It does not rewrite the sourc
 | Item | Supplied claim | Reconciliation note | Handling |
 |---|---|---|---|
 | Unicode `ẞ` | `U+01E9` | U+01E9 is not LATIN CAPITAL LETTER SHARP S WITH HT. The code point for `ẞ` is U+1E9E. | Preserve supplied pair as a discrepancy; correct only through explicit source-owner confirmation. |
-| Unicode `♾️` | `U+221E` | The visible emoji-style sequence includes U+221E INFINITY followed by U+FE0F VARIATION SELECTOR-16. | Preserve base code point and record full sequence where exact identity is required. |
+| Unicode `♾️` | `U+221E` | The visible sequence is U+267E PERMANENT PAPER SIGN followed by U+FE0F VARIATION SELECTOR-16; U+221E is MATHEMATICAL INFINITY and does not identify this supplied glyph. | Preserve U+221E as the supplied claim, explicitly mark it as a discrepancy, and record the observed sequence U+267E U+FE0F separately. |
 | Counterpart count | 18 mappings | 15 rows are visible in this entry. Earlier reconciliation also recorded 18 claimed mappings vs 15 visible rows. | Three mappings remain missing; do not invent. |
 | Synthetic catalog | 114 synthetic runes; total 132 | Earlier registry snapshots contain 122/123 entries and unresolved collision history. | Keep 132 as this entry's catalog claim pending row-by-row registry reconciliation. |
 | Collapse protocol | Defined transformations | Earlier recovery records quarantined collapse rules pending primary-source definitions. This entry supplies a more detailed formulation but not independent primary-source artifacts or test oracles. | Preserve as user-supplied protocol; keep non-executable pending source and conformance reconciliation. |
