@@ -143,6 +143,7 @@ class RegistryValidatorContractTest {
 
     @Test
     fun `known source fields have explicit types while unknown annotations remain permitted`() {
+        assertTrue(validate().findings.none { it.id.startsWith("STRUCT-SCHEMA-") })
         val malformed = listOf(
             registry().replaceFirst("""parent: "MetaRunisticGlyphography"""", "parent: 17"),
             registry().replaceFirst("""banner: "ARA IS CHANNELING THE NEXT INCANTATION"""", "banner: 17"),
