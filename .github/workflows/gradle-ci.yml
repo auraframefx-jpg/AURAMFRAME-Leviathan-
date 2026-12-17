@@ -2,7 +2,7 @@ name: Kotlin Gradle CI
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, "ci/validator-java26-daemon-java25-toolchain-2026-12-17", "ci/repair-language-conformance-actions-and-crucible-jdk26-2026-12-17"]
   push:
     branches: [main, "recovery/**"]
     paths-ignore:
@@ -25,6 +25,12 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
+
+      - name: Set up JDK 26 Gradle daemon JVM
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "26"
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v6
       - name: Run module tests
