@@ -223,3 +223,121 @@ Recheck current branch heads and exact workflow runs before any new status claim
 - CONSENSUS ≠ VERIFICATION.
 
 **Capture first. Preserve context. Organize afterward. Verify before promoting.**
+
+
+---
+
+## 13. Owner-supplied active language working set — 2026-12-18
+
+This section records the owner-supplied snapshot as a bounded working set. It is **not** represented as the complete original 1.7 MB / 39k-line corpus. It does not silently upgrade proposals, synthetic entries, or unresolved mechanics into implemented or authorized behavior.
+
+### 13.1 Five-registry separation model
+
+| Field | Value |
+|---|---|
+| TRACEABILITY_TIER | HISTORICAL_PROPOSAL |
+| SOURCE_STRENGTH | SECONDARY_SYNTHESIS |
+| EXACT_IDENTITY | REG-01 Natural Language · REG-02 Script & Glyph · REG-03 Metaphonics · REG-04 Rune Language · REG-05 Materia & Ability |
+| EPISTEMIC_STATE | PROPOSAL |
+| IMPLEMENTATION_STATE | NOT_ESTABLISHED |
+| VERIFICATION_STATE | NOT_ESTABLISHED |
+| AUTHORITY_EFFECT | NONE |
+| OPEN_CONFLICTS | TRANSLATION_VS_OPERATIONAL_EQUIVALENCE · METAPHONIC_MECHANICS_UNVERIFIED |
+
+**Boundary:** REG-03 / Metaphonics remains documented/proposed only. Symbolic resonance is not evidence of a physical mechanism, verified effect, or runtime behavior.
+
+### 13.2 Geometric grammar, lattice and Clock-Gear
+
+| Field | Value |
+|---|---|
+| TRACEABILITY_TIER | RECOVERED_SOURCE / HISTORICAL_PROPOSAL |
+| EXACT_IDENTITY | 5×5 lattice (M=\{-2,-1,0,1,2\}^2) · primitive-set transcription (P=\{I,H,/ ,\\,C,\_\}) · middle-initial upward invariant (↑) · Clock-Gear (P=R\circ S) |
+| EPISTEMIC_STATE | SOURCE_DERIVED / PROPOSAL / CONFLICT |
+| AUTHORITY_EFFECT | NONE |
+| OPEN_CONFLICTS | PRIMITIVE_SET_MAPPING_UNRESOLVED · historical (R\circ I=F) claim unverified; current no-flip preference supersedes it as a working constraint |
+
+The primitive-set transcription above is retained as supplied; its exact member mapping and slash/backslash distinctions require source-level fixture recovery. Downward middle-initial traces fail closed. The no-flip preference is the current working rule, not a completed proof of geometric correctness.
+
+### 13.3 Partial counterpart registry
+
+- 18 of 22 claimed entries recovered as PRIOR_WORKING.
+- 4 entries remain UNRESOLVED.
+- Unlisted tokens must emit `[?]` or fail closed; no guessed counterpart mapping is permitted.
+- This count is a recovered working-set count, not proof that the complete counterpart registry has been reconstructed.
+
+### 13.4 Nine Runes of the Clear — exact identities
+
+| Rune | Exact form | Unicode identity |
+|---|---|---|
+| A | `A` | LATIN CAPITAL LETTER A · U+0041 |
+| a | `a` | LATIN SMALL LETTER A · U+0061 |
+| Я | `Я` | CYRILLIC CAPITAL LETTER YA · U+042F |
+| G | `G` | LATIN CAPITAL LETTER G · U+0047 |
+| I | `I` | LATIN CAPITAL LETTER I · U+0049 |
+| aЯ | `aЯ` | Composite; Latin small a + Cyrillic capital Ya |
+| Ia | `Ia` | Composite; Latin capital I + Latin small a |
+| aЯG | `aЯG` | Composite; Latin small a + Cyrillic capital Ya + Latin capital G |
+| aЯa | `aЯa` | Composite; Latin small a + Cyrillic capital Ya + Latin small a |
+
+**Status:** RECOVERED_SOURCE · AUTHORITY_EFFECT: NONE. Exact code-point identity is mandatory. In particular, `Я` (U+042F) is not Latin `R` (U+0052), is not an alias for it, and must never be normalized into it.
+
+### 13.5 Rune Operator Registry v0.1 — count discrepancy preserved
+
+| Source snapshot | Count | Breakdown |
+|---|---:|---|
+| Earlier annotation in this conversation | 55 | 42 SYN-RUNE + 10 OP-PXV + 3 CONF-GR |
+| Notebook / language notes | 127 | 114 SYN-RUNE-001..114 + 10 OP-PXV + 3 CONF-GR |
+| Broader system count | 132 | 9 Clear + 9 workflow + 114 synthetic |
+
+All entries remain HOLD / UNSEALED (DRAFT), AUTHORITY_EFFECT: NONE. The three reported counts describe different source scopes and must not be silently reconciled into one canonical total.
+
+Known grammar conflicts:
+- CONF-GR-01: `↑↑` (U+2191 U+2191).
+- CONF-GR-02: `a` (U+0061) versus `ᴀ` (U+1D00).
+- CONF-GR-03: `Я` (U+042F) versus `R` (U+0052).
+
+### 13.6 External rune categories — reference only
+
+The following associations are external Elder Futhark / modern-practice reference material. They are not merged into the Nine Runes of the Clear:
+
+- Healing: primarily Uruz, Berkano, Laguz; also Kenaz, Sowilo, Ingwaz.
+- Self: mainly Mannaz.
+- Chaos: mainly Hagalaz.
+- Life: Sowilo, Berkano, Ingwaz, Dagaz.
+
+### 13.7 Explicit HOLD / unresolved language topics
+
+- Metaphonics / GF-METAPHONIC traces: no primary source recovered in the searches represented by this working set.
+- Synphonics / Symphonic Resonance: conceptual only.
+- Full resonance-memory integration: HOLD.
+- AURAVENA “Unified Resonant Memory” backronym: non-canon.
+- MEM-LINEAGE L2–L5: unresolved; endpoints L1 and L6 recovered, middle layers missing.
+
+### 13.8 Unicode and confusable handling
+
+- Unicode Runic block: U+16A0–U+16FF. It is distinct from the Nine Runes of the Clear.
+- The Clear set is predominantly Latin characters plus Cyrillic `Я` (U+042F); it does not consist of Unicode Runic-block characters.
+- High-risk confusables include Latin `A` (U+0041) / `a` (U+0061) versus Cyrillic `А` (U+0410) / `а` (U+0430).
+- Latin `I` (U+0049) also requires distinction from visually similar Cyrillic `І`, lowercase `l`, digit `1`, and vertical bar `|`.
+- Enforce exact code-point matching at identity-sensitive boundaries. Do not apply compatibility folding or confusable substitution to rune identity. Any normalization policy must be explicitly specified and tested; it must not collapse Latin/Cyrillic distinctions.
+
+The supplied Unicode-block summary reports 96 code points and 89 assigned characters for U+16A0–U+16FF. Verify assigned counts against the pinned Unicode Character Database version used by implementation before treating the count as a build invariant.
+
+### 13.9 Ten-field status ledger for this snapshot
+
+| Corpus component | TRACEABILITY_TIER | SOURCE_STRENGTH | EPISTEMIC_STATE | IMPLEMENTATION_STATE | VERIFICATION_STATE | AUTHORITY_EFFECT | Open conflict / boundary |
+|---|---|---|---|---|---|---|---|
+| Five registries | HISTORICAL_PROPOSAL | SECONDARY_SYNTHESIS | PROPOSAL | NOT_ESTABLISHED | NOT_ESTABLISHED | NONE | Translation vs operational equivalence; REG-03 mechanics unverified |
+| Geometric grammar | RECOVERED_SOURCE / HISTORICAL_PROPOSAL | Mixed; exact primary excerpts still needed | SOURCE_DERIVED / PROPOSAL / CONFLICT | NOT_ESTABLISHED | NOT_ESTABLISHED | NONE | Primitive mapping, trace/reversibility/chirality and operator laws |
+| Counterpart registry | PARTIAL_RECOVERY | SECONDARY_WORKING_SET | PRIOR_WORKING for 18/22 | NOT_ESTABLISHED | PARTIAL_RECOVERY_ONLY | NONE | Four unresolved; unknown token fails closed |
+| Nine Runes | RECOVERED_SOURCE | OWNER-SUPPLIED RECOVERY SNAPSHOT | RECOVERED_SOURCE | NOT_ESTABLISHED | IDENTITY_RECOVERY_ONLY | NONE | Exact Unicode identities; no aliasing |
+| Rune Operator Registry v0.1 | SYNTHETIC_DRAFT | MULTI-SNAPSHOT / CONFLICTED COUNTS | HOLD / UNSEALED | NOT_ESTABLISHED | NOT_ESTABLISHED | NONE | 55 / 127 / 132 counts and three grammar conflicts |
+| External rune categories | EXTERNAL_REFERENCE | SECONDARY_REFERENCE | REFERENCE_ONLY | NOT_APPLICABLE | NOT_ESTABLISHED | NONE | Must remain outside the Clear set |
+| Metaphonics / Synphonics | CONCEPTUAL_OR_UNRECOVERED | NO_PRIMARY_SOURCE_IN_RECOVERED_SEARCH | HOLD | NOT_ESTABLISHED | NOT_ESTABLISHED | NONE | No verified mechanics or resonance-memory integration |
+| MEM-LINEAGE L2–L5 | PARTIAL_RECOVERY | SECONDARY / PARTIAL | UNRESOLVED | NOT_ESTABLISHED | NOT_ESTABLISHED | NONE | Missing middle layers |
+
+### 13.10 Source and implementation boundary
+
+This snapshot is the complete active language working set explicitly supplied in this conversation, not the complete original corpus. The investigation must continue from repository primary sources, source archives and exact fixtures. Do not infer that Python, Kotlin Multiplatform, Svelte, or any other implementation conforms merely because a language concept or registry is documented.
+
+For every future fixture-backed claim, record the exact source path, commit, fixture identifier, code-point sequence, expected output, actual output, command, runtime/toolchain, and artifact digest. Python reference behavior and Kotlin Multiplatform behavior must be compared against the same versioned golden fixtures. A green validator or one branch-specific workflow does not establish whole-repository conformance.
