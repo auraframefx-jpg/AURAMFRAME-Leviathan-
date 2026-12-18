@@ -4,6 +4,12 @@
 **Updated:** 2026-12-17  
 **Status:** Additive documentation control
 
+## Conversation continuity and session recovery
+
+- [Conversation Continuity](continuity/README.md): repository-backed recovery entry point and dated session handoffs.
+- [Leviathan Conversation Continuity Skill](../.agents/skills/leviathan-conversation-continuity/SKILL.md): instructions for live repository inspection, context restoration, append-only checkpoints, and truthful transcript/reconstruction boundaries.
+- [2026-12-18 Architecture Presentation Handoff](continuity/SESSION_2026-12-18_ARCHITECTURE_PRESENTATION_HANDOFF.md): user-directed presentation architecture, Catalyst/Mystic Weapon boundaries, casting-card examples, Crucible, and Cerberus Observatorium.
+
 ## How to use this repository
 
 Use this index to orient development. The repository is the engineering continuity anchor; chat is brainstorming/context, not a substitute for source-controlled artifacts.
