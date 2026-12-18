@@ -11,7 +11,8 @@ import java.util.Collections
 enum class CompositionNodeKind {
     RUNE_LITERAL,
     COMPOUND_RUNE,
-    UNRESOLVED_SEGMENT
+    UNRESOLVED_SEGMENT,
+    OPERATOR_APPLICATION
 }
 
 /**
@@ -117,11 +118,11 @@ class RuneCompositionGraph private constructor(
                         MappingEpistemicStatus.UNRESOLVED
                     )
                     is OperatorApplicationNode -> addNode(
-                        CompositionNodeKind.UNRESOLVED_SEGMENT,
+                        CompositionNodeKind.OPERATOR_APPLICATION,
                         expression.operator.symbol,
                         expression.span,
                         null,
-                        MappingEpistemicStatus.UNRESOLVED
+                        expression.epistemicStatus
                     )
                 }
                 roots += parentId
