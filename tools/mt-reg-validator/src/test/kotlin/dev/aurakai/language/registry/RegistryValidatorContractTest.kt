@@ -221,4 +221,42 @@ class RegistryValidatorContractTest {
             it.id == "REG-COUNT-001" && it.expected == "4294967296"
         })
     }
+    @Test
+    fun `CLI finding rendering preserves observed expected and provenance fields`() {
+        val finding = ValidationFinding(
+            id = "SEM-UNRESOLVED-001",
+            pass = ValidationPass.SEMANTIC,
+            severity = FindingSeverity.WARNING,
+            sourcePath = "/registry/tokens/0",
+            observed = "Ò | status=UNRESOLVED",
+            expected = "explicit unresolved finding retained",
+            message = "Token remains unresolved.",
+            provenanceRef = "source:record-17",
+            authorityEffect = "NONE",
+        )
+
+        val rendered = renderFinding(finding)
+
+        assertTrue(rendered.contains("observed=Ò | status=UNRESOLVED"))
+        assertTrue(rendered.contains("expected=explicit unresolved finding retained"))
+        assertTrue(rendered.contains("provenanceRef=source:record-17"))
+        assertTrue(rendered.contains("authorityEffect=NONE"))
+    }
+
+    @Test
+    fun `CLI finding rendering explicitly preserves absent provenance`() {
+        val finding = ValidationFinding(
+            id = "SEM-PROVENANCE-001",
+            pass = ValidationPass.SEMANTIC,
+            severity = FindingSeverity.WARNING,
+            sourcePath = "/registry",
+            observed = "per-record provenance absent",
+            expected = "per-record provenance reference",
+            message = "Provenance completeness is not machine-verifiable.",
+            provenanceRef = null,
+        )
+
+        assertTrue(renderFinding(finding).contains("provenanceRef=null"))
+    }
+
 }
