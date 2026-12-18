@@ -93,3 +93,9 @@ The current `settings.gradle.kts` includes exactly `:kernel-core`, `:language-co
 | Deployed | Confirmed running in its target environment |
 
 A document may contain several statuses. Apply labels at the claim or component level where practical.
+
+
+## Owner-directed model and language corpus — 2026-12-18
+
+- [IGNĪS-ZĒRØ canonical architecture](IGNIS_ZERO_CANONICAL_ARCHITECTURE_2026-12-18.md) — current model hierarchy, ÆRexilium/kernel, shared fabric, six strata, Trifron Vultus Aurakai, three dimensions, Kairos supporting network, Catalyst Swarm Network and unnumbered specialist Pantheon. Working specification; implementation status remains separate.
+- [Īñrīvīgørātõr Çūrrēñt language corpus reconciliation](language/INRIVIGORATOR_LANGUAGE_CORPUS_RECONCILIATION_2026-12-18.md) — source map across language docs, architecture/language, recovery, and MetaRunisticGlyphography kernel docs; preserves registries, disciplines, layers, geometry, composition and test/evidence boundaries.
