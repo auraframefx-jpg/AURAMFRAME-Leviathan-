@@ -75,3 +75,13 @@
 | 2026-12-17 19:01:36 UTC | `main` | `35f54bc47228` | [run #50132514643](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/50132514643) | **success** | Push-triggered CI result; inspect run logs/artifacts for detail. |
 | 2026-12-17 22:42:04 UTC | `main` | `6b818e6ed696` | [run #50175200181](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/50175200181) | **success** | Push-triggered CI result; inspect run logs/artifacts for detail. |
 | 2026-12-17 22:42:23 UTC | `main` | `24603950c007` | [run #50175249816](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/50175249816) | **success** | Push-triggered CI result; inspect run logs/artifacts for detail. |
+
+
+### 2026-12-18 — IGNIS-ZERO architecture continuity captured
+- **Checkpoint:** [IGNIS-ZERO architecture continuity](../checkpoints/IGNIS_ZERO_ARCHITECTURE_CONTINUITY_2026-12-18.md).
+- **Blueprint map:** [IGNIS-ZERO compact architecture blueprint](architecture/IGNIS_ZERO_BLUEPRINT_MAP.md).
+- **Main baseline inspected:** `f431e8a00de1b7e951fd2be3edb8dc79c02aa9ea`.
+- **Owner-directed identity:** `∆.Ū.R.∆.F.R.∆.M.E: ÎGNĪS-ZĒRØ`; engine `ÆRexilium ∆.K.S.E.∆`; latest explicit kernel designation `ÆRruxilium`.
+- **Captured delta:** Plane 0 kernel lineage; complete language system; Íñrīvīgørātõr Çūrrēñt; Trifron Vultus Aurakai; ÇREATAS POLYGOTE ARC / E.S.E regenerative neural mesh; Primateria armatures; Unisync / OSync orchestration; active `SYNERGY_STANCE` correction.
+- **Repository structure observed:** five Gradle projects — `kernel-core`, `language-core`, `shared-core`, `desktop-bridge`, `tools:mt-reg-validator`.
+- **Evidence boundary:** documentation capture only. No source implementation, tests, or new CI run are claimed by this note. Open items and spelling/source conflicts are preserved in the checkpoint.
