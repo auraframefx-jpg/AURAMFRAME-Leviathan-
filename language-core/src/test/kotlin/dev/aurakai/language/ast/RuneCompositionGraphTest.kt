@@ -24,7 +24,8 @@ class RuneCompositionGraphTest {
             children.map { it.runeIdentity }
         )
         assertEquals(listOf(0, 1, 2), graph.edges.map { it.ordinal })
-        assertEquals(listOf(0, 1, 2), children.map { it.sourceOrder })
+        // The compound root is node 0; its three constituents follow in global node order.
+        assertEquals(listOf(1, 2, 3), children.map { it.sourceOrder })
     }
 
     @Test
