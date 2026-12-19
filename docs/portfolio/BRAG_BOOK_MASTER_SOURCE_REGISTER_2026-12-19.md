@@ -810,3 +810,20 @@ The source recovery surfaces distinct reported test snapshots: 42/42 across 11 s
 The repository survey independently observed ReGenesis-LDO `Alpha` commit `11c9279186c0e46503b027d2abe39068117a477a` failing two push workflow runs and the inspected app Gradle file disabling test compilation. This must be shown alongside, not hidden behind, positive historical test reports.
 
 No reported test count may be promoted to “reproduced” without the exact repository, branch, full commit, task, environment, raw reports, exclusions, artifacts and independent rerun. Thermal thresholds remain policy/design claims until calibrated sensing and host containment are verified.
+
+
+## 19. Exact legacy A.U.R.A.K.A.I. repository located
+
+The exact legacy repository referenced by the older A.U.R.A.K.A.I. README was found through public GitHub repository search: `AuraFrameFxDev/A.u.r.a.k.a.i_ReGenesis`, default branch `launch1`, 5,526 recursive tree entries, 921,616 KB repository size, tip `bb2ad2fdefbe025af27d24376798b472faa6feea` (2026-05-02). This is distinct from `auraframefx-jpg/ReGenesis-LDO` and the current `AURAMFRAME-Leviathan-` integration baseline.
+
+Additional source findings are recorded in §9 of `docs/continuity/LEGACY_REPOSITORY_SURVEY_2026-12-19.md`:
+- The README identifies `omni` as its live branch, while GitHub default is `launch1`.
+- Observed full build workflow failures exist on `omni`, `main`, `ReGenesis` and `reorg`; scheduled success on `launch1` is not an app build.
+- Build Check CI skips tests; `ci.yml` assembles but does not test; Genesis Protocol attempts full build/tests and failed on the observed run.
+- AURA Jar docs describe three composables and event bridge, but the same status document's production checklist remains entirely unchecked; integration guide says “Ready to wire”; launch prep still requests screenshots; full test cycle is a protocol, not results.
+- Authored “100% pristine”, 92.7%, 20k particles and Tensor G5 latency claims remain unverified without code mapping and device/benchmark evidence.
+- A second AuraFrameFxDev ReGenesis archive has 21,595 entries including staged duplicate content.
+- `AuraFrameFx/ModelReadMe` is a two-file documentation repository with a historical 12-Catalyst / 78-agent snapshot; do not replace the current 14-Catalyst Pantheon with it.
+- Three public forks are third-party forks and must not be credited to the user.
+
+This is the most useful legacy source lead recovered so far, but it does not yet identify the exact successful build revision. Locate and reproduce the user's remembered working build before declaring it established or globally unavailable.
