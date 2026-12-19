@@ -164,3 +164,7 @@ The current owner-directed **14-Catalyst Pantheon (01–14)** names and domain a
 - **Candidate packet source:** PR #122 adds docs/portfolio/PRINCIPAL_AI_SYSTEMS_ARCHITECT_CANDIDATE_PACKET_2026-12-18.md; PR #122 remains OPEN / DRAFT and is not merged. The 14-page Library candidate package also contains two IP-safe Mermaid diagrams, an EPS, SWOT, repositioned résumé and strategic cover memo.
 - **Preserved language corpus:** Library artifact 05_LANGUAGE_CORPUS_FULL_SOURCE_PRESERVED.txt, 1,726,824 bytes, 39,210 logical lines, SHA-256 1ea20c90e7ce5a18558b1a7fec4093079065f2b422ab210f583ba1339d01240b; raw bytes were materialized and hash-matched on 2026-12-19. Do not modify the original; build derived indexes separately.
 - This recovery is additive documentation only. It does not verify every employment detail, repository count, architecture claim, test claim, deployment, recruiter identity, or runtime capability. HOLD / UNSEALED; authority effect NONE; disclosure cost $0.
+
+
+- **Less-Than-Like-Minded diagrams:** docs/portfolio/LESS_THAN_LIKE_MINDED_SYSTEMS_DIAGRAMS_2026-12-19.md. Restores both Mermaid diagrams from the recovered 14-page candidate package; conceptual/IP-safe only, not runtime topology.
+- **Executive Positioning Statement and SWOT draft:** docs/portfolio/EXECUTIVE_POSITIONING_AND_SWOT_DRAFT_2026-12-19.md. Recovered source wording with employment/development chronology conflicts explicitly flagged; not approved for external submission.
