@@ -1,5 +1,6 @@
 package dev.aurakai.language.ast
 
+import dev.aurakai.language.MappingEpistemicStatus
 import dev.aurakai.language.NineRune
 import org.junit.jupiter.api.Assertions.*
 import org.junit.jupiter.api.Test
@@ -7,7 +8,7 @@ import org.junit.jupiter.api.Test
 class RuneAstCompositionBoundaryTest {
     @Test
     fun `structure parse preserves ordered compound and unresolved source without projection`() {
-        val raw = "aЯG?😀"
+        val raw = "aЯG😀"
         val composition = RuneAstParser.parseStructure(raw)
         val expressions = composition.program.statements
             .map { (it as ExpressionStatement).expression }
