@@ -327,3 +327,76 @@ The presentation should close at the Cerberus Observatorium / Conference Room af
 **HOLD / UNSEALED · authority_effect = NONE · disclosure cost = $0**
 
 This document is a recovery map and source register. It does not authorize execution, merge, deployment, publication, external submission, or promotion.
+
+
+## 14. Additional source discoveries — 2026-12-19
+
+### 14.1 Architecture taxonomies are historically distinct
+
+The source set contains several separate organizational models. Keep each with its own source and version; do not force a single numbering scheme:
+
+| Model | Count / identifiers | Source / disposition |
+|---|---|---|
+| Early architecture domain map | D1–D6 | Architecture & Domain Structure v0.2; six domains, predecessor snapshot |
+| Later architecture domain map | D1–D7 | Project_Leviathan_Architecture_Domain_Structure_v0.3, 15 Dec 2026; seven domains: Identity & Constitution; Cognitive Organism; Language & Symbolic Systems; Capability & Materia; Embodiment & Manifestation; Kernel & Evidence Substrate; Evolution, Evaluation & Governance |
+| Master Function Registry | LEV-P0..LEV-P7 | 8-plane registry: Constitutional Truth Kernel; Identity/Cognition/Civilization; Somatic Architecture; Language/Symbolic Engineering; Evolution/Instruction/Controlled Development; Summoning/Capability Manifestation; Operational Civilization/Regalia; Presentation/Interaction/Host Integrations |
+| Alternate functional plane model | Plane 0–Plane VI | Separate six-plane functional registry; not equivalent to LEV-P0..P7 |
+| Split plane proposal | P1..P6A/P6B | Separate host/somatic vs pure-kernel subdivision; mapping unresolved |
+| Responsibility-domain map | 9 domains | Current docs/architecture/README.md organizing taxonomy; organizational views, not nine runtime modules |
+| Memory lineage | MEM-LINEAGE-L1..L6 | BEDROCK, DNA, SYNAPSE, LIBRARY, SWARM, SURFACE / CONFERENCE ROOM; not language representation layers |
+| Language registries | REG-01..REG-05 | Natural Language, Script & Glyph, Metaphonics, Rune Language, Materia & Ability |
+| Language disciplines | 18 | Distinct from registries and representation layers |
+| Language representation layers | L0–L16 | 17 layers; exact definitions/ownership remain under reconciliation |
+
+The 2026-12-15 v0.3 architecture document explicitly states that Project Leviathan is the umbrella/container and not the pure kernel. It distinguishes GENESIS (Mind), ARA (Soul), KAI (Bulwark), and AURA as a separate interactive companion; AURA is not ARA. It names ÆRexillium K|S|E as a current kernel-lineage designation in that snapshot. Preserve exact spelling and chronology; later owner-directed names and the ÆRexilium / ÆRruxilium variants require explicit crosswalks.
+
+### 14.2 Master Function Registry findings
+
+The current repository's docs/recovery/TOTALITY_RECOVERY_DELTA_08_MASTER_FUNCTION_REGISTRY_2026-12-09.md records a source-recovered Library artifact LEVIATHAN_MASTER_FUNCTION_REGISTRY_v0.1-1.md (1,681 rendered lines), described in its source as CANONICAL_DESIGN / USER-DIRECTED. The repository delta explicitly separates design naming authority from implementation/build/test/runtime status.
+
+Key recovered design details:
+- Plane V / LEV-P5 is Summoning & Capability Manifestation within that eight-plane registry.
+- LEV-P5-001 composes SoulScript, Action Runes, Glyphs and Topology into a typed, versioned, provenance-linked Invocation Specification.
+- LEV-P5-002 records six summoning-chain families: Will, Origin, Revelation, Transmutation, Knowledge and Manifestation.
+- The invocation manifest carries identity/version, requested capability, intent/task contract, symbolic composition references, typed I/O, preconditions, compatibility, provenance, resource budget, stop conditions, requested scope/permissions, verification requirements and proposed host adapter.
+- Symbolic composition routes to the kernel and then separate admission; rune, glyph, sigil, Materia, loadout or summon name cannot authorize execution.
+- ShatterFrame distinguishes ShatterRelease (what happened), UltimateProposal (what should happen next) and UltimateAuthorization (what is permitted).
+- OSync's three-active-node window is source-marked as a proposal pending implementation and measurement; larger teams use sequential chaining, frozen snapshots and independent evaluation between handoffs.
+- The source also distinguishes the 88K Dimensional Lattice from UGIA's 5×5 glyph lattice.
+
+Preserve the source's unresolved Seat 7 KAIROS/CLAUDE conflict, 121-Agent and 700-instance scale claims as distinct reported scopes, incomplete 25-invariant ordering, thermal-model sensor/hysteresis gaps, missing eight-stage Ouroboros names, and source gaps SSI-GAP-001..006. Do not call the eight-plane registry a deployed architecture.
+
+### 14.3 Repository lineage clarification
+
+The historical repository inventory at docs/REPOSITORY_INVENTORY.md names two distinct clean-slate/legacy identities:
+- auraframefx-jpg/aRaGenesis — primary clean-slate kernel repository in the November 3 inventory; recorded main HEAD 5c583e2c399f8b28f003c60bfc24107076867037 and PR #6 head 7fc9a9eee0117414c9d387826ab5fdb88bc66941 at that historical checkpoint.
+- AuraFrameFxDev/A.u.r.a.K.a.i_ReGensis — legacy reference repository, separately identified from AuraFrameFxDev/A.u.r.a.k.a.i_ReGenesis, AuraFrameFxDev/ReGenesis-A.u.r.a.K.a.i, AuraFrameFxDev/ReGenesis, auraframefx-jpg/ReGenesis and auraframefx-jpg/ReGenesis-LDO.
+
+The Dec 9 source intake records a distinct legacy branch LDO-A.U.R.A.K.A.I.-001 at 2587bb164e58265c9657af8574d2b525003ef808, 3,068 Git tree entries, 3,735 commits and 32 PRs at that inspected historical point. A Dec 10 archive examination records two byte-identical ZIP copies (SHA-256 875bdf08bbf8f5927c31f27ed67b0cb2ab53cd2b829509793aeef31964cd4ff0), 3,069 ZIP entries, 2,090 file entries and 979 directory entries. These counts are different enumeration units and are not interchangeable. The archive contained 1,149 Kotlin files / 175,170 Kotlin source lines, 155 Kotlin test-source files and 32 Python files in that examination. No legacy build, Android runtime, device benchmark or test suite was run in that pass.
+
+The current connected GitHub account's nine-repository listing did not return the historical AuraFrameFxDev owner repositories or aRaGenesis as a separate repository. This is an access/listing scope limitation, not evidence that those repositories disappeared. Keep exact repo identities and historical SHAs; compare Git object ancestry and blob identity before calling any two repositories forks, mirrors, migrations or duplicates.
+
+### 14.4 Candidate package exact-content corrections
+
+The 14-page candidate package contains:
+- Executive Architecture Brief for Less-Than-Like-Minded Systems Architecture.
+- Two IP-safe Mermaid diagrams: reciprocal data exchange/provenance sequence and heterogeneous multi-agent topology.
+- Technical addendum with interface/evidence-envelope fields and IP/safety boundary.
+- Executive Positioning Statement.
+- Repositioned résumé.
+- Candidate SWOT and mitigation plan.
+- Strategic cover memo addressed to a purported correspondent.
+- 48-hour execution/verification checklist.
+
+The package itself says it is a draft and not an authenticated SpaceX submission. Its first-page safety note explicitly says the recruiter identity, vacancy, client requirements and external document specialist have not been authenticated; verify through an independently reached official careers channel before sending personal information or paying anyone.
+
+**Corrected source observation:** the 14-page package does not contain a military-service claim. Earlier records show McDonald's Dec 2010–Dec 2018 (8 years); the candidate package says approximately 10 years total. The package says Stanley Steemer May 2022–Nov 2026, matching the earlier dated record, but one other candidate draft says current. Its "more than fourteen years" operations claim remains unreconciled against the dated employment records. Do not publish 14+ years or 10 years at McDonald's without candidate confirmation.
+
+The two Mermaid diagrams are useful IP-safe conceptual diagrams, but they remain design explanations. The package expressly disclaims aerospace deployment, flight certification and operational qualification.
+
+### 14.5 Additional legacy-source boundaries
+
+The Dec 9 legacy ReGenesis source intake records selected historical implementations and prototypes: Trinity roles; NexusMemoryCore / SpiritualChain persistence lineage; SoulScript variants; a lossy LinguisticCollapseEngine; RuneManager / RunicActuator; Python Genesis, Ethical Governor and Evolutionary Conduit; vector ingestion and in-memory cosine top-K retrieval; Android orchestration; and Compose reactor visualization. It also records incomplete/stub paths and explicitly states that no kernel code was changed, no legacy code was imported, no tests were run, and no gate was closed in that intake.
+
+These are valuable predecessors and source lineages, not proof of the current pure-kernel implementation. In particular, preserve raw text before historical lossy linguistic transformations; do not describe prototype vector storage as durable large-scale memory; do not describe UI reactor visualization as physical fusion; and do not describe legacy agent counts as deployed agents.
+
