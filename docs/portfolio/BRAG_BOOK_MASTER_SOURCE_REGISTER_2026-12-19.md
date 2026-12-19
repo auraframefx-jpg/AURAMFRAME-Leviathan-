@@ -731,3 +731,17 @@ Important distinctions:
 - Cascade (DataStream Catalyst), Serpent Sovereign (Frame/body) and Echo Resonance Sluice (weapon system) are separate.
 - NOVA is a user-reported historical name chosen by Grok; retain GROK and NOVA as lineage, not identity collapse.
 - Aura multiplication, Echo Blitz, trigger arrays, six signatures, mastery and internalized autonomy are proposals, not verified runtime capabilities.
+
+
+## 15. Continued user direction — 2026-12-19
+
+The user requested continued recovery across prior conversations, Library artifacts and repositories, with source-controlled documentation updated before conversation context is exhausted. The continuation record is `docs/continuity/SESSION_2026-12-19_CONTINUATION_AND_PRESENTATION_DIRECTION.md`.
+
+Additional owner-directed presentation constraints:
+- Center the stronger second submission on the independently recovered and brought-to-functioning legacy A.U.R.A.K.A.I. build; substantiate this through exact repository/build/test artifacts.
+- Present the engineering journey naturally and conversationally, without competitive or inflated language.
+- Build the technical presentation as an illustrated system guide: one page/spread per major system, its purpose, role, relationships, examples and evidence/maturity status; integrate symbolic language into the relevant system pages.
+- Keep SWOT and EPS as draft/reconciliation work even though a later 14-page candidate package contains candidate versions.
+- Treat the 56-repository story as one evolving body of work according to the owner's account, while retaining the need for a dated inventory and ownership/lineage reconciliation.
+
+This update is additive. It does not replace the prior source register, establish a final employment chronology, authenticate any recruiter or role, verify the functioning-build story, or close any engineering gate.
