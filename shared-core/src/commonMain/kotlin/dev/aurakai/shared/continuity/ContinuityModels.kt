@@ -1,5 +1,7 @@
 package dev.aurakai.shared.continuity
 
+import kotlin.jvm.JvmInline
+
 /**
  * Stable identifiers are opaque. Their spelling is never normalized by this domain layer.
  */
