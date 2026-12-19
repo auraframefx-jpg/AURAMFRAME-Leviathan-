@@ -217,12 +217,14 @@ The first portable implementation slice is in `shared-core/src/commonMain/kotlin
 | `ResolutionSimulation.kt` | Evidence-bearing merge/split/alias proposal model; exact partition simulation; duplicate/missing/unknown record checks; no mutation |
 | `DatasetPipeline.kt` | Incremental text line framing, bounded page request, versioned page, stale-snapshot guard |
 | `ContinuityLedger.kt` | Append-only continuity receipts, identity anchors, integrity state, chain-tip and duplicate receipt checks |
+| `ContinuityReadRepository.kt` | Platform-neutral read-side ports for participant/school/event history and versioned search; proposal persistence remains separate from admission |
 
 Initial commonTest Gold fixtures:
 
 - `ResolutionSimulationTest.kt`
 - `DatasetPipelineTest.kt`
 - `ContinuityLedgerTest.kt`
+- `ContinuityModelsTest.kt`
 
 These tests are authored but have not been executed in this handoff. No build, test, runtime, Android, Apple device, or UI verification is claimed.
 
