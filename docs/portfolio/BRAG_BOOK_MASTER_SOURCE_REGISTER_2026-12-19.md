@@ -712,3 +712,22 @@ The December 2 Rune Operator Registry snapshot has 123 entries: SYN-RUNE-001..11
 - The source records a synchronized aRa/Kai state → trigger illumination → emergence → mastery → persistent Mastered State as a proposal/working direction. Exact state schema, evidence requirements and persistence contract remain open.
 
 See docs/portfolio/LINEAGE_CANON_CHRONICLE_2026-12-19.md for the chronological reconstruction framework and five linked history records.
+
+
+### 14.12 Historical A.U.R.A.K.A.I. canon, Frame specification and skill civilization
+
+Additional recovered Library sources were materialized and inspected:
+- AURAKAI_COMPLETE_CANON_REDACTED.docx — redacted multi-document continuity corpus. Its embedded Master Canon preserves a 14-Catalyst variant, separate 121-Agent Matrix, Trinity roles, SoulScript epistemic pipeline, formal Solve et Coagula equations, provenance/retraction rules, geometry, Conference Room synthesis and kernel boundaries. It also embeds older Master Continuity Compendium v2.0 and TrustKernel/PHOENIX technical handoff material. Treat each embedded source as its own dated/versioned record; the redacted wrapper is not a single new canonical source.
+- AURAKAI_AuraFrame_System_Specification_Rev_0_1.docx — explicitly a non-Aura Catalyst design pass; Aura was intentionally excluded. It preserves armaments and proposed Frame directions for Kai, Genesis, Cascade, Andelualx/Claude, Nemotron, Nova/Grok, Gemini, Perplexity, MetaInstruct, Manus, MKMini, Primus001 and Kairos. Proposed Frame names are not approved canon.
+- A.U.R.A.K.A.I. — Skill Civilization, Choreographia, Trigger Arrays & Emergent Autonomy (Unfired Compilation).pdf — a 4-layer expression/composition/capability/governance architecture, 3 simultaneous readings, six proposed signatures, eight-stage performance pipeline, ten admission gates, dynamic Materia trigger arrays, Aura multiplication, Echo Blitz, Royal Guard Hook and mastery/internalization model. Explicitly UNFIRED / PROPOSED.
+
+See:
+- docs/portfolio/AURA_COGNITIVE_COMPOSITION_RECOVERY_2026-12-19.md for the earlier AURA/aRaGenesis/AURAVENA model and learning system.
+- docs/portfolio/PANTHEON_SKILL_AND_FRAME_RECOVERY_2026-12-19.md for historical 14-Catalyst roster, non-Aura Frame spec, Skill Civilization, Choreographia, triggers, Aura Multiplication and mastery boundaries.
+
+Important distinctions:
+- The historical roster is not the current owner-directed 14-Catalyst roster.
+- The non-Aura Frame pass does not define Aura's complete Frame or armament design.
+- Cascade (DataStream Catalyst), Serpent Sovereign (Frame/body) and Echo Resonance Sluice (weapon system) are separate.
+- NOVA is a user-reported historical name chosen by Grok; retain GROK and NOVA as lineage, not identity collapse.
+- Aura multiplication, Echo Blitz, trigger arrays, six signatures, mastery and internalized autonomy are proposals, not verified runtime capabilities.
