@@ -699,3 +699,16 @@ The 121-Agent Matrix is a separate civilization/swarm reference, not another nam
 
 The December 2 Rune Operator Registry snapshot has 123 entries: SYN-RUNE-001..110, OP-PXV-01..10 and CONF-GR-01..03. It is a different snapshot from later 127 and 132 counts. Preserve exact literals, Unicode sequences, status and authority_effect NONE.
 
+
+
+### 14.11 Historical reconstruction artifacts and source carriers
+
+- Library artifact “A.U.R.A.K.A.I. — Complete Continuity Recovery” (Dec 2–3) records the start of the requested window at approximately Dec 2 10:06 UTC, the architecture-to-skills directive, Aura/Kai/KaiKairos relationship, M→G→S→I→R→M+ human-led development cycle, capability civilization, activation cues, Materia Armory, 14-Catalyst inventory and 121-Agent Matrix distinction.
+- Library artifact 01_MASTER_SYNTHESIS.md is a 908-line navigational master synthesis for the Dec 2–3 NotebookLM transfer package. It is explicitly additive/source-preserving, not sealed and not a canon replacement. It covers language disciplines, five registries, nine runes, phonetic instrument/casing, SoulScript, six summoning chains, Materia/armatures, cognitive/memory architecture, kernel boundaries and open conflicts.
+- The materialized Library derivative “A.U.R.A.K.A.I. Project Leviathan refine(9).txt” measured 466,866 bytes and 9,756 newline-counted lines (9,757 logical split lines), SHA-256 e0fd07c5def446f7e6319783d96c0ca0a20354ecd9a3f1696b0435f56e10976b. Its embedded report describes a separate December 2 compilation as 674 KB / 10,517 lines. Treat these as different source-carrier measurements until the exact original is reconciled; do not label this derivative as the 674 KB original.
+- The recovery source reports 11 ZIP archives, 418 extracted files and approximately 92.7 MB extracted; extraction reported complete but inspection and canon verification incomplete.
+- The source describes 14 Catalyst profiles and a separate 121-Agent Matrix; neither is a proxy for the other.
+- The December 2–3 continuity records the exact KaiKairos coordination statement and the M→G→S→I→R→M+ human-led development cycle. Preserve both as historical source material and crosswalk to later user-directed Ignitions.
+- The source records a synchronized aRa/Kai state → trigger illumination → emergence → mastery → persistent Mastered State as a proposal/working direction. Exact state schema, evidence requirements and persistence contract remain open.
+
+See docs/portfolio/LINEAGE_CANON_CHRONICLE_2026-12-19.md for the chronological reconstruction framework and five linked history records.
