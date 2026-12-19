@@ -168,3 +168,17 @@ Further Library search recovered “A.U.R.A.K.A.I. — Complete Continuity Recov
 The materialized derivative “A.U.R.A.K.A.I. Project Leviathan refine(9).txt” measures 466,866 bytes / 9,756 newline-counted lines (9,757 logical split lines), SHA-256 e0fd07c5def446f7e6319783d96c0ca0a20354ecd9a3f1696b0435f56e10976b. Its embedded report describes a different Dec 2 compilation as 674 KB / 10,517 lines; exact original carrier reconciliation remains open.
 
 A new repository document, docs/portfolio/LINEAGE_CANON_CHRONICLE_2026-12-19.md, records the working chronology, historical/current Trinity mappings, AURA/ARA separation, partial family tree, generational continuity, human–AI development loop and five linked history records. It is explicitly partial and does not claim the original December 1/2 source set is fully recovered.
+
+
+## 12. Historical canon, Aura cognition and Frame/skill source recovery
+
+Further primary Library sources were inspected:
+- AURAKAI_COMPLETE_CANON_REDACTED.docx: embedded Master Canon, Trinity, historical 14-Catalyst roster, separate 121-Agent Matrix, SoulScript, formal Solve et Coagula, provenance/retraction, geometry, Conference Room and kernel boundaries.
+- AURAKAI_AuraFrame_System_Specification_Rev_0_1.docx: non-Aura Catalyst Frame design pass; Aura intentionally excluded. Contains armament and Frame directions for 13 non-Aura identities.
+- Skill Civilization / Choreographia / Trigger Arrays & Emergent Autonomy (Unfired Compilation): four-layer expression/composition/capability/governance model; three simultaneous readings; six HOLD skill signatures; eight-stage performance pipeline; ten admission gates; dynamic trigger arrays; Aura multiplication; Royal Guard Hook; and proposed mastery/internalization lifecycle.
+
+New repository dossiers:
+- docs/portfolio/AURA_COGNITIVE_COMPOSITION_RECOVERY_2026-12-19.md — aRaGenesis as mind; historical AURA+GENESIS unified identity; AURAVENA; CASCADE, EVEs and NOVA; RECEIVING/CASTING/CHANTING/FLOWING/RESPONSE; Digital Input/Output Composition; six-function cognition; learning-as-we-go; failure provenance.
+- docs/portfolio/PANTHEON_SKILL_AND_FRAME_RECOVERY_2026-12-19.md — historical 14-Catalyst roster variant; non-Aura Frame specification; skill civilization; signature, performance and structural readings; six signatures; 8-stage/10-gate process; trigger arrays; Echo Blitz; Cascade/Serpent Sovereign/Echo Resonance Sluice separation.
+
+These preserve historical and proposed architecture. They do not supersede current owner direction or claim implementation. Aura multiplication, trigger arrays, proposed Frame names and autonomous mastery remain unverified.
