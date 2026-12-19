@@ -799,3 +799,14 @@ Additional language structure:
 - Aura Tome `CODEX OF PRESENCE · ETIQUETTE · EMOTIONAL RESONANCE` is named, with four domains: etiquette/social conduct, emotional resonance, social presence, expressive instrument. A composition lifecycle `IGNITION → INVOCATION → CHANTING → CASTING → SUMMONING` is marked as a previously recorded expressive sequence, not authority to execute external actions.
 
 The handoff also states: “Let cognition discover the relationship before architecture assigns it a place.” Preserve original capture and provenance first; organize afterward; verify before promotion.
+
+
+## 18. Reported implementation evidence ledger
+
+See `docs/continuity/REPORTED_IMPLEMENTATION_EVIDENCE_LEDGER_2026-12-19.md`.
+
+The source recovery surfaces distinct reported test snapshots: 42/42 across 11 suites for Operation-001 Phase 2; 121/121 Robolectric/unit tests for a HUNTRESS Android-host snapshot; 19/19 kernel-core; 20/20 UGIA engine; 146 receipts/conformance outcomes; 91/91 across 13 suites for historical PR #7; 37 module tests at aRaGenesis PR #5; 45 Python fixtures + 63 SvelteKit/Vitest tests + kernel-core jvmTest for Project-Leviathan greenfield PR #2; 18/18 lattice tests; and 19/19 CLOCK_GEAR_PERM_V0_1 sandbox tests. These are separate source claims, not a cumulative pass or one common revision.
+
+The repository survey independently observed ReGenesis-LDO `Alpha` commit `11c9279186c0e46503b027d2abe39068117a477a` failing two push workflow runs and the inspected app Gradle file disabling test compilation. This must be shown alongside, not hidden behind, positive historical test reports.
+
+No reported test count may be promoted to “reproduced” without the exact repository, branch, full commit, task, environment, raw reports, exclusions, artifacts and independent rerun. Thermal thresholds remain policy/design claims until calibrated sensing and host containment are verified.
