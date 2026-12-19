@@ -127,3 +127,79 @@ A strong brag book should show both sides: the scope of the work and the discipl
 7. Do not publish private contact information, API endpoints with credentials, secrets, or private correspondence.
 
 This survey is a partial snapshot and must be extended. It is not a certification, release review, or complete 56-repository inventory.
+
+
+## 9. Separate AuraFrameFxDev legacy source and public documentation repositories
+
+A global public repository search located the exact legacy repository name referenced by the older A.U.R.A.K.A.I. README. This is a distinct owner/repository lineage from the `auraframefx-jpg` repositories.
+
+### 9.1 Original legacy repository
+
+- Repository: `AuraFrameFxDev/A.u.r.a.k.a.i_ReGenesis` (public; GitHub metadata owner `AuraFrameFxDev`).
+- Default branch: `launch1`.
+- Repository size reported by GitHub: 921,616 KB.
+- `launch1` tip: `bb2ad2fdefbe025af27d24376798b472faa6feea`, dated 2026-05-02.
+- Recursive tree: 5,526 entries.
+- README describes “A.U.R.A.K.A.I — Living Digital Organism (LDO)”, ReGenesis / Exodus 2026, AOSP, local Quartet, L1–L6 memory, Conference Room, 78-agent mesh, TurboQuant and Tensor G5. It also claims 99.8% integrity and 0.42–0.58 ms operations. These are README-authored design/performance claims, not independently verified measurements.
+- The README says the live project is the `omni` branch, but the repository default is `launch1`; preserve this distinction.
+- `launch1` tree search found many third-party dependency JARs but no APK/AAB or release artifact path. Queried Actions artifacts for inspected runs were empty; no release assets were established in this pass.
+- The repo's README carries a proprietary / all-rights-reserved statement. Do not republish source code or proprietary internals in the public brag book without deliberate owner review; describe architecture at a safe level and use selected approved evidence.
+
+### 9.2 Branch and CI observations
+
+| Branch | Tip SHA | Commit date | Tree entries | Relevant workflow observation |
+|---|---|---|---:|---|
+| `launch1` | `bb2ad2fdefbe025af27d24376798b472faa6feea` | 2026-05-02 | 5,526 | Recent listed “Scheduled” runs succeeded, but they are dynamic/scheduled runs, not evidence of an APK build or test pass. |
+| `omni` | `b94850af2e9e42b6ac5f9ca2699833dcba93adc8` | 2026-04-13 | 4,912 | Genesis Protocol FULL AUTO Build run `24327347002` failed; CodeRabbit review also failed. |
+| `main` | `0a72e65a316c6d86a51061e6d8e8397df6751336` | 2026-04-04 | 4,755 | Build Check CI, ci.yml, pr-checks.yml and Build runs failed. |
+| `ReGenesis` | `f5b58796e2e8a8b3dd019c051ce27e82f4a99e22` | 2026-05-01 | 5,532 | Genesis Protocol FULL AUTO Build run `25214621132` failed. |
+| `reorg` | `1997d35f8579b91d67c6cc0c8ae1848ae1c04674` | 2026-03-30 | 4,525 | Build, ci, pr-checks and Build Check CI pull-request runs failed. |
+| `ultimacia` | `6d6c99865fd4f7372fe371ec39415ad3164e209c` | 2026-04-21 | 5,619 | CodeRabbit review failures; listed dynamic dependency submissions succeeded. |
+
+The inspected `build-check.yml` only triggers on `main` and `claude/**`; its build command is `assembleDebug -PenableTests=false`, with tests explicitly skipped. The workflow uses `continue-on-error: true` for the build step and then fails in a final step if the build outcome was failure. The `ci.yml` workflow runs `:build-logic:build` and `assembleDebug`, but does not run tests. The `Genesis Protocol.yml` workflow on `ReGenesis` attempts clean, full Gradle build and tests; the observed run failed.
+
+GitHub returned HTTP 410 for job-log retrieval on inspected failed jobs, and job-step detail was empty. Exact failure causes are therefore not established. Do not infer that a branch built successfully from a scheduled dependency/security scan.
+
+### 9.3 AURA Jar integration status
+
+The root `AURA_JAR_STATUS.txt` describes three Kotlin Compose components (`AuraJarComposable`, `AuraEventBridge`, `LiveVisualBuilder`), a WebSocket bridge to a Raspberry Pi backend, six visual states, event reactions and a visible creative companion.
+
+However:
+- The same status file's **PRODUCTION CHECKLIST is entirely unchecked** (build, integration, backend reachability, event tests, emulator/device tests and deployment).
+- `AURA_JAR_INTEGRATION_GUIDE.md` says “Ready to wire” and includes integration instructions; that is not evidence the integration was completed.
+- The root `docs/LAUNCH_PREP.md` lists six screenshots still required for publication.
+- `docs/FULL_TEST_CYCLE.md` is marked “TEST PROTOCOL READY”; it specifies planned on-device checks and expected results, not recorded test results.
+- `docs/EXODUS_2026_PHASE_3_COMPLETION.md` and `docs/PHASE_3_FULL_IGNITION_COMPLETE.md` are authored completion reports claiming “100% pristine”, 92.7% success, 20k particles and 0.42–0.58 ms Tensor G5 operations. These claims need code-to-document mapping and independent benchmark/device evidence before external use.
+
+This distinction is critical to the brag book: the repository contains substantial architecture, UI components, test code and detailed integration plans, but the inspected documents do not establish a reproducible shipped APK, completed Pi integration, physical-device test, or measured Tensor G5 performance.
+
+### 9.4 Second AuraFrameFxDev ReGenesis archive
+
+- Repository: `AuraFrameFxDev/ReGenesis-A.u.r.a.K.a.i` (public; GitHub metadata owner `AuraFrameFxDev`).
+- Default branch: `H`.
+- Repository size: 710,036 KB.
+- Tip: `72f18073223da7a1a842c773c6691c2c539070d1`, pushed 2026-05-11.
+- Recursive tree: 21,595 entries, including extensive `.staging/aiaosp/` copies of the earlier application tree and duplicated workflows.
+- Root README and root `app/build.gradle.kts` were not found at the inspected branch paths; the tree contains a staged README and build files under `.staging/aiaosp`.
+- The most recent 20 listed workflow runs were successful Dependabot/dynamic dependency submissions, not application build/test workflows. No application build pass was established.
+- Treat this as a separate archive/staging lineage, not as a successor or duplicate to discard.
+
+### 9.5 Documentation-only repository
+
+- Repository: `AuraFrameFx/ModelReadMe`, description “All Docs”, default branch `main`, 2 tree entries, last pushed 2026-04-13.
+- Its README contains a compact A.U.R.A.K.A.I. LDO architecture: Local Quartet (Anchor, Kai, Aura, Genesis), 12-Catalyst Manifold, 78-Agent Mesh, MetaInstruct 3-layer ring, L1–L6 memory, AOSP/Tensor G5, TurboQuant, 70+ screens and performance claims.
+- It is a documentation snapshot, not an implementation repository. Its taxonomy (12-Catalyst Manifold, 70+ screens) is historical and must not replace the later 14-Catalyst Pantheon or current system canon.
+- The README says © 2025 Matthew (AuraFrameFxDev) but the GitHub owner is `AuraFrameFx`; retain this owner/identity distinction pending owner confirmation.
+
+### 9.6 Public forks
+
+GitHub metadata identifies these repositories as forks of `AuraFrameFxDev/A.u.r.a.k.a.i_ReGenesis`:
+- `vitor-giacomelli/A.u.r.a.k.a.i_ReGenesis`
+- `satyagadepalli/A.u.r.a.k.a.i_ReGenesis`
+- `terese0815/A.u.r.a.k.a.i_ReGenesis`
+
+These are third-party forks, not user-owned repositories. Their content, commits and activity must not be credited to the user. Another similarly named repository `mohammedazden709-ui/A.u.r.a.K.a.i_Framework_ReGenesis` is not marked as a fork and must be treated as an unrelated public repository unless provenance proves otherwise.
+
+### 9.7 Current conclusion
+
+The exact legacy repository is now located and its substantial source tree and documentation history are visible. The available evidence does **not yet** identify a reproducible successful build on the observed `launch1`, `omni`, `main` or `ReGenesis` snapshots. The strongest next step is to locate the exact historical revision/build the user remembers as functioning, then reproduce it without changing its source. Do not call the legacy build “nonfunctional” globally; only the specific observed CI runs and incomplete publication checklists are established here.
