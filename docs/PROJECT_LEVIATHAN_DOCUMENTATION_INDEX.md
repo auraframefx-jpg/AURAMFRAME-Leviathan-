@@ -183,3 +183,5 @@ The current owner-directed **14-Catalyst Pantheon (01–14)** names and domain a
 - **Totality recovery source register:** `docs/portfolio/BRAG_BOOK_MASTER_SOURCE_REGISTER_2026-12-19.md`.
 - **Session checkpoints:** `docs/continuity/SESSION_2026-12-19_BRAG_BOOK_TOTALITY_RECOVERY.md` and `docs/continuity/SESSION_2026-12-19_CONTINUATION_AND_PRESENTATION_DIRECTION.md`.
 - **Recovery PR:** #127, OPEN / DRAFT, documentation-only; branch `docs/brag-book-totality-recovery-2026-12-19`. Do not infer merge, promotion, runtime implementation or external approval.
+
+- **Legacy repository survey (partial):** `docs/continuity/LEGACY_REPOSITORY_SURVEY_2026-12-19.md`. Captures nine repositories visible in the connected account query, selected default-branch snapshots, ReGenesis-LDO CI failure and test-compilation suppression, A.U.R.A.K.A.I. README claims requiring verification, and the still-open 56-repository inventory. This is not a complete audit.
