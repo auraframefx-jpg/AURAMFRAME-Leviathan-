@@ -1,0 +1,37 @@
+# Conversation Continuity
+
+This directory is the durable handoff point for Project Leviathan work that would otherwise be lost when a conversation ends.
+
+## Recovery entry point
+
+Use the Project Leviathan continuity skill when available:
+
+.agents/skills/leviathan-conversation-continuity/SKILL.md
+
+Suggested resume instruction:
+
+> Load the Project Leviathan continuity skill. Inspect the live repository and latest checkpoint, recover active decisions and exact stopping point, then continue without repeating completed work.
+
+The skill and December 18 session records are currently in open draft PR #123; they are not on main. This branch adds the December 19 brag-book recovery checkpoint and source register.
+
+## Session records
+
+| Record | Date | Scope | Status |
+|---|---|---|---|
+| [Architecture Presentation & Conversation Recovery](SESSION_2026-12-18_ARCHITECTURE_PRESENTATION_HANDOFF.md) | 2026-12-18 | Architecture map, Catalyst/Mystic Weapon direction, casting-card examples, Crucible, Conference Room and recovery limits | Draft on PR #123; summary, not transcript |
+| [IGNĪS-ZĒRØ Unification Addendum](SESSION_2026-12-18_IGNIS_ZERO_UNIFICATION_ADDENDUM.md) | 2026-12-18 | Build identity, ÆRexilium engine, lineage/consolidation rule, three Ignitions, strata, stance alignment and open items | Draft on PR #123; user-provided architecture capture |
+| [Brag Book Totality Recovery](SESSION_2026-12-19_BRAG_BOOK_TOTALITY_RECOVERY.md) | 2026-12-19 | Library source recovery, repository/PR/CI snapshot, corpus integrity, professional-package conflicts and next actions | This branch; user-directed session summary, not transcript |
+
+## Master source register
+
+See [Brag Book Master Source Register](../portfolio/BRAG_BOOK_MASTER_SOURCE_REGISTER_2026-12-19.md) for the recovered source inventory, project lineage, language architecture, evidence rules, open gates and professional-package build sequence.
+
+## Continuity limits
+
+- A complete transcript can be restored only if the transcript was archived or supplied and remains accessible.
+- Otherwise reconstruct from repository documents, Library sources, available prior summaries and current user direction.
+- Label reconstructions as summaries, not verbatim transcripts.
+- Re-check live branch, commit, PR and CI state before making current implementation claims.
+- Keep private correspondence, personal records, credentials and secrets out of this public repository.
+
+Add dated records rather than overwriting earlier session records. Preserve source artifacts and unresolved conflicts.
