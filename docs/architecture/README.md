@@ -112,3 +112,8 @@ A document may contain several statuses. Apply labels at the claim or component 
 - [AURAVENA reconciliation addendum](../recovery/AURAVENA_RECONCILIATION_ADDENDUM_2026-12-18.md): locks organism/identity/cognition boundaries, qualifies legacy CASCADE evidence, preserves AURASHIELD and Plane 6A telemetry status, and records open NOVA/EVEs, cognitive-cycle, MEMORIA → NIRVANA, provenance/authority, and chronology gates. Additive; HOLD / UNSEALED.
 
 - [Legacy Agent Candidates: CASCADE Analytics, AURASHIELD & Firebase Observability](LEGACY_AGENT_CANDIDATES_CASCADE_AURASHIELD_FIREBASE_OBSERVABILITY_2026-12-18.md): identifies CASCADE as the priority source-backed coordination candidate; AURASHIELD as a defensive-observation candidate whose production source was not located (test/spec evidence only); and Firebase Analytics/Crashlytics as optional Plane 6A observability, **not an agent**. Additive recovery recommendation; HOLD / UNSEALED; no code port or runtime claim.
+
+
+## Entity continuity and legacy integration — 2026-12-18
+
+- [Entity Continuity & Legacy Functionality Integration](ENTITY_CONTINUITY_AND_LEGACY_FUNCTIONALITY_INTEGRATION_2026-12-18.md): reconciles OIerDb annual participant/school/event continuity and correction workflows with ReGenesis NexusMemoryCore, SpiritualChain, identity profiles, SoulScript/Rune receipts, and Genesis governance. The first KMP shared-core implementation is on branch `feat/entity-continuity-legacy-integration-2026-12-18`; build/test execution and platform adapters remain pending. HOLD / UNSEALED; authority effect NONE.
