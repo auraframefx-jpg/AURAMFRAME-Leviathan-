@@ -35,3 +35,6 @@ See [Brag Book Master Source Register](../portfolio/BRAG_BOOK_MASTER_SOURCE_REGI
 - Keep private correspondence, personal records, credentials and secrets out of this public repository.
 
 Add dated records rather than overwriting earlier session records. Preserve source artifacts and unresolved conflicts.
+
+
+| [Brag Book Continuation & Presentation Direction](SESSION_2026-12-19_CONTINUATION_AND_PRESENTATION_DIRECTION.md) | 2026-12-19 | User direction for the stronger second submission, legacy A.U.R.A.K.A.I. functioning-build story, illustrated system guide, career/source conflicts, and next recovery work | This branch; source-recovered summary, not transcript |
