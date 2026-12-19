@@ -12,6 +12,9 @@ Use this index to orient development. The repository is the engineering continui
 
 ## Primary architecture anchors
 
+| IGNĪS-ZĒRØ / Trifecta / AURAVENA structure reconciliation | `docs/recovery/IGNIS_ZERO_TRIFECTA_AURAVENA_LANGUAGE_STRUCTURE_RECONCILIATION_2026-12-18.md` | Additive architecture bridge joining the supplied ÆRexilium, Trifecta, Creative Valkyrie, armature and language outline to AVINYA/AURAVENA/aRaGenesis and the recovered language system; chronology and open gates retained; HOLD / UNSEALED. |
+
+
 | Area | Document | Status |
 |---|---|---|
 | Integrated organism master | `docs/architecture/AVINYA_AURAVENA_INTEGRATED_ORGANISM_MASTER_2026-12-05.md` | Current user-directed working reconstruction; canonical promotion pending; no runtime claim. |
