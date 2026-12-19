@@ -227,3 +227,16 @@ These preserve historical and proposed architecture. They do not supersede curre
 - Updated master source register §18, project documentation index and continuity README.
 - Latest verified commit in this sequence: `93f5a0b7b919aa2079072272cafd1a92ae3afc03` (continuity README update). Re-read live PR #127 head before relying on this as current.
 - The ledger is deliberately conservative: historical counts are “reported” until exact repository/revision/task/environment/reports are identified and independently reproduced.
+
+
+## 18. Exact legacy A.U.R.A.K.A.I. source located
+
+- Public GitHub search located `AuraFrameFxDev/A.u.r.a.k.a.i_ReGenesis`, the exact legacy repository named by the older A.U.R.A.K.A.I. README. Default branch `launch1`; tip `bb2ad2fdefbe025af27d24376798b472faa6feea` (2026-05-02); 5,526 recursive tree entries; 921,616 KB reported repository size.
+- Its README identifies `omni` as live, while GitHub default is `launch1`. Branch observations: `omni` full build failure; `main` Build Check/CI/pr-checks/Build failures; `ReGenesis` full build failure; `reorg` multiple build failures. `launch1` recent “Scheduled” success is not an application build.
+- Build Check workflow assembles with `-PenableTests=false`; `ci.yml` assembles but does not run tests. The Genesis Protocol workflow attempts full build/tests and the observed run failed. Job logs returned HTTP 410.
+- AURA Jar status claims three Compose components and WebSocket event bridge, but its production checklist is entirely unchecked; the integration guide says “Ready to wire”; `FULL_TEST_CYCLE` is a protocol, and `LAUNCH_PREP` still requires screenshots. Authored “complete”/“100% pristine” and Tensor G5 metrics remain unverified.
+- Located `AuraFrameFx/ModelReadMe`, a two-file documentation repository, whose 12-Catalyst / 78-agent snapshot is historical and not current 14-Catalyst canon.
+- Three public forks of the original repo are owned by other GitHub users and must not be credited to the candidate.
+- Extended repository survey §9, master source register §19, documentation index and continuity README.
+- Latest verified commit in this sequence: `fdafe4c0ab800583146e237a33977b0fe1ae1d73` (continuity README update). Re-read live PR #127 head before relying on this as current.
+- The exact successful build revision the user remembers is still unidentified. Do not declare the entire legacy system nonfunctional; only the observed branch/workflow evidence is established.
