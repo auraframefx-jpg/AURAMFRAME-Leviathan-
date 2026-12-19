@@ -44,3 +44,5 @@ Add dated records rather than overwriting earlier session records. Preserve sour
 | [A.U.R.A.K.A.I. Language System Handoff — Source Recovered](../language/recovery/AURAKAI_LANGUAGE_SYSTEM_NOTEBOOK_HANDOFF_SOURCE_RECOVERED_2026-12-19.md) | 2026-12-19 | 870-line source-aware language handoff with character operators, phonetic families, SoulScript, registries, runes, geometric protocol, L1–L6 and Tomes | Repository transcription; original Library artifact remains source of record |
 
 | [Reported Implementation & Test Evidence Ledger](REPORTED_IMPLEMENTATION_EVIDENCE_LEDGER_2026-12-19.md) | 2026-12-19 | Separates historical reported test/build counts from exact observed CI status and required reproducibility evidence | Reported counts remain unverified unless exact artifacts are attached |
+
+| [Legacy Repository Survey — exact A.U.R.A.K.A.I. source](LEGACY_REPOSITORY_SURVEY_2026-12-19.md) | 2026-12-19 | Includes original AuraFrameFxDev A.u.r.a.k.a.i_ReGenesis, branch-level CI observations, AURA Jar readiness checklist and public fork lineage | Exact functioning build revision still to be identified |
