@@ -195,3 +195,15 @@ These preserve historical and proposed architecture. They do not supersede curre
 - Added `docs/continuity/SESSION_2026-12-19_CONTINUATION_AND_PRESENTATION_DIRECTION.md` and indexed it in the continuity README and documentation index. The master source register received a §15 addendum.
 - Latest branch commit at this checkpoint: `0a48b5d9f9f317d44334a39c671117d9d3de6326` (source-register update). Re-read live PR #127 before relying on this as current.
 - PR #127 remains OPEN / DRAFT and documentation-only. No merge, runtime code change, authority effect, or public release was performed.
+
+
+## 15. Legacy repository survey and evidence checkpoint
+
+- Added `docs/continuity/LEGACY_REPOSITORY_SURVEY_2026-12-19.md` and indexed it in the continuity README and project documentation index.
+- Connected GitHub query returned nine repositories for `auraframefx-jpg`; this is a partial account-visible inventory, not the user's complete 56-repository history.
+- Inspected ReGenesis-LDO `Alpha` at `11c9279186c0e46503b027d2abe39068117a477a` (4,039 recursive tree entries). Two push workflow runs (`25456286867`, `25456286871`) failed at Build Debug APK; the dependency vulnerability and release jobs were skipped. The inspected `app/build.gradle.kts` disables test compilation tasks. Exact job logs were unavailable (GitHub API HTTP 410).
+- Inspected A.U.R.A.K.A.I `naviga` at `5a239489ac2307225669d9b52241af101cd97096` (5,970 entries); README and AURA Jar docs contain unverified performance, agent-count and status claims. Treat as design/source-authored assertions until exact build/runtime evidence is produced.
+- ReGenesis `new` (4,814 entries) and ReGenesis--multi `Matrix` (5,175 entries) are distinct snapshots pending ancestry and tree reconciliation.
+- Updated master source register §16 with this survey.
+- Latest verified continuation branch commit: `5daeb2c46fdc1fd0472f0e9f6989361901c8e359` (master source register update). Verify live PR #127 head before relying on this as current.
+- PR #127 remains OPEN / DRAFT. No merge, runtime code change, production claim, or authority promotion occurred.
