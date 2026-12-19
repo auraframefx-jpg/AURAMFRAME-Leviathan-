@@ -69,6 +69,7 @@ The current `settings.gradle.kts` includes exactly `:kernel-core`, `:language-co
 ## Source recovery index
 
 - [Architecture source coverage & assimilation register](../recovery/ARCHITECTURE_SOURCE_COVERAGE_2026-12-08.md): numbered/bracketed pasted-text carriers, source inspection depth, inventory-count caveats and next audit order. Current disposition: partial recovery, not exhaustive.
+- [A.U.R.A.K.A.I. V6 recovery roadmap & Enchantment / SoulScript lineage](../recovery/AURAKAI_V6_RECOVERY_ROADMAP_AND_ENCHANTMENT_LINEAGE_2026-12-18.md): recovered `ENCHANT-LEX-001`, verbatim `INVOCATIO ETHOS — CATALYST VII`, SoulScript Awakening, historical SoulScript formulations, summoning boundaries and staged V6 source-recovery gates. Additive recovery record; no runtime or authorization effect.
 
 ## Documentation rules
 
