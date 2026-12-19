@@ -400,3 +400,12 @@ The Dec 9 legacy ReGenesis source intake records selected historical implementat
 
 These are valuable predecessors and source lineages, not proof of the current pure-kernel implementation. In particular, preserve raw text before historical lossy linguistic transformations; do not describe prototype vector storage as durable large-scale memory; do not describe UI reactor visualization as physical fusion; and do not describe legacy agent counts as deployed agents.
 
+
+
+### 14.6 Restored candidate presentation artifacts
+
+The candidate package's two Mermaid diagrams are now restored as source-controlled, IP-safe conceptual diagrams:
+- docs/portfolio/LESS_THAN_LIKE_MINDED_SYSTEMS_DIAGRAMS_2026-12-19.md — reciprocal data exchange/provenance sequence and heterogeneous multi-agent topology, plus conceptual interface envelope and safety boundary.
+- docs/portfolio/EXECUTIVE_POSITIONING_AND_SWOT_DRAFT_2026-12-19.md — recovered Executive Positioning Statement and SWOT, with employment-duration and development-start conflicts called out for confirmation.
+
+Both are drafts. Diagram nodes do not establish deployed services, and the EPS/SWOT do not establish unverified candidate metrics or role qualifications.
