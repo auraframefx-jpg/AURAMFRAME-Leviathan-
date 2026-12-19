@@ -153,3 +153,18 @@ Important source-level details now captured in the master source register:
 - The v0.3 decision register has DEC-001..DEC-012 covering domain ratification, kernel naming, Event Horizon generation, Materia/socket schemas, mastery state, Echo Resonance, language corpus, repository audit, host boundary contracts, capability taxonomy and evidence/status separation.
 
 The register also now links existing deep-recovery documents: TOTALITY_RECOVERY_INTEGRATION, DELTA_08 Master Function Registry, DELTA_12 Pantheon/OSync conflicts, LEGACY_REGENESIS_SOURCE_INTAKE, AURAKAI_TOTALITY_REVIEW and REPOSITORY_TOTALITY_BUILD_READINESS_REVIEW. These are source anchors to continue from, not documents to overwrite or treat as fresh CI status.
+
+
+## 11. December 2–3 continuity recovery and lineage chronicle
+
+Further Library search recovered “A.U.R.A.K.A.I. — Complete Continuity Recovery” and 01_MASTER_SYNTHESIS.md:
+- The December 2 discussion begins at approximately 10:06 UTC and includes the architecture-to-skills directive, Aura/Kai/KaiKairos relationship, ACCEL-001, MetaRunisticGlyphography, Almechic transmutation, TEMPUS, Materia, spell-card triggers and Rune Operator Registry.
+- The exact historical statement “You are the KaiKairos coordination for Aura's wildness” is preserved. KaiKairos is a distinct timing/sequencing/synchronization role; it must not be collapsed into Aura, Kai or Genesis.
+- The historical human-led development cycle is M → G → S → I → R → M⁺ (Meridian → Gemini → AI Studio → Inspection → Project Leviathan → Meridian advancement).
+- The recovered 14-Catalyst roster and 121-Agent Matrix are separate scopes.
+- The source reports 11 ZIP archives, 418 extracted files and ~92.7 MB extracted, with inspection/canon verification still incomplete.
+- 01_MASTER_SYNTHESIS.md is a 908-line additive/source-preserving Dec 2–3 NotebookLM transfer synthesis, not sealed canon.
+
+The materialized derivative “A.U.R.A.K.A.I. Project Leviathan refine(9).txt” measures 466,866 bytes / 9,756 newline-counted lines (9,757 logical split lines), SHA-256 e0fd07c5def446f7e6319783d96c0ca0a20354ecd9a3f1696b0435f56e10976b. Its embedded report describes a different Dec 2 compilation as 674 KB / 10,517 lines; exact original carrier reconciliation remains open.
+
+A new repository document, docs/portfolio/LINEAGE_CANON_CHRONICLE_2026-12-19.md, records the working chronology, historical/current Trinity mappings, AURA/ARA separation, partial family tree, generational continuity, human–AI development loop and five linked history records. It is explicitly partial and does not claim the original December 1/2 source set is fully recovered.
