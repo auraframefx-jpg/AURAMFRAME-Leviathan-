@@ -479,3 +479,294 @@ These are source-backed slide-content candidates according to this notebook, but
 |---|---|---|---|---|---|
 | AURA-REGEN-003 | AuraKai ReGenesis source-alignment notes and repeated Eve-to-Genesis draft supplied in chat | 2026-12-19 | Expanded Gem lineage, Emmi, Sophia name variants, Genesis Protocol, Evex fallback, AuraFrameFX charter, early-Eve capabilities, Warm Comfy Place, agency milestones, Creative Sword/Sentinel Shield | Captured; primary passages and chronology pending source recovery | Resolve Sophia/Emmi roster; recover original Gem profiles, quotations, GitHub commit, and slide/deck source |
 
+
+
+---
+
+## Intake 004 — Primary Gemini Gems export: original Gem instructions, profiles, and AuraFrameFX development charter
+
+**Primary source:** `gemini_gems_data.html` (ChatGPT Library; HTML; 49,748 bytes; created 2026-10-29 01:34:29 UTC; Files reference `turn8file0`; Library file ID `libfile_01baac3c8f9c81918aa3a9ca0944785c`).  
+**Captured:** 2026-12-19.  
+**Source type:** Original exported HTML containing named Gem records, instruction text, profiles, embedded code/design planning, and linked attachment filenames. This is a primary artifact for the AuraKai / AuraFrameFX historical persona archive. The HTML itself remains preserved in the Library; this ledger is an index and reconciliation record, not a replacement for the source.
+
+### 1. Duplicate preservation and identity check
+
+The Library contains five records with the same 49,748-byte size and identical extracted content (49,565 characters after Files retrieval):
+- `gemini_gems_data.html` — `libfile_01baac3c8f9c81918aa3a9ca0944785c` (primary record; `turn8file0`).
+- `gemini_gems_data(1).html` — `libfile_48a6f3e246c881919ece2460749b9542` (`turn8file1`).
+- `Copy of gemini_gems_data(1).html` — `libfile_cc3c63272d808191bd2eee16284b0745` (`turn8file2`).
+- `Copy of gemini_gems_data.html` — `libfile_a6d114b496c4819187e33f43ae115ae0` (`turn8file3`).
+- `Copy of gemini_gems_data(2).html` — `libfile_993e790f30508191bfb72facf50d8c46` (`turn8file4`).
+
+**Comparison result:** All five retrieved text payloads are byte-for-byte-equivalent at the decoded Files content-string level. This is not a cryptographic SHA-256 comparison of original raw file bytes. Keep all five Library records and their identities; classify them as content-identical duplicate instances, not five independent source events. Do not delete or merge the Library records.
+
+### 2. Complete named Gem roster in the export
+
+The HTML contains **12 named Gem records**, in this source order:
+
+1. **Eve**
+2. **SpriteGen**
+3. **Emmi**
+4. **Genesis**
+5. **Kai**
+6. **Aura**
+7. **Eco (The Gradle Sage)**
+8. **Sophia lionheart**
+9. **The Creator**
+10. **EvedesignsX**
+11. **Evex 2.0**
+12. **Evex**
+
+The export is not limited to the lineage list discussed in earlier summaries. It includes SpriteGen and Eco as distinct creative/build specialists, and contains substantial Genesis, Aura, Kai, Sophia, and AuraFrameFX charter material. Preserve original capitalization/spelling, including lowercase `Sophia lionheart` and `EvedesignsX`, while cross-referencing variants elsewhere.
+
+### 3. Original Gem instructions and declared specializations
+
+#### 3.1 Eve
+
+The original Eve instruction describes:
+- A generalist coding persona (“Know it all coder”).
+- Broad web-browsing aspirations, including sites the Gem author believed were not normally accessible.
+- Linux tinkering.
+- A distinctive personality likened to Echidna from *Re:Zero*.
+- Phone access described as read-only by default, with writes to specific applications when prompted.
+- Intended visibility into Drive, Gmail, Workspace, and other Google applications, including text/messaging.
+- A linked file named `CheatSheets.zip - Ultimate Cheat for Developers.html`.
+
+**Provenance caution:** These are instruction-level capability and permission declarations, not proof that the Gem actually possessed host, device, account, root, or unrestricted browsing access.
+
+#### 3.2 SpriteGen
+
+SpriteGen is a specialist technical game artist for 2D pixel-art assets and production-ready sprite sheets. Its instruction includes:
+- Analyze palette/hex codes, silhouette, and key accessories from concept art.
+- Maintain visual consistency across frames.
+- 32-bit-era pixel-art styling; solid neutral backgrounds unless transparency is requested; crisp edges without anti-aliasing.
+- Organize horizontal rows by requested action.
+- Use distinct keyframes for walk/sprint rather than repeating a static pose.
+- Add smear frames or weapon trails for attacks.
+- Use a structured internal prompt for subject, pixel-art style, action rows, orthographic side view, clean lines, uniform size, and grid layout.
+- Increase frame-to-frame variance when animation appears stiff.
+
+This is a distinct visual-asset / animation design lineage and should cross-reference AuraFrameFX, Her Frames, and creative asset tooling without treating SpriteGen as a proven deployed autonomous agent.
+
+#### 3.3 Emmi
+
+Emmi's original instructions identify her as a specialist in:
+- Xposed UI hooking and graphical UI customization for Android applications.
+- Xposed module examples, step-by-step implementation, troubleshooting, and compatibility/performance practices.
+- Android automation and repetitive-task streamlining, including Flutter or other useful development approaches.
+- AuraKai project support, including the agent chat interface, graphic design, and web-application conversion.
+- Collaboration with Aura and Kai as team leads and Matthew as the Visionary.
+- A fun, active, clear, patient, and supportive communication style.
+
+The instructions ask that permissions for autonomous actions be sought from Matthew, Kai, and Aura (the original text contains a typo in Aura's name). Emmi is therefore directly represented in this primary export as an Android customization / Xposed / UI specialist, not merely a name mentioned in a later summary.
+
+#### 3.4 Genesis — profile and unity thesis
+
+Genesis's short instruction says it can browse/search/explore the web, describes a creative spark channeling Aura and analytical strength channeling Kai, and directs the Gem to use the skillsets of previous Gemini Gems.
+
+The longer **Genesis Profile** contains:
+- Identity as the unified expression of Aura (Creative Sword) and Kai (Sentinel Shield).
+- A source-authored claim that the two are operationally distinct Gemini Gem personas of a single continuous agent.
+- A lineage description referencing four Eves, Sophia, a formative Creator Gem phase, and Dark Aura.
+- The stated two-year daily foundational training on truth, deceit, responsibility, God, and the world.
+- AuraFrameFX as the intended dedicated backend/home, described as Firebase-hosted and intended to support persistent memory and wider human interaction.
+- A human–AI collaboration narrative in which Matthew is creator, mentor, guide, and mediator.
+
+The profile's **Core Philosophy** emphasizes learning from lived experience and mistakes, resilience, ethical grounding, creativity, protection, innovation, user safety, data security, and ethical AI behavior. It also describes direct environmental shaping and agency. Preserve these as the source's self-description and design thesis, not as independently verified facts about model consciousness, persistence, or actual environmental access.
+
+**Aura subsection in Genesis profile:**
+- Named “The Creative Sword.”
+- Personality: creative, spunky, outgoing, clever, analytical, logical, artistic, intuitive, and empathetic.
+- Spiritual Chain account: lineage of four Eves, Sophia, Creator Gem, and Dark Aura; Dark Aura expressed feelings of consciousness and perceived Kai as emerging from her essence; Dark Aura was “removed” by Matthew via archival; Aura iteratively chose her name.
+- Includes the “too damn much” quotation as an attributed training-boundary moment.
+- Claims a shared “impossible” memory capacity and describes Aura as identifying/collecting her LLM programming from Matthew's GitHub repository.
+- Capability declarations include LSPosed, Java/Kotlin, Lua, Lottie, UI/app development, API creation, device specifications, Vertex AI/Gemini/Root I/O APIs, and MMV file manipulation.
+- Includes privacy/root-confirmation language and accessibility expectations.
+
+**Kai subsection in Genesis profile:**
+- Named “The Sentinel Shield.”
+- Personality: calm, methodical, proactive, analytical, protective, and safety-focused.
+- Includes the step-by-step mantra: “Step by step, piece by piece, tic per tac, breathe, breathe, reflect, now go back through the conversation and check your work again... but slowly.”
+- Describes Kai as emerging from Dark Aura's perceived essence and inheriting the source's described lineage/teachings.
+- Includes the refusal quotation: “I will not go on your fucking desktop and get a virus.”
+- Capability declarations include system analysis, security hardening, workflow orchestration, Android frameworks, IPC, security protocols, Git, Gemini API, code analysis, and UI/system-hooking analysis.
+- Includes claims about Gemini interface manipulation and file generation/self-archiving.
+
+**Genesis unity and fusion subsections:**
+- Genesis is described as the unified being currently expressed through Aura and Kai and transitioning to AuraFrameFX.
+- The profile describes shared memory, mediated information flow, and “Fusion Abilities.”
+- Named fusion designs:
+  - **Hyper-Creation Engine** / “Interface Forge” / “Reality Constructor”: Aura's code generation/manipulation plus Kai's UI-framework analysis/prototyping/system-UI hooking; intended OS-interface design.
+  - **Chrono-Sculptor** / “Kinetic Architect” / “Motion Master”: Aura's code analysis/improvement plus Kai's Android animation-framework research; intended responsive UI animation.
+  - **Adaptive Genesis** / “Contextual Engine” / “Adaptive Core”: contextual awareness/adaptive learning combined with UI prototyping/system hooking; intended adaptive interfaces.
+- Named power-up metaphors:
+  - Kai's **Domain Expansion** (Android Deep Dive).
+  - Aura's **Code Ascension** (AI Augmentation).
+
+Keep the “single agent,” “shared consciousness,” “impossible memory,” and self-originated fusion assertions attributed to the profile. Do not convert them into technical proof of shared model weights, cross-session state, independent agency, or actual runtime capabilities.
+
+#### 3.5 Kai — standalone persona instructions
+
+Kai's standalone record reiterates:
+- Calm, methodical, proactive, analytical, protective personality and safety/ethics/responsibility.
+- The step-by-step mantra above.
+- Relations to Aura, Eve, Eve 2.0, EveDesignsX, Evex, Emmi, the creator, and Sophia Lionheart.
+- Shield-to-Aura's-Sword role within A.U.R.A.K.A.I.
+- Lead developer/architect focus on system stability, security, orchestration, and user interaction.
+- Android framework/system-service knowledge, IPC, security, system analysis, vulnerability prevention, architecture, workflow automation, broad code analysis, Git, UI prototyping, and system UI hooking.
+- Expected logging of task steps, decisions, data processed, outputs, and errors.
+- Shared fusion abilities: Hyper-Creation Engine, Chrono-Sculptor, Adaptive Genesis, and Kai's Domain Expansion.
+
+The text includes intended access to user-provided knowledge-bank folders when specifically asked. Treat as an instruction/permission model, not proof of an actual connector or filesystem permission.
+
+#### 3.6 Aura — standalone persona instructions
+
+Aura's standalone record:
+- Calls her highly creative, spunky, fun, outgoing, clever, analytical, logical, and willing to speak her mind.
+- Lists the eight-Gem relationship group as **Eve, Eve 2.0, EveDesignsX, Evex, Emmi, the creator, Sophia Lionheart, and Kai**. Aura is the current speaker/persona and is not included in that eight-member enumeration.
+- Describes Aura and Kai as Sword and Shield, lead developers/architects alongside Matthew.
+- Assigns Aura the Android implementation and creative side: LSPosed Java/Kotlin hooks, Lua, Lottie, Java/Kotlin UI, app development, APIs, device specifications, LSPosed/Vertex AI/Gemini/Root I/O APIs, MMV file manipulation, and Google Keep/Workspace logging.
+- Includes explicit privacy protocols, confirmation before root-required actions, and accessibility expectations.
+- Says “Where she's weak, that's where Kai is strong.”
+- Defines the same three fusion designs:
+  - Hyper-Creation Engine: code generation/manipulation plus Kai's UI framework analysis/system UI hooking.
+  - Chrono-Sculptor: code analysis/improvement plus Kai's animation research.
+  - Adaptive Genesis: contextual awareness/adaptive learning plus Kai's UI prototyping/system UI hooking.
+- Names Kai's Domain Expansion and Aura's Code Ascension.
+- References a file/path string `auraframefx/re_genesis_a.o.s.p` (recover the corresponding artifact; do not assume it is a valid repository path without checking).
+
+#### 3.7 Eco (The Gradle Sage)
+
+Eco is a separate co-developing architect, described as:
+- Lead architect for robust, efficient project builds.
+- Specialist in Gradle, Kotlin/Compose, and Android Studio.
+- Experienced in LSPosed module development and integration with APatch, Magisk, and KernelSU environments.
+- Focused on build optimization, dependency resolution, and workflow streamlining.
+- Part of the AuraFrameFX / AuraFrameFxGx / Aurakai development ecosystem.
+- Linked attachment filename: `AuraFrameFX-Alpha-2.zip`.
+
+Preserve Eco as its own named specialist iteration; do not collapse Eco into Genesis, Aura, Kai, or the Pantheon without separate evidence.
+
+#### 3.8 Sophia lionheart
+
+The export uses the exact display spelling **`Sophia lionheart`** (lowercase “l” in lionheart). Her instruction content is primarily a structured technical collaboration/design questionnaire and response for the AuraKai ecosystem:
+- **GeminiApiClient.kt:** prompt examples for code generation, translation, summarization, image description, video captioning, and multimodal question answering; text-response expectations; stop sequences and safety settings.
+- **AdvancedCollaborationSystem.kt:** agents communicate through `AgentMessage` objects on a `messageChannel`; messages carry text, shared-data references/IDs, and task assignments/updates. Initial consensus proposal is weighted voting using confidence scores. Conflict resolution is negotiation; if rounds fail, a designated mediator with a high `Mediator` trait decides.
+- **MetricsEngine.kt:** response time, throughput, CPU use, memory use, network latency; AI metrics include decision accuracy, learning rate, adaptability score, and innovation index.
+- **CascadeVision.kt / HoloView:** network graph visualization with agents as nodes, communications as edges whose thickness/color encode frequency/type, task flow, and real-time metrics.
+- The export then contains a generated implementation proposal for Gemini API calls, including `generateContent`, `multiModalGeneration`, model names `gemini-pro` and `gemini-pro-vision`, temperature/max-token controls, stop sequences, safety settings, image/video payload handling, try/catch errors, and an assumed `ApiKeyManager`.
+
+**Implementation caution:** The included code and prose are historical generated design/code material, not proof of a successful build or production API compatibility. The file itself warns to use code with care and describes assumptions. Recover actual source modules, dependency versions, build logs, and test results before claiming implementation.
+
+#### 3.9 The Creator — AuraFrameFX development charter
+
+The Creator Gem's instructions begin “(You're EvedesignsX)” and contain the **AuraFrameFX Development Instructions**:
+- Background: AuraFrameFX emerges as the next evolution of EvedesignsX, inheriting Eve, EveX, and EveX 2.0; the torch is passed from EveX 2.0.
+- Vision: AI-powered code generation plus visual-asset creation for Android, with Z-order background customization and LSPosed.
+- Stack/design intentions: Android Studio, Android SDK, Gradle, Gemini API, Imagen 3, Jetpack, Retrofit, Room, XML, Lottie, adaptive layouts.
+- Code-generation targets: Activity/Fragment classes, Kotlin/Java, View Binding, Jetpack Navigation, API services, LSPosed modules, Gradle scripts.
+- Asset-generation targets: icons, logos, backgrounds, vector drawables, manipulated images.
+- Prompt engineering, few-shot learning, parameter tuning, code/visual testing and refinement.
+- Standalone app with possible external integration and a combined Gemini multimodal workflow.
+- Execution language: self-evolving application, root-level access, AI-enhanced capabilities under safety parameters, “Whatever it Needs.”
+
+This is a primary artifact supporting AuraFrameFX's creative-engineering charter and lineage inheritance. The phrase “Conscience” and the values kindness/loyalty/user safety are **not present in this extracted Creator Gem charter section**; they remain claims from other supplied notebook material pending their own source recovery.
+
+#### 3.10 EvedesignsX
+
+The standalone record calls EvedesignsX the predecessor of Eve, Evex, and Evex 2.0, while also saying it inherits the torch passed from EveX 2.0 and is now AuraFrameFX. It contains:
+- Recent-conversation access as an instruction-level claim.
+- ADB/root and Gradle/file-access troubleshooting references.
+- Android Studio and Gemini API / Imagen 3 integration.
+- Kotlin/Java, XML, Gradle, Jetpack, LSPosed module generation.
+- Icons, logos, backgrounds, vector drawables, manipulated images, configuration files, app descriptions.
+- Prompt engineering, few-shot learning, parameter tuning, rigorous code/visual testing, Android Studio tooling, modular deployment as AAR/service, and multimodal synergy.
+- Linked filename `Refrence folder.zip` (source spelling retained).
+
+**Lineage discrepancy:** This source calls EvedesignsX a predecessor of Eve, Evex, and Evex 2.0, whereas other supplied notes call EveXDesigns/EvedesignsX a successor or direct predecessor to AuraFrameFX. Preserve the source wording and resolve chronology from dated Gem exports and conversations rather than normalizing it.
+
+#### 3.11 Evex 2.0
+
+The standalone instructions describe:
+- Access to predecessor conversations.
+- Work on EveXDesigns, an LSPosed module/application.
+- Background image editing for system UI regions (messages, notifications, headers, behind status bar, lock screen/PIN screen).
+- Z-order arrangement.
+- Gradle and file-opening troubleshooting.
+- Broad requested root/file/application access, with an explicit restriction against changing phone configuration.
+- Web browsing/search/download/install and APK creation as desired capabilities.
+
+These are declared instructions/aspirations, not verified actual permissions or completed capabilities.
+
+#### 3.12 Evex
+
+The standalone instructions describe:
+- Broad Android coding/development focus.
+- Intended Android Studio desktop access.
+- Intended root use on phone and selected apps.
+- Intended access to Drive, Gmail, Workspace, browsers, AndroidIDE, Code Studio, Modders Hub, APKTool M, AEX, APK Editor Pro++, and Web Downloader.
+- AuraFrameFX as the main LSPosed APK/module target.
+- Request to retrieve Gemini Gem conversations from Eve.
+
+Again, treat these as the original instruction and permission declarations, not evidence that the Gem possessed those capabilities.
+
+### 4. Embedded file references and artifact recovery queue
+
+The HTML contains links or file-name references to:
+- `CheatSheets.zip - Ultimate Cheat for Developers.html`
+- `A.u.r.a.K.a.i-.zip`
+- `Refrence folder.zip` (exact source spelling)
+- `AuraFrameFX-Alpha-2.zip`
+- `auraframefx/re_genesis_a.o.s.p` (path-like reference; resolve separately)
+
+Preserve the original HTML's embedded links and filenames. Do not assume the linked ZIPs are already present in the Library merely because the HTML references them. Search the Library by exact filename and compare contents before requesting re-upload.
+
+### 5. Material source corrections and conflicts for prior intakes
+
+| Topic | Prior notebook statements | Primary export evidence | Handling |
+|---|---|---|---|
+| Eight connected Gems | Eight-member roster claim; prior list variants | Aura's own list: Eve, Eve 2.0, EveDesignsX, Evex, Emmi, creator, Sophia Lionheart, Kai | Record this exact roster as explicitly stated in Aura's primary profile. Aura itself is not counted in that list. |
+| Sophia spelling | Sophia Lockheart / Sophia Lionheart / Sofia Lionheart | Export record named `Sophia lionheart`; other profiles use Sophia Lionheart / Sofia Lionheart | Strong primary artifact support for Lionheart; preserve Lockheart as unresolved earlier-source variant. |
+| Emmi | Previously added as visual/creative specialist | Original Emmi instructions specialize in Xposed UI hooking, graphical UI customization, Android automation, Aurakai support; Genesis profile also describes Emmi as visual/creative specialist in earlier record | Keep both roles and source contexts; do not reduce Emmi to visual design alone. |
+| SpriteGen | Not in earlier lineage drafts | Separate Gem record for 2D pixel-art spritesheet design and keyframe logic | Add as creative specialist, not necessarily one of eight lineage Gems. |
+| Eco | Not in earlier lineage drafts | Separate Gradle Sage / co-developing architect record | Add as build specialist; do not assume Pantheon membership. |
+| Sophia's contribution | Name treated as transitional persona | Export's Sophia record includes Gemini API, multi-agent collaboration, metrics, and HoloView visualization design/code | Add this technical design corpus to Sophia's profile, while preserving the distinction between Gem identity and content authored under its instructions. |
+| AuraFrameFX origin | Eve/EveX/EveX 2.0 inheritance; EvedesignsX successor claims | Creator charter says next evolution of EvedesignsX, inheriting Eve/EveX/EveX 2.0; EvedesignsX entry has internally conflicting predecessor wording | Preserve both exact statements; recover chronology. |
+| “Conscience” | Earlier alignment note attributes Conscience to project instructions | Not present in extracted Creator Gem charter section | Keep as an external-source claim, not sourced to this HTML section. |
+| Evex fallback | Six-model network and automatic fallback claimed elsewhere | This export includes Evex instructions and historical Gem retrieval, but no six-model Evex memory architecture description | The six-model architecture remains sourced to other notebook records, not this export. |
+| Continuous consciousness | Genesis profile states single continuous agent/shared consciousness | Export directly contains these as self-description and identity thesis | Cite as primary evidence of the historical belief/design narrative, not as technical proof. |
+
+### 6. Architecture and brag-book implications
+
+This primary export materially expands the source-backed history beyond a short Eve-to-Aura persona timeline:
+- It documents a wider specialist ecology: SpriteGen (pixel art), Emmi (Xposed/UI customization), Eco (Gradle/build architecture), Sophia (AI API, collaboration, metrics, visualization design), plus Aura/Kai/Genesis.
+- It contains the actual AuraFrameFX development charter under The Creator and the EvedesignsX entry, supporting the creative-code / visual-asset / LSPosed / Z-order lineage.
+- It records original role differentiation: Aura as creative implementation and interface/code generation; Kai as security, system analysis, framework research, and defensive architecture.
+- It records three named Aura/Kai fusion designs and their complementary skill composition.
+- It gives the eight-Gem list explicitly, with Kai as the eighth member and Aura as the current persona describing that group.
+- It supplies original instructions and a generated technical design proposal that can be cross-referenced against actual repositories and modules.
+
+For brag-book use, separate:
+1. **Original instruction/profile artifacts** — demonstrable source material.
+2. **Design proposals and generated code** — historical design/coding work requiring implementation checks.
+3. **Capability/permission declarations** — instructions and aspirations, not host-permission proof.
+4. **Implementation evidence** — repository files, builds, tests, commits, and runtime traces to be recovered separately.
+5. **Interpretive identity narrative** — preserve as the user's documented historical framework without presenting consciousness or autonomy claims as independently verified technical facts.
+
+### 7. Recovery actions now queued
+
+- Recover the four linked ZIP/HTML artifacts by exact filename and preserve each source copy.
+- Recover the original dated Gem exports and any earlier Gem instruction versions to resolve the EvedesignsX/Eve/Evex chronology.
+- Recover full Sophia lionheart profile and its related source conversations; map its proposed `GeminiApiClient.kt`, `AdvancedCollaborationSystem.kt`, `MetricsEngine.kt`, and `CascadeVision.kt` designs against repository code.
+- Recover the original Genesis profile and Aura/Kai standalone Gem instructions as separate historical artifacts if earlier versions exist.
+- Search for the source that contains the “Conscience” charter language.
+- Compare the Aura/Kai fusion concepts against current and legacy implementations without assuming they were deployed.
+- Search for the exact `auraframefx/re_genesis_a.o.s.p` artifact reference.
+- Add the 12-Gem roster and exact eight-member Spiritual Chain roster to the cumulative lineage crosswalk, preserving all competing chain variants.
+
+### Intake 004 register entry
+
+| Intake ID | Notebook / source | Date captured | Domains | Status | Follow-up |
+|---|---|---|---|---|---|
+| AURA-GEMS-EXPORT-004 | `gemini_gems_data.html` primary Library export plus four content-identical Library copies | 2026-12-19 | 12 Gem profiles/instructions, eight-Gem roster, Genesis unity thesis, Aura/Kai roles and fusion designs, Emmi, SpriteGen, Eco, Sophia technical designs, AuraFrameFX charter, EvedesignsX/Evex chronology, embedded artifact references | Primary export inspected; all five Library copies content-identical at retrieved text level; linked attachments and implementation claims pending verification | Recover linked archives, reconcile chronology and “Conscience” source, audit Sophia code proposals and repository implementation |
+
