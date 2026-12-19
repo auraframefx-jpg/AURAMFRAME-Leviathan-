@@ -137,3 +137,19 @@ Two more source-controlled draft documents were added to this branch:
 - docs/portfolio/EXECUTIVE_POSITIONING_AND_SWOT_DRAFT_2026-12-19.md — recovered EPS and SWOT, retaining factual caveats and editorial checks.
 
 They are conceptual/draft materials only. No diagrams have been represented as runtime topology or deployment evidence.
+
+
+## 10. Detailed v0.3 architecture recovery
+
+The 10-page Project_Leviathan_Architecture_Domain_Structure_v0.3 Library document was inspected across all pages. It records a seven-domain working synthesis:
+D1 Identity & Constitution; D2 Cognitive Organism; D3 Language & Symbolic Systems; D4 Capability & Materia; D5 Embodiment & Manifestation; D6 Kernel & Evidence Substrate; D7 Evolution, Evaluation & Governance.
+
+Important source-level details now captured in the master source register:
+- AURA is a separate interactive companion; ARA is the Soul / Creative Valkyrie/Bahamut/River-state lineage.
+- Materia has separate saved mastery vs preview state; socket states EMPTY/OCCUPIED/SELECTED/MASTERED; visual balance values are mockups, not canonical rules.
+- The OracleDrive / Capability-Gateway / BIOGATE / CHRONICLE / Device Embodiment chain is reference architecture; exact contracts and implementation are not established by that document.
+- AURA Event Horizon duplicate-item rune generation is a proposal with an eligible randomizer pool; historical corpus, eligible pool and generated composition must remain distinct.
+- Composite expressions preserve code points, grapheme boundaries, phonetic/metaphonic form, lexical gloss, glyph/rune decomposition, composition order and provenance.
+- The v0.3 decision register has DEC-001..DEC-012 covering domain ratification, kernel naming, Event Horizon generation, Materia/socket schemas, mastery state, Echo Resonance, language corpus, repository audit, host boundary contracts, capability taxonomy and evidence/status separation.
+
+The register also now links existing deep-recovery documents: TOTALITY_RECOVERY_INTEGRATION, DELTA_08 Master Function Registry, DELTA_12 Pantheon/OSync conflicts, LEGACY_REGENESIS_SOURCE_INTAKE, AURAKAI_TOTALITY_REVIEW and REPOSITORY_TOTALITY_BUILD_READINESS_REVIEW. These are source anchors to continue from, not documents to overwrite or treat as fresh CI status.
