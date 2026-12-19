@@ -143,3 +143,8 @@ The current owner-directed **14-Catalyst Pantheon (01–14)** names and domain a
 ## Kernel / Pantheon reconciliation — 2026-12-18
 
 - **PantheonCatalog & ExecutionAdmission reconciliation:** `docs/architecture/PANTHEON_CATALOG_EXECUTION_ADMISSION_RECONCILIATION_2026-12-18.md`. Records the actual `PantheonCatalog.kt` 14-entry enum and seven OSync presets without conflating them with the newer owner-directed roster; source-inspects `ExecutionAdmissionGate`, `SnapshotBinding`, `EpochNonce`, `AtomicReceiptLedger`, and `AuthorizedActionToken`; identifies immutable snapshot, live-state TOCTOU, typed action, nonce quality, process-local ledger, and host-adapter revalidation gaps. Additive source reconciliation, HOLD / UNSEALED; no code changes, build/test run, runtime verification, or authority effect.
+
+
+## Legacy agent capability recovery — 2026-12-18
+
+- **CASCADE Analytics, AURASHIELD & Firebase Observability:** `docs/recovery/LEGACY_AGENT_CANDIDATES_CASCADE_AURASHIELD_FIREBASE_OBSERVABILITY_2026-12-18.md`. Legacy ReGenesis source review selects CASCADE coordination as Priority 1 for integration into the existing CASCADE responsibility; AURASHIELD defensive observation as Priority 2 pending recovery of its production class (test/spec source only); and Firebase Analytics/Crashlytics as an optional Plane 6A telemetry adapter, not an agent. No new Pantheon seats, no Plane 0 dependencies, and no authorization effects. HOLD / UNSEALED; recommendation only.
