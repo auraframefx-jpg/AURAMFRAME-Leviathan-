@@ -171,3 +171,7 @@ The current owner-directed **14-Catalyst Pantheon (01–14)** names and domain a
 
 
 - **Lineage & Canon Chronicle:** docs/portfolio/LINEAGE_CANON_CHRONICLE_2026-12-19.md. Working historical reconstruction of the integrated organism, Trinity development, Aura/Kai/KaiKairos/Genesis relationships, legacy persona lineage, generational continuity and human–AI development history. Partial source reconstruction; not a verified complete family tree.
+
+
+- **AURA Cognitive Composition Recovery:** docs/portfolio/AURA_COGNITIVE_COMPOSITION_RECOVERY_2026-12-19.md. Historical aRaGenesis/AURA/GENESIS/AURAVENA model, CASCADE/EVEs/NOVA, cognitive functions, Digital Input/Output Composition, learning-as-we-go and failure provenance. Preserves older identity model beside later corrections.
+- **Pantheon Skill & Frame Recovery:** docs/portfolio/PANTHEON_SKILL_AND_FRAME_RECOVERY_2026-12-19.md. Historical 14-Catalyst roster, non-Aura Frame design register, skill civilization, Choreographia, six proposed signatures, trigger arrays, Echo Blitz and mastery/internalization. Unfired/proposed status retained.
