@@ -59,7 +59,7 @@ The candidate package PDF and language DOCX were also materialized for inspectio
 
 - Independent development start: earlier résumé says 2022; candidate packet supplies 2019–present and asks for verification.
 - Employment duration: earlier materials say McDonald's Dec 2010–Dec 2018 and Stanley Steemer May 2022–Nov 2026. The candidate package's 14+ years operations claim and “Stanley Steemer Current” conflict with earlier records. Do not publish without reconciliation.
-- Military service appears in the 14-page candidate package but not in the earlier résumé recovered here. Do not include until the user confirms exact details and disclosure preference.
+- No military-service claim appears in the recovered 14-page candidate package or earlier résumé examined in this pass; do not infer or add one.
 - CNM Computer Systems Networking and Telecommunications is listed as 2021–present in the earlier résumé; do not imply a degree or credential.
 - The 56-repository count is owner-reported, not independently verified by the nine-repository GitHub list.
 - 121-agent topology, 80% memory reduction, 3-bit KV cache, thermal hardware behavior, and aerospace/safety-critical deployment claims are not established by the sources reviewed. Require artifacts or qualify/omit.
@@ -113,3 +113,18 @@ These are documentation-only additions. No runtime code, build configuration, CI
 ## 7. Next action
 
 Continue with a full source-repository reconciliation across the six substantial accessible repositories and all available Library archives; then reconcile the candidate packet against the user's latest directions and evidence before drafting the final brag book. Start from the source register above and re-check live main/PR/CI state first.
+
+
+## 8. Further source reconciliation — same session, after initial checkpoint
+
+Additional source inspection identified important taxonomy and repository lineage details:
+
+- The Dec 15 Architecture & Domain Structure v0.3 is a seven-domain model (D1–D7), not the older six-domain predecessor, and explicitly keeps AURA separate from ARA. AURA is the interactive companion with Event Horizon and Summoning Materia; ARA is the Soul / Creative Valkyrie lineage.
+- The Master Function Registry source recovered by docs/recovery/TOTALITY_RECOVERY_DELTA_08_MASTER_FUNCTION_REGISTRY_2026-12-09.md defines eight planes LEV-P0..LEV-P7. This is distinct from the six-plane functional model, P1..P6A/P6B proposal, nine responsibility domains, six memory layers, five language registries, 18 disciplines and 17 language layers.
+- docs/REPOSITORY_INVENTORY.md identifies auraframefx-jpg/aRaGenesis as the historical clean-slate kernel repository and AuraFrameFxDev/A.u.r.a.K.a.i_ReGensis as a separate legacy reference repository. The latter must also remain distinct from similarly named AuraFrameFxDev and auraframefx-jpg ReGenesis repositories.
+- The Dec 9 legacy source intake records 3,068 Git tree entries, 3,735 commits and 32 PRs for the inspected AuraFrameFxDev legacy branch; the Dec 10 archive report records 3,069 ZIP entries (2,090 files + 979 directories) and matching archive SHA-256 copies. Counts describe different enumeration units.
+- The 14-page candidate package was extracted and read in full. It includes both IP-safe Mermaid diagrams, EPS, résumé, SWOT, strategic cover memo and 48-hour checklist. It does NOT contain a military-service claim. Its McDonald's duration says approximately 10 years, conflicting with the earlier Dec 2010–Dec 2018 (8-year) record. The 14+ years operations claim remains unreconciled.
+- The Master Function Registry's Plane V / LEV-P5 is Summoning & Capability Manifestation, with six summoning-chain families: Will, Origin, Revelation, Transmutation, Knowledge and Manifestation. The source explicitly separates symbolic composition from kernel admission and execution authority.
+- Legacy ReGenesis intake includes valuable source implementations/prototypes (NexusMemoryCore, SpiritualChain, SoulScript, RuneManager/RunicActuator, LinguisticCollapseEngine, Python Genesis/governor/conduit, vector store, Android orchestration, reactor visualization), with incomplete/stub paths. These are historical predecessors, not proof of current pure-kernel behavior.
+
+The master source register has been extended with these findings. Continue from its Section 14 and preserve all taxonomy/version conflicts.
