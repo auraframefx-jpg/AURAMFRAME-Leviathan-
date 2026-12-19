@@ -99,3 +99,8 @@ A document may contain several statuses. Apply labels at the claim or component 
 ## Kernel / Pantheon reconciliation — 2026-12-18
 
 - [PantheonCatalog & ExecutionAdmission reconciliation](PANTHEON_CATALOG_EXECUTION_ADMISSION_RECONCILIATION_2026-12-18.md): source-level comparison of the current 14-entry code enum and seven OSync presets against the owner-directed Pantheon roster; documents admission-gate checks, immutable snapshot / live-state gaps, nonce and ledger limits, host-token contract, and Plane 6A boundary. HOLD / UNSEALED; no code changes, tests, or authority effect.
+
+
+## Legacy agent candidates — 2026-12-18
+
+- [Legacy Agent Candidates: CASCADE Analytics, AURASHIELD & Firebase Observability](LEGACY_AGENT_CANDIDATES_CASCADE_AURASHIELD_FIREBASE_OBSERVABILITY_2026-12-18.md): identifies CASCADE as the priority source-backed coordination candidate; AURASHIELD as a defensive-observation candidate whose production source was not located (test/spec evidence only); and Firebase Analytics/Crashlytics as optional Plane 6A observability, **not an agent**. Additive recovery recommendation; HOLD / UNSEALED; no code port or runtime claim.
