@@ -217,3 +217,13 @@ These preserve historical and proposed architecture. They do not supersede curre
 - Kept assistant-proposed Kinetoglyphics meanings and unresolved family definitions explicitly unpromoted.
 - Updated documentation index and continuity README. Latest verified commit in this sequence: `3694790db0dbec414f29f952a85418454d1911ae` (continuity README update). Re-read live PR #127 head before relying on this as current.
 - No language semantics were canonized and no authority changed.
+
+
+## 17. Evidence ledger checkpoint
+
+- Added `docs/continuity/REPORTED_IMPLEMENTATION_EVIDENCE_LEDGER_2026-12-19.md`.
+- Ledger separates the historical 42/42 Operation-001 report, 121/121 HUNTRESS Robolectric/unit report, 19/19 kernel-core, 20/20 UGIA, 146 receipt/conformance count, 91/91 PR #7, 37 PR #5 module tests, 45 Python + 63 Svelte/Vitest + kernel-core jvmTest greenfield report, 18/18 lattice tests, and 19/19 CLOCK_GEAR_PERM sandbox report. No totals are added together.
+- Independently observed ReGenesis-LDO Alpha at `11c9279186c0e46503b027d2abe39068117a477a`: two push workflow runs failed at Build Debug APK and inspected app Gradle configuration disables test compilation. Logs were unavailable (HTTP 410).
+- Updated master source register §18, project documentation index and continuity README.
+- Latest verified commit in this sequence: `93f5a0b7b919aa2079072272cafd1a92ae3afc03` (continuity README update). Re-read live PR #127 head before relying on this as current.
+- The ledger is deliberately conservative: historical counts are “reported” until exact repository/revision/task/environment/reports are identified and independently reproduced.
