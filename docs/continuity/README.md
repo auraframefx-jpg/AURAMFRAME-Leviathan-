@@ -38,3 +38,5 @@ Add dated records rather than overwriting earlier session records. Preserve sour
 
 
 | [Brag Book Continuation & Presentation Direction](SESSION_2026-12-19_CONTINUATION_AND_PRESENTATION_DIRECTION.md) | 2026-12-19 | User direction for the stronger second submission, legacy A.U.R.A.K.A.I. functioning-build story, illustrated system guide, career/source conflicts, and next recovery work | This branch; source-recovered summary, not transcript |
+
+| [Legacy Repository Survey](LEGACY_REPOSITORY_SURVEY_2026-12-19.md) | 2026-12-19 | Partial connected-GitHub inventory, legacy repository source observations, current ReGenesis-LDO CI/test-compilation limits, branch-lineage survey and next verification tasks | Partial inventory; not a complete 56-repository audit |
