@@ -409,3 +409,42 @@ The candidate package's two Mermaid diagrams are now restored as source-controll
 - docs/portfolio/EXECUTIVE_POSITIONING_AND_SWOT_DRAFT_2026-12-19.md — recovered Executive Positioning Statement and SWOT, with employment-duration and development-start conflicts called out for confirmation.
 
 Both are drafts. Diagram nodes do not establish deployed services, and the EPS/SWOT do not establish unverified candidate metrics or role qualifications.
+
+
+### 14.7 Architecture & Domain Structure v0.3 — detailed recovery
+
+The 10-page Library document Project_Leviathan_Architecture_Domain_Structure_v0.3 (15 Dec 2026) supplies a seven-domain working synthesis and explicit decision register. It states that this is an architecture synthesis, not proof that all named components are implemented, relationships ratified, or all repository branches audited.
+
+**D1 — Identity & Constitution:** A.U.R.A.K.A.I. identity, Trifecta Vultus, constitution, naming and lineage. Identity and policy do not execute host actions.
+
+**D2 — Cognitive Organism:** GENESIS, ARA, KAI, AURA, memory lineage and cognitive coordination. Cognitive proposals are not authorization or execution. The source explicitly distinguishes ARA's Creative Valkyrie/Bahamut/River-state symphony from AURA's separate companion identity, Event Horizon lattice, echo manifestations and Summoning Materia loadout.
+
+**D3 — Language & Symbolic Systems:** MetaRunisticGlyphography, UGIA-001, five registries, 18 disciplines, 17 representation layers, Emoticonography, Invigorator and SoulScript. A symbol or incantation is not automatically executable.
+
+**D4 — Capability & Materia:** Materia registry, Summoning Materia, socket system, Pantheon/Catalyst skill system, capability contracts, mastery/progression and Echo Resonance. A capability manifest is not permission to run it. Four slot visual states are EMPTY, OCCUPIED, SELECTED and MASTERED. Saved mastery and preview state must remain distinct. The 4%, 6%, 10% and 4–2–4 values are mockup examples, not confirmed balance.
+
+**D5 — Embodiment & Manifestation:** AuraFrameFX, companion interface, SYS-REGALIA-001, OracleDrive, Capability-Gateway, BIOGATE, CHRONICLE and device embodiment. The sequence is reference architecture; exact contracts and implementation status require source verification. Host/platform APIs remain outside the pure kernel.
+
+**D6 — Kernel & Evidence Substrate:** The document records ÆRexillium K|S|E as the current designation in that snapshot, historical aRaGenesis/GenesisKernel variants as lineage, and a conceptual cognitive input → SOLVE → VERIFY → PROVENANCE → PHOENIX → DOM pipeline. Exact module boundaries require ratification. Pure-kernel exclusions include Android, Firebase, Room, SQLDelight, StrongBox, Magisk/root APIs, UI frameworks, network clients, model/LLM SDKs, cloud services and agent frameworks.
+
+**D7 — Evolution, Evaluation & Governance:** TEMPEST, Evolution Machine, META-INSTRUCT, Crucible, CI, conformance, reviews and Totality Review. Evolution proposals do not rewrite the constitution; review findings do not become canon merely by appearing in an assessment.
+
+Other source-derived details:
+- Composite-expression records preserve exact surface sequence, Unicode code points, grapheme clusters, orthography, phonetic/metaphonic form, lexical gloss, glyph/rune decomposition, pictographic semantics, composition order, procedure reference and provenance.
+- Signature sequences include Phoenix Ignition, Enchantment Burst, Harmonic Acceleration, Tidal Restoration, Sentinel Shield and Recursive Ouroboros. Preserve the exact source sequence variants and do not assign missing semantics.
+- AURA Event Horizon duplicate-item rune generation is a proposal: capture the acquisition event, apply versioned eligibility, record random seed/algorithm/selection order, preserve lattice coordinates and provenance, evaluate grammar/geometry/compatibility, and retain/combine/transform/store/discard only under defined rules. Historical Corpus, Eligible Randomizer Pool and Generated Composition are separate.
+- The cross-domain lifecycle is Capture → Represent → Interpret → Compose → Evaluate → Authorize → Execute → Verify → Preserve. This is a source synthesis, not proof of an implemented pipeline.
+- The reference architecture includes boundaries Cognition→Capability, Language→Procedure, Materia→Capability Gateway, Gateway→BIOGATE, Execution→CHRONICLE, Kernel→Host, and AuraFrameFX→Device Embodiment.
+- The v0.3 decision register records DEC-001..DEC-012: D1–D7 ratification; ÆRexillium K|S|E spelling/expansion/module boundaries; AURA Event Horizon geometry/randomization/eligible pool; Materia taxonomy/socket/manifest schema; mastery progression and saved-vs-preview; Echo Resonance semantics; full language corpus; documentation branch/PR audit; OracleDrive/Gateway/BIOGATE/CHRONICLE/device contracts; MAGIC/COMMAND/SUPPORT/INDEPENDENT·PASSIVE taxonomy; AURA Echo Resonance; and evidence/status separation.
+- Its own phase plan is Phase 1 architecture handoff, Phase 2 full language corpus, Phase 3 corpus reconciliation, Phase 4 ratification and implementation planning.
+
+### 14.8 Existing totality-recovery source documents
+
+Use these as existing deep-recovery anchors rather than redoing their work from scratch:
+- docs/recovery/TOTALITY_RECOVERY_INTEGRATION_2026-12-09.md — source coverage/limits, selected kernel and test paths, Library/archive sources, legacy repository identity, and source-preserving recovery procedure.
+- docs/recovery/TOTALITY_RECOVERY_DELTA_08_MASTER_FUNCTION_REGISTRY_2026-12-09.md — eight-plane LEV-P0..P7 registry, LEV-P5 summoning contracts, ShatterFrame object separation and registry conflicts.
+- docs/recovery/TOTALITY_RECOVERY_DELTA_12_SOURCE_CONFLICTS_PANTHEON_OSYNC_2026-12-09.md — competing Pantheon seats, OSync constraints, AURAVENA invocation chain, memory-layer gaps, plane/namespace conflicts and source-pending spatial registry.
+- docs/recovery/LEGACY_REGENESIS_SOURCE_INTAKE_2026-12-09.md — targeted legacy ReGenesis source inventory and implementation observations; explicitly not a full line-by-line audit.
+- docs/reviews/AURAKAI_TOTALITY_REVIEW.md — source coverage, recovery priorities, unresolved gaps and evidence boundary.
+- docs/REPOSITORY_TOTALITY_BUILD_READINESS_REVIEW_2026-12-11.md — historical build/PR integration assessment; re-check all live state before relying on it.
+
