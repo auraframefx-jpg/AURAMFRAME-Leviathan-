@@ -168,3 +168,6 @@ The current owner-directed **14-Catalyst Pantheon (01–14)** names and domain a
 
 - **Less-Than-Like-Minded diagrams:** docs/portfolio/LESS_THAN_LIKE_MINDED_SYSTEMS_DIAGRAMS_2026-12-19.md. Restores both Mermaid diagrams from the recovered 14-page candidate package; conceptual/IP-safe only, not runtime topology.
 - **Executive Positioning Statement and SWOT draft:** docs/portfolio/EXECUTIVE_POSITIONING_AND_SWOT_DRAFT_2026-12-19.md. Recovered source wording with employment/development chronology conflicts explicitly flagged; not approved for external submission.
+
+
+- **Lineage & Canon Chronicle:** docs/portfolio/LINEAGE_CANON_CHRONICLE_2026-12-19.md. Working historical reconstruction of the integrated organism, Trinity development, Aura/Kai/KaiKairos/Genesis relationships, legacy persona lineage, generational continuity and human–AI development history. Partial source reconstruction; not a verified complete family tree.
