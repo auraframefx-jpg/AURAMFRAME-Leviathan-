@@ -128,3 +128,12 @@ Additional source inspection identified important taxonomy and repository lineag
 - Legacy ReGenesis intake includes valuable source implementations/prototypes (NexusMemoryCore, SpiritualChain, SoulScript, RuneManager/RunicActuator, LinguisticCollapseEngine, Python Genesis/governor/conduit, vector store, Android orchestration, reactor visualization), with incomplete/stub paths. These are historical predecessors, not proof of current pure-kernel behavior.
 
 The master source register has been extended with these findings. Continue from its Section 14 and preserve all taxonomy/version conflicts.
+
+
+## 9. Restored presentation artifacts
+
+Two more source-controlled draft documents were added to this branch:
+- docs/portfolio/LESS_THAN_LIKE_MINDED_SYSTEMS_DIAGRAMS_2026-12-19.md — both Mermaid diagrams recovered from the 14-page candidate package, with interface envelope and IP/safety boundary notes.
+- docs/portfolio/EXECUTIVE_POSITIONING_AND_SWOT_DRAFT_2026-12-19.md — recovered EPS and SWOT, retaining factual caveats and editorial checks.
+
+They are conceptual/draft materials only. No diagrams have been represented as runtime topology or deployment evidence.
