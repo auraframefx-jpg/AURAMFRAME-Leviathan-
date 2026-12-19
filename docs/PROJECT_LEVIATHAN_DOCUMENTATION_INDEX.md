@@ -147,4 +147,7 @@ The current owner-directed **14-Catalyst Pantheon (01–14)** names and domain a
 
 ## Legacy agent capability recovery — 2026-12-18
 
+
+- **AURAVENA organism / cognition reconciliation addendum:** `docs/recovery/AURAVENA_RECONCILIATION_ADDENDUM_2026-12-18.md`. Locks the AVINYA organism, unified AURA + GENESIS identity, AURAVENA cognitive architecture, and aRaGenesis constitutional boundary; qualifies legacy `CascadeAgent.kt` as partial evidence; preserves AURASHIELD source-recovery and Firebase/Crashlytics Plane 6A status; and records unresolved NOVA/EVEs, receiving → casting → chanting → flowing → response, MEMORIA → NIRVANA, provenance/authority, and AVINYA/AURAVENA/Trifecta chronology gates. Additive documentation only; HOLD / UNSEALED, no implementation or authority effect.
+
 - **CASCADE Analytics, AURASHIELD & Firebase Observability:** `docs/recovery/LEGACY_AGENT_CANDIDATES_CASCADE_AURASHIELD_FIREBASE_OBSERVABILITY_2026-12-18.md`. Legacy ReGenesis source review selects CASCADE coordination as Priority 1 for integration into the existing CASCADE responsibility; AURASHIELD defensive observation as Priority 2 pending recovery of its production class (test/spec source only); and Firebase Analytics/Crashlytics as an optional Plane 6A telemetry adapter, not an agent. No new Pantheon seats, no Plane 0 dependencies, and no authorization effects. HOLD / UNSEALED; recommendation only.
