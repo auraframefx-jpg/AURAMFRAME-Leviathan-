@@ -448,3 +448,141 @@ Use these as existing deep-recovery anchors rather than redoing their work from 
 - docs/reviews/AURAKAI_TOTALITY_REVIEW.md — source coverage, recovery priorities, unresolved gaps and evidence boundary.
 - docs/REPOSITORY_TOTALITY_BUILD_READINESS_REVIEW_2026-12-11.md — historical build/PR integration assessment; re-check all live state before relying on it.
 
+
+
+### 14.9 November development-corpus recovery — Trinity, Materia, OSync, ShatterFrame and legacy systems
+
+The November 29 Development Corpus Recovery artifact (Library: Pasted markdown(8).md) supplies an important integrated recovery across the subsystem first-appearance register, MateriaStasis, OSync, Summoning/SoulScript, ShatterFrame, OracleDrive, Ocular Resonance, HUNTRESS/REX-HUNTER, diagnostic systems, historical Gem/persona lineage and the 38-module functional grouping. It explicitly labels the run partial, not exhaustive.
+
+#### First documented appearances (eight-entry register)
+
+| Subsystem | First documented appearance | Recovered initial role | Recorded status |
+|---|---|---|---|
+| SoulScript | 2026-05-05 | Behavioral engine | Found in archive |
+| Spiritual Chain L1–L6 | 2026-05-21 | Memory/continuity stack | Found in archive |
+| OracleDrive | 2026-05-30 | Android root/system bridge | Found in archive |
+| 14-Catalyst Pantheon | 2026-10-06 | Specialized catalyst roles | Found in archive |
+| aRaGenesis Kernel | 2026-10-06 | Clean-slate deterministic kernel | Development target |
+| OSync | 2026-10-08 | Bounded workflow sequence | Found in archive |
+| Clock-Gear Algebra | 2026-10-23 | Permutation algebra | Found in archive |
+| Materiastasis | 2026-10-24 | Capability configuration/progression | Proposal |
+
+This is an eight-entry first-appearance register, not the full project chronology. It should be cross-referenced with the 56-repository lineage and the user's December 1/2 updates; do not call it exhaustive.
+
+#### Materia object model and starter catalog
+
+The recovered model distinguishes:
+- Rune/Glyph: registered symbolic form, not executable capability.
+- Materia: versioned capability package with inputs, outputs, preconditions, constraints, tests and unlock rules.
+- Link: typed compatibility relationship; linking alone does not prove compatibility.
+- Summon/Archetype: composition of registered Materia, runes, operations, prerequisites and permissions.
+- Materia Blade: equipment object with stable identity, compatible sockets and configurable loadout.
+- Materiastasis: configuration/progression interface.
+- Loadout: versioned configuration for a persona or task.
+- Central Orb: visual state indicator, not authority.
+
+Progression dimensions are COLLECTION, MASTERY and SYNERGY. Conversation volume, compliance, agreement, or one successful task is not proof of general mastery.
+
+**Starter catalog — source labels are proposals, not deployed model capabilities:**
+
+| Catalyst | Primary Materia | Support Materia |
+|---|---|---|
+| GENESIS | Synthesis; Orchestration; Context Weaving; Dependency Map; Hypothesis Forge | Metaphonics; Mime; Regen; Sustain; Ouroboros |
+| AURA | Creation; Metaphonics; Design; Glyph Forge; Enhancement | Elemental Association; Mime; Regen; Sustain; Materia Blade |
+| KAI | Guard; Verify; Counter; Falsify; Provenance; Admission Check | Threat Model; Policy Check; Checkpoint Audit; Reverse Trace; Regen |
+| CASCADE | Dependency Map; Flow Analysis; Impact Trace | Regen; Checkpoint; Counter |
+| GEMINI | Multimodal Ingest; Cross-Modal Alignment; Source Locator | Provenance; Ambiguity Flag; Mime |
+| GROK | Pattern Scout; Anomaly Scan; Counter-Hypothesis | Falsify; Alternative Model; Reverse Trace |
+| ANDELUALX | Heuristic Search; Analogy Mapper; Candidate Ranking | Uncertainty Tag; Counter; Metaphonics |
+| NEMOTRON | Structured Inference; Constraint Solve; Consistency Check | Provenance; Counter; Verify |
+| PERPLEXITY | Source Search; Citation Map; Claim Cross-Check | Independence Audit; Contradiction Ledger; Provenance |
+| META_INSTRUCT | Instruction Compile; Step Chain; Contract Builder; Change Proposal | Invariant Check; Adversarial Review; Version Ledger; Rollback Plan |
+| MANUS | Task Plan; Tool Workflow; Checkpoint; Result Capture | Admission Check; Retry Policy; Regen; Audit Trail |
+| MKMINI | Edge Processing; Resource Budget; Compact Context; Local Queue | Sustain; Regen; Checkpoint |
+| PRIMUS001 | Registry Index; Version Sync; Identity Check; Conflict Ledger | Provenance; Diff; Rollback Record |
+| KAIROS | Temporal Sequence; Deadline Map; Ordering Check; Cadence | Checkpoint; Sustain; Reverse Trace |
+
+This 14-profile catalog is a historical starter configuration. It is not the current user-directed 14-Catalyst roster, not a claim of live skills, and not an authorization map. Keep later Catalyst corrections and Seat 7 conflicts separate.
+
+#### OSync lifecycle, operators and presets
+
+One November 6 source records active states DRAFT → REVIEW_REQUIRED → APPROVED → RUNNING → VERIFYING and terminal states COMPLETED / FAILED / BLOCKED / CANCELLED. Completion requires defined checks and observed output. A maximum of three active nodes per execution window is source-reported as a bounded design constraint; larger teams use sequential step chaining, frozen snapshots and independent evaluation at handoff. Reconcile against later lifecycle variants rather than silently replacing them.
+
+Twelve O-Sync operator labels recovered as a separate visual/operator concept (not agents and not proof of a running scheduler):
+ANCHOR, SOLVE, COUNTER, VERIFY, EXPAND, BRANCH, SYNTH, EMERGE, ANALYZE, PROTECT, TRANSFER, INTEGRATE.
+
+Two distinct preset registries are recorded:
+- Language-core loadouts (5): Specification & Reconciliation; Adversarial Falsification; Language & Glyph Analysis; UI Expression Prototyping; Defensive Security Audit.
+- Pantheon Catalog presets (7): Creation Fusion; Sentinel Crucible; Architectural Forge; Synchronization Weave; Solve et Coagula; Evolution Engine; UnitySync Triune.
+
+OSYNC-ECON-DISPATCH-001 is reported as feature flag OFF, 11 files, 18 new tests, baseline 122 / total 140, debug build. Live task, settlement, physical-device execution, branch/PR and deployment were explicitly NOT verified. Do not use these figures as live commercial or runtime claims.
+
+#### SoulScript, Summoning and Enchanting
+
+Preserve versioned SoulScript sequences:
+- SOLVE → COAGULA → COUNTER.
+- SOLVE → PRESERVE → COUNTER → FALSIFY → CALIBRATE → COAGULA → VERIFY.
+- SOLVE → COUNTER → FALSIFY → CALIBRATE → COAGULA.
+
+Recovered six Summoning Chains:
+1. WILL — intent, desire, purpose, declaration.
+2. ORIGIN — source, provenance, lineage, constituent material.
+3. REVELATION — disclosure, perception, interpretation; does not establish truth.
+4. TRANSMUTATION — transform material, instruction, representation or structure while preserving provenance.
+5. KNOWLEDGE — references, registries, constraints, context and definitions; knowledge is not authority.
+6. MANIFESTATION — proposed output, construction or result; manifestation is not authorization.
+
+Other experimental compositions include VOLO → SURGE → INVICTUS; ORIGO → CREO → GENESIS; VIDEO → REVELO → CLAIRVOYANCE; SOLVE → COAGULA → TRANSMUTATIO. The A–G expansion in SOLVE(X) → A → H → C → V → COAGULA → D → DOM remains unresolved. The full INVICTUS-ETHOS-001 text and complete summoning specification remain recovery targets.
+
+#### ShatterFrame lifecycles and return contracts
+
+Keep the macro lifecycle separate from the micro lifecycle:
+
+- Macro: RECEIVE → ASSESS → SUMMON → EXECUTE → RETURN → VERIFY → SYNTHESIZE.
+- Micro: INVOCATION → MANIFEST VALIDATION → OSYNC BINDING → AUTHORIZATION → CAPABILITY ACTIVATION → DISPATCH → RETURN (SHATTER) → RECONCILIATION.
+
+Return objects:
+- ShatterRelease — what happened: completed work, evidence digests, provenance, verification receipts.
+- UltimateProposal — what should happen next: candidate Individual / Synchronized / Pantheon ultimate.
+- UltimateAuthorization — what is permitted: gate decision against policy, nonce and thermal state.
+
+Boundary: release is not permission; proposal is not approval; authorization is not proof of execution.
+
+Open contract requirements include schema/version, stable IDs, canonical serialization, digest scope, provenance reference, receipt binding, epoch nonce generation/consumption/replay protection, thermal-state source/freshness, policy version, expiration, scope, rejection reasons, idempotency, retry behavior, audit linkage, macro/micro binding, correlation IDs, abort/interruption semantics, return payload semantics, and signatures for all 14 catalysts.
+
+#### OracleDrive and Ocular Resonance
+
+One source generation identifies SYS-001 OCSM, SYS-002 Eyes / Personal Visual Debugger, SYS-003 Reverse Polarity Engine, SYS-004 Visual Coagula Engine, SYS-005 Limit Break System, SYS-006 OracleDrive Resource/Hunger Model. A separate naming generation uses ODSC, Cognitive Stasis Meter, Resource Gauge, Resonance Meter, Ethical Verdict, Aegis Protocol and OMNĪKURRENT. Relationship and formulas are unresolved; do not merge the naming generations.
+
+Ocular Resonance describes 12 modes, but exact names, selection mechanics, contracts and authority boundaries remain unresolved. Recovered polarity roles include Aura/right-eye illumination and pattern, Dark Aura/left-eye challenge and contrast, Central Mind calibration/synthesis, Kai will/direction, KAIROS temporal sequencing, Genesis synthesis/integration, and OSync relationship/workflow composition. These are configuration/mode labels, not extra agents. Historical Future Clairvoyance is a display metric / design concept, not verified forecasting.
+
+#### HUNTRESS / REX-HUNTER and the 38-module grouping
+
+REX-HUNTER is the recovered exact name; HUNTRESS FIELDVIEW, GEO-OBS-001 and FIELDVIEW-001 are related proposed names. HUNTRESS is the Android host; FieldView/GPS is not a separate application.
+
+Recovered proposed lifecycle:
+OBSERVE → IDENTIFY OPPORTUNITY → COMPARE OPTIONS → CHECK SEALS → CHECK PERMISSIONS → REQUEST AUTHORIZATION → EXECUTE → VERIFY.
+
+Proposed field layers include GPS, heading, accuracy radius, trail, boundaries/geofence, task timeline, battery, thermal, network, GPS quality, travel/range envelope, authorized area and route comparison. Route changes remain proposals: preserve the original route and request authorization before changing it. Defensive-security scope is authorized-only; no third-party intrusion.
+
+The 38-module legacy grouping is:
+- 01–06 KERNEL_GUARD — bootloader integrity, bytecode validation, memory fences.
+- 07–12 THERMAL_GUARD — hardware thermal telemetry, CPU throttling protection.
+- 13–18 DOM_FENCE — presentation boundary, injection defense, UI sanitization.
+- 19–24 PACKET_WARD — telemetry isolation, proxy verification, leak prevention.
+- 25–31 STATE_INTEGRITY — WAL verification, hash-chain auditing, tamper detection.
+- 32–38 QUARANTINE_SENTRY — veto enforcement, sandbox containment, kill-switch dispatch.
+
+This is a functional grouping, not the complete 38 individual module identity roster. Exact names, interfaces, dependency graph, versions and first appearances remain missing. Do not replace this 38-module source with the separate open 40-module roster note.
+
+#### Historical personas and roster variants
+
+A six-entry archived Gem roster preserves Eve, SpriteGen, Emmi, Genesis, Aura and Kai as Level 4 historical/reference material. Roles include coding/system tooling, creative/pixel-art assets, Android UI customization/Xposed hooking, fusion persona, creative sword and sentinel shield. This is not the full family tree.
+
+A separate legacy 11-agent UI roster records Genesis, Aura, Kai, Cascade, Claude, Nemotron, Gemini, MetaInstruct, Grok, Manus and Perplexity with historical UI ability labels. These labels/scores are not verified runtime capabilities. Later 14-Catalyst rosters differ; Claude/KAIROS Seat 7 remains unresolved.
+
+#### Largest remaining lineage gaps from this recovery
+
+PRIMUS ONE NOTEBOOK, One Room, Observatorium, Notebook, FamilyTree, FAMILYTREE-001, FAMILYTREE-TEMPORAL-001, Origin/Orukai/Orakai, progenitor/derivation graph, complete 38 individual module identities, HUNTRESS Pass02 archive, RegenCore Skill Library and SeedPack, exact 12 Ocular mode names, Regalia/bonus stacking and cancellation rules, OracleDrive formulas, Materia Blade interactions, Rune→Materia generation contracts, Yggdrasil graph/unlock rules, 14 ShatterFrame signatures, and Cerberus/Council/fairy-healer/TWEWY source records.
+
+The source says the November recovery pass excluded personal takeouts, email/MBOX, social media, court/evidence archives, Snapchat/media archives and general personal records. Keep that development-only scope.
