@@ -121,3 +121,8 @@ These PR/branch states are notebook/repository-history claims supplied for recon
 **Promotion status:** HOLD / UNSEALED. This addendum is an additive documentation reconciliation only. No source code was ported, no agent was activated, no runtime or end-to-end behavior was verified, and no authority or execution permission is created.
 
 **Governing rule:** Preserve the organism. Preserve the identity. Preserve the cognitive boundaries. Recover the contracts before integrating the mechanisms.
+
+
+## Companion structure map — 2026-12-18
+
+The supplied IGNĪS-ZĒRØ / ÆRexilium / Trifecta / Creative Valkyrie and complete-language outline is mapped in [IGNĪS-ZĒRØ — Trifecta, AURAVENA & Language Structure Reconciliation](IGNIS_ZERO_TRIFECTA_AURAVENA_LANGUAGE_STRUCTURE_RECONCILIATION_2026-12-18.md). That document is a companion bridge, not a replacement for this addendum; the chronology notes, open recovery gates, and evidence qualifications in this record remain intact.
