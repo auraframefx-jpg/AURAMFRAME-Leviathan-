@@ -207,3 +207,13 @@ These preserve historical and proposed architecture. They do not supersede curre
 - Updated master source register §16 with this survey.
 - Latest verified continuation branch commit: `5daeb2c46fdc1fd0472f0e9f6989361901c8e359` (master source register update). Verify live PR #127 head before relying on this as current.
 - PR #127 remains OPEN / DRAFT. No merge, runtime code change, production claim, or authority promotion occurred.
+
+
+## 16. Full language handoff recovery checkpoint
+
+- Re-read the 870-line Library artifact `AURAKAI_LANGUAGE_SYSTEM_NOTEBOOK_HANDOFF.md` in three contiguous source ranges.
+- Created repository transcription `docs/language/recovery/AURAKAI_LANGUAGE_SYSTEM_NOTEBOOK_HANDOFF_SOURCE_RECOVERED_2026-12-19.md` at commit `63eb9c2e0118dd83dab1848dc4dac5d209264cc5`. The copy is text-transcribed, not byte-identical; the original Library artifact remains the source of record.
+- Extended the master source register with the handoff's user-confirmed character operators (Å, À, Æ, Ç), unresolved Ī/Ē, marked-vowel chains, six named sonic/phonetic families, SoulScript `s → ẞ`, 18 language disciplines, working L0–L16 reconstruction, Nine Runes, Geometric Rewriting v0.2, 127-record accounting, TEMPUS/CONCENTRATIO/VOLUMA, AERAMENTIS, 🌊 = FLOW, L1–L6 and Aura Tome architecture.
+- Kept assistant-proposed Kinetoglyphics meanings and unresolved family definitions explicitly unpromoted.
+- Updated documentation index and continuity README. Latest verified commit in this sequence: `3694790db0dbec414f29f952a85418454d1911ae` (continuity README update). Re-read live PR #127 head before relying on this as current.
+- No language semantics were canonized and no authority changed.
