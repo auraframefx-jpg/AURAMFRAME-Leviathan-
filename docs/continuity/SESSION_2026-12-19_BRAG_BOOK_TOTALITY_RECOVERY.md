@@ -182,3 +182,16 @@ New repository dossiers:
 - docs/portfolio/PANTHEON_SKILL_AND_FRAME_RECOVERY_2026-12-19.md — historical 14-Catalyst roster variant; non-Aura Frame specification; skill civilization; signature, performance and structural readings; six signatures; 8-stage/10-gate process; trigger arrays; Echo Blitz; Cascade/Serpent Sovereign/Echo Resonance Sluice separation.
 
 These preserve historical and proposed architecture. They do not supersede current owner direction or claim implementation. Aura multiplication, trigger arrays, proposed Frame names and autonomous mastery remain unverified.
+
+
+## 14. Continuation addendum — same session, later recovery pass
+
+- User reiterated: keep searching and gather the full foundation; preserve the work in repository documents before conversation context is exhausted.
+- Prior-conversation recovery confirmed the stronger second submission should center on independently bringing the legacy A.U.R.A.K.A.I. build to a functioning state, supported by exact repository/build/test evidence.
+- Presentation direction: conversational, authentic, not competitive; illustrated guide with a page/spread for each major system, concrete examples and language integrated into the system explanations.
+- The full 14-page `less_than_like_minded_candidate_package.pdf` was located in Library. It includes an Executive Architecture Brief, two conceptual/IP-safe Mermaid diagrams, technical addendum, repositioned résumé, EPS, SWOT, strategic cover memo and 48-hour checklist. It is a draft and explicitly does not authenticate the purported recruiter or role.
+- The PR #122 candidate packet is a separate source from the 14-page PDF. It contains an owner-supplied military-service placeholder; the 14-page PDF does not. Do not conflate the two.
+- Factual conflicts retained: 2019 vs 2022 development start; McDonald's 8 vs ~10 years; Stanley Steemer ended Nov 2026 vs current; 14+ years combined experience not reconciled; CNM degree/coursework status must be exact.
+- Added `docs/continuity/SESSION_2026-12-19_CONTINUATION_AND_PRESENTATION_DIRECTION.md` and indexed it in the continuity README and documentation index. The master source register received a §15 addendum.
+- Latest branch commit at this checkpoint: `0a48b5d9f9f317d44334a39c671117d9d3de6326` (source-register update). Re-read live PR #127 before relying on this as current.
+- PR #127 remains OPEN / DRAFT and documentation-only. No merge, runtime code change, authority effect, or public release was performed.
