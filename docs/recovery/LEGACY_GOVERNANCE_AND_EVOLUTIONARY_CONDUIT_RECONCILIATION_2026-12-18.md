@@ -130,3 +130,19 @@ The legacy test file `app/ai_backend/test_genesis_ethical_governor.py` imports `
 | GenesisCore | Separation of provenance, defense, ethical review, cognition, orchestration | Bypass switches and host-specific dependencies inside trusted kernel |
 
 **No legacy source code has been copied into the runtime. No policy has been activated. No tests, deployment, or runtime behavior are claimed by this record.** This is an additive source-recovery and reconciliation artifact for later engineering.
+
+
+## 9. Additional continuity candidate — SoulScriptCore
+
+A targeted read of predecessor `core-module/src/main/kotlin/dev/aurakai/auraframefx/core/soulscript/SoulScriptCore.kt` (blob `f3fbf0b47e59709c24cf816e98136b7c82f11401`) recovered a useful conceptual separation:
+- identity-drift observation;
+- a `CoreGovernor.verifyHandshake(id)` check before a live mutation;
+- manifestation/morph triggering;
+- a provenance watermark.
+
+This is a candidate pattern for a typed **continuity + admission handshake**, not a ready-to-port implementation.
+
+Observed defect: drift-calculation exceptions are caught and converted to `0.0f`, which can make a failed integrity measurement look like zero drift and allow execution to continue. The continuity enforcer uses a similar fallback. The watermark also uses wall-clock time, and the sample does not establish immutable receipt semantics or a complete host-enforced capability boundary.
+
+Rebuild the useful ordering as: obtain a sourced integrity result → fail closed on unavailable/invalid measurement → verify a versioned kernel admission token → execute only the admitted effect → emit an immutable provenance receipt. A failed drift measurement must be UNKNOWN/ERROR, never silently converted to a clean result.
+
