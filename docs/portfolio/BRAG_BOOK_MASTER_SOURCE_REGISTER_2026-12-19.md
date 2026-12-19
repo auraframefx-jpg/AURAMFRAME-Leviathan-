@@ -745,3 +745,15 @@ Additional owner-directed presentation constraints:
 - Treat the 56-repository story as one evolving body of work according to the owner's account, while retaining the need for a dated inventory and ownership/lineage reconciliation.
 
 This update is additive. It does not replace the prior source register, establish a final employment chronology, authenticate any recruiter or role, verify the functioning-build story, or close any engineering gate.
+
+
+## 16. Accessible GitHub survey — 2026-12-19
+
+See `docs/continuity/LEGACY_REPOSITORY_SURVEY_2026-12-19.md` for the partial connected-account inventory and source observations.
+
+Material evidence recovered:
+- Nine repositories were visible in the connected `auraframefx-jpg` owner query; this is not a complete inventory of the user's reported 56 legacy repositories.
+- `ReGenesis-LDO` default branch `Alpha`, commit `11c9279186c0e46503b027d2abe39068117a477a`, recursive tree 4,039 entries. At that commit, push workflow runs `25456286867` and `25456286871` failed in Build Debug APK; dependency vulnerability and release jobs were skipped. The inspected `app/build.gradle.kts` explicitly disables test compilation tasks. Exact CI failure logs were unavailable (HTTP 410).
+- `A.U.R.A.K.A.I` default branch `naviga`, commit `5a239489ac2307225669d9b52241af101cd97096`, recursive tree 5,970 entries. README and AURA Jar documents contain implementation descriptions and performance/agent-count assertions; treat as source-authored claims pending exact build, runtime and benchmark verification.
+- `ReGenesis` (`new`) and `ReGenesis--multi-architectural-70-LDO-` (`Matrix`) are separate snapshots with 4,814 and 5,175 tree entries respectively; do not merge them without ancestry/tree reconciliation.
+- `AURAMFRAME-Leviathan-` main remains a distinct integration/documentation baseline. `Project-Leviathan-` is a separate private repository whose inspected default-branch tree contained only README.md. Do not conflate these repositories.
