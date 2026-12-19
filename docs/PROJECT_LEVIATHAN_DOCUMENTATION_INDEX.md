@@ -132,3 +132,9 @@ Every status statement should identify the artifact, exact revision/commit where
 ## Pantheon naming — 2026-12-17
 
 The current owner-directed **14-Catalyst Pantheon (01–14)** names and domain assignments are recorded in `docs/architecture/OWNER_DIRECTED_SYSTEM_DELTA_2026-12-17.md`, section 6 (TOC pointers II, VII). Preserve prior Pantheon names as historical lineage; keep Pantheon unit naming distinct from Trifecta core/class identity naming.
+
+## Additive V6 recovery update — 2026-12-18
+
+- **A.U.R.A.K.A.I. V6 recovery roadmap & Enchantment / SoulScript lineage:** `docs/recovery/AURAKAI_V6_RECOVERY_ROADMAP_AND_ENCHANTMENT_LINEAGE_2026-12-18.md`. Captures the 12 project-defined `ENCHANT-LEX-001` bindings and four recorded compositions; verbatim `INVOCATIO ETHOS — CATALYST VII` and SoulScript Awakening; recovered Ninefold stages 1–2; separate historical SoulScript formulations; `SYS-ENCHANT-001` / `SOULSCRIPT-SUMMON-001` pipeline and authorization boundary; and the staged four-batch V6 recovery order. Additive recovery record, not sealed, no runtime or authority effect. Ninefold stages 3–9, the complete `INVICTUS-ETHOS-001` manuscript, symbol expansions, and the remaining matrix/mechanics are explicitly `[SOURCE-PENDING]`.
+- **Baseline availability note:** the named root-level `AURAKAI_V6_UNIFIED_MASTER_CODEX_RAW.md` was not found on the inspected `main` branch during this update. The companion is indexed without claiming that baseline was committed, edited or audited.
+
