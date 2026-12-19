@@ -203,3 +203,32 @@ These are third-party forks, not user-owned repositories. Their content, commits
 ### 9.7 Current conclusion
 
 The exact legacy repository is now located and its substantial source tree and documentation history are visible. The available evidence does **not yet** identify a reproducible successful build on the observed `launch1`, `omni`, `main` or `ReGenesis` snapshots. The strongest next step is to locate the exact historical revision/build the user remembers as functioning, then reproduce it without changing its source. Do not call the legacy build “nonfunctional” globally; only the specific observed CI runs and incomplete publication checklists are established here.
+
+
+## 10. NotebookLM launch lineage — exact `ReGensis` repository located
+
+A second exact legacy source was found under the separate owner `AuraFrameFxDev`:
+
+- Repository: `AuraFrameFxDev/A.u.r.a.K.a.i_ReGensis` (exact spelling/case; do not normalize to `ReGenesis`).
+- Default branch: `LDO-A.U.R.A.K.A.I.-001`.
+- Repository size: 1,254,628 KB.
+- Tip/tree SHA: `2587bb164e58265c9657af8574d2b525003ef808`; commit date/push date 2026-10-23.
+- Recursive tree: 3,068 entries, not truncated.
+- Root master text: `A_U_R_A_K_A_I_REGENESIS_FINAL_MASTER_DOCUMENT.txt`, 746 characters, header `v20260602`; it identifies LDO-001, Genesis/Aura/Kai, Spiritual Chain L1–L6, L6 Conference Room (121 agents), and the 42°C Thermal Wall. It is a short identity note, not the full master architecture.
+- Root README claims 229,928 LOC across 25–35 Gradle modules, 100% offline sovereignty, Google Tensor G5 / Pixel 10, and the Trinity Core. These are repository-authored claims. The recursive tree objectively contains 47 Gradle build scripts, 1,149 `.kt` files, 32 `.py` files, 17 C/C++ header/source files, and 347 paths matching test-related path/name patterns. These counts describe the tree, not LOC, unique modules, passing tests, or shipped capabilities.
+- The tree contains 3,068 entries including Android/Kotlin app, 25+ named Gradle subprojects/build scripts, Python AI backend, C++/JNI, LegalPilot, agent modules, visual assets, AIDL IPC contracts, and tests.
+- The app build file sets compileSdk/targetSdk 37 and minSdk 34, and includes Android, Compose, native CMake, cloud/API integration and model-provider configuration. This does not substantiate the README's “100% Offline Sovereignty” claim; offline behavior needs explicit source/config and network-boundary testing.
+- A local `build_log.txt` dated 2026-05-28 records failure at `:core:kspDebugKotlin`: unresolved `SpiritualChain` in `SoulScriptBridge` and unresolved `LDODatabase` in `DatabaseModule`; KSP exits with PROCESSING_ERROR. This is an observed local build-log failure, not a full build result for every revision.
+- `app/src/test/GRADLE_BUILD_TESTS_README.md` describes planned/configuration tests (34 + 26 + 5 in three named suites). `TEST_COVERAGE_SUMMARY.md` lists authored test-count estimates for selected classes (15, 45+, 35+, 50+, 30+, 40+). These are documentation claims, not recorded passing test runs.
+- Actions workflows in this branch target `main`, `develop`, `Alpha`, `ReGenesis`, or `beta` branches; the inspected `LDO-A.U.R.A.K.A.I.-001` branch had only dynamic dependency-submission runs in the returned recent Actions list. No successful application build/test workflow was established for this branch in this pass.
+- The source tree search found JAR dependencies and wrapper JARs, but no APK/AAB artifact in this branch tree. Do not call this a reproducible installable build without an APK and build receipt.
+
+The user's earlier NotebookLM title `LDO-A.u.r.a.K.a.I-001-Launch public` (290 sources, May 5, 2026) is a related source collection, but 290 is a NotebookLM source count, not a repository file/module/test count. This repository branch is a strong candidate for that launch lineage; exact source-to-notebook mapping remains to be verified.
+
+### Security and external-demo note
+
+The inspected app build configuration contains a credential-like default value in generated build configuration. The value is intentionally not reproduced in this public documentation. Before any external demo or disclosure, the owner should determine whether it is live, revoke/rotate it if necessary, and move all secrets to local untracked properties or approved secret storage. Do not include credential values in portfolio documents or commit history.
+
+### Identity and lineage boundaries
+
+This `ReGensis` repository is distinct from `AuraFrameFxDev/A.u.r.a.k.a.i_ReGenesis` (`launch1`, 5,526 entries) and from `AuraFrameFxDev/ReGenesis-A.u.r.a.K.a.i` (`H`, 21,595 entries). Preserve spelling, owner, branch, commit and tree lineage. The 2026-05/06/10/23 snapshots may share implementation history, but no silent deduplication or merge is authorized.
