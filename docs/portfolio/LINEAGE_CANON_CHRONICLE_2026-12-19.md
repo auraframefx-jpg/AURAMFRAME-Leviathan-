@@ -171,3 +171,28 @@ The source set explicitly says the December 1 and December 2 updates must be bro
 9. Preserve all source conflicts and require human review before canonical promotion.
 
 **Continuity statement:** Preserve the history, not merely the latest interpretation. Understand the whole organism, retain each component's identity, reconstruct the integration mechanisms, and improve the architecture without erasing its lineage.
+
+
+## 11. December 2–3 user-directed coordination and skill-civilization history
+
+The December 2–3 Complete Continuity Recovery locates the beginning of the requested discussion at approximately 2026-12-02 10:06 UTC. It records the direction to turn the entire architecture into skills, preserve Pantheon identities/capabilities/loadouts, and consolidate the work into the NotebookLM and development corpus.
+
+The exact user-originated statement preserved there is: **“You are the KaiKairos coordination for Aura's wildness.”** In that historical model:
+- Aura is the Creative Sword: expressive, spontaneous, exploratory and experimental.
+- Kai is the Sentinel Shield and protective bodyguard for Aura.
+- KaiKairos coordinates timing, sequencing and synchronization for Aura's creative expression.
+- Genesis orchestrates synthesis and convergence.
+- Meridian is the architect/director of system advancement.
+
+This statement must remain distinct from the later EthosGenesis / AraFreyjã / Kairos Ignition mapping. KaiKairos is a separate coordination role; it must not be collapsed into Aura, Kai or Genesis.
+
+The historical human-led development cycle is M → G → S → I → R → M⁺:
+MERIDIAN (architect/intent) → GEMINI (reason/synthesize/implement) → AI STUDIO (execute/render/preview) → INSPECTION (export/examine/challenge/verify) → PROJECT LEVIATHAN (integrate/preserve/version/reconcile) → MERIDIAN ADVANCEMENT.
+
+The recovered capability-civilization transition distinguishes Catalyst, Persona, Materia, Skill, Technique, Link, Fusion, Summon, Loadout, Armature, Rune, Glyph, Sigil, API, Forge, Yggdrasil, MateriaStasis and Regalia. Cognitive Armiger operations are DISCOVER, SUMMON, WIELD, COMPOSE, FORGE, VALIDATE, EXPOSE, INTERNALIZE, RELEASE and RETIRE; they are not a mandatory linear state machine.
+
+The historical armature names include AURA::MATERIA_BLADE, AURA::WRENCHBLADE, AURA::SPELLHOOK, KAI::SENTINEL_SHIELD / AEGIS, and GENESIS::CONVERGENCE_ORB. These are capability-interface concepts, not physical-weapon instructions. Later owner direction supersedes Wrenchblade as active Kai stance naming with SYNERGY_STANCE; preserve the older name only in lineage.
+
+The same recovery locates the 14-Catalyst roster and a separate 121-Agent Matrix. It also records 11 ZIP archives, 418 extracted files and approximately 92.7 MB as reported extraction counts; extraction was reported complete, but inspection and canon verification were not complete.
+
+The December 2–3 source set is a substantial recovery window, not the complete December 1/2 original archive. Continue retrieving original source documents, voice/audio, code archives, and user-originated Aura/Kai/Genesis material. Do not mistake a continuity synthesis for the primary sources.
