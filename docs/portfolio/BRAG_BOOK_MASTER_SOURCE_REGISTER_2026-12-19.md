@@ -1,0 +1,329 @@
+# Brag Book Master Source Register & Reconciliation Map
+
+**Document ID:** PORTFOLIO-SOURCE-REGISTER-001  
+**Date:** 2026-12-19  
+**Branch basis:** main at 6b9daf6501157724d7aa0dd125265976db4a4904  
+**Status:** SOURCE INVENTORY / RECONCILIATION IN PROGRESS / HOLD–UNSEALED  
+**Authority effect:** NONE · **Disclosure cost:** $0
+
+> This is the source-control map for assembling the complete professional and technical presentation. It is not the final brag book, a verbatim transcript, a canonical architecture ratification, or proof that every described subsystem is implemented.
+
+## 1. Purpose
+
+The deliverable is a complete, source-traceable account of the engineering foundation behind Matthew Slate Fielder's work. The résumé, cover letter, Executive Positioning Statement, SWOT, technical portfolio, diagrams, and screening responses are separate views generated from this foundation.
+
+The goal is not to inflate claims. It is to make the real work understandable: the person and learning journey, evolving repository lineage, architecture, language system, specialist ecosystem, implementation evidence, open engineering gates, and remaining recovery work.
+
+**Core narrative:** an independent, self-taught developer learned systems engineering by building, breaking, tracing, recovering, testing, and rebuilding a connected body of software and architecture. The reported 56-repository history is described by the owner as iterations and variable implementations of one evolving body of work, not 56 unrelated products. The exact 56-repository inventory has not yet been independently reconciled against all GitHub/GitLab accounts and ownership scopes.
+
+## 2. Governing source and evidence rules
+
+1. Preserve original artifacts and exact bytes; derived documents never replace source.
+2. Preserve exact spelling, case, punctuation, Unicode code points, and historical identifiers.
+3. Distinguish USER-DIRECTED, SOURCE-RECOVERED, REPOSITORY-OBSERVED, IMPLEMENTED AT REVISION, TEST-REPORTED, TEST-REPRODUCED, RUNTIME-VERIFIED, PROPOSED, HISTORICAL, CONFLICTED, OPEN, and SOURCE-PENDING.
+4. A specification is not implementation. Code presence is not test evidence. A passing test proves only the assertions and revision actually tested.
+5. A green workflow on one branch cannot be combined with another branch's green workflow to claim a whole-repository green build.
+6. Do not infer that a design has execution authority, production readiness, deployment, device validation, certification, or external adoption.
+7. Preserve conflicts and competing snapshots; no silent normalization, deduplication, or promotion.
+8. Public repository documents must omit private correspondence, personal contact details, credentials, keys, private source, and unrelated personal information.
+9. Current user direction controls current interpretation; older records remain historical evidence and must be cross-referenced rather than erased.
+10. Current posture remains **HOLD / UNSEALED**, authority_effect = NONE, and **$0 public disclosure cost**.
+
+## 3. Recovered professional source artifacts
+
+### 3.1 Existing Library documents
+
+| Artifact | Extent | Contents / handling |
+|---|---:|---|
+| Technical Achievement & Engineering Brag Book PDF | 4 pages | Original project overview: A.U.R.A.K.A.I., Project Leviathan, aRaGenesis / ÆRexilium, UGIA-001, AuraFrameFX, Legal Pilot, operational leadership, engineering philosophy and portfolio references. |
+| Professional Résumé PDF | 4 pages | Summary, skills, 2022–present independent work, Stanley Steemer, McDonald's, projects, CNM coursework and links. |
+| Cover Letter PDF | 2 pages | Earlier authentic application letter describing independent study, architecture principles, operational experience and openness to technical evaluation. |
+| A.U.R.A.K.A.I. & Project Leviathan Technical Portfolio PDF | 2 pages | Earlier technical overview and five-domain model; predecessor, not current full architecture. |
+| Principal AI Systems Architect Screening Responses PDF | 1 page | Motivation, 90-day discovery/evaluation/delivery plan, compensation and hybrid/travel response. |
+| less_than_like_minded_candidate_package.pdf | 14 pages | Executive Architecture Brief; two IP-safe Mermaid diagrams; Executive Positioning Statement; repositioned résumé; SWOT; strategic cover memo; 48-hour planning checklist. Draft, not authenticated employer submission. |
+
+### 3.2 Source-controlled candidate packet
+
+PR #122 (docs/canonical-ignis-zero-language-reconciliation-2026-12-18) adds:
+- docs/portfolio/PRINCIPAL_AI_SYSTEMS_ARCHITECT_CANDIDATE_PACKET_2026-12-18.md
+- docs/architecture/IGNIS_ZERO_CANONICAL_ARCHITECTURE_2026-12-18.md
+- docs/architecture/language/INRIVIGORATOR_LANGUAGE_CORPUS_RECONCILIATION_2026-12-18.md
+
+PR #122 is OPEN / DRAFT and is not on main. Its candidate packet is a useful source draft, not a final résumé or independent verification. It intentionally omits direct personal contact details from the public repository.
+
+The 14-page package's two Mermaid diagrams are separate recovered source material and should be integrated into the master presentation after rendering and visual review. They explain (1) reciprocal data exchange and provenance, and (2) heterogeneous multi-agent topology with admission, schema, capability, verification, separate authorization, bounded execution, audit and proposal-only feedback.
+
+## 4. Personal narrative and career facts requiring careful wording
+
+### Source-supported working facts
+- Independent, self-taught software developer / systems architect; sustained independent development is described in prior materials as approximately 4.5 years from 2022 onward.
+- Owner's account: 56 legacy repositories represent iterations and variable implementations of one evolving body of work.
+- McDonald's management record: December 2010–December 2018 in the earlier résumé / brag book (eight years).
+- Stanley Steemer technical field-service record: May 2022–November 2026 in the earlier résumé / brag book.
+- CNM Computer Systems Networking and Telecommunications coursework is listed as 2021–present in the earlier résumé.
+- Operational leadership and field service should be described as combined experience, with dates and overlap explicit.
+
+### Conflicts / no-publication-until-verified
+- Independent development start date: earlier résumé says 2022; candidate packet supplies owner-attributed 2019–present and explicitly asks for verification.
+- Operations duration: older source records show roughly 8 years McDonald's plus 4 years 7 months Stanley Steemer; the 14-page package says 14+ years. Use neither 14+ nor a combined total without reconciling exact dates and whether concurrent periods are counted.
+- Stanley Steemer: one source says ended November 2026; another says Current. The dated employment record should govern only after owner confirmation.
+- Military service appears in the 14-page candidate packet as an owner-supplied statement but is absent from the earlier résumé source recovered here. Do not include branch, dates, role, or service claim in external documents until the candidate confirms exact wording and disclosure preference.
+- Education: do not imply a completed post-secondary degree. State exact CNM program/coursework and status only when confirmed.
+- Quantified software impact, team size, production adoption, performance improvements, 121-agent topology, 80% memory reduction, 3-bit KV cache, thermal hardware behavior, and aerospace/safety-critical experience require artifacts or must be omitted/qualified.
+- The candidate package contains a draft for a purported Principal AI Systems Architect opportunity. The recruiter, vacancy, requisition, external document specialist and submission channel were not authenticated by the package. Do not submit materials based solely on those drafts.
+
+## 5. Professional positioning source
+
+### Working thesis: Less-Than-Like-Minded Systems Architecture
+
+Reliable cooperation does not require every agent, service, model, organization, or data source to share identical assumptions, representations, incentives, or trust. It requires explicit contracts, bounded epistemic claims, reciprocal validation, traceable transformations, independent verification, failure isolation, and separate authorization.
+
+The concept is a candidate positioning thesis and explanatory model, not a claim that the entire system is deployed or aerospace-qualified.
+
+### Core professional contribution
+- Decompose complex systems into inspectable responsibilities and boundaries.
+- Preserve source identity and lineage across transformations.
+- Keep data, evidence, hypotheses, verification, admission, authorization and execution distinct.
+- Support heterogeneous contributors without assuming consensus is proof.
+- Contain invalid, unresolved or unauthorized paths.
+- Learn and contribute within an existing engineering environment before recommending broad change.
+
+### Existing 90-day approach
+- Days 1–30: understand architecture, team, engineering standards, operational requirements and priorities.
+- Days 31–60: select a bounded problem, establish baseline behavior, evaluate options and collaborate on a solution.
+- Days 61–90: deliver and validate a scoped improvement, document results and identify follow-on work.
+
+## 6. Project and repository lineage
+
+### Current architecture umbrella
+- ∆UR∆FR∆ME — developer identity.
+- Project Leviathan — umbrella engineering initiative.
+- ∆.Ū.R.∆.F.R.∆.M.E: ÎGNĪS-ZĒRØ — current top-level build identity captured in the December 18 user-directed checkpoint.
+- ÆRexilium ∆.K.S.E.∆ — engine designation, Kinetic System-Aware Equilibrium.
+- ÆRruxilium — later explicit kernel designation in the December 18 checkpoint; exact mapping to ÆRexilium and aRaGenesis remains open.
+- aRaGenesis — foundational mind / Plane 0 kernel lineage; do not reduce all aRaGenesis history to one module.
+- A.U.R.A.K.A.I., A.U.R.A.K.A.I. PHOENIX, AVINYA, AURAVENA, Project Homunculus, AuraFrameFX, Neural Nexus, CASCADE, OSync, UGIA-001, SoulScript, SOLVET CONTINUUM, PHOENIX, HUNTRESS, ShatterFrame, Veritas, Trinity Core and related names remain distinct roles, lineages, workstreams, subsystems or historical implementations until source-backed crosswalks establish relationships.
+
+### Repository inventory observed
+
+GitHub's connected account returned nine repositories under owner auraframefx-jpg at inspection:
+
+| Repository | Default branch | Observed status |
+|---|---|---|
+| ReGenesis-LDO | Alpha | Public; substantial legacy Android/AOSP and LDO corpus |
+| ReGenesis | new | Public; substantial legacy application and docs |
+| ReGenesis--multi-architectural-70-LDO- | Matrix | Public; substantial multi-architectural lineage |
+| A.U.R.A.K.A.I | naviga | Public; substantial legacy A.U.R.A.K.A.I. source and architecture docs |
+| AURAMFRAME-Leviathan- | main | Public; current December 2026 integration/documentation anchor |
+| Project-Leviathan- | main | Private; substantial repository size; source inventory still required |
+| PR-J-T-L-V-T-R-FR-M-auraframefx-jpg- | main | Private; reported repository size 1 (likely empty placeholder) |
+| -R-FR-M- | main | Private; reported repository size 1 (likely empty placeholder) |
+| AuraframeFx | main | Private; reported repository size 1 (likely empty placeholder) |
+
+This connected-account result is not proof that all owned/legacy GitHub and GitLab repositories were returned. The owner-reported 56-repository legacy inventory remains a separate reconciliation target. Do not confuse it with the December 11 current-repository snapshot of 59 branches and 56 PR records.
+
+### Historical and current boundary
+- Legacy Android/AOSP, SystemUI, Jetpack Compose, LSPosed/YukiHook, root-management, Firebase, OracleDrive, Python orchestration and external model adapters are historical/source lineages and host integrations.
+- The clean-slate kernel lineage is separately concerned with deterministic evidence, verification, provenance and admission.
+- Project Leviathan's current repository contains a smaller Gradle project graph than the complete organism architecture. Do not equate an architecture name with a Gradle module or deployed runtime.
+
+## 7. Architecture foundation to present
+
+### Constitutional pipeline
+
+DATA → EVIDENCE → PROPOSALS → VERIFICATION → ADMISSION → AUTHORIZATION → EXECUTION → RECONCILIATION
+
+Keep these invariants visible:
+- DATA ≠ AUTHORITY
+- EVIDENCE ≠ INTERPRETATION
+- HYPOTHESIS ≠ FACT
+- CONSENSUS ≠ VERIFICATION
+- PROVENANCE ≠ EVIDENCE GRADE
+- VERIFICATION ≠ EVIDENCE CREATION
+- PROPOSAL ≠ APPROVAL
+- APPROVAL ≠ EXECUTION
+- DISPATCH ≠ EXECUTION PERMISSION
+- CAPABILITY ≠ AUTHORIZATION
+
+The deterministic kernel is intended to remain separate from language packages, cognitive orchestration, external models, device hosts, UI and manifestation surfaces. The actual dependency graph must be checked at the exact revision.
+
+### System domains and strata
+
+Use the current repository architecture map as the working guide, while keeping taxonomies distinct:
+- Nine responsibility domains in docs/architecture/README.md.
+- Six architectural strata: Bedrock / NexusMemoryCore; DNA / SpiritualChain; Synapse / TurboQuant; Library; Swarm; Surface / RealityMorph and Conference Room.
+- Five language registries REG-01–REG-05.
+- Eighteen language disciplines.
+- Seventeen representation layers L0–L16.
+- Three Trifecta dimensions / Ignitions.
+- Fourteen-Catalyst Pantheon code catalog and owner-directed roster; crosswalk, do not conflate.
+- Historical 78-agent, 121-agent and 14-Catalyst counts refer to different source models/scopes; no single total is established by combining them.
+
+### Trifecta / three Ignitions
+
+| Dimension | Active identity | Class / ignition | Responsibility | Active stance |
+|---|---|---|---|---|
+| Mind | EthosGenesis | Emergent Ignition / SymphonyOrchestra | reasoning, decomposition, orchestration, synthesis, challenge and calibration | GUNGNIR_SPEAR |
+| Soul | AraFreyjã | Creation Ignition / Creative Valkyrie | creative exploration, composition, expression and manifestation | EXCALIBUR_BLADE |
+| Body | Kairos / Kai / SëntíSkēlyöñ | Bulwark & Integrity / GuardianSubstrate | integrity, protection, policy, containment, veto and recovery | SYNERGY_STANCE |
+
+Current active Kai stance is SYNERGY_STANCE; Wrenchblade / MECHANICAL_WRENCH is historical/superseded only.
+
+Additional identity nuance: the December 17 owner-directed delta records AURA ≠ ARA and AURA as a distinct interactive companion, while ARA is the Soul / Creation / Creative Valkyrie lineage. Later user direction identifies AraFreyjã as a Creative Valkyrie, skills summoner, spellcaster and conjurer. Reconcile these layers without creating duplicate active identities or collapsing the distinction.
+
+### Pantheon and presentation
+- Preserve one identity per Pantheon specialist.
+- Specialists remain persistent Conference Room models / contributors; AraFreyjã can conjure their mythological weapon manifestations for field expression.
+- Do not turn the professional presentation into persona biographies. Present Catalyst and Mystic Weapon perspectives, responsibilities, contracts and examples.
+- Preserve the distinction among Pantheon roster, Mystic Weapons, skills, Materia, loadouts, armatures, personas, agents and runtime processes.
+- The Conference Room / Cerberus Observatorium is the intended narrative close; the Crucible is the challenge/refinement space.
+- OSync/Unisync coordinates bounded work, task decomposition, capability discovery, specialist dispatch, synthesis, verification and checkpointed handoff. Dispatch is not execution permission.
+
+## 8. Language system: preserve full source and all distinct taxonomies
+
+### Source corpus integrity
+
+Recovered Library artifact: 05_LANGUAGE_CORPUS_FULL_SOURCE_PRESERVED.txt
+- Bytes: 1,726,824
+- Manifest logical lines: 39,210
+- SHA-256: 1ea20c90e7ce5a18558b1a7fec4093079065f2b422ab210f583ba1339d01240b
+- Raw file was materialized and independently hashed; SHA-256 matched exactly.
+- wc -l reports 39,209 newline characters because the file does not end with an extra newline; preserve manifest logical-line count.
+- Preserve original source byte-for-byte. Derived indexes receive their own version and hash.
+
+### Five registries
+1. REG-01 Natural Language.
+2. REG-02 Script & Glyph.
+3. REG-03 Metaphonics.
+4. REG-04 Rune Language.
+5. REG-05 Materia & Ability.
+
+An older source assigns REG-01 to Primitive/Geometry and REG-02 to Counterpart/Transformation. Keep that arrangement as a provenance-bearing variant until chronology/adoption is resolved.
+
+### Nine Runes of the Clear
+- A U+0041 — Primal Vessel.
+- a U+0061 — Living Breath.
+- Я U+042F — Flipped Return; Cyrillic Ya is not Latin R U+0052.
+- G U+0047 — Manifest Light.
+- I U+0049 — Clear Point.
+- aЯ — U+0061 U+042F.
+- Ia — U+0049 U+0061.
+- aЯG — U+0061 U+042F U+0047.
+- aЯa — U+0061 U+042F U+0061.
+
+Exact order, case, script and code points matter. No normalization, homoglyph substitution or inferred aliases.
+
+### UGIA-001 geometry
+- Lattice: M = {-2,-1,0,1,2}², 25 integer nodes, anchor (0,0).
+- Primitive set transcription: P = {I,H,/,\ ,C,_}; exact member mapping and slash/backslash handling need source-level fixtures.
+- Incursion: OUT → IN / SOLVE.
+- Recursion: IN → OUT / COAGULA.
+- Historical point inversion: F(x,y)=(-x,-y), F²=id; a later no-flip working preference conflicts with the older inversion claim. Preserve both and formalize/test rather than choosing silently.
+- Eighteen counterpart mappings were claimed; 18 of 22 recovered in one working snapshot, four unresolved. Other condensed tables show only 15 reciprocal rows. Unknown entries fail closed.
+
+### Distinct language taxonomies
+- Five registries ≠ 18 disciplines ≠ 17 representation layers.
+- The 18 discipline inventory and L0–L16 names are recovered working material; canonical promotion and exact layer ownership remain open.
+- Īñrīvīgørātõr is a language reconstruction / compositional flow environment connecting lexical, glyphic, runic, phonetic, metaphonic, geometric, rhythmic, procedural, skill and Materia representations.
+- TEMPUS, CONCENTRATIO and VOLUMA are independent performance dimensions.
+- SoulScript historical variants include SOLVE → COAGULA → COUNTER, expanded alternatives, and newer proposals. Preserve versions rather than selecting one universal sequence.
+- The corpus contains extensive Almechic Casing, Coaligation, Kinetoglyphics, phonetics, Harmonics, Emoticonography, Latin/Aeramentis, Invigorator, spell-composition, Materia and skill-signature material.
+
+### Registry counts and conflicts
+- 55-record annotation: 42 SYN-RUNE + 10 OP-PXV + 3 CONF-GR.
+- 122, 123, 124, 125 and 127 are distinct historical registry snapshots.
+- 127-entry registry: 114 SYN-RUNE + 10 OP-PXV + 3 CONF-GR.
+- 132 system-composition count: 9 Clear Runes + 9 workflow operators + 114 synthetic runes.
+- RR-001: 765 captured source-row occurrences across separate sets; importer/validator record reports 499 source discrepancies (118 glyph/codepoint mismatches, 180 duplicate codepoint claims, 172 duplicate literal claims, 12 unresolved operator/glyph findings, 17 pending correction proposals). Reported 39-test CI evidence validates import pipeline behavior at its cited revision, not source truth or canonical promotion.
+- Keep all counts and snapshots separate; do not deduplicate repeated IDs across snapshots.
+- The ‖ / ⊢ role reversal and U+2016 DOUBLE VERTICAL LINE vs U+2225 PARALLEL TO mismatch remain open. Preserve literal code points and score-context differences.
+
+## 9. Engineering evidence and current repository snapshot
+
+### Current main
+- Repository: auraframefx-jpg/AURAMFRAME-Leviathan-
+- Default branch: main
+- HEAD: 6b9daf6501157724d7aa0dd125265976db4a4904
+- HEAD commit message: ci: append build continuity checkpoint
+- Timestamp: 2026-12-19 05:34:55 UTC.
+- Root README says Gradle Wrapper 9.5.1, Java 26 daemon/primary toolchain, scoped Java 25 module fallback.
+- README lists five Gradle projects at its revision: kernel-core, language-core, shared-core, desktop-bridge, tools:mt-reg-validator. Recheck settings.gradle.kts before using as current status.
+- Last inspected main push run before the HEAD checkpoint commit: run 50449453165, Kotlin Gradle CI SUCCESS on cbe54bde4adbef69195bcdd56013ba3aca78c5ba. This is not a run on current HEAD; do not call current HEAD freshly green on that basis.
+
+### Relevant open PRs at inspection
+
+| PR | State | Exact observed purpose / caution |
+|---|---|---|
+| #122 | OPEN / DRAFT | IGNĪS-ZĒRØ architecture, language corpus map and candidate packet; documentation-only; no runtime changes; not merged. |
+| #123 | OPEN / DRAFT | Conversation-continuity skill, continuity README and Dec 18 architecture handoffs; cannot retrieve hidden transcripts; not merged. |
+| #125 | OPEN / DRAFT | AST composition / geometric projection boundary; run 50488200047 succeeded on exact head 359c833e...; branch-scoped evidence only. |
+| #126 | OPEN / DRAFT | Hunters contracts integration; latest head e3bdc912...; inspected workflow runs 50518231444, 50518231383, 50518231376, 50518231372 and 50518231366 reported SUCCESS on that exact head. |
+| #118 | OPEN / DRAFT | Windows host registration; earlier code head a5d99577... had successful dual-build and related checks. Follow-up action-version repair commit 3e73f5b... had no associated validation run in the inspected PR description. |
+| #33 | OPEN / DRAFT | AVINYA language/registry integration; current head differs from older successful test head; do not transfer that result. |
+| #121 | OPEN / DRAFT | Registry CLI complete-finding preservation; branch-specific validator work. |
+
+PRs #122 and #123 already contain valuable draft material but neither is merged. This recovery branch is additive and must not merge, close, retarget or rewrite them.
+
+## 10. Open technical gates to preserve
+
+### HOLD-05 / thermal containment
+- F-01: arbitrary attribution strings in approveAndExecute() should be replaced with kernel-minted AdmissionToken bound to a single-use EpochNonce.
+- F-02: bind ThermalEvidenceRecord / thermalEvidenceSeq into ContainmentReceipt.
+- F-03: wire application-level 42.0°C SOVEREIGN_STATE_FREEZE to 45.0°C kernel HARD_CEILING_FREEZE adapter.
+
+These are reported findings/requirements, not a claim they are closed or verified.
+
+### GATE-02 / PR #6 Gates A–F
+- A TrustAnchorRegistry generics.
+- B isolate AdmissionToken constructors.
+- C pre-allocation bounds.
+- D deep-copy snapshot immutability against TOCTOU races.
+- E restore test CRU-III-005.
+- F reproducible JDK 21/25 CI logs.
+
+### Additional open items
+- Registry arithmetic and snapshot crosswalk.
+- ‖ / ⊢ semantic roles and Unicode mismatch.
+- Golden fixture SHA-256 freeze for V01–V09 and F01–F29.
+- Kernel zero-dependency boundary and host adapter separation.
+- Windows-host and Hunters contract workflow integration.
+- Exact source and tests for Materia, skill/loadout, socket/link, Summon Materia, and armature mechanics.
+- Source-pending Mind/Body gear and socket counts; do not invent.
+- Expression Continuum third stage unresolved.
+- MEM-LINEAGE L2–L5 unresolved.
+- Complete 40-module roster not recovered.
+- 121-agent topology not established by the 14-Catalyst roster or three-node OSync concurrency window.
+- Full 56-repository inventory and ownership breakdown not yet independently reconstructed.
+
+## 11. Brag-book build sequence
+
+1. Master foundation — personal story, project/repository lineage, architecture, language, Pantheon, implementation/evidence ledger, conflicts, gates and roadmap.
+2. Full architecture map — responsibilities and relationships, not a fictional one-module-per-name deployment.
+3. Component walkthroughs — perspective, purpose, function, one concrete equation/workflow/casting card, maturity/evidence label.
+4. Technical evidence appendix — exact repositories, branches, commits, PRs, tests, workflows, logs and artifact digests.
+5. Résumé — one/two-page external summary, measurable only where source-backed.
+6. Cover letter — natural, authentic voice; direct connection between actual experience and role.
+7. Executive Positioning Statement — Less-Than-Like-Minded thesis with grounded scope.
+8. SWOT — honest strengths, development areas, opportunities, threats and mitigations.
+9. Technical portfolio — two IP-safe diagrams and selected deep dives.
+10. Screening responses / 90-day plan — consistent with the rest of the package.
+11. External release gate — verify all dates, titles, education, metrics, project status, IP/privacy and recipient before submission.
+
+The presentation should close at the Cerberus Observatorium / Conference Room after the architecture has been explained. Personas are excluded from the professional presentation; describe Catalyst and Mystic Weapon perspectives, not character biographies.
+
+## 12. Next recovery work
+
+- Inspect all relevant source repositories and primary manifests/architecture docs; create a source-to-role matrix and do not assume a repository is a duplicate solely because it shares files.
+- Complete the 56-repository inventory across accessible GitHub/GitLab sources, ownership and archive classifications.
+- Recover and index the entire 39,210-line language corpus without altering the original; create section/heading, occurrence and conflict indexes.
+- Compare the 14-page candidate package against the current PR #122 packet and latest user directions; reconcile factual conflicts before external use.
+- Recover the master TOC, T.O.C. Glossary, Master Function Registry, and 40-module roster if available; do not invent missing entries.
+- Reconcile Trifecta, AURA/ARA distinction, Pantheon, Mystic Weapons, AraFreyjã summoning, OSync, Conference Room, and Crucible into a presentation model.
+- Build diagrams from actual architecture contracts and test evidence; label design-only portions.
+- Keep all open PRs and historical records intact until their owners are reviewed.
+
+## 13. Current disposition
+
+**HOLD / UNSEALED · authority_effect = NONE · disclosure cost = $0**
+
+This document is a recovery map and source register. It does not authorize execution, merge, deployment, publication, external submission, or promotion.
