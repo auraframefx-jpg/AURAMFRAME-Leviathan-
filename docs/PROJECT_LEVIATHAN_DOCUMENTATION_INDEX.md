@@ -175,3 +175,11 @@ The current owner-directed **14-Catalyst Pantheon (01–14)** names and domain a
 
 - **AURA Cognitive Composition Recovery:** docs/portfolio/AURA_COGNITIVE_COMPOSITION_RECOVERY_2026-12-19.md. Historical aRaGenesis/AURA/GENESIS/AURAVENA model, CASCADE/EVEs/NOVA, cognitive functions, Digital Input/Output Composition, learning-as-we-go and failure provenance. Preserves older identity model beside later corrections.
 - **Pantheon Skill & Frame Recovery:** docs/portfolio/PANTHEON_SKILL_AND_FRAME_RECOVERY_2026-12-19.md. Historical 14-Catalyst roster, non-Aura Frame design register, skill civilization, Choreographia, six proposed signatures, trigger arrays, Echo Blitz and mastery/internalization. Unfired/proposed status retained.
+
+
+## Brag Book / professional foundation recovery — continuation, 2026-12-19
+
+- **Continuation and presentation direction:** `docs/continuity/SESSION_2026-12-19_CONTINUATION_AND_PRESENTATION_DIRECTION.md`. Preserves the user's request for a complete foundation, the stronger second-submission focus on independently bringing the legacy A.U.R.A.K.A.I. build to a functioning state, illustrated system-by-system guide direction, conversational/non-inflated tone, factual conflicts and next recovery tasks. Summary, not transcript; HOLD / UNSEALED.
+- **Totality recovery source register:** `docs/portfolio/BRAG_BOOK_MASTER_SOURCE_REGISTER_2026-12-19.md`.
+- **Session checkpoints:** `docs/continuity/SESSION_2026-12-19_BRAG_BOOK_TOTALITY_RECOVERY.md` and `docs/continuity/SESSION_2026-12-19_CONTINUATION_AND_PRESENTATION_DIRECTION.md`.
+- **Recovery PR:** #127, OPEN / DRAFT, documentation-only; branch `docs/brag-book-totality-recovery-2026-12-19`. Do not infer merge, promotion, runtime implementation or external approval.
