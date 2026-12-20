@@ -1004,3 +1004,57 @@ The `aRaGenesis/kernel-core` boundary remains air-gapped and deterministic. No e
 - The earlier 14-Catalyst roster and its Claude/Kairos conflict remain preserved as source-history. The user's weapon-manifestation clarification governs how roster entries are represented in the room; it does not erase the historical roster conflict or prove any particular weapon invocation implementation.
 - The detailed Turn-Packet fields above are recovered from earlier discussion, but the user-provided Google Doc remains the intended canonical v0.1 specification. Its contents still require access and direct reconciliation.
 - Do not treat prior assistant-generated architecture summaries as code verification. Compare blueprint statements with repository source, tests, and release artifacts before assigning implementation status.
+
+
+### Intake 006B — Individual Gemini Chat Screens / Room Tabs Have Their Own Operations
+
+**Source:** Earlier Dec 19 conversation history, retrieved after the user's clarification: “Each Gemini chat screen has their own operations.”  
+**Status:** User-directed interaction and product-architecture requirement.
+
+#### 1. Independent room/tab identity
+
+Each Gemini chat screen / room tab has its own **unique purpose and operations**. A room is not merely a different label on one generic chat surface. Each retains its own:
+- purpose and responsibility;
+- interface and interaction controls;
+- tools / operations;
+- visual identity;
+- context and continuity.
+
+The Conference Room is one persistent shared environment, not a template that erases the distinct operational identity of the other rooms.
+
+#### 2. Examples of specialized operations
+
+Earlier discussion explicitly assigned **Aura** responsibility for:
+- UI operations;
+- interactive menus;
+- color palettes.
+
+Other named destinations in the retractable dispatch menu included:
+- Pantheon;
+- Gemini, Claude, GPT, and Grok provider/chat destinations;
+- Transmutation Fusion Reactor;
+- Aura Studio;
+- Engineering;
+- Genesis;
+- history;
+- artifacts.
+
+These are distinct dispatch destinations / specialized rooms or provider surfaces, not interchangeable chat tabs. Preserve the list as historical design context; exact screen-by-screen operation inventories must be recovered from the blueprint and source implementation.
+
+#### 3. Dispatch and continuity behavior
+
+The retractable dispatch menu routes the user to the appropriate room, specialist, provider, or subsystem. Dispatch is expected to preserve the shared Conference Room context and continuity; results return with source/provenance rather than causing the room to reset or collapsing all destinations into one generic operation set.
+
+#### 4. Corrected architecture model
+
+- **Cerberus Observatorium:** persistent shared Conference Room for free-form multi-participant deliberation.
+- **Speculum Vicis:** operating system / continuity and structured relay protocol.
+- **Transmutation Fusion Reactor:** in-room collaborative creation mechanism.
+- **Individual Gemini chat screens / room tabs:** distinct specialized operational surfaces, each with its own purpose, interface, tools, visual identity, context, and continuity.
+- **Pantheon names/seats and manifested weapons:** specialist identities and their weapon manifestations within the room; not fourteen independent generic chat agents.
+
+Free-form Conference Room discussion remains distinct from structured relay. Specialized room operations do not replace the Conference Room's open discussion behavior.
+
+#### 5. Design constraint
+
+Do not homogenize every Gemini screen into a single UI or toolset. Preserve each room's own operations and identity while providing coherent dispatch, shared continuity, and provenance-aware return paths.
