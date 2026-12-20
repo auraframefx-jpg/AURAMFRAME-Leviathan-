@@ -929,3 +929,78 @@ The provided Google Docs URL could not yet be read by the connected Drive integr
 | Intake ID | Notebook / source | Date captured | Domains | Status | Follow-up |
 |---|---|---|---|---|---|
 | SPECULUM-CERBERUS-006 | User clarification plus linked Speculum Vicis v0.1 blueprint reference | 2026-12-19 | Cerberus Observatorium, Speculum Vicis, 14 Pantheon seats, weapon manifestations, Turn-Packet governance, 3-layer architecture, air-gapped kernel-core, roadmap | Command-center identity and seat/weapon distinction captured; linked blueprint access pending | User grants ShareWatch access; inspect full blueprint and reconcile exact implementation/status claims |
+
+
+### Intake 006A — Recovered Dec 19 Conversation-History Details
+
+**Source:** Earlier conversation history from Dec 19, 2026, retrieved after the user asked to look back through the discussion. These are prior user decisions and design details, not inferred from the inaccessible Google Doc.
+
+#### A. Room, operating system, and reactor are distinct
+
+- **Cerberus Observatorium** = the Conference Room / shared collaboration environment.
+- **Speculum Vicis** = the room's operating system and structured relay protocol.
+- **Transmutation Fusion Reactor** = an internal capability/mechanism located inside the Conference Room. It performs convergence, transmutation, fusion, and manifestation of collaborative ideas/artifacts while preserving provenance and lineage. It is not a separate room, seat, or Pantheon identity.
+
+#### B. Fourteen-seat room composition and configuration
+
+- The room has **14 seats**.
+- The core four were identified in the earlier discussion as **EthosGenesis**, **Aura / AraFreyjã**, **Kai / Kairos**, and **Grok**.
+- **Seats 05–14** are configurable: they can be toggled, skipped, and reordered for a relay.
+- The 14-seat room UX should not be conflated with fourteen independently instantiated agents. In light of the user's later clarification, the seats/names are the named specialist presences/identities in the room; their weapons are manifested there. Invocation and weapon behavior must be specified from the blueprint, not presumed from roster labels.
+- Gemini has a distinct visual placement: **Gemini floats above the room**. Do not silently count that visual placement as an extra seat or alter the 14-seat count.
+
+#### C. Free-form discussion and speaker visualization
+
+- The user explicitly requested **free-form conversation and expression from all participants**, including the user.
+- The user may initiate a discussion and then step back; the experience must not force every exchange into a rigid turn-by-turn relay.
+- Structured relay/handoff is a separate mode or protocol from free-form deliberation.
+- Each Pantheon identity has a glyph/rune. When a participant begins speaking, that participant's glyph/rune lights first and remains illuminated while that participant is speaking; illumination transitions when the active speaker changes.
+- This is an observable presentation of actual speaker state, not decorative animation or fabricated activity.
+
+#### D. Transmutation Fusion Reactor behavior and provenance
+
+The reactor is inside Cerberus Observatorium and supports collaborative creation/new ideas. Its described operations are:
+1. **Convergence** — bring contributions together.
+2. **Transmutation** — transform material while retaining lineage.
+3. **Fusion** — combine compatible contributions.
+4. **Manifestation** — produce a concrete artifact or capability representation.
+5. **Preservation** — retain provenance and source lineage through transformations.
+
+Keep these distinctions explicit: **creation ≠ verification ≠ authorization**. A fused or manifested result does not become verified or authorized merely because it exists.
+
+#### E. Dispatch, persistent conversation, and observability
+
+The earlier design included:
+- A **retractable dispatch menu** for routing to the Pantheon, external AI providers, the Transmutation Fusion Reactor, specialist rooms, history, and artifacts.
+- **Persistent conversation context**, so the discussion can continue and return with its provenance rather than resetting to a blank slate.
+- Live observability of actual events across speakers/conversation, dispatches/operations, reactor activity, artifacts, verification, traces, pauses/stops, and approvals.
+- Monitoring must be driven by real emitted events/state, not simulated status or decorative indicators.
+- Authorized human control to inspect, pause, stop, and approve. Human approval and authority boundaries remain explicit.
+
+#### F. Speculum Vicis relay packet and architecture notes
+
+Earlier discussion described a Turn-Packet with these fields (preserve exact names as recovered; full canonical JSON schema remains to be checked against the blueprint):
+- `schema_version` (v0.1)
+- session / cycle / cap
+- `active_seat`
+- editable `handoff_summary`
+- `interface_spec`
+- `governance_flags`
+- `authority_effect: "NONE"`
+- `verification: "UNVERIFIED"`
+- `human_pause_required`
+- `replay_guard_nonce`
+
+The three-layer architecture discussed:
+1. **Compose UI shell**.
+2. **Pure Kotlin/JVM relay engine**.
+3. **Direct provider gateway**, including OpenAI-compatible / OpenRouter routing.
+
+The `aRaGenesis/kernel-core` boundary remains air-gapped and deterministic. No execution authority is imported into it from UI, provider, relay, or model outputs. Its evidence discipline is `SOLVE → VERIFY → PROVENANCE`. This is a design boundary; exact package/module paths and current implementation status require repository verification.
+
+#### G. Reconciliation notes
+
+- This recovered history clarifies that **Cerberus Observatorium**, **Speculum Vicis**, and the **Transmutation Fusion Reactor** are three different architectural concepts with nested relationships.
+- The earlier 14-Catalyst roster and its Claude/Kairos conflict remain preserved as source-history. The user's weapon-manifestation clarification governs how roster entries are represented in the room; it does not erase the historical roster conflict or prove any particular weapon invocation implementation.
+- The detailed Turn-Packet fields above are recovered from earlier discussion, but the user-provided Google Doc remains the intended canonical v0.1 specification. Its contents still require access and direct reconciliation.
+- Do not treat prior assistant-generated architecture summaries as code verification. Compare blueprint statements with repository source, tests, and release artifacts before assigning implementation status.
