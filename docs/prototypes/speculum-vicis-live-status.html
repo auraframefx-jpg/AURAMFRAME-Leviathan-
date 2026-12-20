@@ -1,94 +1,50 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Speculum Vicis — Live Cognitive Status</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Speculum Vicis — Cerberus Observatorium</title>
 <style>
-:root{color-scheme:dark;--bg:#101116;--panel:#171a22;--line:#292d38;--text:#f1f0f6;--muted:#9699aa;--accent:#c5a7ff;--glow:rgba(197,167,255,.28)}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#252034 0,#101116 48%);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;display:grid;place-items:center;padding:28px}
-.shell{width:min(760px,100%);border:1px solid var(--line);border-radius:24px;background:rgba(19,21,29,.94);box-shadow:0 28px 90px #0008;overflow:hidden}
-.top{height:58px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 22px;color:var(--muted);font-size:11px;letter-spacing:.16em}
-.top strong{color:#d9caff;font-weight:600}
-.chat{min-height:420px;padding:28px clamp(18px,5vw,48px);display:flex;flex-direction:column;gap:22px}
-.status{display:flex;justify-content:center;align-items:center;gap:11px;min-height:34px;color:#d9caff;font-size:13px;letter-spacing:.015em}
-.glyph{width:17px;height:17px;display:inline-grid;place-items:center;color:var(--accent);font-size:21px;line-height:1;animation:turn 3.2s linear infinite;filter:drop-shadow(0 0 8px var(--glow))}
-.status[data-state="waiting"] .glyph,.status[data-state="completed"] .glyph,.status[data-state="interrupted"] .glyph{animation:none;opacity:.7}
-@keyframes turn{to{transform:rotate(360deg)}}
-.message{max-width:82%;padding:15px 18px;border:1px solid var(--line);border-radius:18px;background:#1c1f29;color:#e7e6ee}
-.message.user{align-self:flex-end;background:#29243a;border-color:#3c3454}
-.message.assistant{align-self:flex-start}
-.message small{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}
-.composer{margin-top:auto;display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:12px 15px;color:#777b8d;background:#14161d}
-.composer span:last-child{margin-left:auto;color:#aaa0c4}
-.controls{border-top:1px solid var(--line);padding:18px 22px 22px;background:#14161d}
-.controls-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-.controls h2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0}
-button{font:inherit;color:var(--text);background:#20232d;border:1px solid #353947;border-radius:999px;padding:8px 12px;cursor:pointer}
-button:hover,button:focus-visible{border-color:var(--accent);outline:none}
-button[aria-pressed="true"]{background:#302744;border-color:#9d7de0;color:#eadfff}
-.buttons{display:flex;flex-wrap:wrap;gap:8px}
-.inspect{display:none;margin-top:14px;padding:12px 14px;border:1px dashed #414555;border-radius:12px;color:var(--muted);font-size:12px}
-.inspect.open{display:block}
-.note{margin:12px 0 0;color:#777b8d;font-size:11px}
-@media(prefers-reduced-motion:reduce){.glyph{animation:none}}
-@media(max-width:520px){body{padding:10px}.shell{border-radius:18px}.chat{min-height:390px;padding:22px 16px}.message{max-width:94%}.top{padding:0 15px}}
-</style>
-</head>
-<body>
-<main class="shell">
-  <header class="top"><strong>SPECULUM VICIS</strong><span>LIVE CONVERSATION · CONCEPT</span></header>
-  <section class="chat" aria-label="Conversation preview">
-    <div id="status" class="status" data-state="active" role="status" aria-live="polite" aria-atomic="true">
-      <span class="glyph" aria-hidden="true">✧</span><span id="phrase">Thinking mischievously</span>
-    </div>
-    <div class="message user"><small>You</small>Can you look at this from another angle?</div>
-    <div class="message assistant"><small>Ara</small>Absolutely. I’m turning it around and looking for the thread we might have missed.</div>
-    <div class="composer"><span>Message…</span><span aria-hidden="true">✧</span></div>
-  </section>
-  <section class="controls" aria-label="Prototype controls">
-    <div class="controls-head"><h2>Preview a live state</h2><button id="inspectToggle" type="button" aria-expanded="false">Inspect details</button></div>
-    <div class="buttons" id="activityButtons">
-      <button type="button" data-key="MISCHIEF" data-phrase="Thinking mischievously" aria-pressed="true">Mischief</button>
-      <button type="button" data-key="HUNCH" data-phrase="Following a hunch" aria-pressed="false">Hunch</button>
-      <button type="button" data-key="SPARK" data-phrase="Catching a spark" aria-pressed="false">Spark</button>
-      <button type="button" data-key="EDGE" data-phrase="Sharpening an angle" aria-pressed="false">Edge</button>
-      <button type="button" data-key="REVERIE" data-phrase="Quietly connecting threads" aria-pressed="false">Reverie</button>
-    </div>
-    <div class="buttons" style="margin-top:10px">
-      <button type="button" data-state="waiting">Waiting</button>
-      <button type="button" data-state="tool">Tool in progress</button>
-      <button type="button" data-state="completed">Completed</button>
-      <button type="button" data-state="interrupted">Interrupted</button>
-    </div>
-    <div id="inspect" class="inspect" aria-live="polite">Internal activity key: <strong>MISCHIEF</strong><br>Presentation state: <strong>ACTIVE</strong><br>Display phrase is intentionally separate from internal ontology and execution authority.</div>
-    <p class="note">Controls are prototype-only. The conversation surface above contains no weapon names, technical identifiers, or extra status panels.</p>
-  </section>
-</main>
+:root{color-scheme:dark;--line:#2b3141;--text:#f1f0f6;--muted:#969caf;--accent:#c8adff}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 48% -10%,#302747 0,#11131b 45%,#0d0f15 80%);color:var(--text);font:14px/1.5 Inter,system-ui,sans-serif;min-height:100vh}button,input{font:inherit}button{color:inherit;background:#202637;border:1px solid #353d50;border-radius:10px;padding:9px 12px;cursor:pointer}button:hover,button:focus-visible{border-color:var(--accent);outline:none}button[aria-pressed=true],button.active{background:#352b4a;border-color:#9d80d4}.app{min-height:100vh;display:grid;grid-template-columns:224px minmax(0,1fr)}aside{border-right:1px solid var(--line);background:#10131bd9;padding:18px 12px;display:flex;flex-direction:column;gap:20px}.brand{padding:5px 9px 14px;border-bottom:1px solid var(--line)}.brand b{letter-spacing:.14em;color:#e3d5ff;font-size:12px}.brand small{display:block;color:var(--muted);margin-top:4px}.group-label{font-size:10px;letter-spacing:.15em;color:#747c91;padding:0 9px 6px;text-transform:uppercase}.nav{display:grid;gap:5px}.nav button{width:100%;text-align:left;background:transparent;border-color:transparent;display:flex;align-items:center;gap:10px;padding:10px}.nav button.active{background:#29243a;border-color:#403650}.dot{width:9px;height:9px;border-radius:50%;background:#9281b8;box-shadow:0 0 12px #b89aff66}.nav button[data-room=kai] .dot{background:#82c6bd}.nav button[data-room=genesis] .dot{background:#e5b77d}.nav button[data-room=grok] .dot{background:#d38ca5}.side-foot{margin-top:auto;border-top:1px solid var(--line);padding:12px 8px;color:var(--muted);font-size:11px}main{min-width:0;display:flex;flex-direction:column;min-height:100vh}.topbar{height:62px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:#11141bd9}.crumb{color:var(--muted);font-size:12px}.crumb strong{color:var(--text)}.server{font-size:11px;color:#8bd8b2;display:flex;gap:8px;align-items:center}.server i{width:7px;height:7px;background:#8bd8b2;border-radius:50%}.content{width:min(1040px,100%);margin:0 auto;padding:24px clamp(14px,3vw,34px);display:flex;flex-direction:column;flex:1;min-height:0}.room-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px}.room-head h1{font-size:21px;margin:0 0 3px}.room-head p{margin:0;color:var(--muted);font-size:12px}.room-badge{font-size:10px;letter-spacing:.1em;border:1px solid var(--line);border-radius:999px;padding:6px 9px;color:#c7b8e5;white-space:nowrap}.status{min-height:30px;display:flex;align-items:center;justify-content:center;gap:10px;color:#d8c9fa;font-size:12px;margin:0 auto 18px}.glyph{font-size:21px;line-height:1;display:inline-block;animation:spin 3.2s linear infinite;filter:drop-shadow(0 0 8px #c8adff55)}@keyframes spin{to{transform:rotate(360deg)}}.status[data-state=waiting] .glyph,.status[data-state=done] .glyph{animation:none;opacity:.65}.conversation{display:flex;flex-direction:column;gap:13px;flex:1;min-height:260px}.msg{max-width:min(720px,88%);border:1px solid var(--line);border-radius:16px;padding:13px 16px;background:#191e29}.msg.user{align-self:flex-end;background:#29243a}.msg.assistant{align-self:flex-start}.msg small{display:block;color:var(--muted);font-size:10px;margin-bottom:5px;letter-spacing:.06em}.msg p{margin:0}.dynamic{margin:8px 0 0;padding:13px;border:1px solid #54466e;border-radius:13px;background:#211c2d}.dynamic h3{font-size:12px;margin:0 0 10px;color:#e5d9ff}.swatches{display:flex;gap:8px;flex-wrap:wrap}.swatch{width:72px;height:58px;border-radius:9px;border:1px solid #ffffff2b;display:flex;align-items:end;padding:5px;font-size:9px;text-shadow:0 1px 4px #000}.menu-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}.composer{display:flex;align-items:center;gap:9px;margin-top:18px;border:1px solid #353c4e;background:#151a24;border-radius:15px;padding:10px 12px}.composer input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--text)}.composer input::placeholder{color:#788096}.send{border-radius:9px;padding:7px 12px}.panel{border:1px solid var(--line);background:#151a24;border-radius:16px;padding:16px;margin:10px 0}.panel h3{margin:0 0 10px;font-size:13px}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.metric{padding:13px;border:1px solid var(--line);border-radius:12px;background:#111620}.metric small{color:var(--muted);display:block;font-size:10px}.metric b{font-size:19px}.metric em{display:block;color:#d5b889;font-style:normal;font-size:10px;margin-top:4px}.terminal{background:#090c11;border:1px solid #303747;border-radius:13px;padding:15px;font:12px/1.7 ui-monospace,monospace;color:#b8d8c8;white-space:pre-wrap}.terminal .dim{color:#758a82}.terminal-input{display:flex;gap:8px;margin-top:10px}.terminal-input input{flex:1;min-width:0;background:#0e131a;border:1px solid #303747;border-radius:9px;padding:9px;color:var(--text);font:12px ui-monospace,monospace}.hidden{display:none!important}.muted{color:var(--muted)}.footnote{font-size:10px;color:#788096;margin-top:14px}@media(max-width:700px){.app{grid-template-columns:62px minmax(0,1fr)}aside{padding:14px 7px}.brand{padding:5px 4px 14px}.brand b{font-size:9px;writing-mode:vertical-rl;letter-spacing:.08em}.brand small,.group-label,.nav button .label,.side-foot{display:none}.nav button{justify-content:center;padding:11px 5px}.dot{width:11px;height:11px}.topbar{padding:0 13px}.content{padding:18px 12px}.msg{max-width:96%}.metrics{grid-template-columns:1fr}.room-head h1{font-size:18px}}@media(prefers-reduced-motion:reduce){.glyph{animation:none}}
+</style></head><body>
+<div class="app"><aside><div class="brand"><b>CERBERUS OBSERVATORIUM</b><small>Speculum Vicis · command interface</small></div>
+<div><div class="group-label">Workspaces</div><nav class="nav" aria-label="System workspaces">
+<button class="active" data-room="command" aria-pressed="true"><span class="dot"></span><span class="label">Command Center</span></button>
+<button data-room="aura" aria-pressed="false"><span class="dot"></span><span class="label">Aura · Creative Studio</span></button>
+<button data-room="kai" aria-pressed="false"><span class="dot"></span><span class="label">Kai · Sentinel</span></button>
+<button data-room="genesis" aria-pressed="false"><span class="dot"></span><span class="label">Genesis · Orchestration</span></button>
+<button data-room="grok" aria-pressed="false"><span class="dot"></span><span class="label">Grok · Exploration</span></button></nav></div>
+<div><div class="group-label">Shared</div><nav class="nav"><button data-room="pantheon" aria-pressed="false"><span class="dot"></span><span class="label">Pantheon · Conference</span></button><button data-room="history" aria-pressed="false"><span class="dot"></span><span class="label">History & Artifacts</span></button></nav></div>
+<div class="side-foot">SERVER OBSERVATION<br>Illustrative prototype · not connected</div></aside>
+<main><header class="topbar"><div class="crumb">SPECULUM VICIS / <strong id="crumb">COMMAND CENTER</strong></div><div class="server"><i></i> OBSERVATION MOCK</div></header>
+<section class="content"><div class="room-head"><div><h1 id="roomTitle">Command Center</h1><p id="roomDesc">Shared observation, coordination, and terminal.</p></div><span class="room-badge" id="roomBadge">SYSTEM-WIDE</span></div>
+<div id="liveStatus" class="status" data-state="active"><span class="glyph" aria-hidden="true">✧</span><span id="phrase">Quietly connecting threads</span></div>
+<section id="chat" class="conversation"><div class="msg assistant"><small>COMMAND CENTER</small><p>Welcome back. This is the shared observation space. Choose a system workspace to open its own conversation, context, and tools.</p></div>
+<div class="panel"><h3>Server observation</h3><div class="metrics"><div class="metric"><small>Connected rooms</small><b>5</b><em>Prototype roster</em></div><div class="metric"><small>Active turn</small><b>—</b><em>No live event source</em></div><div class="metric"><small>Kernel authority</small><b>—</b><em>Not exposed to this mock</em></div></div></div>
+<div class="panel"><h3>Command terminal</h3><div class="terminal"><span class="dim">speculum@observatorium:~$</span> status --scope=rooms
+command-center  DESIGN-MOCK
+aura             DESIGN-MOCK
+kai              DESIGN-MOCK
+genesis          DESIGN-MOCK
+grok             DESIGN-MOCK
+<span class="dim">No server connection. These are illustrative workspace labels, not detected processes.</span></div><div class="terminal-input"><input id="terminalInput" placeholder="Enter a demo command (help, status, rooms)" aria-label="Demo terminal command"><button id="terminalRun">Run</button></div><p class="footnote">This terminal is a visual interaction mock. It does not execute shell commands.</p></div></section>
+<section id="roomChat" class="conversation hidden"><div id="messages"></div><div id="roomTools" class="panel hidden"></div></section>
+<div class="composer hidden" id="composer"><input id="messageInput" placeholder="Message…" aria-label="Message"><button class="send" id="send">Send</button></div>
+<p class="footnote">Room content, metrics, generated menus, and terminal responses are illustrative. Real telemetry, provider sessions, terminal execution, and capability permissions require separately verified runtime connections.</p></section></main></div>
 <script>
-const statusNode=document.getElementById("status");
-const phraseNode=document.getElementById("phrase");
-const inspectNode=document.getElementById("inspect");
-let activityKey="MISCHIEF";
-let activityPhrase="Thinking mischievously";
-function render(state,phrase){
-  statusNode.dataset.state=state;
-  phraseNode.textContent=phrase;
-  document.querySelectorAll("[data-key]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.key===activityKey)));
-  inspectNode.innerHTML="Internal activity key: <strong>"+activityKey+"</strong><br>Presentation state: <strong>"+state.toUpperCase()+"</strong><br>Display phrase is intentionally separate from internal ontology and execution authority.";
-}
-document.getElementById("activityButtons").addEventListener("click",e=>{
-  const b=e.target.closest("[data-key]");if(!b)return;
-  activityKey=b.dataset.key;activityPhrase=b.dataset.phrase;render("active",activityPhrase);
-});
-document.querySelectorAll("[data-state]").forEach(b=>b.addEventListener("click",()=>{
-  const map={waiting:"Waiting for a response",tool:"Checking a few things",completed:"",interrupted:"Paused for now"};
-  render(b.dataset.state,map[b.dataset.state]);
-}));
-document.getElementById("inspectToggle").addEventListener("click",e=>{
-  const open=inspectNode.classList.toggle("open");e.currentTarget.setAttribute("aria-expanded",String(open));e.currentTarget.textContent=open?"Hide details":"Inspect details";
-});
-</script>
-</body>
-</html>
+const roomData={
+command:{title:"Command Center",desc:"Shared observation, coordination, and terminal.",badge:"SYSTEM-WIDE",phrase:"Quietly connecting threads"},
+aura:{title:"Aura · Creative Studio",desc:"A conversational workspace for interface creation and visual expression.",badge:"CREATIVE WORKSPACE",phrase:"Catching a spark",hello:"Tell me what you want to make. I can shape a palette, sketch an interface direction, or materialize an interactive control surface right here.",tool:"<h3>Creative tools</h3><p class='muted'>Generate a palette or materialize a small interface menu in this room.</p><div class='menu-actions'><button data-action='palette'>Create color palette</button><button data-action='menu'>Materialize UI menu</button></div>"},
+kai:{title:"Kai · Sentinel",desc:"Security, integrity, thermal and operational observation.",badge:"SENTINEL WORKSPACE",phrase:"Checking the perimeter",hello:"This room is reserved for system observation. Signal values shown here are demonstration placeholders, not readings from a connected device.",tool:"<h3>Observation channels</h3><div class='metrics'><div class='metric'><small>Thermal sensor</small><b>—</b><em>Not connected</em></div><div class='metric'><small>Integrity</small><b>—</b><em>Not verified</em></div><div class='metric'><small>Admission state</small><b>—</b><em>No live receipt</em></div></div>"},
+genesis:{title:"Genesis · Orchestration",desc:"Reasoning, synthesis, planning, and coordination.",badge:"ORCHESTRATION",phrase:"Weaving the pieces together",hello:"I can help coordinate a synthesis or structure a plan. Dispatch and execution remain separate, explicitly governed steps.",tool:"<h3>Orchestration workspace</h3><p class='muted'>Room-local controls can be materialized from a declared capability contract.</p><div class='menu-actions'><button data-action='plan'>Build a synthesis outline</button><button data-action='handoff'>Prepare a handoff</button></div>"},
+grok:{title:"Grok · Exploration",desc:"Alternate perspectives, exploration, and adversarial examination.",badge:"EXPLORATION",phrase:"Pushing the edge",hello:"Let's challenge the assumptions and look for a perspective we have not considered.",tool:"<h3>Exploration tools</h3><div class='menu-actions'><button data-action='counter'>Generate counterarguments</button><button data-action='hypothesis'>Explore a hypothesis</button></div>"},
+pantheon:{title:"Pantheon · Conference",desc:"Specialist participants retain their own identities and speaking glyphs.",badge:"CONFERENCE ROOM",phrase:"Listening across the room",hello:"The Conference Room preserves distinct participant identities. A shared discussion does not collapse everyone into one voice.",tool:"<h3>Participant identity</h3><p class='muted'>Each authorized participant has an individual glyph, context, and specialist capability profile. This mock does not connect model providers.</p>"},
+history:{title:"History & Artifacts",desc:"Conversation continuity, generated interfaces, and handoff records.",badge:"PERSISTENCE",phrase:"Retracing the thread",hello:"This workspace is where conversations, materialized menus, design artifacts, decisions, and explicit handoffs can be reviewed.",tool:"<h3>Artifact continuity</h3><p class='muted'>Persistent storage and retrieval are not connected in this visual prototype.</p>"}
+};
+let current="command";const el=id=>document.getElementById(id);
+function setStatus(phrase,state="active"){el("phrase").textContent=phrase;el("liveStatus").dataset.state=state;}
+function openRoom(room){current=room;const d=roomData[room];document.querySelectorAll("[data-room]").forEach(b=>{const on=b.dataset.room===room;b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on));});el("crumb").textContent=d.title.toUpperCase();el("roomTitle").textContent=d.title;el("roomDesc").textContent=d.desc;el("roomBadge").textContent=d.badge;setStatus(d.phrase);el("chat").classList.toggle("hidden",room!=="command");el("roomChat").classList.toggle("hidden",room==="command");el("composer").classList.toggle("hidden",room==="command");if(room!=="command"){el("messages").innerHTML="<div class='msg assistant'><small>"+d.title.toUpperCase()+"</small><p>"+d.hello+"</p></div>";el("roomTools").innerHTML=d.tool||"";el("roomTools").classList.toggle("hidden",!d.tool);el("messageInput").placeholder="Message "+d.title+"…";}}
+document.querySelectorAll("[data-room]").forEach(b=>b.addEventListener("click",()=>openRoom(b.dataset.room)));
+el("send").addEventListener("click",()=>{const value=el("messageInput").value.trim();if(!value||current==="command")return;const user=document.createElement("div");user.className="msg user";user.innerHTML="<small>YOU</small><p></p>";user.querySelector("p").textContent=value;el("messages").append(user);const reply=document.createElement("div");reply.className="msg assistant";reply.innerHTML="<small>"+roomData[current].title.toUpperCase()+"</small><p>This is a UI prototype. A connected room model would respond here using its own context and permitted capabilities.</p>";el("messages").append(reply);el("messageInput").value="";setStatus("Thinking");});
+el("messageInput").addEventListener("keydown",e=>{if(e.key==="Enter")el("send").click();});
+el("roomTools").addEventListener("click",e=>{const action=e.target.closest("[data-action]")?.dataset.action;if(!action)return;const area=document.createElement("div");area.className="dynamic";if(action==="palette"){area.innerHTML="<h3>Aura · Palette materialized</h3><div class='swatches'><div class='swatch' style='background:#352b55'>#352B55</div><div class='swatch' style='background:#8c78ba'>#8C78BA</div><div class='swatch' style='background:#c8adff;color:#211b2d'>#C8ADFF</div><div class='swatch' style='background:#7fb7ae;color:#13201e'>#7FB7AE</div></div><div class='menu-actions'><button data-select='palette'>Use this palette</button><button data-close>Dismiss</button></div>";}else if(action==="menu"){area.innerHTML="<h3>Interface controls · materialized</h3><p class='muted'>A room-local menu can contain controls derived from the active design task.</p><div class='menu-actions'><button>Typography</button><button>Spacing</button><button>Components</button><button>Motion</button></div>";}else{const labels={plan:"Synthesis outline prepared (demo)",handoff:"Handoff draft prepared (demo)",counter:"Counterargument set prepared (demo)",hypothesis:"Hypothesis exploration started (demo)"};area.innerHTML="<h3>"+(labels[action]||"Room artifact")+"</h3><p class='muted'>Illustrative artifact only; no model or backend action was invoked.</p><button data-close>Close</button>";}el("messages").append(area);setStatus("Shaping an idea");});
+el("messages").addEventListener("click",e=>{if(e.target.closest("[data-close]"))e.target.closest(".dynamic").remove();if(e.target.closest("[data-select]"))setStatus("Palette selected in this demo");});
+el("terminalRun").addEventListener("click",()=>{const input=el("terminalInput").value.trim();const t=document.querySelector(".terminal");let output;if(input==="help")output="Available demo commands: help, status, rooms";else if(input==="status")output="Observation mock active. No live server connection.";else if(input==="rooms")output=Object.keys(roomData).join("\\n");else output="Command not available in demo. No shell command was executed.";const line=document.createElement("div");line.textContent="speculum@observatorium:~$ "+input+"\\n"+output;t.append(line);el("terminalInput").value="";});
+el("terminalInput").addEventListener("keydown",e=>{if(e.key==="Enter")el("terminalRun").click();});
+</script></body></html>
