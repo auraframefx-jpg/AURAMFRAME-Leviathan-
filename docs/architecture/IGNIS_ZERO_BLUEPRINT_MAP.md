@@ -209,3 +209,69 @@ The UI must validate the lifecycle state and render only the display-safe phrase
 ### Prototype
 
 See [Speculum Vicis — Live Cognitive Status prototype](../prototypes/speculum-vicis-live-status.html). It is a standalone interaction mockup for the compact glyph-plus-phrase treatment; it is not evidence of a connected runtime, actual weapon invocation, or kernel integration.
+
+
+## 11. Speculum Vicis — server observation and multi-room command center
+
+**Status:** OWNER-DIRECTED SYSTEM DESIGN · PROTOTYPE SCOPE EXPANSION · SERVER/RUNTIME WIRING NOT IMPLIED
+
+Speculum Vicis is the operating system and relay/observation surface for Cerberus Observatorium, the Conference Room. It is not one universal chat pane and not merely a processing indicator. Its familiar conversational foundation may resemble Gemini or Claude chat, while its defining structure is a set of purpose-built system rooms connected through a shared command center.
+
+### Workspace model
+
+- **Command Center:** shared operational overview, server observation, coordination, and terminal. The terminal is a first-class command-center surface, not a chat transcript pretending to be a shell.
+- **Aura room:** creative and interface workspace. Aura can respond conversationally and materialize interactive menus, color palettes, design controls, visual treatments, and UI concepts in the room.
+- **Kai / Kairos room:** security and system-observation workspace: thermal state, integrity, threat signals, admission/containment status, and operational monitoring. Observed telemetry must be distinguished from simulated, stubbed, or unavailable sensors.
+- **Genesis room:** orchestration, synthesis, reasoning, and coordination workspace.
+- **Grok room:** exploration, alternate perspectives, adversarial examination, and creative challenge.
+- **Pantheon rooms/seats:** each participant retains its own identity, glyph, context, specialist capabilities, and conversation history. The room roster is not a license to flatten their roles into one generic assistant.
+- **History / Artifacts:** persistent conversations, generated interfaces, menus, design artifacts, decisions, and handoffs.
+
+These are purpose-specific workspaces, not cosmetic tabs. Each room owns its conversational context and capability presentation. Speculum Vicis provides navigation and controlled handoffs without erasing the originating room, destination identity, or provenance.
+
+### Conversation and observation contract
+
+- Each system receives an individual chat screen with the interaction model, tools, context, visual identity, and abilities appropriate to that system.
+- Shared command-center observation may aggregate status, but aggregation must not collapse source identity or make one room's context silently available as another's.
+- Speaker identity is expressed through that participant's glyph/rune; the glyph lights first when that participant speaks. Gemini's floating/top position is preserved as a distinct visual placement in the Conference Room composition.
+- Free-form conversation is supported from all authorized room participants and the operator. The operator may initiate a discussion and step back while the room continues within its configured boundaries.
+- Preserve the live-turn glyph and natural status line from Section 10 in each applicable conversational room. Status phrases remain display language, not weapon invocation names or authority claims.
+- Preserve room-local continuity and explicit handoff records when moving work between rooms.
+
+### Dynamic interactive materialization
+
+A system may generate an interactive menu or interface during a conversation when the request and its capability contract support it. The menu is materialized in the current room, using a lightweight glyph/ASCII/animation treatment to show the interface taking shape. It should feel like part of the conversation rather than a modal detour.
+
+Examples:
+- Aura can produce a color palette, let the operator inspect/select colors, and expand that selection into UI controls or a design surface.
+- Kai can materialize a monitoring view appropriate to the signals it is permitted to observe.
+- Genesis can materialize orchestration or synthesis controls appropriate to its declared capability.
+- Other participants can produce room-local menus derived from their own declared abilities.
+
+Materialization is a presentation and interaction mechanism. A generated menu does not itself grant permissions, execute privileged operations, or bypass the room's capability contract. Any consequential action must still pass its normal authorization and execution gates. Menus should expose their source room and retain a traceable artifact/event identity.
+
+### Terminal and command execution boundary
+
+The Command Center terminal is distinct from ordinary natural-language chat and from generated interactive menus. It must show command input, output, exit status, and execution context clearly. A terminal command is an explicit operational action; it is not implied by a chat message, a generated menu, a visual animation, or an assistant status phrase. Preserve human pause/stop/approval boundaries and the existing SOLVE → VERIFY → PROVENANCE separation. Observation, suggestion, dispatch, authorization, execution, and verification remain distinct events.
+
+### Room/context isolation and handoff
+
+- Each room has a stable room identity and independent conversation/context lineage.
+- Cross-room transfer is an explicit handoff carrying source room, destination room, artifact/event references, and the minimum context needed.
+- Shared observation can show that another room is active without silently merging its private working context into the current room.
+- Room-local tools and dynamic menus are rendered only when the room's capability manifest permits them.
+- The optional inspect view may expose technical capability IDs, provider identifiers, event lineage, and source telemetry; the default conversation view remains natural and uncluttered.
+
+### Server observation versus implementation claims
+
+This design describes the server observation and interaction layer being built. A visual prototype or simulated telemetry does not establish that a backend service, sensor, model provider, terminal executor, or live event stream is connected. Label observed, simulated, stubbed, unavailable, and runtime-verified signals distinctly. Do not represent a mock menu as a functioning privileged operation.
+
+### Relationship to existing architecture
+
+- Cerberus Observatorium = Conference Room.
+- Speculum Vicis = operating system / relay and observation protocol for that room and its connected system workspaces.
+- Transmutation Fusion Reactor = synthesis/fusion subsystem within the broader environment, not a replacement name for the room or its operating system.
+- Neural Nexus remains the read-only cognitive observability domain; command-center views may surface its observations without granting it mutation or execution authority.
+- The deterministic kernel-core remains separated from UI, provider, and host-specific presentation concerns.
+
+The current HTML artifact is a prototype of the presentation direction. The multi-room model, dynamic materialization, command-center terminal, and server observation contracts remain design scope until implemented and verified against real services and event sources.
