@@ -140,3 +140,72 @@ Every item must carry one of these states: `OWNER-DIRECTED DESIGN`, `SOURCE-DERI
 Design capture is not implementation evidence. A passing build is not proof of semantic correctness. Consensus, confidence, naming, or symbolic notation does not confer authority.
 
 **Working rule:** simplify the implementation map, preserve the full blueprint lineage, and promote only against inspectable evidence.
+
+
+## 10. Speculum Vicis — natural live cognitive status
+
+**Status:** OWNER-DIRECTED UX DESIGN · PROTOTYPE ADDED · RUNTIME INTEGRATION NOT IMPLIED
+
+The main conversation surface expresses the activity naturally; it does not narrate the internal ontology. A named weapon, armature, skill, or capability may be used internally without its technical name appearing in ordinary chat.
+
+### Presentation contract
+
+- During an active turn, place one concise status phrase immediately beside the existing rotating top-center glyph.
+- Keep the status in the live-turn chrome, not as a chat message, banner, card, or additional panel.
+- Prefer context-sensitive natural language over internal names or system jargon.
+- Keep exact weapon, skill, capability, and ontology identifiers in backend specifications and an optional inspection/debug view.
+- Do not expose an internal identifier merely because a capability was selected or invoked.
+- Status text reports the current processing activity only. It must not imply successful completion, authorization, deployment, or execution unless the corresponding event is independently confirmed.
+- Use a polite live announcement for assistive technology; avoid repeatedly announcing every animation frame or phrase refresh.
+- Respect reduced-motion preferences. The glyph may become static while the status remains readable.
+- If no reliable activity signal exists, use a neutral status or omit the phrase rather than inventing an activity.
+
+### Natural-language phrase vocabulary
+
+| Internal activity key (inspect view only) | Main-view examples |
+|---|---|
+| MISCHIEF | “Thinking mischievously” · “Processing mischief” |
+| HUNCH | “Following a hunch” · “Tracing a hunch” |
+| SPARK | “Catching a spark” · “Sketching ideas” |
+| EDGE | “Sharpening an angle” · “Pushing the edge” |
+| REVERIE | “Quietly connecting threads” · “In reverie” |
+
+These are examples, not a random rotation list. The runtime should select a phrase from the activity actually underway and may retain it for the duration of that activity.
+
+### Turn lifecycle presentation
+
+| Runtime event/state | Main-view treatment |
+|---|---|
+| ACTIVE with a known activity | Rotating glyph + one context-sensitive natural phrase |
+| ACTIVE with no known activity | Rotating glyph + neutral phrase such as “Thinking” |
+| WAITING | Static/paused glyph + “Waiting for a response” or an equivalent accurate phrase |
+| TOOL_IN_PROGRESS | Glyph + plain-language activity such as “Checking a few things”; do not expose tool identifiers |
+| COMPLETED | Stop the active animation; remove the transient status or show a brief completion cue only if the product already uses one |
+| INTERRUPTED / CANCELED | Stop the active animation and use a truthful, non-success status if a visible explanation is needed |
+| FAILED / BLOCKED | Never leave a misleading active-thinking indicator running; defer to the product's established error/blocked treatment |
+
+### Separation of concerns
+
+The presentation layer consumes a typed, non-authoritative status event or view model. It does not select weapons, grant capabilities, authorize actions, or change kernel state. Internal ontology identifiers remain available to authorized inspection surfaces, while the default chat view receives only a display-safe phrase and lifecycle state.
+
+Suggested presentation model (illustrative contract, not an implemented runtime API):
+
+~~~kotlin
+enum class TurnPresentationState {
+    ACTIVE, WAITING, TOOL_IN_PROGRESS, COMPLETED,
+    INTERRUPTED, CANCELED, FAILED, BLOCKED
+}
+
+data class LiveCognitiveStatus(
+    val state: TurnPresentationState,
+    val activityKey: String? = null,       // inspect/debug channel only
+    val displayPhrase: String? = null,     // safe for main chat surface
+    val sourceEventId: String? = null      // traceability; never display by default
+)
+~~~
+
+The UI must validate the lifecycle state and render only the display-safe phrase. activityKey and sourceEventId are not rendered in the main chat view. This contract is a design proposal until connected to a real event source and covered by tests.
+
+### Prototype
+
+See [Speculum Vicis — Live Cognitive Status prototype](../prototypes/speculum-vicis-live-status.html). It is a standalone interaction mockup for the compact glyph-plus-phrase treatment; it is not evidence of a connected runtime, actual weapon invocation, or kernel integration.
