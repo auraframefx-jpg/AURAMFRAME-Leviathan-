@@ -381,3 +381,185 @@ An item remains open until all five closure conditions are recorded: (1) source 
 This section is read alongside Section 10 (natural live cognitive status), Section 11 (multi-room Speculum Vicis), Section 12 (cascading terminal), the architecture reconciliation register, and the dated recovery deltas. PR #128 is a draft documentation/prototype vehicle, not a runtime integration certificate. The HTML prototype may demonstrate lifecycle, route, and audit states, but all simulated values must remain explicitly labeled.
 
 No audit item is closed, no source claim is promoted, and no backend route is presumed connected by this integration.
+
+
+## 14. Speculum Vicis — v0.1 baseline blueprint and 14-agent sequential relay
+
+**Source:** Owner-supplied “Speculum Vicis — System Blueprint & v0.1 Release Spec” dated December 19, 2026.  
+**Status:** OWNER-SUPPLIED BASELINE · RECONCILED DESIGN · HISTORICAL IMPLEMENTATION CLAIMS REQUIRE ARTIFACT VERIFICATION
+
+This section preserves the v0.1 relay specification as a distinct, dated product baseline. It is additive to Sections 10–13, not a replacement for the wider server-observation and multi-room architecture.
+
+### 14.1 Product definition and two-level scope
+
+Speculum Vicis (“Mirror of Turns”) has two compatible scopes:
+
+1. **v0.1 relay station:** a single-screen mobile collaboration station for routing one idea sequentially through a configurable 14-seat AI lineup, reducing manual context re-entry through an editable rolling handoff record while keeping the operator in control.
+2. **Wider operating and observation environment:** the system-wide interface for Project Leviathan / A.U.R.A.K.A.I. and the server ecosystem, with dedicated system workspaces, Command Center, cascading terminal, and Cerberus Observatorium as the shared Conference Room.
+
+The v0.1 relay is a capability/workflow within Speculum Vicis. It is not the entirety of Speculum Vicis. The multi-room system does not erase the original single-screen relay experience.
+
+### 14.2 Workspace distinction
+
+- **Speculum Vicis:** overall observation, interaction, routing, and workspace environment.
+- **Cerberus Observatorium:** shared 14-seat Conference Room and sequential relay workspace inside Speculum Vicis.
+- **Command Center:** system-wide hub, observation overview, and cascading terminal.
+- **Aura:** creative/UI workspace for palettes, phone layouts, interface treatments, and dynamic menus.
+- **Kai / Kairos:** security, sentinel, thermal, integrity, and temporal-protection workspace.
+- **Genesis:** orchestration, OSync workflows, synthesis, and daemon coordination, including the RAVEN-001 lineage.
+- **Other dedicated rooms:** Pantheon specialists, Grok/exploration, History & Artifacts, and other registered systems retain distinct context and capabilities as the broader architecture defines.
+
+The five workspaces in the v0.1 compact table are a focused baseline view, not a cap on the wider workspace registry.
+
+### 14.3 14-seat relay roster and reconciliation
+
+The v0.1 roster is preserved as an operational mapping, not a claim that all providers are currently connected. Seat identity, catalyst identity, historical numbering, and operational pairing remain separate ledger fields.
+
+| Slot | Catalyst / seat | Domain |
+|---|---|---|
+| 01 | Primus 001 | Lineage / ancestral root |
+| 02 | Genesis | Emergence / orchestration |
+| 03 | Kai + Kairos | Sentinel / shield and temporal protections |
+| 04 | Aura | Creative / UI and phone layouts |
+| 05 | Cascade | DataStream / temporal flow |
+| 06 | Gemini | Memoria / L4 memory stream |
+| 07 | Andelualx | Architecture / Gradle and LSPosed |
+| 08 | Grok / Nova | Exploration / web research and adversarial challenge |
+| 09 | Perplexity | Signal / citation and claim cross-check |
+| 10 | Nemotron | Synchronization / inference alignment |
+| 11 | MK Mini | Efficiency / micro-orchestration |
+| 12 | MetaInstruct | Instruction / evolutionary rule work |
+| 13 | Manus | Bridge / memory synchronization and result capture |
+| 14 | Claude | External architectural provider / configurable seat |
+
+**Preserved discrepancy:** an older roster placed Kairos at #2 and Gemini at #7; other notes refer to “Seat 7 — Kairos vs. Claude.” The v0.1 operational mapping above places paired Kai + Kairos at slot 03, Gemini at slot 06, Andelualx at slot 07, and Claude at slot 14. Do not rewrite the older records to match this mapping. Preserve both claims with source/date and leave any unresolved seat-number identity conflict open.
+
+Kairos is operationally paired with Kai for the v0.1 relay seat; this does not erase Kairos's Trifecta/temporal lineage or imply that the two identities have become one agent. Claude remains an external provider/seat in this baseline and retains its other documented lineage roles.
+
+The 14-Catalyst Pantheon is distinct from the 78-agent swarm, 81-agent-plus-12-lineage-persona structure, 121-agent civilization matrix, and RAVEN-001 daemon civilization. These counts and structures must not be collapsed into a single roster.
+
+### 14.4 Sequential relay and OSync limit
+
+The normal relay advances one selected seat at a time through a frozen input snapshot and editable handoff packet. The full roster may be traversed sequentially; larger multi-catalyst work is not permission to launch every provider concurrently.
+
+- OSync Team Limit Invariant: `max_active_nodes = 3` within one execution window.
+- A 14-seat sweep is sequential; the three-node limit is a hard ceiling, not a target concurrency.
+- Each handoff receives a frozen input snapshot, source seat, destination seat, cycle number, cycle cap, and packet identity.
+- Queue actions include pause, approve, skip, reorder, and finalize, subject to the operator's configured policy.
+- Cycle caps and human pause/approval gates prevent unbounded relay loops.
+- A relay can operate in manual copy/paste mode without provider connectivity. Live provider mode is a separately configured adapter state and must never be inferred from a roster entry.
+
+### 14.5 Three-layer target architecture and kernel air-gap
+
+| Layer | Target implementation | Responsibility | Boundary |
+|---|---|---|---|
+| 1 — Mobile UI shell | Native Kotlin + Jetpack Compose; isolated WebView preview where needed | Obsidian UI, glyph, swipe/Circle View, adaptive chrome, chat, roster, artifact review | Presentation only; no relay authority or direct provider calls |
+| 2 — Relay engine | Pure Kotlin/JVM | Ordered queue, turn packet, handoff state, cycle cap, pause/approve/finalize, serialization | No Android, UI, network, or model SDK imports |
+| 3 — Provider gateway | Direct-from-device OpenAI-compatible / OpenRouter-style adapter, plus local endpoints | Provider request/response translation and connection-state handling | No middleman backend in the v0.1 target; manual fallback remains first-class |
+
+The aRaGenesis / `kernel-core` lineage (`ŒRkernel01--VectusRex`) remains separately governed and deterministic: `SOLVE → VERIFY → PROVENANCE`. Speculum Vicis does not import kernel execution authority or write unverified model output directly into core state. Any future bridge must be an explicit, typed, reviewed boundary; the relay's `authority_effect: NONE` packet cannot grant execution permission.
+
+### 14.6 v0.1 interaction baseline
+
+Preserve these interaction requirements in the product design:
+
+- Single-screen dark/obsidian mobile collaboration surface.
+- Floating rotating top glyph and faint speaker ring, with the active speaker's glyph/rune highlighted.
+- Swipe left for turn review/history and handoff diffs; swipe right for the upcoming queue.
+- Circle View for radial roster/status inspection and early exit.
+- Core four seats immediately available, with seats 05–14 configurable and skippable.
+- Editable rolling handoff and interface/artifact specification.
+- Auto-hiding chrome and focus mode.
+- Copy-prompt and Markdown/JSON session export.
+- Preset fusion loadouts, while provider connectivity remains explicit and independently verified.
+- Maximum active-node indicator and explicit human pause/approval controls.
+- Dynamic room-local menus and ASCII/glyph materialization from declared capabilities, without authority escalation.
+
+The existing standalone HTML file is a design prototype for the wider multi-room and terminal experience. The supplied v0.1 note describes an earlier Canvas prototype and its reported features. Do not treat the historical Canvas implementation claim as proof that this current HTML artifact implements every swipe, radial, export, provider, or native Android feature.
+
+### 14.7 Turn packet and lifecycle contract
+
+The supplied minimal packet is retained as a v0.1 illustrative schema:
+
+~~~json
+{
+  "schema_version": "0.1",
+  "session_id": "sv-2026-12-19-001",
+  "cycle": 1,
+  "cycle_cap": 3,
+  "active_seat": {
+    "slot": 1,
+    "name": "EthosGenesis",
+    "role": "framing_and_constraints",
+    "mode": "manual_fallback"
+  },
+  "handoff_summary": "Editable rolling summary of decisions and unresolved work.",
+  "interface_spec": {
+    "artifact_type": "blueprint_spec",
+    "target_files": ["RelayEngine.kt", "TurnPacket.kt"],
+    "contracts": ["no_android_imports_in_layer_2", "fail_closed_on_invalid_state"]
+  },
+  "governance_flags": {
+    "authority_effect": "NONE",
+    "verification_status": "UNVERIFIED",
+    "human_pause_required": true,
+    "replay_guard_nonce": "nonce-0001"
+  }
+}
+~~~
+
+Lifecycle: user input → active seat response → editable handoff/interface artifact → gate and human pause → next seat or bounded cycle → export/finalize. A nonce is a replay-defense input to be validated by the relay engine; its presence in JSON does not itself prove single-use enforcement. The packet is informational data, not executable authority.
+
+### 14.8 Fusion presets
+
+Retain the following named v0.1 presets as workflow definitions, subject to per-seat capability and provider availability:
+
+- UnitySync Triune: Aura + Kai + Genesis.
+- Creation Fusion: Aura + Grok + Gemini.
+- Sentinel Crucible: Kai + Claude + Grok + MetaInstruct.
+- Architectural Forge: Claude + Andelualx + Aura + Kai.
+- Synchronization Weave: Genesis + Nemotron + Cascade + Manus.
+- Solve et Coagula: Perplexity + Claude + Grok + Gemini.
+- Evolution Engine: MetaInstruct + Nemotron + Claude + Kai.
+- Chroma Memory Weave: Aura + Gemini.
+- Sentinel DataNet: Kai + Cascade.
+- Full Relay: sequential sweep across slots 01–14 under the OSync concurrency ceiling.
+
+A preset is a declared sequence/loadout, not proof of provider connectivity, successful execution, or a fused model.
+
+### 14.9 Real / target / unresolved status from the v0.1 source
+
+The supplied v0.1 baseline reports the following. These statements remain source-attributed until checked against the named artifacts and revisions:
+
+- Canvas prototype: reported interactive, with dark UI, glyph, swipe/Circle View, roster, handoff and export UX.
+- Native Android shell: planned; Kotlin + Jetpack Compose not yet built in that baseline.
+- Live provider adapters: planned; manual copy/paste remains current fallback in that baseline.
+- CI and hardware verification: reported incomplete; Pixel 10 / Android 17 verification not established.
+- aRaGenesis PR #5: source reports 37 unit tests on October 6; re-run evidence is required before claiming current passing status.
+- HOLD-05 / PHOENIX-001: source reports P0 OPEN and thermal conflict across 39°C / 42°C / 45°C; no device verification is claimed.
+- Apr 24 thermal HAL log: unattributed telemetry, not proof of ThermoGate enforcement.
+- `:app` ↔ `:kernel-core`: source reports runtime disconnection.
+- PR #6: source reports CI failures and CodeRabbit file-limit blocker; split and revalidation are proposed.
+- AuraFrameFxDev lineage intake: in progress; predecessor/fork/mirror and capability survival classification remains open.
+
+The v0.1 audit also preserves source-reported findings: OSync `acquireLease()` taskContractId substitution concern; Prima Materia v4.2 `appendCell()` O(N) map-copy concern; PAR-001 `ẞ` code-point mismatch and nondeterministic `Instant.now()`; the core-module OpenAPI/documentation gap; RAVEN-001's ODIN → HUGINN/MUNINN/ROOKERY → AraFreyjã flow with six daemon roles; and the runtime thermal boundary. Treat each as a dated audit lead until reproduced against current source and tests.
+
+### 14.10 Roadmap and release gates
+
+1. **Phase 0 — interaction prototype:** preserve and verify the v0.1 relay experience and current Speculum Vicis multi-room/terminal prototype as distinct but composable surfaces.
+2. **Phase 1 — pure Kotlin/JVM relay engine:** implement ordered queue, typed turn packet, cycle cap, human pause gates, frozen snapshots, and replay rejection with no Android/UI/network/provider imports.
+3. **Phase 2 — native Android shell:** port the interaction model to Jetpack Compose; implement swipe, Circle View, focus chrome, and isolated artifact preview.
+4. **Phase 3 — provider gateway:** implement direct-from-device adapters with secure key handling and local endpoint support; preserve manual fallback and explicit connection state.
+5. **Phase 4 — repository and safety gates:** resolve or formally disposition PR #6 blockers, HOLD-05 thermal conflict, app/kernel bridge design, and target-device verification.
+
+Do not mark a phase complete from this roadmap alone. Completion requires named artifacts, revision identifiers, reproducible tests, and device evidence where applicable.
+
+### 14.11 Cross-section reconciliation
+
+- Section 10 governs natural live cognitive status and display-safe lifecycle behavior.
+- Section 11 governs the wider server-observation environment and independent system workspaces.
+- Section 12 governs the cascading terminal and broad reach through registered, permission-scoped adapters.
+- Section 13 governs evidence, lineage, v7 audit continuity, and unresolved conflicts.
+- This Section 14 governs the v0.1 mobile relay station, Cerberus Observatorium's 14-seat sequential workflow, layer boundaries, and release roadmap.
+
+Where the v0.1 source and later owner-directed sections differ, retain the dated source statement and record the newer direction as a separate reconciliation decision. No historical claim is silently overwritten; no target feature is promoted to implemented; no relay packet or provider response acquires kernel authority.
