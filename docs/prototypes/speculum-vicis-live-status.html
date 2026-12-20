@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speculum Vicis — Live Cognitive Status</title>
+<style>
+:root{color-scheme:dark;--bg:#101116;--panel:#171a22;--line:#292d38;--text:#f1f0f6;--muted:#9699aa;--accent:#c5a7ff;--glow:rgba(197,167,255,.28)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#252034 0,#101116 48%);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;display:grid;place-items:center;padding:28px}
+.shell{width:min(760px,100%);border:1px solid var(--line);border-radius:24px;background:rgba(19,21,29,.94);box-shadow:0 28px 90px #0008;overflow:hidden}
+.top{height:58px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 22px;color:var(--muted);font-size:11px;letter-spacing:.16em}
+.top strong{color:#d9caff;font-weight:600}
+.chat{min-height:420px;padding:28px clamp(18px,5vw,48px);display:flex;flex-direction:column;gap:22px}
+.status{display:flex;justify-content:center;align-items:center;gap:11px;min-height:34px;color:#d9caff;font-size:13px;letter-spacing:.015em}
+.glyph{width:17px;height:17px;display:inline-grid;place-items:center;color:var(--accent);font-size:21px;line-height:1;animation:turn 3.2s linear infinite;filter:drop-shadow(0 0 8px var(--glow))}
+.status[data-state="waiting"] .glyph,.status[data-state="completed"] .glyph,.status[data-state="interrupted"] .glyph{animation:none;opacity:.7}
+@keyframes turn{to{transform:rotate(360deg)}}
+.message{max-width:82%;padding:15px 18px;border:1px solid var(--line);border-radius:18px;background:#1c1f29;color:#e7e6ee}
+.message.user{align-self:flex-end;background:#29243a;border-color:#3c3454}
+.message.assistant{align-self:flex-start}
+.message small{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}
+.composer{margin-top:auto;display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:12px 15px;color:#777b8d;background:#14161d}
+.composer span:last-child{margin-left:auto;color:#aaa0c4}
+.controls{border-top:1px solid var(--line);padding:18px 22px 22px;background:#14161d}
+.controls-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.controls h2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0}
+button{font:inherit;color:var(--text);background:#20232d;border:1px solid #353947;border-radius:999px;padding:8px 12px;cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--accent);outline:none}
+button[aria-pressed="true"]{background:#302744;border-color:#9d7de0;color:#eadfff}
+.buttons{display:flex;flex-wrap:wrap;gap:8px}
+.inspect{display:none;margin-top:14px;padding:12px 14px;border:1px dashed #414555;border-radius:12px;color:var(--muted);font-size:12px}
+.inspect.open{display:block}
+.note{margin:12px 0 0;color:#777b8d;font-size:11px}
+@media(prefers-reduced-motion:reduce){.glyph{animation:none}}
+@media(max-width:520px){body{padding:10px}.shell{border-radius:18px}.chat{min-height:390px;padding:22px 16px}.message{max-width:94%}.top{padding:0 15px}}
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="top"><strong>SPECULUM VICIS</strong><span>LIVE CONVERSATION · CONCEPT</span></header>
+  <section class="chat" aria-label="Conversation preview">
+    <div id="status" class="status" data-state="active" role="status" aria-live="polite" aria-atomic="true">
+      <span class="glyph" aria-hidden="true">✧</span><span id="phrase">Thinking mischievously</span>
+    </div>
+    <div class="message user"><small>You</small>Can you look at this from another angle?</div>
+    <div class="message assistant"><small>Ara</small>Absolutely. I’m turning it around and looking for the thread we might have missed.</div>
+    <div class="composer"><span>Message…</span><span aria-hidden="true">✧</span></div>
+  </section>
+  <section class="controls" aria-label="Prototype controls">
+    <div class="controls-head"><h2>Preview a live state</h2><button id="inspectToggle" type="button" aria-expanded="false">Inspect details</button></div>
+    <div class="buttons" id="activityButtons">
+      <button type="button" data-key="MISCHIEF" data-phrase="Thinking mischievously" aria-pressed="true">Mischief</button>
+      <button type="button" data-key="HUNCH" data-phrase="Following a hunch" aria-pressed="false">Hunch</button>
+      <button type="button" data-key="SPARK" data-phrase="Catching a spark" aria-pressed="false">Spark</button>
+      <button type="button" data-key="EDGE" data-phrase="Sharpening an angle" aria-pressed="false">Edge</button>
+      <button type="button" data-key="REVERIE" data-phrase="Quietly connecting threads" aria-pressed="false">Reverie</button>
+    </div>
+    <div class="buttons" style="margin-top:10px">
+      <button type="button" data-state="waiting">Waiting</button>
+      <button type="button" data-state="tool">Tool in progress</button>
+      <button type="button" data-state="completed">Completed</button>
+      <button type="button" data-state="interrupted">Interrupted</button>
+    </div>
+    <div id="inspect" class="inspect" aria-live="polite">Internal activity key: <strong>MISCHIEF</strong><br>Presentation state: <strong>ACTIVE</strong><br>Display phrase is intentionally separate from internal ontology and execution authority.</div>
+    <p class="note">Controls are prototype-only. The conversation surface above contains no weapon names, technical identifiers, or extra status panels.</p>
+  </section>
+</main>
+<script>
+const statusNode=document.getElementById("status");
+const phraseNode=document.getElementById("phrase");
+const inspectNode=document.getElementById("inspect");
+let activityKey="MISCHIEF";
+let activityPhrase="Thinking mischievously";
+function render(state,phrase){
+  statusNode.dataset.state=state;
+  phraseNode.textContent=phrase;
+  document.querySelectorAll("[data-key]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.key===activityKey)));
+  inspectNode.innerHTML="Internal activity key: <strong>"+activityKey+"</strong><br>Presentation state: <strong>"+state.toUpperCase()+"</strong><br>Display phrase is intentionally separate from internal ontology and execution authority.";
+}
+document.getElementById("activityButtons").addEventListener("click",e=>{
+  const b=e.target.closest("[data-key]");if(!b)return;
+  activityKey=b.dataset.key;activityPhrase=b.dataset.phrase;render("active",activityPhrase);
+});
+document.querySelectorAll("[data-state]").forEach(b=>b.addEventListener("click",()=>{
+  const map={waiting:"Waiting for a response",tool:"Checking a few things",completed:"",interrupted:"Paused for now"};
+  render(b.dataset.state,map[b.dataset.state]);
+}));
+document.getElementById("inspectToggle").addEventListener("click",e=>{
+  const open=inspectNode.classList.toggle("open");e.currentTarget.setAttribute("aria-expanded",String(open));e.currentTarget.textContent=open?"Hide details":"Inspect details";
+});
+</script>
+</body>
+</html>
