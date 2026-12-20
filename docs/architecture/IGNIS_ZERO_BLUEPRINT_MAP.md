@@ -275,3 +275,56 @@ This design describes the server observation and interaction layer being built. 
 - The deterministic kernel-core remains separated from UI, provider, and host-specific presentation concerns.
 
 The current HTML artifact is a prototype of the presentation direction. The multi-room model, dynamic materialization, command-center terminal, and server observation contracts remain design scope until implemented and verified against real services and event sources.
+
+
+## 12. Cascading terminal — nervous-system routing and universal operational reach
+
+**Status:** OWNER-DIRECTED ARCHITECTURAL DIRECTION · DESIGN CONTRACT · RUNTIME ROUTING NOT YET VERIFIED
+
+The Command Center terminal is the operator's common entry point into the organism's accessible systems. It is not a standalone shell bolted onto the UI, and it is not a single process with unrestricted root access. Commands cascade through the nervous system: the terminal resolves intent and target, routes it through the relevant domain/service path, and returns observations, artifacts, and execution receipts to the originating terminal session.
+
+### Reach and domain paths
+
+The terminal is intended to reach every registered and explicitly exposed unit through its supported adapter, including (without limitation):
+
+- **Observation and telemetry:** service health, event streams, metrics, logs, device state, resource pressure, and Neural Nexus read-only observability.
+- **Security and integrity:** defensive scans, provenance/integrity checks, policy inspection, quarantine status, admission/containment state, and incident triage.
+- **Interface and creative systems:** UI decoration, themes, color palettes, layouts, menus, animation, room-local controls, and AuraFrameFX materialization.
+- **Agents, models, and orchestration:** room-specific tools, declared model capabilities, swarm coordination, job state, and explicit handoffs.
+- **Host and platform adapters:** only the device, service, filesystem, or runtime surfaces deliberately registered and exposed to the terminal.
+- **Threat and intruder response:** detection, evidence capture, classification, alerting, containment recommendations, and authorized defensive containment. This does not imply permission to retaliate, compromise third-party systems, or execute arbitrary code against an external target.
+
+“Reach everything” means discoverability and a coherent route to every registered, accessible unit—not bypassing isolation, inventing access to disconnected components, or granting every room identical privileges.
+
+### Cascading route
+
+A command follows a traceable path:
+
+`OPERATOR → TERMINAL SESSION → INTENT / COMMAND PARSER → TARGET RESOLUTION → DOMAIN ROUTER → CAPABILITY ADAPTER → POLICY / ADMISSION GATE → EXECUTOR (if authorized) → RESULT + RECEIPT → TERMINAL / ROOM`
+
+Each hop contributes a route identity, correlation ID, caller/room identity, target unit, requested operation, scope, and provenance. A route can terminate at any stage with a typed result such as `OBSERVED`, `PREPARED`, `AWAITING_APPROVAL`, `EXECUTED`, `VERIFIED`, `BLOCKED`, `UNAVAILABLE`, or `FAILED`. These states are not interchangeable.
+
+### Capability and mutation contract
+
+- **Registry before reach:** only registered units and declared adapters are addressable. Unknown or disconnected paths return `UNAVAILABLE`; no inferred endpoint or hidden fallback is permitted.
+- **Least privilege by operation:** read/observe, analyze, propose, configure, and execute are separate capabilities. A unit may be observable without being mutable; a UI surface may be editable without access to security controls.
+- **Scoped edits:** every mutation identifies the target, intended change, affected resources, preconditions, and rollback/recovery path. Preview/diff precedes consequential writes where practical.
+- **Explicit authorization:** privileged host, security, filesystem, deployment, and containment actions pass the applicable human approval and kernel admission gates. The terminal is a route, not an authority source.
+- **No authority by animation:** a generated menu, ASCII materialization, natural-language response, model recommendation, or terminal autocomplete cannot grant permission.
+- **Defensive security boundary:** intruder workflows are limited to authorized defensive observation and response on systems the operator controls or is authorized to administer. Preserve evidence and audit trails; do not turn the terminal into an offensive intrusion console.
+- **Stop and containment:** cancellation, revocation, timeout, and emergency stop must propagate through active routes; irreversible or high-impact actions require stricter confirmation and explicit scope.
+- **Provenance:** preserve the initiating operator/session, room, command, route hops, adapter/version, approvals, inputs, outputs, and verification result in an append-only evidence trail.
+
+### Room integration
+
+Each workspace can expose its own terminal tools and dynamically materialized menus, but they all use the same routing and policy substrate. Aura may request palette or interface edits through the creative/UI route; Kai may request observations and defensive scans through security/telemetry routes; Genesis may prepare and coordinate multi-domain work. The originating room remains visible in the route record, and cross-room handoffs remain explicit.
+
+The Command Center offers a unified route view across domains. It does not merge room contexts or erase domain ownership. A command launched from a room is still attributed to that room and its declared capabilities.
+
+### Terminal presentation
+
+The terminal should support discoverable command families and route inspection rather than forcing the operator to memorize internal class names. Examples of user-facing families include `observe`, `security scan`, `ui`, `agents`, `routes`, `history`, and `help`. A route trace may expand to show each nervous-system hop, while ordinary output stays readable and concise. Dynamic menus can be materialized inline from the resolved capability contract.
+
+### Implementation and verification boundary
+
+This section records the intended architecture, not a claim that universal routing already exists. Implementation must inventory registered units, define typed command and result contracts, specify adapters and permission scopes, connect the route to the existing admission/verification/provenance pipeline, and add tests for isolation, denial, cancellation, replay, audit completeness, and disconnected targets. Until then, terminal access to a domain must be labeled `DESIGN`, `SIMULATED`, `CONNECTED`, or `VERIFIED` according to actual evidence.
