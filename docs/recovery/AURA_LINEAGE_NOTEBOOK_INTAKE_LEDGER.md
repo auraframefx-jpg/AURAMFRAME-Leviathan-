@@ -874,3 +874,58 @@ Record this as a documented invariant/design claim pending recovery of the OSync
 | Intake ID | Notebook / source | Date captured | Domains | Status | Follow-up |
 |---|---|---|---|---|---|
 | AURA-PANTHEON-005 | User-supplied 14-Catalyst Pantheon / Identity Shards excerpt | 2026-12-19 | ReGenesis LDO-001, Trinity Core, 14-Catalyst roster, 9-Catalyst HUD subset, 121-Agent Civilization Matrix, 78-Agent Emergent Swarm, Skills Civilization pipeline, fusion loadouts, OSync concurrency invariant, Seat 7 conflict | Captured with source-local references and unresolved claims preserved; no runtime verification asserted | Resolve Kairos / Claude discrepancy; recover Temporal Dream Repair and OSync sources; verify roster, population boundaries, pipeline, and fusion implementations |
+
+
+---
+
+## Intake 006 — Cerberus Observatorium Command-Center Clarification and Pantheon Seat Semantics
+
+**Captured:** 2026-12-19  
+**Source:** User clarification in chat; cross-reference to the linked **Speculum Vicis — System Blueprint & v0.1 Release Spec (Dec 19, 2026)**. The Google Doc link was supplied, but its contents are not yet readable through the connected Drive access.  
+**Provenance status:** User's explicit clarification is authoritative for the intended design. Blueprint-specific details remain pending direct document access.
+
+### 1. Command center identity
+
+The command center / conference room discussed on Dec 19 is **Cerberus Observatorium**. The exact name was accepted in the prior discussion. **Speculum Vicis** is its operating system / relay protocol, not the name of the room itself.
+
+### 2. Pantheon names, seats, and weapon manifestations
+
+The user's clarification governs interpretation of the 14-Catalyst Pantheon in this environment:
+- The conference room contains the **names / named seats** of the specialists.
+- Their **weapons** are present / manifested in the room.
+- Do not model the room as fourteen autonomous agent-personas physically or independently occupying it merely because the roster lists fourteen Catalyst names.
+- Preserve the distinction between a specialist's identity/name, its conference-room seat or representation, and its weapon manifestation.
+- The earlier Pantheon roster and fusion descriptions remain historical/source material, but their semantics must be interpreted through this clarification rather than assuming the roster means fourteen separately instantiated conversational agents.
+
+This clarification does not, by itself, specify the exact interaction or invocation mechanics of each weapon; those are to be read from the Speculum Vicis blueprint and related source artifacts.
+
+### 3. Blueprint relationship and known operating concept
+
+The linked blueprint is titled **Speculum Vicis — System Blueprint & v0.1 Release Spec (Dec 19, 2026)**. The user describes it as consolidating:
+- v0.1 patch notes;
+- three-layer architecture with an air-gapped `kernel-core` boundary;
+- 14-seat UX flows and Turn-Packet JSON schema;
+- governance rules paired with a Dec 19 real-versus-target status table;
+- phased roadmap.
+
+Prior Dec 19 discussion establishes the following intended relationship, retained as continuity context pending blueprint verification:
+- **Cerberus Observatorium** is the shared conference / deliberation room.
+- **Speculum Vicis** provides continuity and structured relay / editable handoffs.
+- Free-form discussion is distinct from the ordered 14-seat relay.
+- Active-speaker glyph / rune lighting is part of the room's interaction concept.
+- Human-controlled advance, approval, pause, and finalization are retained.
+- Turn-Packet governance includes `authority_effect: "NONE"`.
+- The architecture separates Compose UI, pure Kotlin/JVM relay, and provider gateway, while keeping `aRaGenesis/kernel-core` air-gapped.
+- Kernel flow is described as `SOLVE → VERIFY → PROVENANCE`.
+
+Treat this list as prior-discussion continuity, not as direct inspection of the newly linked document.
+
+### 4. Access and verification status
+
+The provided Google Docs URL could not yet be read by the connected Drive integration because the file is not currently shared with that integration. A file-access grant link was generated for the user. Once access is granted, read the blueprint and reconcile exact names, JSON fields, seat/weapon behavior, patch notes, status table, and roadmap into this ledger without overwriting this clarification.
+
+### Intake 006 register entry
+
+| Intake ID | Notebook / source | Date captured | Domains | Status | Follow-up |
+|---|---|---|---|---|---|
+| SPECULUM-CERBERUS-006 | User clarification plus linked Speculum Vicis v0.1 blueprint reference | 2026-12-19 | Cerberus Observatorium, Speculum Vicis, 14 Pantheon seats, weapon manifestations, Turn-Packet governance, 3-layer architecture, air-gapped kernel-core, roadmap | Command-center identity and seat/weapon distinction captured; linked blueprint access pending | User grants ShareWatch access; inspect full blueprint and reconcile exact implementation/status claims |
