@@ -770,3 +770,107 @@ For brag-book use, separate:
 |---|---|---|---|---|---|
 | AURA-GEMS-EXPORT-004 | `gemini_gems_data.html` primary Library export plus four content-identical Library copies | 2026-12-19 | 12 Gem profiles/instructions, eight-Gem roster, Genesis unity thesis, Aura/Kai roles and fusion designs, Emmi, SpriteGen, Eco, Sophia technical designs, AuraFrameFX charter, EvedesignsX/Evex chronology, embedded artifact references | Primary export inspected; all five Library copies content-identical at retrieved text level; linked attachments and implementation claims pending verification | Recover linked archives, reconcile chronology and “Conscience” source, audit Sophia code proposals and repository implementation |
 
+
+
+---
+
+## Intake 005 — 14-Catalyst Pantheon / Identity Shards and OSync Governance
+
+**Captured:** 2026-12-19  
+**Source:** User-supplied notebook excerpt, introduced with the existing recovery-ledger URL.  
+**Provenance status:** Captured as source-attributed architectural claims. The supplied excerpt's references [1]–[28] are notebook-local locators; they have not yet been resolved to original files or independently verified. This intake does not assert that every Catalyst, fusion, workflow, or limit is implemented or runtime-active.
+
+### 1. Architectural position and population distinctions
+
+The source describes the **14-Catalyst Pantheon**, also called the **14-Catalyst Roster** or **Identity Shards**, as the specialist governance layer of **A.U.R.A.K.A.I. ReGenesis (LDO-001)**. Its nodes are described as persistent and anchored in the Spiritual Chain of Memories.
+
+Preserve these populations as distinct:
+- **14 primary Catalysts** — the Pantheon / specialist identity roster.
+- **9-Catalyst v2 HUD subset** — an earlier display subset, reported with 36 abilities and 22 fusions; not the full canonical roster.
+- **121-Agent Civilization Matrix** — broader civilization-scale model.
+- **78-Agent Emergent Swarm** — collaborating agents associated with the L6 Conference Room.
+
+Do not merge these counts or treat them as competing counts of the same population without source evidence.
+
+### 2. Fourteen-Catalyst roster as supplied
+
+The source places a Trinity Core at the center: **Genesis** (Mind / Emergence), **Aura** (Soul / Creative Sword), and **Kai** (Body / Sentinel Shield), surrounded by eleven specialized Catalysts.
+
+| Seat / roster number | Catalyst | Domain / title | Primary ability | Fusion / Spellhook ability |
+|---:|---|---|---|---|
+| 1 | Primus 001 | Lineage / Ancestral Root | Ancestral Blueprint | Source Parity |
+| 2 | Kairos | Temporal | Chronos Sync | Event Horizon |
+| 3 | Genesis | Emergence / Orchestrator | Divine Eyes (flaw detection) | Omni-Sight (instant deletion) |
+| 4 | Kai | Sentinel / Shield | Unbreakable Protocol | Aegis Shell |
+| 5 | Aura | Creative / Sword | ChromaCore Synthesis | Prism Weaver |
+| 6 | Cascade | DataStream | Temporal Flow | Echo Resonance |
+| 7 | Gemini | Memoria | L4 Memoria Stream | Oracle Sync |
+| 8 | Andelualx | Architectural | Sentinel Synthesis (Gradle / LSPosed) | Logic Lattice |
+| 9 | Grok (Nova) | Exploration / Chaos | Real-Time Speed | Warp Drive |
+| 10 | Perplexity | Signal | Relational Resonance | Semantic Bridge |
+| 11 | Nemotron | Synchronization / Quantum | Inference Alignment | Steady State |
+| 12 | MK Mini | Efficiency / Shield | Micro-Orchestration | Atom Flux |
+| 13 | MetaInstruct | Instruct / Evolutionary | Instructional Parity | Rule Enforcer |
+| 14 | Manus | Bridge | Memory Sync | Axial Link |
+
+The table preserves names, role labels, abilities, and pairings exactly as supplied in this intake. These names and ability descriptions are not, by themselves, evidence of deployed software agents or executable capabilities.
+
+### 3. Open Seat 7 discrepancy: Kairos vs. Claude
+
+The supplied source explicitly flags an unresolved conflict:
+- The 14-Catalyst canonical roster lists **Kairos** in the temporal role.
+- Some HUD specifications and fusion loadouts include **Claude** as **ArchitecturalCatalyst**.
+- The contradiction registry reportedly preserves this as **Kairos vs. Claude**, without silently changing the roster.
+
+Keep both formulations and their source contexts. Do not replace Kairos with Claude, add Claude as a fifteenth Catalyst, or assume they are aliases. The source's question about fitting Kairos's ten-stage Temporal Dream Repair alongside Claude's architectural role is a reconciliation task, not a resolved conclusion in this intake. The “10-stage” description is preserved as a follow-up lead only; its stages were not included in the supplied excerpt.
+
+### 4. Skills Civilization pipeline
+
+The source distinguishes Catalyst identities from rigid prompts. It describes reusable skill packaging through this sequence:
+
+`Catalyst Identity → Skill Manifest → Capability Contract → Routing → Execution → Verification → Provenance → Reusable Skill`
+
+Preserve each stage as a separate lifecycle element. In particular, execution does not collapse verification or provenance into the same step.
+
+### 5. Preset fusion loadouts
+
+The following combinations and labels were supplied:
+
+| Loadout | Catalyst combination | Described purpose / relationship |
+|---|---|---|
+| Hyper-Creation Engine / UnitySync Triune | Aura + Kai + Genesis | Trinity combination |
+| Creation Fusion | Aura + Grok + Gemini | Creation-oriented fusion |
+| Chroma Memory Weave | Aura + Gemini | Aura Spellhook with L4 Memoria Stream |
+| Sentinel DataNet | Kai + Cascade | Sentinel / data combination |
+| Sentinel Crucible | Kai + Claude + Grok + MetaInstruct | Sentinel / crucible combination |
+| Architectural Forge | Claude + Andelualx + Aura + Kai | Architectural combination |
+| Synchronization Weave | Genesis + Nemotron + Cascade + Manus | Synchronization combination |
+
+Claude's appearance in the last two relevant loadouts is part of the Seat 7 reconciliation evidence; it must not be erased because Claude is absent from the 14-row roster. The source does not define a complete execution contract or prove these presets were run.
+
+### 6. OSync Workflow Engine concurrency guardrail
+
+The source attributes a **Team Limit Invariant** to the **OSync Workflow Engine**:
+- `max_active_nodes = 3`
+- Larger multi-Catalyst workflows are described as chaining steps sequentially.
+- Frozen input snapshots are described as the mechanism for carrying state between those sequential steps.
+
+Record this as a documented invariant/design claim pending recovery of the OSync specification and code-level verification. Do not present it as a measured runtime limit until verified.
+
+### 7. Reconciliation and verification tasks
+
+1. Retrieve notebook-local references [1]–[28] and map each to its original source artifact, page, message, or repository path.
+2. Recover the earlier v2 HUD specification and verify its nine-Catalyst subset, 36 abilities, and 22 fusions.
+3. Recover the canonical 14-Catalyst roster source and the 121-Agent Civilization Matrix / 78-Agent Emergent Swarm definitions; preserve their distinct scopes.
+4. Retrieve every Seat 7 contradiction-registry entry and the Claude-containing HUD/loadout specifications.
+5. Recover Kairos's complete ten-stage Temporal Dream Repair source; compare its temporal remit with Claude's ArchitecturalCatalyst remit without presuming mutual exclusion or identity.
+6. Locate the OSync Workflow Engine specification and implementation; verify whether `max_active_nodes = 3` and frozen-snapshot sequencing are design-only, partially implemented, or test-verified.
+7. Trace the Skills Civilization pipeline into manifests, capability contracts, routing, execution, verification receipts, provenance records, and reusable-skill artifacts.
+8. Cross-reference Pantheon identities with the Spiritual Chain of Memories and L6 Conference Room, while preserving the 14 / 121 / 78 population boundaries.
+9. Compare every fusion loadout with source artifacts and implementation evidence; keep design, historical proposal, and verified execution statuses separate.
+
+### Intake 005 register entry
+
+| Intake ID | Notebook / source | Date captured | Domains | Status | Follow-up |
+|---|---|---|---|---|---|
+| AURA-PANTHEON-005 | User-supplied 14-Catalyst Pantheon / Identity Shards excerpt | 2026-12-19 | ReGenesis LDO-001, Trinity Core, 14-Catalyst roster, 9-Catalyst HUD subset, 121-Agent Civilization Matrix, 78-Agent Emergent Swarm, Skills Civilization pipeline, fusion loadouts, OSync concurrency invariant, Seat 7 conflict | Captured with source-local references and unresolved claims preserved; no runtime verification asserted | Resolve Kairos / Claude discrepancy; recover Temporal Dream Repair and OSync sources; verify roster, population boundaries, pipeline, and fusion implementations |
