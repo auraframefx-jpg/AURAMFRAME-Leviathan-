@@ -61,6 +61,9 @@ class RuneAstCompositionBoundaryTest {
         val program = ProgramNode(sourceStatements, parsed.program.span)
         sourceStatements.clear()
         assertEquals(2, program.statements.size)
+        assertThrows(UnsupportedOperationException::class.java) {
+            (program.statements as MutableList).clear()
+        }
 
         val compound = (parsed.program.statements.first() as ExpressionStatement)
             .expression as CompoundRuneNode
@@ -68,6 +71,9 @@ class RuneAstCompositionBoundaryTest {
         val ownedCompound = CompoundRuneNode(compound.compoundRune, sourceAtoms, compound.span)
         sourceAtoms.clear()
         assertEquals(listOf("a", "Я", "G"), ownedCompound.atomicConstituents.map { it.rune.surfaceForm })
+        assertThrows(UnsupportedOperationException::class.java) {
+            (ownedCompound.atomicConstituents as MutableList).clear()
+        }
 
         val sourceProjections = RuneAstParser.projectGeometry(parsed.program).toMutableMap()
         val sourceUnresolved = parsed.unresolvedSegments.toMutableList()
@@ -106,5 +112,21 @@ class RuneAstCompositionBoundaryTest {
         assertEquals(unresolved, copied.unresolvedSegments)
         assertEquals(parsed, copied)
         assertEquals(parsed.hashCode(), copied.hashCode())
+
+        val replacementStatements = statements.toMutableList()
+        val copiedProgram = parsed.program.copy(statements = replacementStatements)
+        replacementStatements.clear()
+        assertEquals(statements, copiedProgram.statements)
+        assertThrows(UnsupportedOperationException::class.java) {
+            (copiedProgram.statements as MutableList).clear()
+        }
+
+        val replacementUnresolved = unresolved.toMutableList()
+        val copiedResult = parsed.copy(unresolvedSegments = replacementUnresolved)
+        replacementUnresolved.clear()
+        assertEquals(unresolved, copiedResult.unresolvedSegments)
+        assertThrows(UnsupportedOperationException::class.java) {
+            (copiedResult.unresolvedSegments as MutableList).clear()
+        }
     }
 }
