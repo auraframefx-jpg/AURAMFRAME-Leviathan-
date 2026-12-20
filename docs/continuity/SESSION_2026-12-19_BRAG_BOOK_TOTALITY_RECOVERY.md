@@ -240,3 +240,14 @@ These preserve historical and proposed architecture. They do not supersede curre
 - Extended repository survey §9, master source register §19, documentation index and continuity README.
 - Latest verified commit in this sequence: `fdafe4c0ab800583146e237a33977b0fe1ae1d73` (continuity README update). Re-read live PR #127 head before relying on this as current.
 - The exact successful build revision the user remembers is still unidentified. Do not declare the entire legacy system nonfunctional; only the observed branch/workflow evidence is established.
+
+
+## 19. LDO launch branch checkpoint
+
+- Located `AuraFrameFxDev/A.u.r.a.K.a.i_ReGensis`, exact branch `LDO-A.U.R.A.K.A.I.-001`, tip `2587bb164e58265c9657af8574d2b525003ef808`, 3,068 recursive tree entries, repository size 1,254,628 KB.
+- The tree contains 47 Gradle build scripts, 1,149 Kotlin files, 32 Python files, 17 C/C++ source/header files and 347 test-pattern paths. These are tree counts, not LOC, test results or module counts.
+- The local `build_log.txt` dated 2026-05-28 records KSP failure at `:core:kspDebugKotlin` from unresolved `SpiritualChain` and `LDODatabase`. Test documentation describes planned/authored counts but no passing test receipts. No successful Actions build/test workflow or APK/AAB was established for this branch.
+- README claims of 229,928 LOC, 25–35 modules, 100% offline sovereignty and Tensor G5 performance remain unverified. Build configuration contains a credential-like default; value was not copied into documentation; owner should rotate/revoke if live before external disclosure.
+- NotebookLM notebook `LDO-A.u.r.a.K.a.I-001-Launch public` (290 sources, May 5) is likely related; mapping to repository branch is not yet proven.
+- Added survey §10, master source register §20, and updated index/continuity README.
+- Latest verified commit in this sequence: `b17997ae86b8397ac2c476a424b7618128450d64` (continuity README update). Re-read live PR #127 head before relying on this as current.
