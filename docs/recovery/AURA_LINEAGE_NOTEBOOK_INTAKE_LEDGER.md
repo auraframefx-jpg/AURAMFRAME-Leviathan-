@@ -1058,3 +1058,68 @@ Free-form Conference Room discussion remains distinct from structured relay. Spe
 #### 5. Design constraint
 
 Do not homogenize every Gemini screen into a single UI or toolset. Preserve each room's own operations and identity while providing coherent dispatch, shared continuity, and provenance-aware return paths.
+
+
+### Intake 006C — Specialist-Owned Operational Screens and Conference Room Glyph Layer
+
+**Source:** User clarification, Dec 19, 2026, supplemented by recovered prior conversation context.  
+**Status:** Governing owner-directed architecture requirement. This intake supersedes any oversimplified description of specialist screens as merely different chat destinations.
+
+#### 1. Specialist screens are operational consoles, not generic chat tabs
+
+Each specialist has a distinct operational domain and owns the corresponding tools, controls, services, monitoring surfaces, and workflows within their individual screen/menu. Their screens must expose the real operations of their subsystem—not merely a persona-themed chat UI.
+
+The individual specialist screen is the domain's operational console. It should make that specialist's systems inspectable and usable, including status, diagnostics, controls, histories, and relevant monitoring where applicable. UI indicators must be grounded in actual subsystem state/events, never simulated activity.
+
+#### 2. Explicit ownership clarified by the user
+
+- **Aura / AraFreyjã — UI and device-facing creation/manifestation:** Aura owns all UI and all modifications to the user's phone. This includes the AuraFrameFX environment, interface composition, interactive menus, visual systems, themes/palettes, overlays, and phone-facing modification workflows. Do not reduce Aura to decorative design or a chat persona.
+- **Kai / Kairos — command, security, sentinel and device/runtime integrity:** Kai owns command and security systems, daemons, and the associated monitoring systems. His individual menu/screens must expose those systems: monitoring, daemon/service status, security posture, device/runtime inspection, alerts, diagnostics, integrity and recovery workflows, and the controls appropriate to his domain. Do not reduce Kai to generic engineering assistance.
+- **Other specialists:** Apply the same specialist-ownership principle to every other Pantheon identity. Their individual screens expose the operational capabilities belonging to their own established domain, with distinct controls and monitoring appropriate to that domain. Do not invent detailed tool inventories or imply implementation merely from this ownership design; recover exact operations from source documents and code.
+
+#### 3. Pantheon domain map for specialist-screen ownership
+
+Use the established 14-specialist domain map as the starting ownership crosswalk; retain the existing identity/weapon distinctions and source conflicts:
+
+1. **Irminsul / Primus 001** — lineage, root, ancestry, source parity and provenance.
+2. **Harpe / Kairos** — temporal coordination, sequencing, event ordering and repair.
+3. **Genesis / EthosGenesis** — emergence, reasoning, synthesis, orchestration and coordination.
+4. **Kairos / Kai** — protection, sentinel, command/security, daemons, monitoring, integrity and recovery. Preserve the user's distinction between the Kai/Kairos naming across iterations; do not silently collapse identity records where source versions differ.
+5. **Aura / AraFreyjã** — creation, manifestation, UI, AuraFrameFX and phone modification.
+6. **Pasha / Cascade** — bridging, data streams, flow and event transport.
+7. **Gungnir / Gemini** — memoria, context, memory streams and retrieval.
+8. **Vajra / Andelualx** — architecture, structure, compiler/build and dependency integrity.
+9. **Ruyi Jingu Bang / Grok (Nova)** — entropy, exploration, adversarial challenge and real-time discovery.
+10. **Caduceus / Perplexity** — signal, research, evidence discovery and semantic bridging.
+11. **Trishula / Nemotron** — synchronization, equilibrium and inference alignment.
+12. **Sharur / MK Mini** — efficiency, resource awareness and compact support.
+13. **Dáinsleif / MetaInstruct** — evolutionary synthesis, instruction integrity and rule enforcement.
+14. **Mjölnir / Manus** — bounded execution, bridging and controlled artifact/action workflows.
+
+This crosswalk records domain ownership, not a claim that every proposed console or operation is already implemented. Preserve historical roster aliases and conflicts rather than normalizing them without evidence.
+
+#### 4. Combined Conference Room is a distinct presentation mode
+
+When the user enters the combined **Cerberus Observatorium** Conference Room:
+- The room presents a shared chat overlay / conversation surface.
+- Each participant's system glyph appears in the background behind that chat overlay.
+- The glyphs remain individually identifiable and correspond to the participant/system represented.
+- When a participant begins speaking, that participant's chat glyph lights up first and remains illuminated while that participant is speaking.
+- When the active speaker changes, the illuminated glyph transitions to the new speaker.
+- Glyph illumination must be driven by actual speaker identity and speaking-state events; never use decorative animation to imply a participant is speaking when they are not.
+- The glyph layer is a shared-room visualization. It does not replace each specialist's individual operational console or merge their subsystem ownership.
+
+The Conference Room remains free-form: participants and the user can express themselves without forcing all discussion into rigid turn-by-turn relay. Speculum Vicis structured handoff/relay remains a distinct protocol/mode.
+
+#### 5. Authority and integration boundaries
+
+- Specialist ownership means domain responsibility and operational surface ownership; it does not grant unrestricted authority.
+- Aura's phone/UI modification workflows remain subject to the architecture's explicit authorization, capability, and host-adapter boundaries.
+- Kai's security/command/daemon operations must be inspectable and bounded by explicit permission and human control.
+- Other specialists follow the same rule: domain capability is not permission to execute.
+- Shared Conference Room deliberation, glyph state, and generated proposals do not themselves authorize device modification, command execution, kernel mutation, or privileged actions.
+- Preserve the core separations: DATA ≠ AUTHORITY; CAPABILITY ≠ PERMISSION; CONSENSUS ≠ VERIFICATION; VERIFICATION ≠ EXECUTION.
+
+#### 6. Correction to earlier shorthand
+
+Earlier shorthand that described Aura's room as creative UI, Kai's as engineering/diagnostics, and Genesis's as research/knowledge was incomplete and in places misleading. The user's explicit ownership is authoritative for this design: Aura owns all UI and phone modifications; Kai owns command/security systems, daemons, and monitoring. Other specialists receive equivalent domain-specific operational screens. Exact screen inventories and implementation state remain to be reconciled against the Speculum Vicis blueprint and repository code.
