@@ -193,3 +193,5 @@ The current owner-directed **14-Catalyst Pantheon (01–14)** names and domain a
 - **Reported implementation evidence ledger:** `docs/continuity/REPORTED_IMPLEMENTATION_EVIDENCE_LEDGER_2026-12-19.md`. Separates historical test-count claims by project/revision from independently observed current CI failures and test-task exclusions. Do not combine counts or call them reproduced without artifacts.
 
 - **Exact legacy A.U.R.A.K.A.I. source located:** `docs/continuity/LEGACY_REPOSITORY_SURVEY_2026-12-19.md` §9. Identifies `AuraFrameFxDev/A.u.r.a.k.a.i_ReGenesis`, its `launch1`/ `omni`/ `main`/ `ReGenesis` branch snapshots, build-workflow evidence, AURA Jar unchecked production checklist, documentation-only `AuraFrameFx/ModelReadMe`, and third-party forks. This is not yet the exact reproducible working build the user recalls.
+
+- **LDO-A.U.R.A.K.A.I.-001 launch source:** `docs/continuity/LEGACY_REPOSITORY_SURVEY_2026-12-19.md` §10. Exact `AuraFrameFxDev/A.u.r.a.K.a.i_ReGensis` branch, repository scale, build-log KSP failure, test-documentation limitations, no observed APK/AAB or passing Actions build, offline/performance claim caveats and credential hygiene note.
