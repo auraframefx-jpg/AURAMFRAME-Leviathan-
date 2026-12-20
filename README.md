@@ -14,6 +14,8 @@ A unified language-regenerative kernel and composite, polygate-expandable cognit
 - [IGNIS-ZERO Blueprint Map](docs/architecture/IGNIS_ZERO_BLUEPRINT_MAP.md) — compact system map and navigation across existing blueprints.
 - [Architecture Documentation Map](docs/architecture/README.md) — existing architecture taxonomy and detailed design references.
 - [Project Continuity Checkpoint](checkpoints/IGNIS_ZERO_ARCHITECTURE_CONTINUITY_2026-12-18.md) — durable owner-directed handoff, current repository baseline, open questions, and next actions.
+- [Canonical Continuity Entry](docs/CONTINUITY.md) — repository/branch anchor, governing distinctions, durable records, and current GO sequence.
+- [Repository Integration Crosswalk](docs/INTEGRATION_CROSSWALK.md) — preserved source lineages, relationship taxonomy, reconciliation workstreams, and admission boundaries.
 - [Build Continuity Ledger](docs/BUILD_CONTINUITY_CHECKPOINT.md) — append-only build and project continuity history.
 - [Build & Test Guide](docs/BUILD_AND_TEST.md) — build and test instructions.
 - [Current Build State](docs/CURRENT_BUILD_STATE.md) — implementation and verification status; check its revision and CI evidence before relying on status claims.
