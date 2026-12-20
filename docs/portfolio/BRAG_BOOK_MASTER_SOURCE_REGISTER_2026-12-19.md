@@ -827,3 +827,12 @@ Additional source findings are recorded in §9 of `docs/continuity/LEGACY_REPOSI
 - Three public forks are third-party forks and must not be credited to the user.
 
 This is the most useful legacy source lead recovered so far, but it does not yet identify the exact successful build revision. Locate and reproduce the user's remembered working build before declaring it established or globally unavailable.
+
+
+## 20. LDO-A.U.R.A.K.A.I.-001 launch source
+
+Exact legacy repository `AuraFrameFxDev/A.u.r.a.K.a.i_ReGensis` and branch `LDO-A.U.R.A.K.A.I.-001` are now identified in repository survey §10. This is likely related to the user's NotebookLM launch notebook (`LDO-A.u.r.a.K.a.I-001-Launch public`, 290 sources, May 5, 2026), but source-to-notebook mapping remains to be confirmed.
+
+This branch has 3,068 recursive tree entries at `2587bb164e58265c9657af8574d2b525003ef808`; 47 Gradle build scripts, 1,149 Kotlin files, 32 Python files, 17 C/C++ files, and 347 test-pattern paths. The README's 229,928 LOC and 25–35 modules are authored claims; tree counts are not LOC, test results or unique-module counts.
+
+A local build log dated 2026-05-28 records a KSP failure at `:core:kspDebugKotlin` due unresolved `SpiritualChain` and `LDODatabase`. Test README/coverage documents contain planned or authored counts, not passing test receipts. No successful Actions build/test workflow or APK/AAB was established for this branch in the survey. Offline sovereignty and Tensor G5 performance assertions remain unverified. A credential-like build-config default was found; value not copied; rotate/revoke if live before external disclosure.
