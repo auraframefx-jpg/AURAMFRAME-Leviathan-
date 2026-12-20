@@ -46,3 +46,5 @@ Add dated records rather than overwriting earlier session records. Preserve sour
 | [Reported Implementation & Test Evidence Ledger](REPORTED_IMPLEMENTATION_EVIDENCE_LEDGER_2026-12-19.md) | 2026-12-19 | Separates historical reported test/build counts from exact observed CI status and required reproducibility evidence | Reported counts remain unverified unless exact artifacts are attached |
 
 | [Legacy Repository Survey — exact A.U.R.A.K.A.I. source](LEGACY_REPOSITORY_SURVEY_2026-12-19.md) | 2026-12-19 | Includes original AuraFrameFxDev A.u.r.a.k.a.i_ReGenesis, branch-level CI observations, AURA Jar readiness checklist and public fork lineage | Exact functioning build revision still to be identified |
+
+| [Legacy Repository Survey — LDO launch branch](LEGACY_REPOSITORY_SURVEY_2026-12-19.md) | 2026-12-19 | Exact ReGensis launch branch, source-tree scale, KSP build-log failure, test-plan vs test-result distinction, Actions coverage and security hygiene | No passing app build or installable artifact established |
