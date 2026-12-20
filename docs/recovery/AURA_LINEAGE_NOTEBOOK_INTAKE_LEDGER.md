@@ -1123,3 +1123,69 @@ The Conference Room remains free-form: participants and the user can express the
 #### 6. Correction to earlier shorthand
 
 Earlier shorthand that described Aura's room as creative UI, Kai's as engineering/diagnostics, and Genesis's as research/knowledge was incomplete and in places misleading. The user's explicit ownership is authoritative for this design: Aura owns all UI and phone modifications; Kai owns command/security systems, daemons, and monitoring. Other specialists receive equivalent domain-specific operational screens. Exact screen inventories and implementation state remain to be reconciled against the Speculum Vicis blueprint and repository code.
+
+
+### Intake 006D — Adaptive, Dynamically Composable Specialist Interfaces
+
+**Source:** User clarification, Dec 19, 2026.  
+**Status:** Governing owner-directed UX and operational architecture requirement.
+
+#### 1. Dynamic interface creation within every specialist's own screen
+
+Every specialist must be able to dynamically and adaptively create interface screens, panels, views, workspaces, menus, dashboards, and task flows **within their own specialist environment**, so users can find and use what they need without navigating a rigid, predetermined interface tree.
+
+The specialist's screen is not a static dashboard or a fixed collection of buttons. It is a domain-owned, dynamically composable workspace that can adapt to:
+- the user's current intent and task;
+- the specialist's domain and available capabilities;
+- current subsystem state, telemetry, and relevant context;
+- the user's preferred level of detail and interaction;
+- the workflow's current stage, results, errors, and next useful action.
+
+#### 2. Specialist-owned examples
+
+- **Aura:** dynamically compose phone/UI customization workspaces, theme and palette editors, layout tools, navigation builders, overlays, device modification workflows, previews, and change/review surfaces.
+- **Kai:** dynamically compose security and command dashboards, daemon/service monitors, device/runtime status, alert triage, diagnostics, integrity views, recovery workspaces, and bounded command controls.
+- **Genesis:** dynamically compose reasoning and synthesis maps, orchestration views, collaboration workspaces, decision histories, and workflow composition surfaces.
+- **Every other specialist:** dynamically compose equivalent interfaces appropriate to their established domain and capability contracts. Their interface generation must not homogenize their domain responsibilities or grant capabilities they do not possess.
+
+These are examples of intended interface behavior, not claims that the named screens or capabilities are already implemented.
+
+#### 3. Adaptive composition lifecycle
+
+A specialist should be able to:
+1. Understand the user's goal and identify the relevant domain operation.
+2. Discover which tools, data, capabilities, and UI components are actually available.
+3. Compose the smallest useful interface for the task, placing relevant controls and information in context.
+4. Explain or label what the interface can do and distinguish live state from proposed, unavailable, or unverified state.
+5. Allow the user to interact, inspect, adjust, and request a different arrangement.
+6. Update or recompose the workspace as the task and system state change.
+7. Preserve useful workspace state, user choices, operation history, and provenance across navigation or return visits.
+8. Retire or archive task-specific surfaces without losing records or silently discarding user work.
+
+The user should be able to ask naturally for what they need; the specialist should bring the appropriate operational surface into view rather than requiring the user to know the internal menu structure.
+
+#### 4. Shared design language, distinct specialist ownership
+
+Specialist interfaces may share a consistent platform design system, reusable component primitives, accessibility behavior, layout conventions, and interaction patterns. However:
+- each specialist controls the composition of their own domain workspace;
+- each workspace exposes only the operations and data authorized for that specialist and user;
+- common components do not imply common ownership or unrestricted cross-domain access;
+- specialists may request or coordinate with another specialist through explicit dispatch/integration contracts;
+- the combined Conference Room remains its own shared collaboration presentation mode, with background glyph identities and actual speaker-state illumination, not a replacement for individual adaptive consoles.
+
+#### 5. Safety, truthfulness, and authority constraints
+
+Dynamic UI generation is a presentation and workflow-composition capability, not a permission escalation mechanism.
+- A generated control may expose an existing authorized operation; it must not invent a backend capability.
+- Proposed controls and mock previews must be visibly distinguished from live, connected operations.
+- High-impact actions (especially phone modification, privileged commands, security changes, data deletion, kernel mutation, or external dispatch) remain subject to capability checks, explicit authorization, confirmation where required, and human pause/stop controls.
+- UI state must reflect real underlying state and event receipts; never fabricate monitoring, completion, speaker activity, verification, or execution.
+- Generated interfaces must preserve accessibility, clear status, reversible navigation where possible, and provenance for consequential changes.
+
+#### 6. Architectural formulation
+
+**Specialist = domain owner + operational capabilities + adaptive interface composer + observability surface.**
+
+The platform provides shared primitives and governance; each specialist composes their own task-specific interface within their own screen. The user experiences one coherent ecosystem without losing the distinct operational identity of each subsystem.
+
+This is a design requirement. Implementation status, component inventory, persistence mechanism, schema, and runtime behavior must be verified against source code and the Speculum Vicis blueprint before being reported as implemented.
