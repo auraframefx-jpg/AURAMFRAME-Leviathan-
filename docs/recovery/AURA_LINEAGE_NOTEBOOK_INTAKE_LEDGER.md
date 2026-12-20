@@ -1189,3 +1189,48 @@ Dynamic UI generation is a presentation and workflow-composition capability, not
 The platform provides shared primitives and governance; each specialist composes their own task-specific interface within their own screen. The user experiences one coherent ecosystem without losing the distinct operational identity of each subsystem.
 
 This is a design requirement. Implementation status, component inventory, persistence mechanism, schema, and runtime behavior must be verified against source code and the Speculum Vicis blueprint before being reported as implemented.
+
+
+### Intake 006E — ASCII Composition-to-Interface Materialization Animation
+
+**Source:** User clarification, Dec 19, 2026.  
+**Status:** Governing owner-directed interaction and motion-design requirement.
+
+#### 1. Integrate animation into adaptive interface composition
+
+The dynamically adaptive specialist workspace must include the existing/intended **ASCII materialization animation** as part of its interface-composition experience. When a specialist creates or recomposes a task-specific screen, the user should see the workspace being constructed through an animated ASCII representation that progressively materializes into the actual interactive interface.
+
+This is an integrated stage of specialist interface composition, not an unrelated decorative loading animation.
+
+#### 2. Intended visual sequence
+
+1. **Intent recognition / composition begins:** show a concise, specialist-identified composition state; do not imply work has begun before the system actually starts.
+2. **ASCII blueprint appears:** render the emerging screen structure as readable ASCII—panels, regions, labels, controls, data areas, and relationships.
+3. **Structure assembles:** animate the ASCII layout as regions and component outlines are added, connected, positioned, and resolved. The sequence should communicate meaningful composition progress, not random character noise.
+4. **Materialization:** transition corresponding ASCII regions into their real UI components in place, preserving spatial continuity where practical.
+5. **Operational handoff:** the fully materialized screen becomes interactive only when its underlying controls and data connections are ready and authorized.
+6. **Recomposition:** when the user changes the task or the specialist adapts the workspace, show the affected regions being revised/materialized again without unnecessarily rebuilding or hiding unaffected regions.
+
+#### 3. Specialist identity and domain-specific composition
+
+The materialization language may share a common animation engine and accessibility conventions, but each specialist's composition should retain its own glyph, visual identity, domain vocabulary, and component grammar. The animation must reflect the actual workspace being generated—for example, Aura's UI/device customization tools, Kai's security/daemon/command monitoring surfaces, and other specialists' domain-specific consoles.
+
+In the combined Conference Room, this animation remains distinct from the background Pantheon glyph layer and live speaker-glyph illumination. A specialist's glyph lighting means that specialist is speaking; ASCII materialization means a workspace is being composed. Do not conflate these states.
+
+#### 4. Functional and accessibility constraints
+
+- ASCII is a meaningful preview/blueprint of the interface being built, not a fake terminal or fabricated telemetry stream.
+- Materialized controls must correspond to real available capabilities and authorized operations.
+- Show clear states for composing, ready, unavailable, failed, paused, and cancelled; never imply success before the components are ready.
+- Respect reduced-motion preferences and provide a non-animated or simplified transition.
+- Keep the animation interruptible; do not block user input or human pause/stop controls.
+- Preserve workspace state and avoid visual resets when only a portion of the interface changes.
+- Keep text legible, avoid excessive flashing, and provide an accessible status announcement or equivalent progress description.
+
+#### 5. Architectural formulation
+
+**Intent → capability discovery → ASCII workspace blueprint → animated structural composition → component materialization → verified readiness → interactive specialist workspace.**
+
+This animation is part of the adaptive interface composer across all specialist screens. Shared animation primitives may be reused, while composition content and visual identity remain specialist-owned.
+
+This records intended behavior, not verified implementation. The precise existing ASCII animation source, renderer, component mapping, and current implementation status must be located and reconciled before implementation claims or replacement work.
