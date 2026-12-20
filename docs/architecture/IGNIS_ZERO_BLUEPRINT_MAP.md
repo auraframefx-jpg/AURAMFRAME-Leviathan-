@@ -328,3 +328,56 @@ The terminal should support discoverable command families and route inspection r
 ### Implementation and verification boundary
 
 This section records the intended architecture, not a claim that universal routing already exists. Implementation must inventory registered units, define typed command and result contracts, specify adapters and permission scopes, connect the route to the existing admission/verification/provenance pipeline, and add tests for isolation, denial, cancellation, replay, audit completeness, and disconnected targets. Until then, terminal access to a domain must be labeled `DESIGN`, `SIMULATED`, `CONNECTED`, or `VERIFIED` according to actual evidence.
+
+
+## 13. Speculum Vicis continuity, evidence, and v7 audit integration
+
+**Status:** ADDITIVE RECONCILIATION LAYER · SOURCE-DERIVED + OWNER-DIRECTED DESIGN · NO AUTOMATIC CANON PROMOTION
+
+This section binds the live-status surface and cascading terminal to the recovered continuity/audit rules. It is a navigation and operating contract, not a claim that the referenced subsystems are connected or that historical audit findings are current runtime defects.
+
+### Evidence and authority model
+
+Every item surfaced in Speculum Vicis must retain its epistemic and implementation state. Use the six recovered strata as a working classification vocabulary, while checking each assignment against the actual source revision and evidence:
+
+- `CANONICAL_DESIGN`: ratified design with an identifiable adoption/decision record.
+- `IMPLEMENTED`: present in a named repository revision; this alone does not prove runtime operation.
+- `TEST_VERIFIED`: reproducible tests and their exit results are tied to the exact revision.
+- `PROPOSAL / CANDIDATE`: specified but awaiting implementation, adversarial validation, or adoption.
+- `CONFLICT / OPEN`: competing claims or missing evidence remain unresolved.
+- `SUPERSEDED / LINEAGE`: retained historical material, not silently erased or treated as current runtime.
+
+The interface must keep these distinctions visible in inspection and audit surfaces. A source claim, assistant synthesis, design mock, code commit, passing unit test, connected service, and device/runtime observation are different evidence classes.
+
+### v7 audit material to preserve as inspectable continuity
+
+The v7 intake is a reconciliation aid, not an authority override. Preserve these audit families as linked records with their original source/date and current verification status:
+
+1. **Identity, topology, and naming conflicts:** competing kernel/umbrella lineage; Pantheon Seat 7 and Kairos/Claude placement; 14-Catalyst, 78-agent, 81+12, and 121-agent counts as distinct structures; alternate plane, pipeline, memory, and spatial taxonomies; Java/Kotlin/Gradle/SDK variants; Iconify versus Kinetic Forge lineage; and the 127/132 language-registry discrepancy.
+2. **Kernel and execution holds:** HOLD-05 / GATE-02, admission-token and epoch-nonce binding, receipt integrity, snapshot/TOCTOU protection, thermal evidence and policy, RoyalGuardController / OPERATION-001 call-graph verification, and the boundary between host adapters and the deterministic kernel.
+3. **Determinism and correctness findings:** OSync lease/window identity and replay semantics; resource accounting and bounded concurrency; Prima Materia copy-cost concerns; PAR-001 Unicode/code-point discrepancy and nondeterministic time source; and language/glyph registry collisions. These remain audit targets or source-reported findings until reproduced against current code and tests.
+4. **Capability and security provenance:** RAVEN-001 / daemon routing, Pantheon catalog and provider boundaries, quarantine/ash-ledger concepts, defensive security workflows, and any credential or host-integration concerns. No recovered name or design grants a permission or proves a live integration.
+5. **Language and transformation lineage:** RELECTIO-001 recursive verification, the Phoenix Directive sequence, language layers and discipline registries, rune/operator mappings, phonetic and glyph transformations, and unresolved code-point/namespace conflicts. Transformations must preserve source bytes, provenance, and reversible lineage where defined; a derived interpretation must not overwrite its source.
+6. **Performance and device claims:** thermal readings, TPU/NPU paths, latency, memory, compression, model, and offline-sovereignty claims remain source-reported unless tied to reproducible benchmarks and a named device/runtime. Never render a historical telemetry snippet as a live sensor value.
+
+The PHOENIX / Phoenix naming and sequence is retained as a recovered design lineage; where the primary directive or exact sequence is missing or competing, display it as source-pending rather than silently declaring an authoritative implementation.
+
+### Conflict handling and closure
+
+The original ARC-01..ARC-25 register is incomplete in recovered excerpts. Only explicitly recovered entries may be named; missing entries must not be invented. Preserve known conflicts, including umbrella hierarchy, kernel designation lineage, host/somatic versus pure-kernel boundary, creative surface versus core authority, Plane IV versus LEV-P5, and taxonomy namespace collisions. Likewise preserve the Seat 7, thermal 39°C/42°C, OSync, OracleDrive, restoration, ACCEL-001, Materia/Yggdrasil, and SPATIAL-L1..L6 evidence gaps.
+
+An item remains open until all five closure conditions are recorded: (1) source evidence identified, (2) competing statements documented, (3) decision authority established, (4) rationale recorded, and (5) a new status assigned. Similar names, numeric layer labels, consensus, or a code search result do not resolve a conflict by themselves.
+
+### Speculum Vicis audit behavior
+
+- **Live status:** consume a typed lifecycle event; show only a truthful, display-safe phrase beside the glyph. Internal activity keys and source event IDs remain in authorized inspection, not the ordinary chat line.
+- **Terminal routes:** each cascade hop carries identity, scope, correlation, source revision, permission decision, and provenance. A missing adapter or unverified route returns `UNAVAILABLE`; it must not be represented as a successful connection.
+- **Audit views:** allow an operator to inspect evidence class, source lineage, unresolved conflict IDs, implementation revision, test evidence, and runtime connection state without flooding the main conversation.
+- **Mutation receipts:** edits and defensive actions retain the originating room/operator, target, before/after or diff, authorization, execution result, verification, and rollback reference where applicable.
+- **Continuity:** preserve original spellings, Unicode code points/bytes, historical variants, and source relationships. Normalization may create a derived view, never destructive replacement of the source record.
+
+### Cross-reference and implementation boundary
+
+This section is read alongside Section 10 (natural live cognitive status), Section 11 (multi-room Speculum Vicis), Section 12 (cascading terminal), the architecture reconciliation register, and the dated recovery deltas. PR #128 is a draft documentation/prototype vehicle, not a runtime integration certificate. The HTML prototype may demonstrate lifecycle, route, and audit states, but all simulated values must remain explicitly labeled.
+
+No audit item is closed, no source claim is promoted, and no backend route is presumed connected by this integration.
