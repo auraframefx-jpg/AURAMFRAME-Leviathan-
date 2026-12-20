@@ -73,7 +73,7 @@ class RuneCompositionGraphTest {
         )
 
         val graph = RuneCompositionGraph.from(program)
-        val operator = graph.nodes.single()
+        val operator = graph.nodes.single { it.kind == CompositionNodeKind.OPERATOR_APPLICATION }
         val operand = graph.constituentsOf(operator.id).single()
 
         assertEquals(MappingEpistemicStatus.UNRESOLVED, operator.epistemicStatus)
