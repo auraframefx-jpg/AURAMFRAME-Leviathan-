@@ -65,3 +65,19 @@ A fresh compare against the current main SHA `f30905f19154869cd35225fabd3fa74113
 The latest PR #33 review-thread query still returns nine unresolved thread IDs. The receipt-bound quarantine digest decision remains intentionally untouched. PR #33 exact head still has no associated pull-request workflow run.
 
 Governance remains DRAFT / HOLD / UNSEALED. CI execution and artifact integrity do not establish architectural authority, admission, or Stage 3 readiness.
+
+
+## Validator remediation branch opened — 2026-12-21
+
+Draft PR [#133](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/pull/133) is stacked directly on PR #33 exact head `a850f90b174285e8964b6190234a6ad83a359ded`. Branch `validator/reconcile-exact-counts-and-strict-yaml-2026-12-21`, current source head `563fe4d686efa93bc24839a41211c155d8bb4a1a`.
+
+This is a controlled reconciliation slice from PR #113, not a wholesale replacement:
+- Strict duplicate-key and trailing-document YAML rejection.
+- `BigInteger` parsing and exact count arithmetic, including counterpart mapping count.
+- Independent rune and workflow-operator inventory checks.
+- Four focused regression tests covering duplicate keys, trailing documents, inventory mismatch and large/overflowing counts.
+- PR #33's malformed unresolved-record type checks, existing schema, registry text, provenance warning and source discrepancies are retained.
+
+Exact-head workflow run [50782131558](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/50782131558) was created and observed queued, then validator job 156710898699 in progress and language-core job 156710898976 queued. Artifact listing was empty at that point; a raw log request returned BlobNotFound while the job was still running. Therefore no CI result is claimed for PR #133 yet. Re-query this exact SHA, then retrieve both raw job logs and artifacts after completion.
+
+PR #33's current-main compare is `diverged`, 34 ahead / 488 behind, merge base `a96ff2749a9f5b35957c27b92145e76fc7ac8378`; its recorded base SHA compare is 88 ahead / 0 behind. Do not synchronize the 488-commit delta without reviewing it. The receipt-bound quarantine digest contract remains unresolved and untouched.
