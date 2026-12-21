@@ -48,3 +48,20 @@ The inspected `main/settings.gradle.kts` blob is `3d6f4d5b18b811588c7a9470e81850
 6. Keep kernel-core minimal, deterministic, platform-independent, and zero-runtime-dependency.
 
 No merge, promotion, canonical receipt, execution admission, or Stage 3 sealing is authorized by this note.
+
+## Exact-head CI evidence addendum — PR #129, 2026-12-21
+
+Current PR #129 source head at inspection: `d6a1deab18f0e81cb801712a974c2f76cd9835cb`, base `main` at `f30905f19154869cd35225fabd3fa74113afc9bc`. GitHub's pull-request workflow lookup bound two completed successful runs to this source commit:
+
+- [Kotlin Gradle CI run 50771557093](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/50771557093), job 156675252690. Raw log: Gradle 9.9.4; JDK 21 test JVM plus Temurin JDK 26 daemon; `:tools:mt-reg-validator:test`, `:desktop-bridge:test`, `:kernel-core:test`, `:language-core:test`, and `:shared-core:allTests` completed; BUILD SUCCESSFUL. The uploaded HTML report archive summarizes kernel-core 87 + language-core 52 + desktop-bridge 1 + registry validator 19 = **159 test executions**, zero failures and zero skipped in the four published module reports. The archive contains HTML reports, not JUnit XML. Artifact ID 17425081453, 53,477 bytes; downloaded ZIP SHA-256 independently verified against GitHub metadata and raw upload log: `5d0ea629b66c8f334b4a2c955c1c7e67d807831c156fa57aab23fd52cacaaa37`.
+- [Crucible JVM Gate run 50771557102](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/50771557102), job 156675253130. Exact command: `./gradlew :kernel-core:test :language-core:test :desktop-bridge:test --rerun-tasks --console=plain`; BUILD SUCCESSFUL, 15 actionable tasks executed, Gradle exit 0. The gate log independently reconciles kernel-core 87 + language-core 52 + desktop-bridge 1 = **140 JUnit executions**, 0 failures, 0 errors, 0 skipped. All 18 XML files were parsed; all 18 file hashes match the embedded SHA-256 manifest. The manifest contains 19 payload entries, all verified; no missing or mismatched entries. Artifact ID 17425400440, 17,288 bytes; downloaded ZIP SHA-256 independently verified against GitHub metadata and raw upload log: `ac9a312055c33899a8818072c509f6411794b3384f7a796e2344a52dfa9f5c36`.
+
+The 159-versus-140 totals are **different task/report scopes**, not a mismatch: the Kotlin Gradle report archive includes the separate 19-test registry validator report; the Crucible XML gate intentionally runs only kernel-core, language-core, and desktop-bridge. The Crucible gate itself excludes the validator. iOS simulator tests in shared-core were skipped on Linux because they require macOS; they are not counted as executed tests. No `:app` task was run.
+
+## Updated PR #33 ancestry finding
+
+A fresh compare against the current main SHA `f30905f19154869cd35225fabd3fa74113afc9bc` reports PR #33 as **diverged: 34 commits ahead / 488 behind**, merge base `a96ff2749a9f5b35957c27b92145e76fc7ac8378`. Comparing against its recorded base SHA `ce55de180007656c91f76af585fd01a3e554817d` instead reports 88 ahead / 0 behind. These are different comparison baselines; the current-main divergence is the relevant integration warning. Do not synchronize or force-update without reviewing the exact 488-commit base delta.
+
+The latest PR #33 review-thread query still returns nine unresolved thread IDs. The receipt-bound quarantine digest decision remains intentionally untouched. PR #33 exact head still has no associated pull-request workflow run.
+
+Governance remains DRAFT / HOLD / UNSEALED. CI execution and artifact integrity do not establish architectural authority, admission, or Stage 3 readiness.
