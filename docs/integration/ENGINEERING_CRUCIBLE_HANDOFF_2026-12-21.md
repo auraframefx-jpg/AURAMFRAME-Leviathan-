@@ -228,3 +228,27 @@ Reinspection confirms the AST/projection split is already implemented on PR #125
 Fresh main `settings.gradle.kts` blob `3d6f4d5b18b811588c7a9470e818507b4d8eac3e` registers exactly five non-Android projects and no `:app`; `:app:testDebugUnitTest` remains unavailable. PR #12/#13/#14 remain closed/merged historical lineages at their recorded heads; exact-head workflow lookup returned only their historical failures (PR #12 provisioning, PR #13 provisioning, PR #14 Kotlin compilation). PR #30/#31 are also closed/merged; their historical validator failures must remain distinct from later successful remediation branches. No new PR #13 run was found. The previously delivered alert for run 46491597918 / SHA 554f6c920905dad700774c8323bf723a4087159b is not repeated.
 
 No source code was changed in this run. No local tests/builds were executed. HOLD / UNSEALED; no merge, authority promotion, canonical receipt, execution admission, or Stage 3 sealing.
+
+
+## Fresh exact-head evidence — 2026-12-21 19:39 UTC
+
+### PR #129 current head and CI
+
+Current source head: `eadfffe454e8e36f11591ef1705625f750adfa01` on `integration/run-11-language-engineering-bridge-2026-12-20`; commit metadata confirms the handoff-only change. Exact-SHA workflow lookup returned:
+
+- [Crucible JVM Gate 50882311004](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/50882311004), job 157056804120: raw job log reports `BUILD SUCCESSFUL`, 15 actionable tasks, `TOTAL: tests=140 failures=0 errors=0 skipped=0`, and `CRUCIBLE_RESULT=PASS`. The generated PR merge context is tested, not a standalone source checkout. Downloaded artifact 17473930975 (17,283 bytes); independent ZIP SHA-256 `1961c50cc9fb9982f92ae0d5308ff9d387382c9dedb8093a0c6bd563f3310f7d`, matching GitHub metadata. Its 18 JUnit XML files total 140 tests, zero failures/errors/skips; all 18 XML hashes match the embedded manifest and all 19 manifest payload entries verify.
+- [Kotlin Gradle CI 50882310980](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/50882310980), job 157056803359: raw log reports test stage `BUILD SUCCESSFUL` (19 actionable tasks) and configured module build `BUILD SUCCESSFUL` (44 actionable tasks; 26 executed, 18 up-to-date). Downloaded artifact 17471899396 (53,450 bytes); independent ZIP SHA-256 `f0ad84e91c77d5ec1ddaa49da8779246c6c0fa573dee352e858dbb38e3e63371`, matching GitHub metadata. Four Gradle HTML module summaries parse as kernel-core 87 + language-core 52 + desktop-bridge 1 + registry validator 19 = 159; all four report zero failures and zero skipped. Difference from Crucible's 140 is the additional validator module in Gradle report scope.
+
+### PR #133 exact-head log refresh
+
+PR #133 remains open/draft at source head `563fe4d686efa93bc24839a41211c155d8bb4a1a`; exact-head run 50782131558 remains successful. Both raw jobs were retrieved: registry job 156710898699 (`BUILD SUCCESSFUL`, 4 actionable tasks) and language-core job 156710898976 (`BUILD SUCCESSFUL`, 6 actionable tasks). Existing independent archive/XML verification remains 22 registry + 20 language = 42 tests, zero failures/errors/skips; no new artifact download was needed in this checkpoint.
+
+### PR #113 validator schema/count checkpoint
+
+PR #121's declared dependency identifies PR #113 exact source head `6a2cdbae3c877c75327645c1e1d32628c1a827fe`. Exact-SHA workflow lookup returned successful [MetaRunisticGlyphography Validator 50127914563](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/50127914563). Job 154567075805 raw log confirms Java 25 module toolchain, Java 26 daemon, `:tools:mt-reg-validator:test`, `BUILD SUCCESSFUL`, and 4 actionable tasks. Downloaded artifact 17150561857 (1,549 bytes); independent ZIP SHA-256 `040cefcfcd23bbfcb7deff7ef244d7e73ce9d5bf099f03f1742be599cca3c4d7`, matching GitHub metadata. Its single JUnit XML reports 14 tests, zero failures/errors/skips; embedded XML digest `e3c3d0bb8f8cc6a23fb58600b98d08bc8abe7c76b27a91e95b402e66606717cf` matches the extracted XML. This validates PR #113's focused schema/count slice, not registry-wide unresolved-reference completeness. PR #121 is a downstream CLI evidence-preservation slice; no review threads were returned for #113 or #121.
+
+### Current repository checkpoints
+
+Fresh main `settings.gradle.kts` remains blob `3d6f4d5b18b811588c7a9470e818507b4d8eac3e`, registering kernel-core, language-core, shared-core, desktop-bridge and `:tools:mt-reg-validator`, but no `:app`; `:app:testDebugUnitTest` remains unavailable. PR #12/#13/#14 and #30/#31 are closed/merged historical lineages. PR #13 exact-head lookup for `554f6c920905dad700774c8323bf723a4087159b` still returns only the already-delivered failed run 46491597918; this alert is not repeated. PR #33 currently has nine unresolved review threads, including source discrepancy preservation, four missing reconciliation topics, known-field schema coverage, duplicate YAML keys, trailing YAML documents, exact integer counts, and receipt-bound quarantine digest identity. No review thread was resolved.
+
+No runtime source changes, local tests/builds, branch synchronization, merge, authority promotion, canonical receipt, execution admission or Stage 3 sealing occurred. DRAFT / HOLD / UNSEALED remains.
