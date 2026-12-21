@@ -299,8 +299,8 @@ class RegistryValidatorContractTest {
     @Test
     fun `duplicate YAML mapping keys are rejected without choosing a winner`() {
         val duplicate = registry().replaceFirst(
-            "    authority_effect: \"NONE\"\\n",
-            "    authority_effect: \"NONE\"\\n    authority_effect: \"EXECUTE\"\\n",
+            "    authority_effect: \"NONE\"\n",
+            "    authority_effect: \"NONE\"\n    authority_effect: \"EXECUTE\"\n",
         )
         val report = validate(duplicate)
 
@@ -311,7 +311,7 @@ class RegistryValidatorContractTest {
 
     @Test
     fun `a second YAML document is rejected rather than ignored`() {
-        val trailingDocument = registry() + "\\n---\\nextra_document: true\\n"
+        val trailingDocument = registry() + "\n---\nextra_document: true\n"
         val report = validate(trailingDocument)
 
         assertEquals(ValidationDisposition.REJECTED, report.disposition)
