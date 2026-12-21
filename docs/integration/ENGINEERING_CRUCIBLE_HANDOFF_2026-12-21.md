@@ -150,3 +150,31 @@ No merge, branch synchronization, canonical receipt, authority promotion, execut
 - PRs #12/#13/#14 are closed and merged historical lineages. PR #13 current merged head is `add03f5f47a3327a5395c96a835708e76b709a67`; do not repeat the already-delivered run 46491597918 alert.
 
 Disposition: documentation evidence only; no merge, authority promotion, canonical receipt, execution admission, or Stage 3 seal.
+
+
+## Exact-head artifact reconciliation — 2026-12-21 16:35 UTC
+
+### PR #129 exact source head and fresh workflows
+
+Source SHA: `0d905d2c6d7ed2a5d4e2c2d88a4fe93775aebe97` (PR #129 remains open/draft; base `main` at `f30905f19154869cd35225fabd3fa74113afc9bc`). Exact commit workflow lookup returned:
+
+- [Crucible JVM Gate 50823877164](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/50823877164), job 156853202732 — success. Raw job log retrieved. Artifact 17447787449, 17,250 bytes. Downloaded ZIP SHA-256 independently computed as `d6ea5976dad065cef7b1e6c8a6a33ba1f56efcfcced23281bbb912b5cad0028c`, matching Actions artifact metadata and raw upload log. ZIP contains gate log, SHA manifest, and 18 JUnit XML files. All 18 XML files parsed: kernel-core 87 + language-core 52 + desktop-bridge 1 = **140 tests, 0 failures, 0 errors, 0 skipped**. All manifest entries reconciled.
+- [Kotlin Gradle CI 50823877172](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/50823877172), job 156853201761 — success. Raw job log retrieved. Artifact 17447442129, 53,484 bytes. Downloaded ZIP SHA-256 independently computed as `953c43989dcba1eadcea10618f6859a2e63863aa27390fe8fdb8a670494a0909`, matching Actions artifact metadata. Parsed Gradle HTML report summaries: kernel-core 87 + language-core 52 + registry validator 19 + desktop-bridge 1 = **159 tests, 0 failures, 0 skipped**. The 159 and 140 totals are different task scopes; the Gradle report includes the separate 19-test registry validator, while Crucible's JUnit archive covers only kernel-core, language-core and desktop-bridge.
+
+The Kotlin job's continuity-record append job was skipped; its log endpoint was not required for the primary test result. No `:app` task was executed.
+
+### Validator follow-up heads
+
+- PR #121 exact head `7410f04dc761873c2380b82455339a10ed71eafb`: exact-head run [50362226839](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/50362226839) success; validator job 155366964266 success. The prior exact-head evidence comment records 16 JUnit tests, zero failures/errors/skips and independently verified artifact digest `f24b23855634c45726546bf1ad805609b4e0e8c31206bf0fba826af5cf5d61ab`. PR #121 remains draft and is based on PR #113 head `6a2cdbae3c877c75327645c1e1d32628c1a827fe`.
+- PR #132 exact head `f36d89fd22f06f3f723e3a9f6de105aa81e82708`: exact-head run [50715370389](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/50715370389) success; language-core and registry jobs succeeded. This is an architecture-document trigger coverage slice, not a fresh PR #33 validation.
+- PR #119 exact head `4c6d5e7a4444acfe3795ff6ccc68c02890f9e026`: open/draft documentation reconciliation PR; exact-head pull_request workflow lookup returned no runs.
+
+### Current integration and historical gates
+
+PR #33 remains open/draft at `a850f90b174285e8964b6190234a6ad83a359ded`, base SHA `ce55de180007656c91f76af585fd01a3e554817d`, mergeable=false, with nine unresolved inline review threads. Exact-head pull_request workflow lookup returned no runs. The receipt-bound quarantine digest mismatch remains an explicit contract hold: contradicted-ingestion quarantine registration uses the raw payload digest, while admission checks the proposal/receipt-bound digest. No identity substitution or admission change is made without resolving that binding contract.
+
+Current main remains `f30905f19154869cd35225fabd3fa74113afc9bc`. Its root settings do not register `:app`; `:app:testDebugUnitTest` is unavailable. PRs #12, #13 and #14 are closed/merged historical lineages; preserve their individual baseline failure causes and do not conflate them with later validator/language remediation. No new PR #13 exact-head run was returned in this inspection. Do not repeat the already-delivered alert for run 46491597918 / SHA 554f6c920905dad700774c8323bf723a4087159b.
+
+The current open draft language chain remains #120 → #125 → #130 → #131. PR #33's nine review findings remain open. The existing language slices should be extended only after focused coverage review; do not duplicate Unicode snapshot or ordered graph implementations.
+
+No source implementation, merge, branch synchronization, canonical receipt, authority promotion, execution admission or Stage 3 sealing was performed by this evidence update. CI and artifact verification remain evidence only.
