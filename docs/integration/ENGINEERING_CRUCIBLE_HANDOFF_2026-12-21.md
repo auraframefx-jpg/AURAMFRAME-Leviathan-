@@ -81,3 +81,51 @@ This is a controlled reconciliation slice from PR #113, not a wholesale replacem
 Exact-head workflow run [50782131558](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/50782131558) was created and observed queued, then validator job 156710898699 in progress and language-core job 156710898976 queued. Artifact listing was empty at that point; a raw log request returned BlobNotFound while the job was still running. Therefore no CI result is claimed for PR #133 yet. Re-query this exact SHA, then retrieve both raw job logs and artifacts after completion.
 
 PR #33's current-main compare is `diverged`, 34 ahead / 488 behind, merge base `a96ff2749a9f5b35957c27b92145e76fc7ac8378`; its recorded base SHA compare is 88 ahead / 0 behind. Do not synchronize the 488-commit delta without reviewing it. The receipt-bound quarantine digest contract remains unresolved and untouched.
+
+
+## Exact-head reconciliation addendum — PR #133 and language-core chain, 2026-12-21
+
+This section supersedes the earlier provisional PR #133 paragraph above.
+
+### PR #133 completed evidence
+
+Draft PR [#133](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/pull/133) remains open at exact source head `563fe4d686efa93bc24839a41211c155d8bb4a1a`, stacked on PR #33 exact head `a850f90b174285e8964b6190234a6ad83a359ded`.
+
+Pull-request workflow [50782131558](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/50782131558) completed successfully. Jobs:
+- Registry validator job 156710898699 — success; raw log confirms artifact upload and SHA-256.
+- Language-core job 156710898976 — success; raw log confirms artifact upload and SHA-256.
+
+Artifact metadata and raw upload-log digests agree:
+- Registry JUnit artifact 17429926557, 1,772 bytes, SHA-256 `8d358e5e15ea963d2f2d979a3adf291444576f26fc4a9ea5e8112420be36609b`.
+- Language-core JUnit artifact 17430455230, 3,059 bytes, SHA-256 `cce03de34b0ba6ea48324d33ff6851a53cc95a96d8b8291ce2c7248624c634cb`.
+
+JUnit summaries recorded by the exact-head run: registry 22 tests and language-core 20 tests; both jobs successful. These totals are report summaries, not independently downloaded-and-reparsed XML in this run. Do not claim independent archive rehashing for these two artifacts based only on metadata/log agreement.
+
+### Language-core dependency chain
+
+The current open draft sequence is:
+- PR #120, ordered composition graph, head `342b320093a00735a2a7e40be7a258756986a0b1`, base PR #119 head `03fba92e16dbcab95417e94f1c1823225a71a17b`; exact-head workflow 50328271687 success.
+- PR #125, AST composition / geometric projection boundary, head `359c833e98921c142a943a7bc554ca1b667fd354`, base PR #120 head; exact-head workflow 50488200047 success.
+- PR #130, defensive AST ownership, head `0f42a69f714ede143af52a9ef89b7689b076570e`, base PR #125 head; previously recorded 48/48 exact-head success.
+- PR #131, operator/operand graph edges, head `8f0659206fa73d946fd8afbf31174e43fef2c392`, base PR #130 head; exact-head workflow 50667348272 success.
+
+Source review at PR #131 confirms:
+- `UnicodeSequenceSnapshot` retains raw JVM String text, UTF-16 offsets, supplementary code points, and malformed surrogate code units without U+FFFD replacement or normalization.
+- `NineRunes.kt` preserves exact case/script distinctions including Cyrillic Я U+042F.
+- `RuneAst.kt` separates `parseStructure` from `projectGeometry`; AST composition carries unresolved segments separately from geometric projections.
+- `RuneCompositionGraph.kt` represents compound constituent order and explicit operator-operand edges; unresolved segments remain nodes with `MappingEpistemicStatus.UNRESOLVED`.
+- `GeometricProtocol.kt` remains a separate geometry model.
+
+The language-core implementation slices requested earlier are therefore already represented in open draft PRs #120/#125/#130/#131; next work should inspect their focused tests and actual coverage before adding another overlapping implementation. The graph builder currently traverses top-level expression statements and recursively preserves compound and operator operands. Confirm all relevant tests cover nested expressions and unresolved leaves before claiming full grammar coverage.
+
+### PR #129 exact-head CI
+
+PR #129 remains open/draft at source head `d6529f1507696dbebe1d150da2330c8f939a4f19`.
+- Crucible JVM Gate [50782231626](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/50782231626): job 156711245311 success; artifact 17429732704, SHA-256 `9ca2473a58bf0fdbf5b4ed9ac433ee4d164d8697c5613cfce6a5fd0a7bf1c9b7`.
+- Kotlin Gradle CI [50782231616](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/50782231616): test job 156711244551 success; artifact 17429397118, SHA-256 `8b28303d7587e555cc6cb98e569bb36f9a8e7a7a8ce8acbbd3c8ad6b2aa571d8`. The raw job log confirms successful completion; the HTML report summary remains the 159-test scope documented above.
+
+The current open-PR inventory includes #133, #132, #131, #130, #129, #125, #120, #119, #113 and #33. PRs #30/#31 are merged historical lineages, not active draft heads.
+
+The inspected `main/settings.gradle.kts` still includes kernel-core, language-core, shared-core, desktop-bridge and `:tools:mt-reg-validator`; it does not include `:app`. `:app:testDebugUnitTest` remains unavailable.
+
+No merge, branch synchronization, canonical receipt, authority promotion, execution admission or Stage 3 sealing is authorized by this addendum.
