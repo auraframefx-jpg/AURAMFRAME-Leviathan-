@@ -129,3 +129,24 @@ The current open-PR inventory includes #133, #132, #131, #130, #129, #125, #120,
 The inspected `main/settings.gradle.kts` still includes kernel-core, language-core, shared-core, desktop-bridge and `:tools:mt-reg-validator`; it does not include `:app`. `:app:testDebugUnitTest` remains unavailable.
 
 No merge, branch synchronization, canonical receipt, authority promotion, execution admission or Stage 3 sealing is authorized by this addendum.
+
+
+## Exact-head refresh — 2026-12-21 13:38 UTC
+
+### PR #129 current head
+- Source SHA: `643fad2f20731804446b909c962e9da58a8f2ca8`.
+- Pull-request workflow lookup for this exact SHA returned successful runs: Crucible JVM Gate `50812612121`; Kotlin Gradle CI `50812611650`.
+- Crucible job `156814308854`: raw log reports JDK 26.0.2 daemon and JDK 21 toolchain, Gradle `BUILD SUCCESSFUL`, 15/15 actionable tasks, kernel-core 87 + language-core 52 + desktop-bridge 1 = 140 tests, zero failures/errors/skips; `CRUCIBLE_RESULT=PASS`.
+- Crucible artifact `17441873958`, `crucible-evidence-50812612121-1`, GitHub digest `sha256:5891e22494c407f584bd0ce35a93653386c09dc21e75bcbd5435b23d46dc8efc`. Artifact metadata retrieved; archive not independently downloaded/rehash-verified in this refresh.
+- Kotlin Gradle job `156814307920`: raw log reports Gradle `BUILD SUCCESSFUL`, first task group 19/19 actionable tasks, overall 44 tasks (26 executed, 18 up-to-date). The test report artifact is `17441749408`, digest `sha256:60b8b94bad2f9e5d7d2956649a0491519908038e1a0dca0854348328051b73d0`. Artifact metadata retrieved; archive not independently downloaded/rehash-verified in this refresh. The prior 159-report count belongs to predecessor head `d6529f...`; do not transfer it to this head without parsing this run's reports.
+- A post-action log endpoint for the skipped continuity-record job returned BlobNotFound; the primary test job and Crucible job logs were retrieved successfully.
+
+### PR #133 current head
+- Exact source SHA remains `563fe4d686efa93bc24839a41211c155d8bb4a1a`; exact-head run `50782131558` remains successful, with 22 registry + 20 language-core = 42 JUnit tests. No new run was returned for this SHA.
+
+### PR #33 / application checkpoint
+- PR #33 remains at `a850f90b174285e8964b6190234a6ad83a359ded`, base `ce55de180007656c91f76af585fd01a3e554817d`, mergeable=false, with 9/9 review threads unresolved. Exact-head pull_request workflow lookup returned no runs.
+- Main `settings.gradle.kts` includes kernel-core, language-core, shared-core, desktop-bridge, and tools:mt-reg-validator; no `:app`. Thus `:app:testDebugUnitTest` remains unavailable.
+- PRs #12/#13/#14 are closed and merged historical lineages. PR #13 current merged head is `add03f5f47a3327a5395c96a835708e76b709a67`; do not repeat the already-delivered run 46491597918 alert.
+
+Disposition: documentation evidence only; no merge, authority promotion, canonical receipt, execution admission, or Stage 3 seal.
