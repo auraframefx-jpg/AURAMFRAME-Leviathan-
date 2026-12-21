@@ -178,3 +178,31 @@ Current main remains `f30905f19154869cd35225fabd3fa74113afc9bc`. Its root settin
 The current open draft language chain remains #120 → #125 → #130 → #131. PR #33's nine review findings remain open. The existing language slices should be extended only after focused coverage review; do not duplicate Unicode snapshot or ordered graph implementations.
 
 No source implementation, merge, branch synchronization, canonical receipt, authority promotion, execution admission or Stage 3 sealing was performed by this evidence update. CI and artifact verification remain evidence only.
+
+
+## Fresh exact-head audit — 2026-12-21 17:34 UTC
+
+### PR #129 current head
+
+- Current PR source head at inspection: `16b424556dee1dbc67658db7cb50261a19551b18`; PR remains open/draft, base `main` at `f30905f19154869cd35225fabd3fa74113afc9bc`.
+- Exact commit workflow lookup returns Kotlin Gradle CI [50847919093](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/50847919093) and Crucible JVM Gate [50847919233](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/50847919233); both completed successfully.
+- Raw jobs 156936934903 and 156936936800 retrieved. Both Gradle invocations in the Kotlin job report BUILD SUCCESSFUL; Crucible job reports BUILD SUCCESSFUL and `CRUCIBLE_RESULT=PASS`. Upload log digests match artifact metadata.
+- Gradle report artifact 17457779373, 53,382 bytes, digest `9c735d29000c4318ef2910b7ef13fa7af0e4534d17b90ef343f4452d59cabda1`.
+- Crucible artifact 17457393052, 17,292 bytes, digest `833834404e3193fe896bceff34b013512e62975bde153758f6d2f745c230d223`.
+- These two newest archives were not downloaded/rehashed in this audit; their digests are metadata/upload-log agreements only. Do not transfer independent ZIP hash verification from earlier workflow runs to these artifacts.
+- The Kotlin job's continuity-record append job was skipped. No `:app:testDebugUnitTest` task ran.
+
+### PR #133 current validator evidence
+
+- Exact source head remains `563fe4d686efa93bc24839a41211c155d8bb4a1a`; exact-head run [50782131558](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/50782131558) completed successfully.
+- Both raw jobs retrieved: registry validator job 156710898699 and language-core job 156710898976. Both report BUILD SUCCESSFUL.
+- Registry artifact 17429926557 digest `8d358e5e15ea963d2f2d979a3adf291444576f26fc4a9ea5e8112420be36609b`; language artifact 17430455230 digest `cce03de34b0ba6ea48324d33ff6851a53cc95a96d8b8291ce2c7248624c634cb`. Upload logs and GitHub metadata agree. This audit did not redownload those archives.
+- Existing reported JUnit totals remain 22 registry + 20 language = 42, from the prior exact-head XML reconciliation.
+
+### Fresh source-boundary observation
+
+At PR #33's exact integration branch, `RuneAstParser.parse` constructs AST statements and unresolved segments but also immediately looks up canonical geometry, validates geometric constraints, and populates `geometricProjections`. `applyOperator` also directly invokes geometric rewriting. Although the AST and composition graph types are distinct, this parser entry point still couples AST construction to geometric projection/validation. Treat this as a concrete follow-up boundary finding: introduce a separately callable AST-only parse/composition slice only after tests and callers are mapped; preserve current compatibility behavior until that slice is independently tested. Do not reinterpret geometric validation as lexical semantics or authority.
+
+The current `settings.gradle.kts` on main remains five non-Android projects and does not register `:app`. PR #33 remains open/draft, unmergeable, with nine unresolved review threads. PRs #12–14 and #30/#31 are closed/merged historical lineages. Exact PR #13 head `add03f5f47a3327a5395c96a835708e76b709a67` still has only historical failed run 50066387831 in the workflow lookup; no new PR #13 run was found. The previously delivered alert for run 46491597918 / SHA 554f6c920905dad700774c8323bf723a4087159b is not repeated.
+
+No runtime source changes, local tests, branch synchronization, merge, authority promotion, canonical receipt, execution admission, or Stage 3 sealing are claimed by this addendum. HOLD / UNSEALED remains.
