@@ -299,3 +299,42 @@ Open PR inventory includes #33, #113, #120, #125, #129, #130, #131, #133 and #13
 Re-fetched PR #33 `NineRunes.kt`, `GeometricProtocol.kt`, and `RuneAst.kt`, plus PR #125 `RuneAst.kt`. PR #33's NineRune tokenizer iterates Kotlin UTF-16 Char units; it preserves unrecognized units in unresolved text and uses UTF-16 offsets, but there is not yet a dedicated code-point-aware source-snapshot abstraction. Whitespace and the middle-dot separator are intentionally omitted from the token list, so an immutable raw-source snapshot must remain a separate layer rather than being reconstructed from tokens. The PR #33 AST parser still performs canonical glyph lookup/constraint validation inside parse; PR #125 already provides `parseStructure` and separate `projectGeometry`. Do not duplicate PR #125. No source changes were made.
 
 Main `settings.gradle.kts` blob `3d6f4d5b18b811588c7a9470e818507b4d8eac3e` still registers five non-Android projects and no `:app`; `:app:testDebugUnitTest` remains unavailable. Recent commit search returned main `f30905f19154869cd35225fabd3fa74113afc9bc` and nine prior commits; no new main commit is claimed. No local tests/builds, runtime source changes, merge, authority promotion, canonical receipt, execution admission, or Stage 3 sealing occurred. DRAFT / HOLD / UNSEALED remains.
+
+
+## Fresh exact-head audit — 2026-12-21 22:34 UTC
+
+### PR #129 — exact source SHA and independently reverified evidence
+
+Current source head at this audit: `14d0075046f7a71e10283a76f6ee51af2d483429`. Exact-SHA pull_request workflow lookup returned two completed successes:
+
+- [Crucible JVM Gate 50916064076](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/50916064076), job 157172656663. Raw log: Gradle 9.9.4, JDK 21 test JVM plus verified full JDK 26 daemon; requested tasks `:kernel-core:test :language-core:test :desktop-bridge:test`; BUILD SUCCESSFUL, 15/15 actionable tasks. Raw JUnit reconciliation: kernel-core 87 + language-core 52 + desktop-bridge 1 = **140 tests**, zero failures/errors/skips; `CRUCIBLE_RESULT=PASS`.
+- Crucible artifact 17487882421, 17,245 bytes. Downloaded ZIP SHA-256 independently recomputed as `9632db73abe1c3a13e58689267c78aa56316bb6669b00aeed9bc5532f48b79a6`, matching GitHub artifact digest and raw upload log. Archive contains 20 entries: raw gate log, manifest, 18 JUnit XML reports. All 18 XML totals reconcile to 140/0/0/0; all 19 manifest payload entries were verified against extracted bytes.
+- [Kotlin Gradle CI 50916064065](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/50916064065), test job 157172655476. Raw log: test task group BUILD SUCCESSFUL, 19 actionable tasks; subsequent configured-module build BUILD SUCCESSFUL, 44 actionable tasks (26 executed, 18 up-to-date). The registry validator, language-core, kernel-core, desktop-bridge and shared-core JVM tasks completed; iOS simulator test/link tasks were skipped on Linux. The requested build is not an Android app test.
+- Gradle report artifact 17486887624, 53,468 bytes. Downloaded ZIP SHA-256 independently recomputed as `2c3d2033e5b6b6012602f487b9c47e5f367c2cbd28e3146da77e183f3f279720`, matching GitHub artifact digest and raw upload log. Four Gradle HTML module index reports reconcile to kernel-core 87 + language-core 52 + desktop-bridge 1 + registry validator 19 = **159 tests**, zero failures/skips. This archive contains HTML reports, not JUnit XML.
+- The 140-versus-159 difference is task/report scope: Crucible intentionally excludes the 19-test registry validator. Do not call it a discrepancy.
+
+The Crucible archive also confirms the current language test inventory includes `UnicodeSequenceSnapshotTest`, `UnicodeSourceSnapshotTest`, `RuneAstCompositionSeparationTest`, `RuneCompositionGraphTest`, and `RuneAstParserTest`. This is test-execution evidence in the generated PR merge context, not semantic or architectural ratification.
+
+### PR #132 — documentation workflow trigger
+
+PR #132 remains open/draft at exact source head `f36d89fd22f06f3f723e3a9f6de105aa81e82708`. Existing run [50715370389](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/50715370389) is associated with that exact head and succeeded: language-core 20/20 and registry validator 18/18. Its two downloaded artifacts were independently verified in the existing PR comment; this audit reconfirmed artifact metadata, job identities, and exact SHA binding. This validates the docs path-filter change only.
+
+### Source review correction and language implementation status
+
+The current PR #33 branch `integration/language-registry-unified-2026-12-05` at `a850f90b174285e8964b6190234a6ad83a359ded` already contains `UnicodeSequenceSnapshot.kt` and `UnicodeSequenceSnapshotTest.kt`. The snapshot preserves the raw JVM String, ordered code-point units, UTF-16 half-open spans, supplementary pairs, and isolated surrogate code units marked malformed without U+FFFD replacement. This supersedes any earlier wording in this handoff suggesting that PR #33 has no dedicated Unicode source snapshot abstraction. It does not mean the PR #33 tokenizer consumes the snapshot: `NineRune.tokenize` still walks UTF-16 Char indices and omits whitespace/middle-dot separators from token output. Keep raw snapshot and tokenization distinct.
+
+Fresh source review also confirms:
+- `NineRunes.kt` preserves exact case/script identity, including Cyrillic Я U+042F versus Latin R U+0052; do not normalize.
+- `GeometricProtocol.kt` remains a separate geometric model.
+- PR #125 is the structural AST / geometric projection boundary; its branch name must be taken from current PR metadata, not inferred from older handoff prose.
+- PR #131's current graph source SHA `8f0659206fa73d946fd8afbf31174e43fef2c392` represents ordered compound constituents and explicit operator-to-operand edges. Its tests cover unresolved leaves, raw spans, supplementary and malformed surrogate source, and immutable graph collections. These are focused tested cases, not proof of full grammar coverage.
+- PR #33's validator still uses narrowing `.asInt(-1)` for system and counterpart counts and lacks the strict YAML/inventory remediation present in PR #133. PR #133 is the controlled remediation branch; preserve PR #33's stricter malformed unresolved-record shape checks and source fields when reconciling.
+- Registry-wide reference accounting is still not implemented: explicitly listed unresolved entries do not prove that every symbol reference is classified.
+
+### Current integration boundaries
+
+Main `settings.gradle.kts` blob `3d6f4d5b18b811588c7a9470e818507b4d8eac3e` still registers five projects and no `:app`; `:app:testDebugUnitTest` remains unavailable. PR #13 exact-head lookup still returns only the already-recorded failed run 50066387831 for head `add03f5f47a3327a5395c96a835708e76b709a67`; no new run was found. Do not repeat the previously delivered alert for run 46491597918 / SHA 554f6c920905dad700774c8323bf723a4087159b.
+
+PR #33's nine unresolved review threads remain open. In particular, four reconciliation topics (repository identity, OSync, ShatterFrame, and resonance/ocular metrics) must remain discoverable; receipt-bound quarantine digest identity remains a security design issue and is not changed here. The PR #33 base divergence warning remains: compare against current main before any synchronization and inspect the complete delta; no force update.
+
+No Kotlin/runtime source was changed in this audit. No local tests/builds are claimed. No merge, authority promotion, canonical receipt, execution admission, or Stage 3 sealing occurred. DRAFT / HOLD / UNSEALED remains.
