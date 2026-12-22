@@ -400,3 +400,42 @@ No source changes, merges, branch rewrites, authority promotion, canonical recei
 - PRs #12/#13/#14 are closed/merged historical lineages. PR #13 current head is `add03f5f47a3327a5395c96a835708e76b709a67`; run 46501331208 cited in its body belongs to different SHA `0eb04e9c2a304170671e370f3fa36925439c1671`. Do not transfer that result to the current merged head. Do not repeat the previously delivered run 46491597918 / SHA 554f6c920905dad700774c8323bf723a4087159b alert.
 
 No runtime source, tests, registry mappings, branch topology, or authority state changed in this reconciliation. No local build/test is claimed. Draft / HOLD / UNSEALED remains.
+
+
+## Exact-head evidence reconciliation — 2026-12-22 (Run 11 continuation)
+
+### PR #129 current exact head
+- PR #129 source head: `a378dcadef863243a259877407778d725d839970`; base `main` at `f30905f19154869cd35225fabd3fa74113afc9bc`.
+- Crucible JVM Gate [run 50955557508](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/50955557508) and Kotlin Gradle CI [run 50955557829](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/50955557829) are completed success; Actions run records confirm exact PR head and base SHA.
+- Raw logs retrieved. Crucible ran `:kernel-core:test :language-core:test :desktop-bridge:test --rerun-tasks`; Gradle 9.9.4; BUILD SUCCESSFUL; XML totals kernel-core 87 + language-core 52 + desktop-bridge 1 = **140 tests**, zero failures/errors/skips. Gate summary: `CRUCIBLE_RESULT=PASS`.
+- Crucible artifact 17503644882 downloaded; ZIP SHA-256 independently computed as `023effc2a1a1f705831f9951bc3b536da05a5c187067554345e2a34d33a96fdc`, matching GitHub artifact metadata and upload log. Archive contains 18 JUnit XML reports; independently parsed XML totals 140/0/0/0. Embedded manifest is present.
+- Kotlin Gradle artifact 17504006785 downloaded; ZIP SHA-256 independently computed as `4b5b47f8900a8fb21d212bec3af003f76a17de35538a90a2742da32e0c0411e9`, matching GitHub metadata and upload log. Four HTML module summaries report kernel 87 + language 52 + desktop 1 + validator 19 = **159 tests**, zero failures/skips. HTML report archive contains no JUnit XML; do not describe its 159 total as XML reconciliation. Build and test stages both report BUILD SUCCESSFUL.
+- Current PR #129 remains draft. No merge or architectural promotion.
+
+### PR #133 strict YAML / exact-count remediation
+- Exact source head `563fe4d686efa93bc24839a41211c155d8bb4a1a`; base PR #33 head `a850f90b174285e8964b6190234a6ad83a359ded`.
+- Language and Registry Conformance [run 50782131558](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/50782131558) is completed success at exact head/base. Both job logs retrieved.
+- Registry artifact 17429926557 downloaded; ZIP SHA-256 `8d358e5e15ea963d2f2d979a3adf291444576f26fc4a9ea5e8112420be36609b`, matching GitHub metadata and upload log. XML total **22**, zero failures/errors/skips; embedded manifest agrees.
+- Language artifact 17430455230 downloaded; ZIP SHA-256 `cce03de34b0ba6ea48324d33ff6851a53cc95a96d8b8291ce2c7248624c634cb`, matching GitHub metadata and upload log. XML total **20**, zero failures/errors/skips; embedded manifest agrees.
+- Combined exact-run JUnit scope: **42 tests**, zero failures/errors/skips. PR #133 remains draft and validates only its focused slice.
+
+### PR #12–#14 exact-head historical failures
+- PR #12 current merged head `bcfd6a31393bd246a8ff371bbf9a9d0afa9d386c`: runs 50066472937 (Kotlin Gradle CI) and 50066473014 (Crucible) both failed before test discovery. Raw logs show Foojay's Java 26 provision lacks `javac`, `javadoc`, and `jar`; Crucible reports no JUnit XML and TOTAL 0, HOLD. This is toolchain provisioning failure, not a test failure.
+- PR #13 current merged head `add03f5f47a3327a5395c96a835708e76b709a67`: run 50066387831 is associated with this exact head and failed on the same incomplete Java 26 toolchain. Raw gate log reports Gradle exit 1, no JUnit XML, TOTAL 0, HOLD. Artifact 17123290330 upload digest `7695a12d09e8f86d023eba76ae2369006442d2392bb1f60d64e27cfe218ca854`; archive contains gate log/manifest but no JUnit XML.
+- PR #13 body separately documents successful run 46501331208 at SHA `0eb04e9c2a304170671e370f3fa36925439c1671`; that SHA is not current merged PR #13 head. Do not transfer the green result to `add03f5...`.
+- PR #14 head `1095f04055529fb3fd7b600c830f1a4f692a3b5d`: run 46490470277 failed Kotlin compilation with unresolved `merkleRoot`, reassignment of `val`, and unresolved `inc`. No JUnit tests were discovered. Preserve as a distinct compilation failure.
+- Do not repeat the already-delivered PR #13 exact-head alert for run 46491597918 / SHA 554f6c920905dad700774c8323bf723a4087159b.
+
+### PR #33 quarantine identity test gap
+- Current PR #33 head remains `a850f90b174285e8964b6190234a6ad83a359ded`; no pull_request workflow runs are associated with that exact head.
+- Re-fetched `CognitiveBrainRuntime.kt` blob `2cb29fda2c2f29bb13b2536734fac7ddc9097acb`: `evaluateIngestionPipeline` obtains an assessment and corroborates it, but on CONTRADICTED quarantines `payload.payloadDigest.value` without comparing it to `assessment.targetPayloadDigest`. Admission later checks the proposal digest.
+- Re-fetched `CognitiveBrainTest.kt` blob `2fd0679492d8f0eae870a530ad25d41d02c9c9c3`: `test_cross_modal_mismatch_forces_unresolved_state` asserts only the returned verdict; it does not assert which digest is quarantined or that assessed and supplied payload identities match. This confirms a regression-test gap. It does not establish production reachability.
+- Existing architecture handoff explicitly reserves the receipt-bound identity-flow choice as a constitutional decision. Do not guess or mutate the kernel path. First preserve the distinction between assessed target, supplied raw payload, proposal digest, and receipt-bound digest.
+
+### Current Android boundary and repository state
+- Main `settings.gradle.kts` blob `3d6f4d5b18b811588c7a9470e818507b4d8eac3e` registers kernel-core, language-core, shared-core, desktop-bridge, and tools:mt-reg-validator; no `:app`. Therefore `:app:testDebugUnitTest` is unavailable, not failed.
+- Main latest inspected commit: `f30905f19154869cd35225fabd3fa74113afc9bc`. PR #33 remains open/draft with nine review-thread nodes; PR #129 and #133 remain open/draft. PR #12–#14 are closed/merged historical lineages.
+- PR #129 exact-head review-thread list is empty. PR #33 thread nodes were enumerated; resolve/outdated state must be inspected per thread before acting.
+- Language source files were re-fetched at PR #33 head (NineRunes, GeometricProtocol, RuneAst) and relevant test sources; no language source edits were made. Existing Unicode snapshot, AST/projection split and ordered composition graph remain the implementation baseline.
+
+No Kotlin, validator, workflow, registry-data or kernel runtime source was changed in this run. No local build/test is claimed. No merge, branch rewrite, canonical receipt, execution admission, authority promotion or Stage 3 sealing occurred. DRAFT / HOLD / UNSEALED remains.
