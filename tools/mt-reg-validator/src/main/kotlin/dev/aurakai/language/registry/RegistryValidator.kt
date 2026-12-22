@@ -231,20 +231,40 @@ class MtRegistryValidator(
                 slots.joinToString(","), expected.joinToString(","),
                 "Gallery slots must be unique and ordered."
             )
-            val ids = gallery.map { it.path("name").asText("") }
+            // Only an explicit stable gallery id can resolve a skill_id reference.
+            // Display names are not silently case-folded or converted into identifiers.
+            val explicitGalleryIds = gallery
+                .filter { it.path("id").isTextual }
+                .map { it.path("id").asText() }
+                .toSet()
             val comboRefs = root.at("/specification_registry/skill_choreographia_001/combo_rotations")
             if (comboRefs.isArray) comboRefs.forEachIndexed { comboIndex, combo ->
                 val sequence = combo.path("sequence")
                 if (sequence.isArray) sequence.forEachIndexed { stepIndex, step ->
-                    val skillId = step.path("skill_id").asText("")
-                    val knownIds = ids.map { it.uppercase().replace(' ', '_') }
-                    if (skillId !in knownIds) findings += finding(
-                        "REG-COMBO-${comboIndex + 1}-${stepIndex + 1}",
-                        ValidationPass.REGISTRY, FindingSeverity.WARNING,
-                        "/specification_registry/skill_choreographia_001/combo_rotations/$comboIndex/sequence/$stepIndex/skill_id",
-                        skillId, "reference to an existing gallery skill",
-                        "Combo reference is not reconciled with gallery naming."
-                    )
+                    val skillNode = step.path("skill_id")
+                    val skillId = if (skillNode.isTextual) skillNode.asText() else ""
+                    val referencePath = "/specification_registry/skill_choreographia_001/combo_rotations/$comboIndex/sequence/$stepIndex/skill_id"
+                    if (skillId.isEmpty()) {
+                        findings += finding(
+                            "SEM-REFERENCE-MALFORMED-${comboIndex + 1}-${stepIndex + 1}",
+                            ValidationPass.SEMANTIC, FindingSeverity.ERROR,
+                            referencePath, nodeKind(skillNode), "non-empty literal skill_id",
+                            "Combo reference is malformed; no symbol identity was inferred."
+                        )
+                    } else if (skillId !in explicitGalleryIds) {
+                        findings += finding(
+                            "REG-COMBO-${comboIndex + 1}-${stepIndex + 1}",
+                            ValidationPass.REGISTRY, FindingSeverity.WARNING,
+                            referencePath, skillId, "reference to an explicitly identified gallery skill",
+                            "Combo reference is not reconciled with an explicit gallery identifier."
+                        )
+                        findings += finding(
+                            "SEM-UNRESOLVED-REF-${comboIndex + 1}-${stepIndex + 1}",
+                            ValidationPass.SEMANTIC, FindingSeverity.WARNING,
+                            referencePath, skillId, "exact match to an explicit gallery id",
+                            "Combo symbol remains unresolved; display-name similarity is not an identity mapping."
+                        )
+                    }
                 }
             }
         }
