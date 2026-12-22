@@ -23,17 +23,24 @@ fi
 
 MODULES=(kernel-core language-core desktop-bridge)
 TASKS=( :kernel-core:test :language-core:test :desktop-bridge:test )
-LOG_FILE="build/crucible-gate.log"
+LOG_FILE="${CRUCIBLE_LOG_FILE:-build/crucible-gate.log}"
+GRADLE_TOOLCHAIN_ARGS=()
+if [[ -n "${JAVA_TOOLCHAIN_FALLBACK:-}" ]]; then
+  GRADLE_TOOLCHAIN_ARGS+=("-PjavaToolchainFallback=${JAVA_TOOLCHAIN_FALLBACK}")
+fi
+if [[ -n "${GRADLE_JAVA_INSTALLATIONS_FROM_ENV:-}" ]]; then
+  GRADLE_TOOLCHAIN_ARGS+=("-Dorg.gradle.java.installations.fromEnv=${GRADLE_JAVA_INSTALLATIONS_FROM_ENV}")
+fi
 mkdir -p build
 
 {
   echo "CRUCIBLE_GATE_MODULES=${MODULES[*]}"
   echo "CRUCIBLE_GATE_STARTED_UTC=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-  echo "COMMAND=./gradlew ${TASKS[*]} --rerun-tasks --console=plain"
+  echo "COMMAND=./gradlew ${TASKS[*]} ${GRADLE_TOOLCHAIN_ARGS[*]} --rerun-tasks --console=plain"
 } | tee "$LOG_FILE"
 
 set +e
-./gradlew "${TASKS[@]}" --rerun-tasks --console=plain 2>&1 | tee -a "$LOG_FILE"
+./gradlew "${TASKS[@]}" "${GRADLE_TOOLCHAIN_ARGS[@]}" --rerun-tasks --console=plain 2>&1 | tee -a "$LOG_FILE"
 GRADLE_EXIT_CODE=${PIPESTATUS[0]}
 set -e
 

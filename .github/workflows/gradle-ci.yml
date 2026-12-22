@@ -14,35 +14,60 @@ permissions:
 
 jobs:
   test:
-    name: Tests (JDK 21 / Gradle)
+    name: Tests (Temurin 27 primary / Temurin 25 fallback)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-      - name: Set up JDK 21
+      - name: Set up Temurin 25 fallback toolchain
         uses: actions/setup-java@v6
         with:
           distribution: temurin
-          java-version: "21"
+          java-version: "25"
 
-      - name: Set up JDK 26 Gradle daemon JVM
+      - name: Set up Temurin 27 primary Gradle daemon JVM
         uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: "26"
+          java-version: "27"
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v6
       - name: Run module tests
         run: ./gradlew --no-daemon test
       - name: Build configured modules
         run: ./gradlew --no-daemon build
+      - name: Hash Temurin 27 JUnit reports
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p build
+          find . -path '*/build/test-results/test/*.xml' -type f -print0 2>/dev/null | sort -z | xargs -0 -r sha256sum > build/gradle-jdk27-junit.sha256
+      - name: Run full module tests with Temurin 25 fallback
+        if: always()
+        env:
+          ORG_GRADLE_PROJECT_javaToolchainFallback: kernel-core:25,language-core:25,shared-core:25,desktop-bridge:25,mt-reg-validator:25
+        run: ./gradlew --no-daemon test --rerun-tasks -Dorg.gradle.java.installations.fromEnv=JAVA_HOME_25_X64
+      - name: Build configured modules with Temurin 25 fallback
+        if: always()
+        env:
+          ORG_GRADLE_PROJECT_javaToolchainFallback: kernel-core:25,language-core:25,shared-core:25,desktop-bridge:25,mt-reg-validator:25
+        run: ./gradlew --no-daemon build --rerun-tasks -Dorg.gradle.java.installations.fromEnv=JAVA_HOME_25_X64
+      - name: Hash Temurin 25 JUnit reports
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p build
+          find . -path '*/build/test-results/test/*.xml' -type f -print0 2>/dev/null | sort -z | xargs -0 -r sha256sum > build/gradle-jdk25-junit.sha256
       - name: Upload test reports
         if: always()
         uses: actions/upload-artifact@v7
         with:
           name: gradle-test-reports
-          path: "**/build/reports/tests/test"
+          path: |
+            **/build/reports/tests/test
+            build/gradle-jdk27-junit.sha256
+            build/gradle-jdk25-junit.sha256
           if-no-files-found: warn
           retention-days: 14
 

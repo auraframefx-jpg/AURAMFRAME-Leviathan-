@@ -29,23 +29,41 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v7
 
-      - name: Set up Java 25 module toolchain
+      - name: Set up Temurin 25 LTS fallback toolchain
         uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "25"
 
-      - name: Set up Java 26 Gradle daemon JVM
+      - name: Set up Temurin 27 primary Gradle daemon JVM
         uses: actions/setup-java@v6
         with:
           distribution: temurin
-          java-version: "26"
+          java-version: "27"
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v6
 
-      - name: Run validator tests
-        run: ./gradlew :tools:mt-reg-validator:test -PjavaToolchainFallback=mt-reg-validator:25 -Dorg.gradle.java.installations.fromEnv=JAVA_HOME_25_X64 --no-daemon --stacktrace
+      - name: Run validator tests on Temurin 27
+        run: ./gradlew :tools:mt-reg-validator:test --no-daemon --stacktrace --rerun-tasks
+
+      - name: Hash Temurin 27 validator JUnit reports
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p build/mt-reg-validator-evidence
+          find tools/mt-reg-validator/build/test-results/test -type f -name '*.xml' -print0 2>/dev/null | sort -z | xargs -0 -r sha256sum > build/mt-reg-validator-evidence/junit-jdk27.sha256
+
+      - name: Run validator tests on Temurin 25 fallback
+        if: always()
+        run: ./gradlew :tools:mt-reg-validator:test -PjavaToolchainFallback=mt-reg-validator:25 -Dorg.gradle.java.installations.fromEnv=JAVA_HOME_25_X64 --no-daemon --stacktrace --rerun-tasks
+
+      - name: Hash Temurin 25 validator JUnit reports
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p build/mt-reg-validator-evidence
+          find tools/mt-reg-validator/build/test-results/test -type f -name '*.xml' -print0 2>/dev/null | sort -z | xargs -0 -r sha256sum > build/mt-reg-validator-evidence/junit-jdk25.sha256
 
       - name: Generate JUnit SHA-256 manifest
         if: always()
@@ -65,5 +83,7 @@ jobs:
           path: |
             tools/mt-reg-validator/build/test-results/test/*.xml
             build/mt-reg-validator-evidence/junit-sha256.txt
+            build/mt-reg-validator-evidence/junit-jdk27.sha256
+            build/mt-reg-validator-evidence/junit-jdk25.sha256
           if-no-files-found: warn
           retention-days: 30

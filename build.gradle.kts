@@ -1,4 +1,5 @@
 import org.gradle.api.plugins.JavaPluginExtension
+import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension
 
 plugins {
@@ -24,10 +25,16 @@ subprojects {
         mavenCentral()
     }
 
-    val selectedToolchain = javaToolchainFallbacks[name] ?: 26
+    val selectedToolchain = javaToolchainFallbacks[name] ?: 27
 
     plugins.withId("org.jetbrains.kotlin.jvm") {
         extensions.configure<KotlinJvmProjectExtension> {
+            jvmToolchain(selectedToolchain)
+        }
+    }
+
+    plugins.withId("org.jetbrains.kotlin.multiplatform") {
+        extensions.configure<KotlinMultiplatformExtension> {
             jvmToolchain(selectedToolchain)
         }
     }
