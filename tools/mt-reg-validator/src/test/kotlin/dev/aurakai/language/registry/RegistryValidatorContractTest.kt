@@ -353,4 +353,19 @@ class RegistryValidatorContractTest {
         })
     }
 
+
+    @Test
+    fun comboSkillIdsWithoutExplicitGalleryIdsRemainUnresolved() {
+        val report = validate()
+        val unresolved = report.findings.filter { it.id.startsWith("SEM-UNRESOLVED-REF-") }
+
+        assertEquals(
+            setOf("ENCHANTMENT_BURST", "HARMONIC_ACCELERATION"),
+            unresolved.map { it.observed }.toSet(),
+        )
+        assertTrue(unresolved.all { it.severity == FindingSeverity.WARNING })
+        assertTrue(unresolved.all { it.sourcePath.contains("/combo_rotations/") })
+        assertTrue(unresolved.all { it.expected == "exact match to an explicit gallery id" })
+        assertTrue(unresolved.all { it.authorityEffect == "NONE" })
+    }
 }
