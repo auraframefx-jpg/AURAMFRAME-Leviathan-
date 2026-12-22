@@ -375,3 +375,28 @@ No Kotlin/runtime source was changed in this audit. No local tests/builds are cl
 - PRs #134–#137 are open non-draft Dependabot proposals; do not fold their updates into kernel-core without separate dependency review.
 
 No source changes, merges, branch rewrites, authority promotion, canonical receipts, execution admission, or Stage 3 sealing occurred. Draft / HOLD / UNSEALED remains.
+
+
+## Exact-head evidence reconciliation — 2026-12-22
+
+### PR #129 current source head
+- Exact PR head: `9c34c218d6e4a1fd3ee070cc7cb2386b1ecc93c6`, base `main` at `f30905f19154869cd35225fabd3fa74113afc9bc`.
+- Kotlin Gradle CI run [50946128971](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/50946128971) and Crucible JVM Gate run [50946129056](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/50946129056) both completed successfully. Actions API confirms each run's PR head SHA is exactly the source head above; both are pull_request events.
+- Raw job logs retrieved. Crucible command ran `:kernel-core:test :language-core:test :desktop-bridge:test --rerun-tasks`; Gradle exit 0; XML totals: kernel-core 87 + language-core 52 + desktop-bridge 1 = **140**, zero failures/errors/skips. `CRUCIBLE_RESULT=PASS`.
+- Crucible artifact 17498634160 downloaded. ZIP SHA-256 independently verified against GitHub artifact metadata and upload log: `2dc0d4720f82ba794256ffe195be4b14b092999d6cc6c4735ab234b37565646d`. All 18 JUnit XML reports total 140, zero failures/errors/skips; embedded manifest was present.
+- Kotlin Gradle artifact 17500496089 downloaded. ZIP SHA-256 independently verified against GitHub metadata and upload log: `72c552154c54d293fd425d6fce3c59fa476b81b309e6785f74e3d1305bf0357e`. Four HTML module summaries total 87 kernel + 52 language + 1 desktop + 19 validator = **159**, zero failures/skips. This is HTML-summary reconciliation, not JUnit XML reconciliation; Crucible excludes the validator module by design.
+
+### PR #133 strict YAML / exact-count remediation
+- Exact source head `563fe4d686efa93bc24839a41211c155d8bb4a1a`, base PR #33 head `a850f90b174285e8964b6190234a6ad83a359ded`.
+- Language and Registry Conformance run [50782131558](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/50782131558) completed successfully; Actions API confirms exact PR #133 head and base association. Both jobs and raw logs retrieved.
+- Validator JUnit artifact 17429926557: **22 tests**, 0 failures/errors/skips. ZIP SHA-256 independently matches metadata and upload log: `8d358e5e15ea963d2f2d979a3adf291444576f26fc4a9ea5e8112420be36609b`; embedded XML hash manifest matches the extracted XML.
+- Language-core JUnit artifact 17430455230: **20 tests**, 0 failures/errors/skips. ZIP SHA-256 independently matches metadata and upload log: `cce03de34b0ba6ea48324d33ff6851a53cc95a96d8b8291ce2c7248624c634cb`; all three XML hashes match the embedded manifest. Combined exact-run scope is **42 tests**, zero failures/errors/skips.
+- PR #133 remains draft and stacked on PR #33. CI validates this focused remediation only; it does not validate all of PR #33 or resolve its review threads.
+
+### Current integration boundary
+- PR #33 remains open/draft at `a850f90b174285e8964b6190234a6ad83a359ded`; exact-head pull_request workflow lookup returns no runs. Nine review threads remain; recheck their outdated/resolved state before acting.
+- Source-confirmed quarantine digest mismatch remains unmodified. Prior source/history notes explicitly reserve the choice of receipt-bound identity flow as a constitutional contract decision. Do not guess or change this boundary without a user decision. Production reachability has not been established.
+- Main `settings.gradle.kts` blob `3d6f4d5b18b811588c7a9470e818507b4d8eac3e` registers kernel-core, language-core, shared-core, desktop-bridge and tools:mt-reg-validator; it does not register `:app`. Therefore `:app:testDebugUnitTest` remains unavailable, not a failed test.
+- PRs #12/#13/#14 are closed/merged historical lineages. PR #13 current head is `add03f5f47a3327a5395c96a835708e76b709a67`; run 46501331208 cited in its body belongs to different SHA `0eb04e9c2a304170671e370f3fa36925439c1671`. Do not transfer that result to the current merged head. Do not repeat the previously delivered run 46491597918 / SHA 554f6c920905dad700774c8323bf723a4087159b alert.
+
+No runtime source, tests, registry mappings, branch topology, or authority state changed in this reconciliation. No local build/test is claimed. Draft / HOLD / UNSEALED remains.
