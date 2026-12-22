@@ -16,6 +16,7 @@ A unified language-regenerative kernel and composite, polygate-expandable cognit
 - [Project Continuity Checkpoint](checkpoints/IGNIS_ZERO_ARCHITECTURE_CONTINUITY_2026-12-18.md) — durable owner-directed handoff, current repository baseline, open questions, and next actions.
 - [Canonical Continuity Entry](docs/CONTINUITY.md) — repository/branch anchor, governing distinctions, durable records, and current GO sequence.
 - [Repository Integration Crosswalk](docs/INTEGRATION_CROSSWALK.md) — preserved source lineages, relationship taxonomy, reconciliation workstreams, and admission boundaries.
+- [Engineering & Language Convergence Bridge](docs/integration/ENGINEERING_LANGUAGE_CONVERGENCE_BRIDGE_2026-12-20.md) — connects Run 11 engineering/Crucible evidence, AVINYA language architecture, UGIA-001, WP-05/LRE-001, SoulScript, and kernel admission boundaries; HOLD / UNSEALED.
 - [Build Continuity Ledger](docs/BUILD_CONTINUITY_CHECKPOINT.md) — append-only build and project continuity history.
 - [Build & Test Guide](docs/BUILD_AND_TEST.md) — build and test instructions.
 - [Current Build State](docs/CURRENT_BUILD_STATE.md) — implementation and verification status; check its revision and CI evidence before relying on status claims.

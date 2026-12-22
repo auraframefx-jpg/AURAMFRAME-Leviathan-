@@ -50,6 +50,7 @@ A manifest entry, staging directory, or proposed merge branch is not proof that 
 | SEE | Meaning-first expression, boundary discovery, interpretation feedback | Separate proposed SEE specification | Proposed; not implemented |
 | River Model / Īñrīvīgørātõr Çūrrēñt | River triad, language/state-transition descriptions, aliases and operators | Source Atlas entry and typed operator namespaces | Alias and implementation reconciliation open |
 | Memory / Neural Nexus | NexusMemoryCore and related memory implementations | Versioned memory contracts and migration crosswalk | Legacy source; current target implementation must be verified |
+| Engineering & Language Convergence Bridge | Run 11 repository/CI evidence, AVINYA language architecture, UGIA-001, WP-05/LRE-001, SoulScript and kernel admission | [Engineering & Language Convergence Bridge](integration/ENGINEERING_LANGUAGE_CONVERGENCE_BRIDGE_2026-12-20.md) | Documentation bridge only; HOLD / UNSEALED; authority NONE |
 | Summoning / Pantheon / Creative Valkyrie | Aura summoning, specialist identities, Materia, glyph modifiers | Capability manifests and admission boundary | Identity and capability reconciliation open |
 | Homunculus / host integration | Authorization, capability, privacy, egress, local fallback | Existing Homunculus contracts | Inspect existing tests before extension |
 | AuraFrameFX / LDO | Limit Overdrive, OMNI-777, Fenrir's Absolution, return transitions | Versioned gameplay/capability specification | Design/source status; runtime claims require tests |
