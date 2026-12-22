@@ -338,3 +338,40 @@ Main `settings.gradle.kts` blob `3d6f4d5b18b811588c7a9470e818507b4d8eac3e` still
 PR #33's nine unresolved review threads remain open. In particular, four reconciliation topics (repository identity, OSync, ShatterFrame, and resonance/ocular metrics) must remain discoverable; receipt-bound quarantine digest identity remains a security design issue and is not changed here. The PR #33 base divergence warning remains: compare against current main before any synchronization and inspect the complete delta; no force update.
 
 No Kotlin/runtime source was changed in this audit. No local tests/builds are claimed. No merge, authority promotion, canonical receipt, execution admission, or Stage 3 sealing occurred. DRAFT / HOLD / UNSEALED remains.
+
+
+## Automation continuation — 2026-12-21 18:34 America/Phoenix
+
+### Fresh repository state
+- Default branch recent commit head: `f30905f19154869cd35225fabd3fa74113afc9bc` (CI continuity checkpoint). The PR #129 branch remains at `1a8325536f63927f59939d21e92ed8a2ab9d97ce`; do not confuse main's latest commit with PR #129's head.
+- Open PR inventory refreshed. Active draft chain includes #33, #113, #120, #121, #125, #129, #130, #131, #132, #133; new open non-draft dependency PRs #134–#138 are independent proposals.
+- Main `settings.gradle.kts` still includes five projects and no `:app`; `:app:testDebugUnitTest` is not a registered task.
+
+### PR #129 exact-head evidence
+- Exact head `1a8325536f63927f59939d21e92ed8a2ab9d97ce` has Crucible run [50926687227](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/50926687227) and Kotlin Gradle run [50926687389](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/50926687389), both completed success and returned by the exact-SHA Actions API.
+- Crucible job 157208446839: full JDK 26 daemon verification succeeded; JDK 21 test JVM; gate and XML-hash steps succeeded. Artifact 17491439650, 17,237 bytes, GitHub digest `c6939f0df57343f53c4ab6e8c96d08bcec86e051c9cb2c2d0d325c9d68983d06`.
+- Kotlin Gradle test job 157208446503 succeeded; report artifact 17492425677, 53,497 bytes, GitHub digest `d3a6fde6161befbcd7ae009e12ea19f838fe6ba1dec60cc11a8f715a4700005c`. Separate continuity job was skipped.
+- Both raw job logs retrieved. Artifact archive download/independent byte rehash was not completed in this run; metadata digests are not independent verification. Do not state that current 140/159 totals were re-parsed from these two unavailable archives. Earlier parent-head evidence remains scoped to its own SHA.
+
+### PR #13 exact-head correction
+- Current merged PR #13 head remains `add03f5f47a3327a5395c96a835708e76b709a67`. Exact-SHA workflow lookup returns failed Crucible run [50066387831](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/50066387831), job 154350115590.
+- Raw failure: Foojay provisioned Java 26 without required `javac`, `javadoc`, and `jar`. Gradle exit 1 before test discovery. JUnit XML absent; reported zero tests is NOT a passing test result. Artifact 17123290330, 1,191 bytes, metadata digest `7695a12d09e8f86d023eba76ae2369006442d2392bb1f60d64e27cfe218ca854`; raw upload log reports the same ZIP digest. Archive has gate log and SHA manifest only.
+- PR #13 body also cites run 46501331208 for a different historical PR head `0eb04e9c2a304170671e370f3fa36925439c1671`; it is not evidence for current merged head `add03f5...`. Preserve the generated PR merge-context distinction described in that PR body.
+- Do not repeat the already delivered run 46491597918 / SHA 554f6c920905dad700774c8323bf723a4087159b alert.
+
+### PR #33 source-confirmed admission integrity finding
+- Current PR #33 head remains `a850f90b174285e8964b6190234a6ad83a359ded`; nine review threads were retrieved, including outdated threads. Do not treat outdated comments as current without rechecking their source.
+- Exact current `CognitiveBrainRuntime.kt` blob `2cb29fda2c2f29bb13b2536734fac7ddc9097acb` confirms `DefaultMetaInstructPolicyGate.evaluateIngestionPipeline` passes `assessment` to `corroborateContext`, but on CONTRADICTED calls `QuarantineRegistry.quarantine(payload.payloadDigest.value)` without verifying equality with `assessment.targetPayloadDigest`. This is source-confirmed mismatch risk. Do not patch until the exact relevant test file and expected contract are inspected; regression must prove a mismatched assessment cannot quarantine the unrelated payload or leave the assessed target unchecked.
+- RegistryValidator current blob `a1bdde63aadb6d9f1ec551a6a76215cf3e1d99c3` still uses `asInt(-1)` for inventory counts. PR #133 is separate remediation; preserve PR #33 source discrepancies and unknown annotations.
+- Review also identifies CLI loss of `observed`, `expected`, and `provenanceRef`; restore four reconciliation topics (repository identity, OSync, ShatterFrame, resonance/ocular metrics) with original tracking provenance.
+
+### Language source inspection
+- PR #33 `NineRunes.kt` blob `961c8034a6eca8de667e917c516a534600d2563b`; `GeometricProtocol.kt` blob `e154a1c967fe394a0871d53514fb254b25d0ca95`; PR #125 `ast/RuneAst.kt` blob `90bf720afff29b5b0c3aee6fd4b711e62ee8cd43`.
+- `UnicodeSequenceSnapshot.kt` and its test already exist on PR #33; snapshot and tokenizer must remain distinct. Exact test source blob `4bef4331b9f5022e086d0667a1cafa4730c24dde` covers A/a/Я/R code points, supplementary U+1F600 spans, combining sequences without normalization, isolated surrogates, and empty input.
+- AST source retains an AST-only `AstCompositionResult` and separate `projectGeometry`; preserve that boundary. No source changes or local tests were performed in this run.
+
+### New dependency proposals
+- PR #138 exact head `9a69ce2078ea1ce42f26238c51c65018fd532f9c`: four successful workflow runs 50842957001, 50842956984, 50842956981, 50842957149. These are dependency-PR evidence only, not kernel architecture approval.
+- PRs #134–#137 are open non-draft Dependabot proposals; do not fold their updates into kernel-core without separate dependency review.
+
+No source changes, merges, branch rewrites, authority promotion, canonical receipts, execution admission, or Stage 3 sealing occurred. Draft / HOLD / UNSEALED remains.
