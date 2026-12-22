@@ -47,6 +47,12 @@ jobs:
       - name: Run validator tests on Temurin 27
         run: ./gradlew :tools:mt-reg-validator:test --no-daemon --stacktrace --rerun-tasks
 
+      - name: Reconcile Temurin 27 validator test counts
+        if: always()
+        run: |
+          mkdir -p build/mt-reg-validator-evidence
+          python3 scripts/verify-crucible-results.py tools/mt-reg-validator | tee build/mt-reg-validator-evidence/counts-jdk27.txt
+
       - name: Hash Temurin 27 validator JUnit reports
         if: always()
         shell: bash
@@ -57,6 +63,12 @@ jobs:
       - name: Run validator tests on Temurin 25 fallback
         if: always()
         run: ./gradlew :tools:mt-reg-validator:test -PjavaToolchainFallback=mt-reg-validator:25 -Dorg.gradle.java.installations.fromEnv=JAVA_HOME_25_X64 --no-daemon --stacktrace --rerun-tasks
+
+      - name: Reconcile Temurin 25 validator test counts
+        if: always()
+        run: |
+          mkdir -p build/mt-reg-validator-evidence
+          python3 scripts/verify-crucible-results.py tools/mt-reg-validator | tee build/mt-reg-validator-evidence/counts-jdk25.txt
 
       - name: Hash Temurin 25 validator JUnit reports
         if: always()
@@ -85,5 +97,7 @@ jobs:
             build/mt-reg-validator-evidence/junit-sha256.txt
             build/mt-reg-validator-evidence/junit-jdk27.sha256
             build/mt-reg-validator-evidence/junit-jdk25.sha256
+            build/mt-reg-validator-evidence/counts-jdk27.txt
+            build/mt-reg-validator-evidence/counts-jdk25.txt
           if-no-files-found: warn
           retention-days: 30
