@@ -2,7 +2,7 @@ name: Crucible JVM Gate
 
 on:
   pull_request:
-    branches: [main, feature/skill-core-crucible-gate, "ci/validator-java26-daemon-java25-toolchain-2026-12-17"]
+    branches: [main, feature/skill-core-crucible-gate, "ci/validator-java26-daemon-java25-toolchain-2026-12-17", "integration/coagulate-2026-12-22"]
     paths:
       - 'kernel-core/**'
       - 'language-core/**'
