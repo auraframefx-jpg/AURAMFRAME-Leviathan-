@@ -223,7 +223,7 @@ class RegistryValidatorContractTest {
             listOf("SEM-UNRESOLVED-001", "SEM-UNRESOLVED-002", "SEM-UNRESOLVED-003"),
             unresolved.map { it.id }
         )
-        assertEquals(unresolved, second.findings.filter { it.id.startsWith("SEM-UNRESOLVED-") })
+        assertEquals(unresolved, second.findings.filter { it.id.matches(Regex("SEM-UNRESOLVED-\\d{3}")) })
         assertTrue(unresolved.all {
             it.sourcePath.startsWith("/specification_registry/skill_choreographia_001/unresolved_and_proposed_tokens/")
         })
