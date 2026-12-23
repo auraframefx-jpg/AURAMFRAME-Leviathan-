@@ -93,7 +93,7 @@ class RegistryValidatorContractTest {
             assertTrue(source.contains("""token: "$token""""))
         }
         val report = validate()
-        val unresolved = report.findings.filter { it.id.startsWith("SEM-UNRESOLVED-") }
+        val unresolved = report.findings.filter { it.id.matches(Regex("SEM-UNRESOLVED-\\d{3}")) }
 
         assertEquals(setOf("Ò", "ö", "ó"), unresolved.map {
             it.observed.substringBefore(" | status=")
@@ -217,13 +217,13 @@ class RegistryValidatorContractTest {
     fun `unresolved findings are deterministic and retain source locations`() {
         val first = validate()
         val second = validate()
-        val unresolved = first.findings.filter { it.id.startsWith("SEM-UNRESOLVED-") }
+        val unresolved = first.findings.filter { it.id.matches(Regex("SEM-UNRESOLVED-\\d{3}")) }
 
         assertEquals(
             listOf("SEM-UNRESOLVED-001", "SEM-UNRESOLVED-002", "SEM-UNRESOLVED-003"),
             unresolved.map { it.id }
         )
-        assertEquals(unresolved, second.findings.filter { it.id.startsWith("SEM-UNRESOLVED-") })
+        assertEquals(unresolved, second.findings.filter { it.id.matches(Regex("SEM-UNRESOLVED-\\d{3}")) })
         assertTrue(unresolved.all {
             it.sourcePath.startsWith("/specification_registry/skill_choreographia_001/unresolved_and_proposed_tokens/")
         })
@@ -353,4 +353,19 @@ class RegistryValidatorContractTest {
         })
     }
 
+
+    @Test
+    fun comboSkillIdsWithoutExplicitGalleryIdsRemainUnresolved() {
+        val report = validate()
+        val unresolved = report.findings.filter { it.id.startsWith("SEM-UNRESOLVED-REF-") }
+
+        assertEquals(
+            setOf("ENCHANTMENT_BURST", "HARMONIC_ACCELERATION"),
+            unresolved.map { it.observed }.toSet(),
+        )
+        assertTrue(unresolved.all { it.severity == FindingSeverity.WARNING })
+        assertTrue(unresolved.all { it.sourcePath.contains("/combo_rotations/") })
+        assertTrue(unresolved.all { it.expected == "exact match to an explicit gallery id" })
+        assertTrue(unresolved.all { it.authorityEffect == "NONE" })
+    }
 }
