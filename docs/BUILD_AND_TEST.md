@@ -2,7 +2,7 @@
 
 ## Environment
 
-The repository uses Gradle Kotlin DSL and Kotlin/JVM. The build configuration currently targets Java 21. Use a JDK 21 environment and the repository wrapper.
+The repository uses Gradle Kotlin DSL and Kotlin/JVM. The primary Gradle daemon and module toolchain is Temurin 27. Temurin 25 LTS remains the fallback verification gate. Use the repository wrapper; module bytecode targets remain separately declared.
 
 ## Commands
 

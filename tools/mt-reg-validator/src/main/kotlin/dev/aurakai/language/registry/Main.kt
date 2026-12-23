@@ -1,6 +1,7 @@
 package dev.aurakai.language.registry
 
 import java.io.File
+import com.fasterxml.jackson.databind.ObjectMapper
 
 fun main(args: Array<String>) {
     require(args.size == 2) {
@@ -14,8 +15,17 @@ fun main(args: Array<String>) {
     println("disposition=${report.disposition}")
     println("sourceSha256=${report.sourceSha256}")
     println("authorityEffect=${report.authorityEffect}")
-    report.findings.forEach {
-        println("${it.severity} ${it.id} [${it.pass}] ${it.sourcePath}: ${it.message}")
+    val mapper = ObjectMapper()
+    report.findings.forEach { finding ->
+        val envelope = linkedMapOf(
+            "rule_id" to finding.ruleId,
+            "observed" to finding.observed,
+            "expected" to finding.expected,
+            "source_ref" to finding.sourceRef,
+            "codepoint_hex" to finding.codepointHex,
+            "severity" to finding.severity.name,
+        )
+        println(mapper.writeValueAsString(envelope))
     }
     if (report.disposition == ValidationDisposition.REJECTED) {
         throw IllegalStateException("Registry validation rejected; inspect findings above.")

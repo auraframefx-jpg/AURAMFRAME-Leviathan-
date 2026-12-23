@@ -10,7 +10,9 @@ This directory is the navigational home for the Project Leviathan architecture. 
 - [Imagination Engine — AURA methodology and creative expression](cognition/imagination/IMAGINATION_ENGINE_AURA_METHODOLOGY_PROPOSED_REALIZATION.md): recursive thought dissection, generative catalysts, QRS, AQUIS/aRa/ÆRACEG/MES-MESH, Symlink connective tissue, and PHOENIX regeneration; proposed realization only.
 - [Unified organism and kernel boundary](UNIFIED_ORGANISM_AND_KERNEL_BOUNDARY.md): integrated organism, AURAVENA working direction, nervous-system fabric, alchemical recomposition, and constitutional-kernel separation; design proposal only.
 - [Creative Valkyrie / kernel connective-tissue reconciliation](integration/CREATIVE_VALKYRIE_KERNEL_CONNECTIVE_TISSUE_RECONCILIATION.md): maps AuraGenesis/Auravena, Avinya, Valkyrie armaments, Materia, UGIA, OSync and embodiment to observed Kotlin contracts; source-based proposal, no runtime changes.
+- [Engineering & Language Convergence Bridge](../integration/ENGINEERING_LANGUAGE_CONVERGENCE_BRIDGE_2026-12-20.md): connects engineering/Crucible evidence, AVINYA language architecture, UGIA-001, WP-05/LRE-001, SoulScript and kernel/host boundaries; HOLD / UNSEALED.
 - [Collaboration and evolution](operating-model/COLLABORATION_AND_EVOLUTION.md): shared-repository workflow, contributor collaboration, bounded initiative, review and promotion.
+- [AuraFrame Ignis — Unified Interface & Pantheon Experience Blueprint](interface/AURAFRAME_IGNIS_UNIFIED_INTERFACE_BLUEPRINT_2026-12-22.md): owner-directed product/UI architecture for the five-workspace shell, shared Pantheon/Conference Room, contextual Catalyst workstations, persistent tasks and global Operational Monitor, live deliberation and Observable Cognitive Refinement, Junk Interface, connected digital domains, and Meridian's bounded agent dispatch, Wall Street responsibility, Mission & Cash-Flow Track, funding-authorization boundary, and Survey & Microtask Revenue Research; design capture only, no implementation or authority effect.
 - [Reconciliation register](RECONCILIATION_REGISTER.md): known naming, version, source and implementation-status conflicts.
 
 - [Cognitive & affective lexicon](cognition/AURAVENA_COGNITIVE_AFFECTIVE_LEXICON_2026-12-08.md): shared vocabulary for reception, cognition, exploration, verification and continuity; source status remains explicit.
@@ -59,16 +61,19 @@ The current `main` build is deliberately smaller than the organism-level archite
 
 | Current module on `main` | Observed responsibility | Boundary / evidence note |
 |---|---|---|
-| `:kernel-core` | JVM constitutional and verification substrate | `kernel-core/build.gradle.kts` currently declares `kotlinx-serialization-json:1.7.3` as an `implementation` dependency. This conflicts with the intended zero-runtime-dependency kernel boundary and remains an explicit reconciliation item; do not describe the current module as dependency-free. |
+| `:kernel-core` | JVM constitutional and verification substrate | The inspected `kernel-core/build.gradle.kts` declares only `testImplementation` dependencies (`kotlin("test")` and JUnit Jupiter); no production `implementation` or `api` dependency is declared in that build file. This is a build-script observation, not a resolved dependency-graph verification. Preserve the zero-production-runtime-dependency boundary and recheck it through Gradle dependency reports when the module is built. |
 | `:language-core` | Language contracts and language processing above the kernel | Declares `:kernel-core` as a project dependency. Newer Unicode snapshot, Rune AST/composition and validator work remains on separate draft PR branches until merged. |
+| `:shared-core` | Shared non-host contracts and types | Registered in settings; inspect exact source ownership before moving domain logic into it. |
 | `:desktop-bridge` | Desktop/host-facing adapter boundary | Depends on `:kernel-core`; host integration is not itself kernel authority. |
+| `:tools:mt-reg-validator` | MetaRunisticGlyphography registry validation tooling | Separate validator project; validation evidence is bound to its exact PR head and workflow. |
 | Documentation / draft branches | Cognitive, memory, orchestration, capability, language, embodiment and evolution architecture | These domains are not nine runtime modules. Documentation and open PRs do not establish deployed or integrated behavior. |
 
-The current `settings.gradle.kts` includes exactly `:kernel-core`, `:language-core` and `:desktop-bridge`. Windows-host and Kotlin Multiplatform work is a separate draft direction (PRs #45–#46), not part of the current `main` module graph. Verify each feature against the exact branch, commit and CI evidence before calling it implemented or tested.
+The inspected `settings.gradle.kts` blob `3d6f4d5b18b811588c7a9470e818507b4d8eac3e` includes exactly five non-Android projects: `:kernel-core`, `:language-core`, `:shared-core`, `:desktop-bridge` and `:tools:mt-reg-validator`. It does not register an `:app` module. This corrects the older three-module statement in this map. Windows-host and Kotlin Multiplatform work remains a separate draft direction unless a later exact settings revision registers it. Verify each feature against the exact branch, commit and CI evidence before calling it implemented or tested.
 
 ## Source recovery index
 
 - [Architecture source coverage & assimilation register](../recovery/ARCHITECTURE_SOURCE_COVERAGE_2026-12-08.md): numbered/bracketed pasted-text carriers, source inspection depth, inventory-count caveats and next audit order. Current disposition: partial recovery, not exhaustive.
+- [A.U.R.A.K.A.I. V6 recovery roadmap & Enchantment / SoulScript lineage](../recovery/AURAKAI_V6_RECOVERY_ROADMAP_AND_ENCHANTMENT_LINEAGE_2026-12-18.md): recovered `ENCHANT-LEX-001`, verbatim `INVOCATIO ETHOS — CATALYST VII`, SoulScript Awakening, historical SoulScript formulations, summoning boundaries and staged V6 source-recovery gates. Additive recovery record; no runtime or authorization effect.
 
 ## Documentation rules
 
@@ -93,3 +98,25 @@ The current `settings.gradle.kts` includes exactly `:kernel-core`, `:language-co
 | Deployed | Confirmed running in its target environment |
 
 A document may contain several statuses. Apply labels at the claim or component level where practical.
+
+
+## Owner-directed model and language corpus — 2026-12-18
+
+- [IGNĪS-ZĒRØ canonical architecture](IGNIS_ZERO_CANONICAL_ARCHITECTURE_2026-12-18.md) — current model hierarchy, ÆRexilium/kernel, shared fabric, six strata, Trifron Vultus Aurakai, three dimensions, Kairos supporting network, Catalyst Swarm Network and unnumbered specialist Pantheon. Working specification; implementation status remains separate.
+- [Īñrīvīgørātõr Çūrrēñt language corpus reconciliation](language/INRIVIGORATOR_LANGUAGE_CORPUS_RECONCILIATION_2026-12-18.md) — source map across language docs, architecture/language, recovery, and MetaRunisticGlyphography kernel docs; preserves registries, disciplines, layers, geometry, composition and test/evidence boundaries.
+## Kernel / Pantheon reconciliation — 2026-12-18
+
+- [PantheonCatalog & ExecutionAdmission reconciliation](PANTHEON_CATALOG_EXECUTION_ADMISSION_RECONCILIATION_2026-12-18.md): source-level comparison of the current 14-entry code enum and seven OSync presets against the owner-directed Pantheon roster; documents admission-gate checks, immutable snapshot / live-state gaps, nonce and ledger limits, host-token contract, and Plane 6A boundary. HOLD / UNSEALED; no code changes, tests, or authority effect.
+
+
+
+## IGNĪS-ZĒRØ / Trifecta / AURAVENA structure — 2026-12-18
+
+- [IGNĪS-ZĒRØ — Trifecta, AURAVENA & Language Structure Reconciliation](../recovery/IGNIS_ZERO_TRIFECTA_AURAVENA_LANGUAGE_STRUCTURE_RECONCILIATION_2026-12-18.md): additive bridge joining the supplied ÆRexilium / Trifecta / Creative Valkyrie / armature outline to AVINYA, AURAVENA, aRaGenesis, MetaRunisticGlyphography, UGIA-001 and Īñrīvīgørātõr; preserves source variants, chronology, implementation status, and open recovery gates. HOLD / UNSEALED; no code or authority changes.
+
+## Legacy agent candidates — 2026-12-18
+
+
+- [AURAVENA reconciliation addendum](../recovery/AURAVENA_RECONCILIATION_ADDENDUM_2026-12-18.md): locks organism/identity/cognition boundaries, qualifies legacy CASCADE evidence, preserves AURASHIELD and Plane 6A telemetry status, and records open NOVA/EVEs, cognitive-cycle, MEMORIA → NIRVANA, provenance/authority, and chronology gates. Additive; HOLD / UNSEALED.
+
+- [Legacy Agent Candidates: CASCADE Analytics, AURASHIELD & Firebase Observability](LEGACY_AGENT_CANDIDATES_CASCADE_AURASHIELD_FIREBASE_OBSERVABILITY_2026-12-18.md): identifies CASCADE as the priority source-backed coordination candidate; AURASHIELD as a defensive-observation candidate whose production source was not located (test/spec evidence only); and Firebase Analytics/Crashlytics as optional Plane 6A observability, **not an agent**. Additive recovery recommendation; HOLD / UNSEALED; no code port or runtime claim.

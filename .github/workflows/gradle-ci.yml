@@ -3,6 +3,7 @@ name: Kotlin Gradle CI
 on:
   pull_request:
     branches: [main, "ci/validator-java26-daemon-java25-toolchain-2026-12-17", "ci/repair-language-conformance-actions-and-crucible-jdk26-2026-12-17"]
+    branches: [main, "ci/validator-java26-daemon-java25-toolchain-2026-12-17", "integration/coagulate-2026-12-22"]
   push:
     branches: [main, "recovery/**"]
     paths-ignore:
@@ -14,35 +15,83 @@ permissions:
 
 jobs:
   test:
-    name: Tests (JDK 21 / Gradle)
+    name: Tests (Temurin 27 primary / Temurin 25 fallback)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-      - name: Set up JDK 21
+      - name: Set up Temurin 25 fallback toolchain
         uses: actions/setup-java@v6
         with:
           distribution: temurin
-          java-version: "21"
+          java-version: "25"
 
-      - name: Set up JDK 26 Gradle daemon JVM
-        uses: actions/setup-java@v5
+      - name: Set up Temurin 27 primary Gradle daemon JVM
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
-          java-version: "26"
+          java-version: "27"
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v6
       - name: Run module tests
         run: ./gradlew --no-daemon test
       - name: Build configured modules
         run: ./gradlew --no-daemon build
+      - name: Reconcile Temurin 27 JUnit counts
+        if: always()
+        run: |
+          python3 scripts/verify-crucible-results.py kernel-core language-core shared-core desktop-bridge tools/mt-reg-validator | tee build/gradle-jdk27-test-summary.txt
+      - name: Hash Temurin 27 JUnit reports
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p build/gradle-junit/jdk27
+          for module in kernel-core language-core shared-core desktop-bridge tools/mt-reg-validator; do
+            if [[ -d "$module/build/test-results" ]]; then
+              mkdir -p "build/gradle-junit/jdk27/$module/build"
+              cp -a "$module/build/test-results" "build/gradle-junit/jdk27/$module/build/"
+            fi
+          done
+          find build/gradle-junit/jdk27 -type f -name '*.xml' -print0 | sort -z | xargs -0 -r sha256sum > build/gradle-jdk27-junit.sha256
+      - name: Run full module tests with Temurin 25 fallback
+        if: always()
+        env:
+          ORG_GRADLE_PROJECT_javaToolchainFallback: kernel-core:25,language-core:25,shared-core:25,desktop-bridge:25,mt-reg-validator:25
+        run: ./gradlew --no-daemon test --rerun-tasks -Dorg.gradle.java.installations.fromEnv=JAVA_HOME_25_X64
+      - name: Build configured modules with Temurin 25 fallback
+        if: always()
+        env:
+          ORG_GRADLE_PROJECT_javaToolchainFallback: kernel-core:25,language-core:25,shared-core:25,desktop-bridge:25,mt-reg-validator:25
+        run: ./gradlew --no-daemon build --rerun-tasks -Dorg.gradle.java.installations.fromEnv=JAVA_HOME_25_X64
+      - name: Reconcile Temurin 25 JUnit counts
+        if: always()
+        run: |
+          python3 scripts/verify-crucible-results.py kernel-core language-core shared-core desktop-bridge tools/mt-reg-validator | tee build/gradle-jdk25-test-summary.txt
+      - name: Hash Temurin 25 JUnit reports
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p build/gradle-junit/jdk25
+          for module in kernel-core language-core shared-core desktop-bridge tools/mt-reg-validator; do
+            if [[ -d "$module/build/test-results" ]]; then
+              mkdir -p "build/gradle-junit/jdk25/$module/build"
+              cp -a "$module/build/test-results" "build/gradle-junit/jdk25/$module/build/"
+            fi
+          done
+          find build/gradle-junit/jdk25 -type f -name '*.xml' -print0 | sort -z | xargs -0 -r sha256sum > build/gradle-jdk25-junit.sha256
       - name: Upload test reports
         if: always()
         uses: actions/upload-artifact@v7
         with:
           name: gradle-test-reports
-          path: "**/build/reports/tests/test"
+          path: |
+            **/build/reports/tests/test
+            build/gradle-jdk27-junit.sha256
+            build/gradle-jdk25-junit.sha256
+            build/gradle-jdk27-test-summary.txt
+            build/gradle-junit/
+            build/gradle-jdk25-test-summary.txt
           if-no-files-found: warn
           retention-days: 14
 

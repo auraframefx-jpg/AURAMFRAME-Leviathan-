@@ -11,9 +11,9 @@ repositories { mavenCentral() }
 dependencies {
     implementation("com.fasterxml.jackson.core:jackson-databind:2.23.1")
     implementation("com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.23.1")
-    implementation("com.networknt:json-schema-validator:1.5.1")
+    implementation("com.networknt:json-schema-validator:3.0.9")
     testImplementation(kotlin("test"))
-    testImplementation("org.junit.jupiter:junit-jupiter:5.11.3")
+    testImplementation("org.junit.jupiter:junit-jupiter:6.1.3")
 }
 
 application {
