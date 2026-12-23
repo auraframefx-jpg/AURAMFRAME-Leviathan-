@@ -456,16 +456,15 @@ class RegistryValidatorContractTest {
     }
 
     @Test
-    fun `required non collapse pairs remain explicit`() {
+    fun \`required non collapse pairs remain explicit\`() {
         val source = registry()
         val report = validate(source)
-        val guardSection = source
-            .substringAfter("    unicode_case_guards_dec_001:\\n")
-            .substringBefore("\\n\\n  lattice_geometry_5x5:")
-        val sourceGuards = guardSection.lineSequence()
-            .map { it.trim() }
-            .filter { it.startsWith("- ") }
-            .map { it.removePrefix("- ").removeSurrounding("\\\"") }
+        val guardLines = source.lineSequence()
+            .dropWhile { it.trim() != "unicode_case_guards_dec_001:" }
+            .drop(1)
+            .takeWhile { it.startsWith("      - ") }
+        val sourceGuards = guardLines
+            .map { it.trim().removePrefix("- ").removeSurrounding("\"") }
             .toSet()
 
         listOf(
@@ -492,7 +491,6 @@ class RegistryValidatorContractTest {
             )
         }
     }
-
     @Test
     fun `trailing odd backslash in source text is rejected`() {
         val fractured = registry().replaceFirst(
