@@ -401,6 +401,46 @@ class RegistryValidatorContractTest {
     }
 
     @Test
+    fun `yaml decimal counts retain precision beyond binary floating point`() {
+        val fractured = registry().replaceFirst(
+            "verified_mappings_count: 18",
+            "verified_mappings_count: 9007199254740993.0",
+        )
+        val report = validate(fractured)
+        assertTrue(report.findings.any {
+            it.id == "REG-COUNTERPART-001" &&
+                it.observed == "declared=9007199254740993; listed=15"
+        })
+    }
+
+    @Test
+    fun `fractional YAML counts are rejected without rounding`() {
+        val fractured = registry().replaceFirst(
+            "verified_mappings_count: 18",
+            "verified_mappings_count: 15.0000000000000001",
+        )
+        val report = validate(fractured)
+        assertTrue(report.findings.any {
+            it.id == "REG-COUNTERPART-COUNT-INTEGRAL-001" &&
+                it.observed == "15.0000000000000001"
+        })
+        assertFalse(report.findings.any {
+            it.id == "REG-COUNTERPART-001" &&
+                it.observed == "declared=15; listed=15"
+        })
+    }
+
+    @Test
+    fun `schema compilation failures produce a rejecting report`() {
+        val report = MtRegistryValidator().validate(registry(), """{"pattern":"["}""")
+        assertTrue(report.findings.any {
+            it.id == "STRUCT-SCHEMA-001" &&
+                it.severity == FindingSeverity.BLOCKER
+        })
+        assertEquals("NONE", report.authorityEffect)
+    }
+
+    @Test
     fun comboSkillIdsWithoutExplicitGalleryIdsRemainUnresolved() {
         val report = validate()
         val unresolved = report.findings.filter { it.id.startsWith("SEM-UNRESOLVED-REF-") }
