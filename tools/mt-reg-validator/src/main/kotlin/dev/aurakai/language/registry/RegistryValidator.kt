@@ -4,6 +4,7 @@ import com.fasterxml.jackson.core.JsonParser
 import com.fasterxml.jackson.databind.DeserializationFeature
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
+import com.fasterxml.jackson.databind.node.JsonNodeFactory
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory
 import com.networknt.schema.dialect.Dialects
 import com.networknt.schema.SchemaRegistry
@@ -46,6 +47,7 @@ class MtRegistryValidator(
     init {
         yamlMapper.enable(JsonParser.Feature.STRICT_DUPLICATE_DETECTION)
         yamlMapper.enable(DeserializationFeature.FAIL_ON_TRAILING_TOKENS)
+        yamlMapper.setNodeFactory(JsonNodeFactory.withExactBigDecimals(true))
     }
 
     fun validate(yamlText: String, schemaText: String): ValidationReport {
@@ -73,15 +75,25 @@ class MtRegistryValidator(
             return report(root, findings, sourceDigest)
         }
 
-        val jsonSchema = SchemaRegistry.withDialect(Dialects.getDraft202012())
-            .getSchema(schema)
-        jsonSchema.validate(root).forEachIndexed { index, message ->
+        try {
+            val jsonSchema = SchemaRegistry.withDialect(Dialects.getDraft202012())
+                .getSchema(schema)
+            jsonSchema.validate(root).forEachIndexed { index, message ->
+                findings += finding(
+                    "STRUCT-SCHEMA-${(index + 1).toString().padStart(3, '0')}",
+                    ValidationPass.STRUCTURAL, FindingSeverity.ERROR,
+                    message.instanceLocation.toString(), message.message,
+                    "schema-conformant value", "JSON Schema validation finding."
+                )
+            }
+        } catch (e: Exception) {
             findings += finding(
-                "STRUCT-SCHEMA-${(index + 1).toString().padStart(3, '0')}",
-                ValidationPass.STRUCTURAL, FindingSeverity.ERROR,
-                message.instanceLocation.toString(), message.message,
-                "schema-conformant value", "JSON Schema validation finding."
+                "STRUCT-SCHEMA-001", ValidationPass.STRUCTURAL, FindingSeverity.BLOCKER,
+                "schema", "JSON Schema compilation/evaluation failure: ${e.message ?: e.javaClass.simpleName}",
+                "compilable Draft 2020-12 schema",
+                "Schema processing failed; source was not mutated and no validation pass was promoted."
             )
+            return report(root, findings, sourceDigest)
         }
 
         validateUnicode(root, findings)
@@ -213,10 +225,19 @@ class MtRegistryValidator(
     private fun validateRegistry(root: JsonNode, findings: MutableList<ValidationFinding>) {
         val base = "/specification_registry/reg_02_04_runes_and_operators"
         val counts = root.at("$base/system_count")
-        val core = exactInteger(counts.path("core_runes_of_the_clear"))
-        val operators = exactInteger(counts.path("directional_workflow_operators"))
-        val synthetic = exactInteger(counts.path("synthetic_runes"))
-        val total = exactInteger(counts.path("total_system_count"))
+        fun exactCount(node: JsonNode, path: String, findingId: String): BigInteger? {
+            val value = exactInteger(node)
+            if (node.isNumber && value == null) findings += finding(
+                findingId, ValidationPass.REGISTRY, FindingSeverity.ERROR,
+                path, node.toString(), "an exact integral JSON number",
+                "Fractional count was not rounded or coerced."
+            )
+            return value
+        }
+        val core = exactCount(counts.path("core_runes_of_the_clear"), "$base/system_count/core_runes_of_the_clear", "REG-CORE-COUNT-INTEGRAL-001")
+        val operators = exactCount(counts.path("directional_workflow_operators"), "$base/system_count/directional_workflow_operators", "REG-OPERATOR-COUNT-INTEGRAL-001")
+        val synthetic = exactCount(counts.path("synthetic_runes"), "$base/system_count/synthetic_runes", "REG-SYNTHETIC-COUNT-INTEGRAL-001")
+        val total = exactCount(counts.path("total_system_count"), "$base/system_count/total_system_count", "REG-TOTAL-COUNT-INTEGRAL-001")
         if (core != null && operators != null && synthetic != null && total != null) {
             val expectedTotal = core.add(operators).add(synthetic)
             if (total != expectedTotal) {
@@ -250,7 +271,11 @@ class MtRegistryValidator(
         }
 
         val counterpart = root.at("$base/counterpart_registry")
-        val declared = exactInteger(counterpart.path("verified_mappings_count"))
+        val declared = exactCount(
+            counterpart.path("verified_mappings_count"),
+            "$base/counterpart_registry/verified_mappings_count",
+            "REG-COUNTERPART-COUNT-INTEGRAL-001"
+        )
         val mappings = counterpart.path("mappings")
         if (declared != null && mappings.isArray) {
             val actual = BigInteger.valueOf(mappings.size().toLong())
