@@ -18,8 +18,9 @@ class CrucibleXmlVerifierTests(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
-    def write_report(self, module, xml):
-        report = self.root / module / "build" / "test-results" / "test" / "TEST-sample.xml"
+    def write_report(self, module, xml, task="test"):
+        report = self.root / module / "build" / "test-results" / task / "TEST-sample.xml"
+        report.parent.mkdir(parents=True, exist_ok=True)
         report.write_text(xml, encoding="utf-8")
 
     def run_verifier(self):
@@ -34,6 +35,15 @@ class CrucibleXmlVerifierTests(unittest.TestCase):
         result = self.run_verifier()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("CRUCIBLE_RESULT=PASS", result.stdout)
+
+    def test_reports_from_multiple_test_tasks_are_counted(self):
+        for module in MODULES:
+            self.write_report(module, '<testsuite tests="2"/>')
+        self.write_report("kernel-core", '<testsuite tests="3"/>', task="jvmTest")
+        result = self.run_verifier()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("kernel-core: reports=2 suites=2 tests=5", result.stdout)
+        self.assertIn("TOTAL: tests=9 failures=0 errors=0 skipped=0", result.stdout)
 
     def test_missing_module_report_holds(self):
         self.write_report("kernel-core", '<testsuite tests="1"/>')

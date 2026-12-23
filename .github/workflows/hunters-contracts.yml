@@ -20,19 +20,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
-      - name: Set up Java 21
-        uses: actions/setup-java@v6
+        uses: actions/checkout@v8
+      - name: Set up Java 27
+        uses: actions/setup-java@v8
         with:
           distribution: temurin
-          java-version: "21"
+          java-version: "27"
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v6
+        uses: gradle/actions/setup-gradle@v8
       - name: Run Hunters contract tests
         run: ./gradlew :hunters-contracts:test --no-daemon --stacktrace
       - name: Upload Hunters JUnit XML
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v8
         with:
           name: hunters-contracts-junit-xml
           path: hunters-contracts/build/test-results/test/*.xml

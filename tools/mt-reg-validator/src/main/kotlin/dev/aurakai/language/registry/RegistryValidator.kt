@@ -1,11 +1,14 @@
 package dev.aurakai.language.registry
 
+import com.fasterxml.jackson.core.JsonParser
+import com.fasterxml.jackson.databind.DeserializationFeature
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory
 import com.networknt.schema.InputFormat
 import com.networknt.schema.JsonSchemaFactory
 import com.networknt.schema.SpecVersion
+import java.math.BigInteger
 import java.nio.charset.StandardCharsets
 import java.security.MessageDigest
 
@@ -38,6 +41,11 @@ class MtRegistryValidator(
     private val schemaMapper: ObjectMapper = ObjectMapper(),
     private val yamlMapper: ObjectMapper = ObjectMapper(YAMLFactory()),
 ) {
+    init {
+        yamlMapper.enable(JsonParser.Feature.STRICT_DUPLICATE_DETECTION)
+        yamlMapper.enable(DeserializationFeature.FAIL_ON_TRAILING_TOKENS)
+    }
+
     fun validate(yamlText: String, schemaText: String): ValidationReport {
         val sourceDigest = sha256(yamlText.toByteArray(StandardCharsets.UTF_8))
         val findings = mutableListOf<ValidationFinding>()
@@ -83,48 +91,57 @@ class MtRegistryValidator(
     }
 
     private fun validateUnicode(root: JsonNode, findings: MutableList<ValidationFinding>) {
-        val items = root.at("/specification_registry/reg_02_04_runes_and_operators/runes_of_the_clear/items")
-        if (!items.isArray) return
-        items.forEachIndexed { index, item ->
-            val glyph = item.path("glyph").asText("")
-            val declared = item.path("codepoints")
-            val actual = glyph.codePoints().toArray().map { "U+%04X".format(it) }
-            val expected = if (declared.isArray) declared.map { it.asText("") } else emptyList()
-            if (actual != expected) {
-                findings += finding(
-                    "UNICODE-RUNE-${(index + 1).toString().padStart(3, '0')}",
-                    ValidationPass.UNICODE, FindingSeverity.ERROR,
-                    "/specification_registry/reg_02_04_runes_and_operators/runes_of_the_clear/items/$index/codepoints",
-                    expected.joinToString(","), actual.joinToString(","),
-                    "Declared code points do not exactly match the literal glyph."
-                )
+        val itemsPath = "/specification_registry/reg_02_04_runes_and_operators/runes_of_the_clear/items"
+        val items = root.at(itemsPath)
+        if (!items.isArray) {
+            findings += finding(
+                "UNICODE-RUNE-ARRAY-001", ValidationPass.UNICODE, FindingSeverity.ERROR,
+                itemsPath, nodeKind(items), "array of rune records",
+                "Rune inventory is absent or has an invalid shape; no glyph records were inferred."
+            )
+        } else {
+            items.forEachIndexed { index, item ->
+                val glyphNode = item.path("glyph")
+                val glyph = if (glyphNode.isTextual) glyphNode.asText() else ""
+                val declared = item.path("codepoints")
+                val actual = glyph.codePoints().toArray().map { "U+%04X".format(it) }
+                val expected = if (declared.isArray) declared.filter { it.isTextual }.map { it.asText() } else emptyList()
+                if (actual != expected) {
+                    findings += finding(
+                        "UNICODE-RUNE-${(index + 1).toString().padStart(3, '0')}",
+                        ValidationPass.UNICODE, FindingSeverity.ERROR,
+                        "$itemsPath/$index/codepoints",
+                        expected.joinToString(","), actual.joinToString(","),
+                        "Declared code points do not exactly match the literal glyph."
+                    )
+                }
             }
         }
 
-        val guardPath = "/specification_registry/reg_02_04_runes_and_operators/unicode_case_guards_dec_001"
-        val guards = root.at(guardPath)
-        val required = listOf(
-            "A (U+0041) != a (U+0061)",
-            "Я (U+042F) != R (U+0052)",
-            "I != lowercase l",
-            "G != 6",
-            "aЯ != Яa",
-            "Ia != IA",
-            "ᴀ (U+1D00) distinct from ASCII/Latin forms",
-        )
+        val guardsPath = "/specification_registry/reg_02_04_runes_and_operators/unicode_case_guards_dec_001"
+        val guards = root.at(guardsPath)
         if (!guards.isArray) {
             findings += finding(
-                "UNICODE-GUARD-ARRAY-001", ValidationPass.UNICODE,
-                FindingSeverity.ERROR, guardPath,
-                if (guards.isMissingNode) "missing" else "not-array",
-                "array containing all DEC-001 identity guards",
-                "DEC-001 identity guards are absent or have an invalid shape."
+                "UNICODE-GUARD-ARRAY-001", ValidationPass.UNICODE, FindingSeverity.ERROR,
+                guardsPath, nodeKind(guards), "array of exact DEC-001 guard strings",
+                "DEC-001 guard collection is absent or has an invalid shape; source value was preserved."
             )
         } else {
-            required.filterNot { expected -> guards.any { it.isTextual && it.asText() == expected } }.forEach { missing ->
+            val required = listOf(
+                "A (U+0041) != a (U+0061)",
+                "Я (U+042F) != R (U+0052)",
+                "I != lowercase l",
+                "G != 6",
+                "aЯ != Яa",
+                "Ia != IA",
+                "ᴀ (U+1D00) distinct from ASCII/Latin forms",
+            )
+            required.filterNot { expected ->
+                guards.any { it.isTextual && it.asText() == expected }
+            }.forEach { missing ->
                 findings += finding(
                     "UNICODE-GUARD-${stableId(missing)}", ValidationPass.UNICODE,
-                    FindingSeverity.ERROR, guardPath,
+                    FindingSeverity.ERROR, guardsPath,
                     "missing: $missing", "all DEC-001 identity guards retained",
                     "A required exact-identity guard is missing."
                 )
@@ -135,30 +152,56 @@ class MtRegistryValidator(
     private fun validateRegistry(root: JsonNode, findings: MutableList<ValidationFinding>) {
         val base = "/specification_registry/reg_02_04_runes_and_operators"
         val counts = root.at("$base/system_count")
-        val core = counts.path("core_runes_of_the_clear").asInt(-1)
-        val operators = counts.path("directional_workflow_operators").asInt(-1)
-        val synthetic = counts.path("synthetic_runes").asInt(-1)
-        val total = counts.path("total_system_count").asInt(-1)
-        if (core >= 0 && operators >= 0 && synthetic >= 0 && total != core + operators + synthetic) {
-            findings += finding(
-                "REG-COUNT-001", ValidationPass.REGISTRY, FindingSeverity.ERROR,
-                "$base/system_count/total_system_count", total.toString(),
-                (core + operators + synthetic).toString(),
-                "Declared system count does not equal the sum of component counts."
+        val core = counts.path("core_runes_of_the_clear").takeIf { it.isIntegralNumber }?.bigIntegerValue()
+        val operators = counts.path("directional_workflow_operators").takeIf { it.isIntegralNumber }?.bigIntegerValue()
+        val synthetic = counts.path("synthetic_runes").takeIf { it.isIntegralNumber }?.bigIntegerValue()
+        val total = counts.path("total_system_count").takeIf { it.isIntegralNumber }?.bigIntegerValue()
+        if (core != null && operators != null && synthetic != null && total != null) {
+            val expectedTotal = core.add(operators).add(synthetic)
+            if (total != expectedTotal) {
+                findings += finding(
+                    "REG-COUNT-001", ValidationPass.REGISTRY, FindingSeverity.ERROR,
+                    "$base/system_count/total_system_count", total.toString(),
+                    expectedTotal.toString(),
+                    "Declared system count does not equal the exact sum of component counts."
+                )
+            }
+        }
+
+        val runeItems = root.at("$base/runes_of_the_clear/items")
+        if (core != null && runeItems.isArray) {
+            val listed = BigInteger.valueOf(runeItems.size().toLong())
+            if (core != listed) findings += finding(
+                "REG-RUNE-INVENTORY-001", ValidationPass.REGISTRY, FindingSeverity.ERROR,
+                "$base/system_count/core_runes_of_the_clear", core.toString(), listed.toString(),
+                "Declared core-rune count does not match the literal rune inventory."
+            )
+        }
+
+        val operatorItems = root.at("$base/workflow_operators")
+        if (operators != null && operatorItems.isArray) {
+            val listed = BigInteger.valueOf(operatorItems.size().toLong())
+            if (operators != listed) findings += finding(
+                "REG-OPERATOR-INVENTORY-001", ValidationPass.REGISTRY, FindingSeverity.ERROR,
+                "$base/system_count/directional_workflow_operators", operators.toString(), listed.toString(),
+                "Declared workflow-operator count does not match the literal operator inventory."
             )
         }
 
         val counterpart = root.at("$base/counterpart_registry")
-        val declared = counterpart.path("verified_mappings_count").asInt(-1)
+        val declared = counterpart.path("verified_mappings_count")
+            .takeIf { it.isIntegralNumber }?.bigIntegerValue()
         val mappings = counterpart.path("mappings")
-        val actual = if (mappings.isArray) mappings.size() else -1
-        if (declared >= 0 && actual >= 0 && declared != actual) {
-            findings += finding(
-                "REG-COUNTERPART-001", ValidationPass.REGISTRY, FindingSeverity.ERROR,
-                "$base/counterpart_registry", "declared=$declared; listed=$actual",
-                "declared count reconciled with listed entries",
-                "Counterpart count mismatch; no mappings were inferred or inserted."
-            )
+        if (declared != null && mappings.isArray) {
+            val actual = BigInteger.valueOf(mappings.size().toLong())
+            if (declared != actual) {
+                findings += finding(
+                    "REG-COUNTERPART-001", ValidationPass.REGISTRY, FindingSeverity.ERROR,
+                    "$base/counterpart_registry", "declared=$declared; listed=$actual",
+                    "declared count reconciled with listed entries",
+                    "Counterpart count mismatch; no mappings were inferred or inserted."
+                )
+            }
         }
 
         val range = counterpart.path("quarantined_slots").path("range").asText("")
@@ -188,20 +231,40 @@ class MtRegistryValidator(
                 slots.joinToString(","), expected.joinToString(","),
                 "Gallery slots must be unique and ordered."
             )
-            val ids = gallery.map { it.path("name").asText("") }
+            // Only an explicit stable gallery id can resolve a skill_id reference.
+            // Display names are not silently case-folded or converted into identifiers.
+            val explicitGalleryIds = gallery
+                .filter { it.path("id").isTextual }
+                .map { it.path("id").asText() }
+                .toSet()
             val comboRefs = root.at("/specification_registry/skill_choreographia_001/combo_rotations")
             if (comboRefs.isArray) comboRefs.forEachIndexed { comboIndex, combo ->
                 val sequence = combo.path("sequence")
                 if (sequence.isArray) sequence.forEachIndexed { stepIndex, step ->
-                    val skillId = step.path("skill_id").asText("")
-                    val knownIds = ids.map { it.uppercase().replace(' ', '_') }
-                    if (skillId !in knownIds) findings += finding(
-                        "REG-COMBO-${comboIndex + 1}-${stepIndex + 1}",
-                        ValidationPass.REGISTRY, FindingSeverity.WARNING,
-                        "/specification_registry/skill_choreographia_001/combo_rotations/$comboIndex/sequence/$stepIndex/skill_id",
-                        skillId, "reference to an existing gallery skill",
-                        "Combo reference is not reconciled with gallery naming."
-                    )
+                    val skillNode = step.path("skill_id")
+                    val skillId = if (skillNode.isTextual) skillNode.asText() else ""
+                    val referencePath = "/specification_registry/skill_choreographia_001/combo_rotations/$comboIndex/sequence/$stepIndex/skill_id"
+                    if (skillId.isEmpty()) {
+                        findings += finding(
+                            "SEM-REFERENCE-MALFORMED-${comboIndex + 1}-${stepIndex + 1}",
+                            ValidationPass.SEMANTIC, FindingSeverity.ERROR,
+                            referencePath, nodeKind(skillNode), "non-empty literal skill_id",
+                            "Combo reference is malformed; no symbol identity was inferred."
+                        )
+                    } else if (skillId !in explicitGalleryIds) {
+                        findings += finding(
+                            "REG-COMBO-${comboIndex + 1}-${stepIndex + 1}",
+                            ValidationPass.REGISTRY, FindingSeverity.WARNING,
+                            referencePath, skillId, "reference to an explicitly identified gallery skill",
+                            "Combo reference is not reconciled with an explicit gallery identifier."
+                        )
+                        findings += finding(
+                            "SEM-UNRESOLVED-REF-${comboIndex + 1}-${stepIndex + 1}",
+                            ValidationPass.SEMANTIC, FindingSeverity.WARNING,
+                            referencePath, skillId, "exact match to an explicit gallery id",
+                            "Combo symbol remains unresolved; display-name similarity is not an identity mapping."
+                        )
+                    }
                 }
             }
         }
@@ -211,36 +274,56 @@ class MtRegistryValidator(
         val unresolvedPath = "/specification_registry/skill_choreographia_001/unresolved_and_proposed_tokens"
         val unresolved = root.at(unresolvedPath)
         if (!unresolved.isArray) {
-            val observed = when {
-                unresolved.isMissingNode -> "missing"
-                unresolved.isNull -> "null"
-                unresolved.isObject -> "object"
-                unresolved.isTextual -> "string"
-                unresolved.isNumber -> "number"
-                unresolved.isBoolean -> "boolean"
-                else -> "wrong-type"
-            }
             findings += finding(
                 "SEM-UNRESOLVED-SHAPE-001", ValidationPass.SEMANTIC, FindingSeverity.ERROR,
-                unresolvedPath, observed, "array of source token records",
+                unresolvedPath, nodeKind(unresolved), "array of source token records",
                 "Unresolved-token collection is absent or has an invalid shape; no symbols were inferred or discarded."
             )
-        } else unresolved.forEachIndexed { index, token ->
-            val status = token.path("status").asText("")
-            val tokenText = token.path("token").asText("")
-            if (status.startsWith("UNRESOLVED")) findings += finding(
-                "SEM-UNRESOLVED-${(index + 1).toString().padStart(3, '0')}",
-                ValidationPass.SEMANTIC, FindingSeverity.WARNING,
-                "/specification_registry/skill_choreographia_001/unresolved_and_proposed_tokens/$index",
-                "$tokenText | status=$status",
-                "explicit unresolved finding retained without an inferred mapping",
-                "Token is explicitly unresolved; source identity and status are preserved without semantic promotion."
-            )
-            if (status.isBlank()) findings += finding(
-                "SEM-TOKEN-${index + 1}", ValidationPass.SEMANTIC, FindingSeverity.ERROR,
-                "/specification_registry/skill_choreographia_001/unresolved_and_proposed_tokens/$index/status",
-                status, "explicit epistemic status", "Token status is missing."
-            )
+        } else {
+            unresolved.forEachIndexed { index, record ->
+                val recordPath = "$unresolvedPath/$index"
+                if (!record.isObject) {
+                    findings += finding(
+                        "SEM-UNRESOLVED-RECORD-${(index + 1).toString().padStart(3, '0')}",
+                        ValidationPass.SEMANTIC, FindingSeverity.ERROR,
+                        recordPath, nodeKind(record), "object with textual token and status",
+                        "Unresolved-token record is not an object; no token identity or status was inferred."
+                    )
+                } else {
+                    val tokenNode = record.get("token")
+                    val statusNode = record.get("status")
+                    val tokenText = if (tokenNode?.isTextual == true) tokenNode.asText() else ""
+                    val status = if (statusNode?.isTextual == true) statusNode.asText() else ""
+                    val tokenObserved = if (tokenNode?.isTextual == true && tokenText.isEmpty()) "empty-string" else nodeKind(tokenNode)
+                    val statusObserved = if (statusNode?.isTextual == true && status.isEmpty()) "empty-string" else nodeKind(statusNode)
+
+                    if (tokenText.isEmpty()) {
+                        findings += finding(
+                            "SEM-UNRESOLVED-TOKEN-${(index + 1).toString().padStart(3, '0')}",
+                            ValidationPass.SEMANTIC, FindingSeverity.ERROR,
+                            "$recordPath/token", tokenObserved, "non-empty literal token string",
+                            "Token identity is missing or is not a non-empty string; no token was inferred."
+                        )
+                    }
+                    if (status.isEmpty()) {
+                        findings += finding(
+                            "SEM-UNRESOLVED-STATUS-${(index + 1).toString().padStart(3, '0')}",
+                            ValidationPass.SEMANTIC, FindingSeverity.ERROR,
+                            "$recordPath/status", statusObserved, "non-empty epistemic status string",
+                            "Token status is missing or is not a non-empty string; no status was inferred."
+                        )
+                    }
+                    if (tokenText.isNotEmpty() && status.isNotEmpty() && status.startsWith("UNRESOLVED")) {
+                        findings += finding(
+                            "SEM-UNRESOLVED-${(index + 1).toString().padStart(3, '0')}",
+                            ValidationPass.SEMANTIC, FindingSeverity.WARNING,
+                            recordPath, "$tokenText | status=$status",
+                            "explicit unresolved finding retained without an inferred mapping",
+                            "Token is explicitly unresolved; source identity and status are preserved without semantic promotion."
+                        )
+                    }
+                }
+            }
         }
 
         // The current supplied YAML has no per-record provenance fields. Report this limitation;
@@ -282,6 +365,17 @@ class MtRegistryValidator(
                 "Registry authority effect must remain NONE."
             )
         }
+    }
+
+    private fun nodeKind(node: JsonNode?): String = when {
+        node == null || node.isMissingNode -> "missing"
+        node.isNull -> "null"
+        node.isArray -> "array"
+        node.isObject -> "object"
+        node.isTextual -> "string"
+        node.isNumber -> "number"
+        node.isBoolean -> "boolean"
+        else -> "other"
     }
 
     private fun report(root: JsonNode?, findings: List<ValidationFinding>, digest: String): ValidationReport {

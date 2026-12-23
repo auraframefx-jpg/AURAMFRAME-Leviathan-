@@ -1,7 +1,5 @@
 package dev.aurakai.kernel.domain
 
-import kotlinx.serialization.Serializable
-
 /**
  * Source-defined 14-Catalyst Pantheon Registry.
  * Capabilities and roles defined here DO NOT grant kernel execution authority.
@@ -142,7 +140,6 @@ enum class SourceStatus {
  * Functional Alphabet & Language Mapping Schema.
  * Symbolic expressions remain strictly non-executable specifications until formalized.
  */
-@Serializable
 data class SymbolicTokenRecord(
     val tokenId: String,
     val sourceText: String,
