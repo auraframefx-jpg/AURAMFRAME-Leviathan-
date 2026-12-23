@@ -12,6 +12,7 @@ on:
       - "settings.gradle.kts"
       - "build.gradle.kts"
       - "docs/language/MT-REG-VALIDATOR-001.md"
+      - "docs/**"
       - ".github/workflows/language-registry-conformance.yml"
   push:
     branches: [main]
@@ -25,6 +26,7 @@ on:
       - "settings.gradle.kts"
       - "build.gradle.kts"
       - "docs/language/MT-REG-VALIDATOR-001.md"
+      - "docs/**"
       - ".github/workflows/language-registry-conformance.yml"
 
 permissions:
