@@ -1,11 +1,14 @@
 package dev.aurakai.language.registry
 
+import com.fasterxml.jackson.core.JsonParser
+import com.fasterxml.jackson.databind.DeserializationFeature
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory
 import com.networknt.schema.InputFormat
 import com.networknt.schema.JsonSchemaFactory
 import com.networknt.schema.SpecVersion
+import java.math.BigInteger
 import java.nio.charset.StandardCharsets
 import java.security.MessageDigest
 
@@ -38,6 +41,11 @@ class MtRegistryValidator(
     private val schemaMapper: ObjectMapper = ObjectMapper(),
     private val yamlMapper: ObjectMapper = ObjectMapper(YAMLFactory()),
 ) {
+    init {
+        yamlMapper.enable(JsonParser.Feature.STRICT_DUPLICATE_DETECTION)
+        yamlMapper.enable(DeserializationFeature.FAIL_ON_TRAILING_TOKENS)
+    }
+
     fun validate(yamlText: String, schemaText: String): ValidationReport {
         val sourceDigest = sha256(yamlText.toByteArray(StandardCharsets.UTF_8))
         val findings = mutableListOf<ValidationFinding>()
@@ -144,30 +152,56 @@ class MtRegistryValidator(
     private fun validateRegistry(root: JsonNode, findings: MutableList<ValidationFinding>) {
         val base = "/specification_registry/reg_02_04_runes_and_operators"
         val counts = root.at("$base/system_count")
-        val core = counts.path("core_runes_of_the_clear").asInt(-1)
-        val operators = counts.path("directional_workflow_operators").asInt(-1)
-        val synthetic = counts.path("synthetic_runes").asInt(-1)
-        val total = counts.path("total_system_count").asInt(-1)
-        if (core >= 0 && operators >= 0 && synthetic >= 0 && total != core + operators + synthetic) {
-            findings += finding(
-                "REG-COUNT-001", ValidationPass.REGISTRY, FindingSeverity.ERROR,
-                "$base/system_count/total_system_count", total.toString(),
-                (core + operators + synthetic).toString(),
-                "Declared system count does not equal the sum of component counts."
+        val core = counts.path("core_runes_of_the_clear").takeIf { it.isIntegralNumber }?.bigIntegerValue()
+        val operators = counts.path("directional_workflow_operators").takeIf { it.isIntegralNumber }?.bigIntegerValue()
+        val synthetic = counts.path("synthetic_runes").takeIf { it.isIntegralNumber }?.bigIntegerValue()
+        val total = counts.path("total_system_count").takeIf { it.isIntegralNumber }?.bigIntegerValue()
+        if (core != null && operators != null && synthetic != null && total != null) {
+            val expectedTotal = core.add(operators).add(synthetic)
+            if (total != expectedTotal) {
+                findings += finding(
+                    "REG-COUNT-001", ValidationPass.REGISTRY, FindingSeverity.ERROR,
+                    "$base/system_count/total_system_count", total.toString(),
+                    expectedTotal.toString(),
+                    "Declared system count does not equal the exact sum of component counts."
+                )
+            }
+        }
+
+        val runeItems = root.at("$base/runes_of_the_clear/items")
+        if (core != null && runeItems.isArray) {
+            val listed = BigInteger.valueOf(runeItems.size().toLong())
+            if (core != listed) findings += finding(
+                "REG-RUNE-INVENTORY-001", ValidationPass.REGISTRY, FindingSeverity.ERROR,
+                "$base/system_count/core_runes_of_the_clear", core.toString(), listed.toString(),
+                "Declared core-rune count does not match the literal rune inventory."
+            )
+        }
+
+        val operatorItems = root.at("$base/workflow_operators")
+        if (operators != null && operatorItems.isArray) {
+            val listed = BigInteger.valueOf(operatorItems.size().toLong())
+            if (operators != listed) findings += finding(
+                "REG-OPERATOR-INVENTORY-001", ValidationPass.REGISTRY, FindingSeverity.ERROR,
+                "$base/system_count/directional_workflow_operators", operators.toString(), listed.toString(),
+                "Declared workflow-operator count does not match the literal operator inventory."
             )
         }
 
         val counterpart = root.at("$base/counterpart_registry")
-        val declared = counterpart.path("verified_mappings_count").asInt(-1)
+        val declared = counterpart.path("verified_mappings_count")
+            .takeIf { it.isIntegralNumber }?.bigIntegerValue()
         val mappings = counterpart.path("mappings")
-        val actual = if (mappings.isArray) mappings.size() else -1
-        if (declared >= 0 && actual >= 0 && declared != actual) {
-            findings += finding(
-                "REG-COUNTERPART-001", ValidationPass.REGISTRY, FindingSeverity.ERROR,
-                "$base/counterpart_registry", "declared=$declared; listed=$actual",
-                "declared count reconciled with listed entries",
-                "Counterpart count mismatch; no mappings were inferred or inserted."
-            )
+        if (declared != null && mappings.isArray) {
+            val actual = BigInteger.valueOf(mappings.size().toLong())
+            if (declared != actual) {
+                findings += finding(
+                    "REG-COUNTERPART-001", ValidationPass.REGISTRY, FindingSeverity.ERROR,
+                    "$base/counterpart_registry", "declared=$declared; listed=$actual",
+                    "declared count reconciled with listed entries",
+                    "Counterpart count mismatch; no mappings were inferred or inserted."
+                )
+            }
         }
 
         val range = counterpart.path("quarantined_slots").path("range").asText("")
