@@ -59,7 +59,9 @@ jobs:
         run: |
           mkdir -p build/mt-reg-validator-evidence
           mkdir -p build/mt-reg-validator-evidence/jdk27/tools/mt-reg-validator/build/test-results
-          cp -a tools/mt-reg-validator/build/test-results/test build/mt-reg-validator-evidence/jdk27/tools/mt-reg-validator/build/test-results/
+          if [[ -d tools/mt-reg-validator/build/test-results/test ]]; then
+            cp -a tools/mt-reg-validator/build/test-results/test build/mt-reg-validator-evidence/jdk27/tools/mt-reg-validator/build/test-results/
+          fi
           find build/mt-reg-validator-evidence/jdk27 -type f -name '*.xml' -print0 | sort -z | xargs -0 -r sha256sum > build/mt-reg-validator-evidence/junit-jdk27.sha256
 
       - name: Run validator tests on Temurin 25 fallback
@@ -78,7 +80,9 @@ jobs:
         run: |
           mkdir -p build/mt-reg-validator-evidence
           mkdir -p build/mt-reg-validator-evidence/jdk25/tools/mt-reg-validator/build/test-results
-          cp -a tools/mt-reg-validator/build/test-results/test build/mt-reg-validator-evidence/jdk25/tools/mt-reg-validator/build/test-results/
+          if [[ -d tools/mt-reg-validator/build/test-results/test ]]; then
+            cp -a tools/mt-reg-validator/build/test-results/test build/mt-reg-validator-evidence/jdk25/tools/mt-reg-validator/build/test-results/
+          fi
           find build/mt-reg-validator-evidence/jdk25 -type f -name '*.xml' -print0 | sort -z | xargs -0 -r sha256sum > build/mt-reg-validator-evidence/junit-jdk25.sha256
 
       - name: Generate JUnit SHA-256 manifest
