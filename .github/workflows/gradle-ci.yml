@@ -27,7 +27,7 @@ jobs:
           java-version: "25"
 
       - name: Set up Temurin 27 primary Gradle daemon JVM
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "27"
