@@ -62,13 +62,68 @@ object AuthoritativeThermalMonitor {
  * Removes caller ability to supply caller-controlled `isQuarantined = false` booleans.
  */
 object QuarantineRegistry {
-    private val quarantinedDigests = ConcurrentHashMap.newKeySet<String>()
+    private val quarantinedDigests = ConcurrentHashMap<String, QuarantineEntry>()
+
+    data class QuarantineEntry(
+        val entryId: String,
+        val payloadDigest: String,
+        val registryId: String,
+        val authorityEffect: String,
+        val posture: String,
+        val receiptId: String,
+        val nonceValue: String,
+        val nonceEpoch: Long,
+    )
 
     fun quarantine(payloadDigest: String) {
-        quarantinedDigests.add(payloadDigest)
+        quarantinedDigests[payloadDigest] = QuarantineEntry(
+            entryId = "quarantine-$payloadDigest",
+            payloadDigest = payloadDigest,
+            registryId = "MT-REGISTRY",
+            authorityEffect = "NONE",
+            posture = "HOLD / UNSEALED",
+            receiptId = "LEGACY-NON-BINDING",
+            nonceValue = "LEGACY-NON-BINDING",
+            nonceEpoch = -1L,
+        )
     }
 
-    fun isQuarantined(payloadDigest: String): Boolean = quarantinedDigests.contains(payloadDigest)
+    fun bindReceiptProposal(proposal: TriggerProposal, receipt: VerificationReceipt) {
+        require(proposal.payloadDigest == receipt.payloadDigest) {
+            "Quarantine receipt binding digest mismatch."
+        }
+        require(proposal.payloadDigest.isNotBlank() && receipt.id.value.isNotBlank()) {
+            "Quarantine receipt binding requires entry ID and payload digest."
+        }
+        require(KernelEpochManager.isNonceFromActiveEpoch(proposal.epochNonce)) {
+            "Quarantine receipt binding nonce is stale."
+        }
+        require(!EpochNonce.isConsumed(proposal.epochNonce.nonceValue)) {
+            "Quarantine receipt binding nonce is replayed or consumed."
+        }
+        require(receipt.payloadDigest.matches(Regex("^[0-9a-f]{64}$"))) {
+            "Quarantine receipt binding requires an exact SHA-256 payload digest."
+        }
+
+        quarantinedDigests[proposal.payloadDigest] = QuarantineEntry(
+            entryId = "quarantine-${proposal.proposalId}",
+            payloadDigest = receipt.payloadDigest,
+            registryId = "MT-REGISTRY",
+            authorityEffect = "NONE",
+            posture = "HOLD / UNSEALED",
+            receiptId = receipt.id.value,
+            nonceValue = proposal.epochNonce.nonceValue,
+            nonceEpoch = proposal.epochNonce.epoch.value,
+        )
+    }
+
+    fun isQuarantined(payloadDigest: String): Boolean =
+        quarantinedDigests[payloadDigest]?.let { entry ->
+            entry.payloadDigest == payloadDigest &&
+                entry.registryId == "MT-REGISTRY" &&
+                entry.authorityEffect == "NONE" &&
+                entry.posture == "HOLD / UNSEALED"
+        } ?: false
 
     internal fun releaseQuarantine(payloadDigest: String) {
         quarantinedDigests.remove(payloadDigest)
@@ -203,7 +258,6 @@ class DefaultMetaInstructPolicyGate(
         val grade = corroborator.corroborateContext(assessment, geminiContext, perplexityStream)
         return when (grade) {
             EvidenceGrade.CONTRADICTED -> {
-                QuarantineRegistry.quarantine(payload.payloadDigest.value)
                 EvaluationVerdict.UNRESOLVED_QUARANTINE
             }
             EvidenceGrade.DIRECT, EvidenceGrade.CORROBORATED -> EvaluationVerdict.SNAPSHOT_CURATION
@@ -521,7 +575,13 @@ class ExecutionAdmissionGate {
         characterTensor: CharacterTensor? = null
     ): Boolean {
         if (isQuarantined) {
-            QuarantineRegistry.quarantine(proposal.payloadDigest)
+            try {
+                QuarantineRegistry.bindReceiptProposal(proposal, receipt)
+            } catch (e: IllegalArgumentException) {
+                throw ConstitutionalViolationException(
+                    "[${KernelRefusalReason.QuarantineBypass.code}] ${e.message ?: "Invalid receipt-bound quarantine."}"
+                )
+            }
         }
         // Only update authoritative monitor if caller telemetry indicates freeze or throttle (cannot downgrade)
         if (!thermalTelemetry.substrateTemperatureCelsius.isFinite() || thermalTelemetry.state == ThermalState.SOVEREIGN_STATE_FREEZE) {

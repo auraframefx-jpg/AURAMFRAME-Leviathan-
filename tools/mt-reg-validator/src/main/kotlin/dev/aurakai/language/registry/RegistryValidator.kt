@@ -26,6 +26,9 @@ data class ValidationFinding(
     val message: String,
     val provenanceRef: String? = null,
     val authorityEffect: String = "NONE",
+    val ruleId: String = id,
+    val sourceRef: String = provenanceRef ?: "MT-REG-VALIDATOR-001",
+    val codepointHex: String = "",
 )
 
 data class ValidationReport(
@@ -91,6 +94,8 @@ class MtRegistryValidator(
     }
 
     private fun validateUnicode(root: JsonNode, findings: MutableList<ValidationFinding>) {
+        validateSafeEscapeSequences(root, findings)
+
         val itemsPath = "/specification_registry/reg_02_04_runes_and_operators/runes_of_the_clear/items"
         val items = root.at(itemsPath)
         if (!items.isArray) {
@@ -130,11 +135,19 @@ class MtRegistryValidator(
             val required = listOf(
                 "A (U+0041) != a (U+0061)",
                 "Я (U+042F) != R (U+0052)",
+                "aЯa (U+0430/042F/0430) != aYa (U+0061/0059/0061)",
+                "A (U+0041) != a (U+0061) != ᴀ (U+1D00)",
+                "Ø (U+00D8) != O (U+004F) != 0 (U+0030)",
                 "I != lowercase l",
                 "G != 6",
                 "aЯ != Яa",
                 "Ia != IA",
                 "ᴀ (U+1D00) distinct from ASCII/Latin forms",
+                "COAGULA != CGL",
+                "SOLVEN != DOLVEN",
+                "CALCINOR != COAGULOR",
+                "SIGL != SIGIL",
+                "U+267E U+FE0F != U+221E",
             )
             required.filterNot { expected ->
                 guards.any { it.isTextual && it.asText() == expected }
@@ -147,6 +160,55 @@ class MtRegistryValidator(
                 )
             }
         }
+    }
+
+    private fun validateSafeEscapeSequences(root: JsonNode, findings: MutableList<ValidationFinding>) {
+        val base = "/specification_registry/reg_02_04_runes_and_operators"
+        val operators = root.at("$base/workflow_operators")
+        if (operators.isArray) {
+            operators.forEachIndexed { index, operator ->
+                val text = operator.path("operator").takeIf { it.isTextual }?.asText() ?: ""
+                val trailingBackslashes = text.length - text.trimEnd('\\').length
+                if (trailingBackslashes % 2 == 1) {
+                    findings += finding(
+                        "UNICODE-ESCAPE-ODD-BACKSLASH-${index + 1}",
+                        ValidationPass.UNICODE,
+                        FindingSeverity.ERROR,
+                        "$base/workflow_operators/$index/operator",
+                        text,
+                        "a complete escape sequence without a trailing odd backslash",
+                        "An operator ends with an unsafe trailing odd backslash."
+                    )
+                }
+            }
+        }
+
+        fun walk(node: JsonNode, path: String) {
+            if (node.isTextual) {
+                val text = node.asText()
+                val trailingBackslashes = text.length - text.trimEnd('\\').length
+                if (trailingBackslashes % 2 == 1) {
+                    findings += finding(
+                        "UNICODE-ESCAPE-ODD-BACKSLASH-${stableId(path)}",
+                        ValidationPass.UNICODE,
+                        FindingSeverity.ERROR,
+                        path,
+                        text,
+                        "complete escape sequences only",
+                        "A source string has an unsafe trailing odd backslash."
+                    )
+                }
+            } else if (node.isObject) {
+                val fields = node.fields()
+                while (fields.hasNext()) {
+                    val entry = fields.next()
+                    walk(entry.value, "$path/${entry.key}")
+                }
+            } else if (node.isArray) {
+                node.forEachIndexed { index, child -> walk(child, "$path/$index") }
+            }
+        }
+        walk(root, "")
     }
 
     private fun validateRegistry(root: JsonNode, findings: MutableList<ValidationFinding>) {
@@ -398,7 +460,25 @@ class MtRegistryValidator(
     private fun finding(
         id: String, pass: ValidationPass, severity: FindingSeverity,
         path: String, observed: String, expected: String, message: String,
-    ) = ValidationFinding(id, pass, severity, path, observed, expected, message, "MT-REG-VALIDATOR-001")
+    ) = ValidationFinding(
+        id,
+        pass,
+        severity,
+        path,
+        observed,
+        expected,
+        message,
+        "MT-REG-VALIDATOR-001",
+        codepointHex = codepointHex(observed),
+        ruleId = id,
+        sourceRef = path,
+    )
+
+    private fun codepointHex(value: String): String =
+        value.codePoints()
+            .toArray()
+            .joinToString(" ") { "U+%04X".format(it) }
+            .takeIf { it.isNotBlank() } ?: ""
 
     private fun stableId(value: String): String =
         sha256(value.toByteArray(StandardCharsets.UTF_8)).take(10).uppercase()
