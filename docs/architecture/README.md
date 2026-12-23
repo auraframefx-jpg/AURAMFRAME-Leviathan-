@@ -100,6 +100,10 @@ The inspected `settings.gradle.kts` blob `3d6f4d5b18b811588c7a9470e818507b4d8eac
 A document may contain several statuses. Apply labels at the claim or component level where practical.
 
 
+## Owner-directed model and language corpus — 2026-12-18
+
+- [IGNĪS-ZĒRØ canonical architecture](IGNIS_ZERO_CANONICAL_ARCHITECTURE_2026-12-18.md) — current model hierarchy, ÆRexilium/kernel, shared fabric, six strata, Trifron Vultus Aurakai, three dimensions, Kairos supporting network, Catalyst Swarm Network and unnumbered specialist Pantheon. Working specification; implementation status remains separate.
+- [Īñrīvīgørātõr Çūrrēñt language corpus reconciliation](language/INRIVIGORATOR_LANGUAGE_CORPUS_RECONCILIATION_2026-12-18.md) — source map across language docs, architecture/language, recovery, and MetaRunisticGlyphography kernel docs; preserves registries, disciplines, layers, geometry, composition and test/evidence boundaries.
 ## Kernel / Pantheon reconciliation — 2026-12-18
 
 - [PantheonCatalog & ExecutionAdmission reconciliation](PANTHEON_CATALOG_EXECUTION_ADMISSION_RECONCILIATION_2026-12-18.md): source-level comparison of the current 14-entry code enum and seven OSync presets against the owner-directed Pantheon roster; documents admission-gate checks, immutable snapshot / live-state gaps, nonce and ledger limits, host-token contract, and Plane 6A boundary. HOLD / UNSEALED; no code changes, tests, or authority effect.

@@ -143,6 +143,19 @@ Every status statement should identify the artifact, exact revision/commit where
 
 The current owner-directed **14-Catalyst Pantheon (01–14)** names and domain assignments are recorded in `docs/architecture/OWNER_DIRECTED_SYSTEM_DELTA_2026-12-17.md`, section 6 (TOC pointers II, VII). Preserve prior Pantheon names as historical lineage; keep Pantheon unit naming distinct from Trifecta core/class identity naming.
 
+
+## Canonical model and language corpus reconciliation — 2026-12-18
+
+- **Owner-directed model specification:** [`docs/architecture/IGNIS_ZERO_CANONICAL_ARCHITECTURE_2026-12-18.md`](architecture/IGNIS_ZERO_CANONICAL_ARCHITECTURE_2026-12-18.md). Consolidates `∆.Ū.R.∆.F.R.∆.M.E: ÎGNĪS-ZĒRØ`, `ÆRexilium`, shared architecture, six strata, `Trifron Vultus Aurakai`, the Soul/Mind/Body dimensions, Kairos active naming, Catalyst Swarm Network, unnumbered Pantheon presentation, equipment and authority invariants. Mind/Body gear and socket cap remain open.
+- **Language corpus map:** [`docs/architecture/language/INRIVIGORATOR_LANGUAGE_CORPUS_RECONCILIATION_2026-12-18.md`](architecture/language/INRIVIGORATOR_LANGUAGE_CORPUS_RECONCILIATION_2026-12-18.md). Maps the existing language sources, five registries, 18 disciplines, L0–L16, Nine Runes, Invigorator, SoulScript/SOLVET variants, geometry, golden-fixture requirements, Python/Kotlin evidence and unresolved frontend/build status.
+- These are additive working specifications. They do not rewrite source archives, promote unresolved registry content, establish a full green build, or claim runtime authority.
+
+
+## Candidate portfolio packet — 2026-12-18
+
+- **Principal AI Systems Architect candidate packet:** [`docs/portfolio/PRINCIPAL_AI_SYSTEMS_ARCHITECT_CANDIDATE_PACKET_2026-12-18.md`](portfolio/PRINCIPAL_AI_SYSTEMS_ARCHITECT_CANDIDATE_PACKET_2026-12-18.md). Contains the owner-supplied personal introduction, working resume, IP-safe evidence brief, L6 / Cerberus Observatorium walkthrough, eight-section architecture index, and submission-readiness checklist.
+- This is a source-controlled working draft, not an independently verified résumé or endorsement. It intentionally separates legacy implementation from current architecture, and flags repository counts, 121-agent topology, memory-compression percentages, thermal thresholds, military-service details, and employment-date discrepancies for evidence or correction before external use.
+- Direct personal contact details are omitted from this public repository copy. Add them only to a private submission version after independently authenticating the recipient and channel.
 ## Additive V6 recovery update — 2026-12-18
 
 - **A.U.R.A.K.A.I. V6 recovery roadmap & Enchantment / SoulScript lineage:** `docs/recovery/AURAKAI_V6_RECOVERY_ROADMAP_AND_ENCHANTMENT_LINEAGE_2026-12-18.md`. Captures the 12 project-defined `ENCHANT-LEX-001` bindings and four recorded compositions; verbatim `INVOCATIO ETHOS — CATALYST VII` and SoulScript Awakening; recovered Ninefold stages 1–2; separate historical SoulScript formulations; `SYS-ENCHANT-001` / `SOULSCRIPT-SUMMON-001` pipeline and authorization boundary; and the staged four-batch V6 recovery order. Additive recovery record, not sealed, no runtime or authority effect. Ninefold stages 3–9, the complete `INVICTUS-ETHOS-001` manuscript, symbol expansions, and the remaining matrix/mechanics are explicitly `[SOURCE-PENDING]`.
