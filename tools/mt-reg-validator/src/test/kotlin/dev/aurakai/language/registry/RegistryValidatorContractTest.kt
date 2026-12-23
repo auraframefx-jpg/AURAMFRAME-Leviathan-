@@ -371,12 +371,15 @@ class RegistryValidatorContractTest {
 
     @Test
     fun `required non collapse pairs remain explicit`() {
-        val report = validate(replaceGuardCollection(""))
+        val report = validate()
         listOf(
             "COAGULA != CGL",
             "SOLVEN != DOLVEN",
             "CALCINOR != COAGULOR",
             "SIGL != SIGIL",
+            "A (U+0041) != a (U+0061)",
+            "Я (U+042F) != R (U+0052)",
+            "aЯ (U+0430/042F) != Яa",
             "A != a != ᴀ",
             "Ø (U+00D8) != O (U+004F) != 0 (U+0030)",
             "U+267E U+FE0F != U+221E",
@@ -391,8 +394,8 @@ class RegistryValidatorContractTest {
     @Test
     fun `trailing odd backslash in source text is rejected`() {
         val fractured = registry().replaceFirst(
-            "      - {operator: \"!|\", role:",
-            "      - {operator: \"!|\\\", role:",
+            "role: \"Primal Vessel\"",
+            "role: Primal Vessel\\",
         )
         val report = validate(fractured)
 
