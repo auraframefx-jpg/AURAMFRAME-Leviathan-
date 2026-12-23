@@ -456,7 +456,7 @@ class RegistryValidatorContractTest {
     }
 
     @Test
-    fun \`required non collapse pairs remain explicit\`() {
+    fun `required non collapse pairs remain explicit`() {
         val source = registry()
         val report = validate(source)
         val guardLines = source.lineSequence()
@@ -491,6 +491,7 @@ class RegistryValidatorContractTest {
             )
         }
     }
+
     @Test
     fun `trailing odd backslash in source text is rejected`() {
         val fractured = registry().replaceFirst(
