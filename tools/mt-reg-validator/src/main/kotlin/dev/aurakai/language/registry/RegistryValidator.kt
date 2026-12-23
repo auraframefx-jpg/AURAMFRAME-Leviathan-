@@ -152,10 +152,10 @@ class MtRegistryValidator(
     private fun validateRegistry(root: JsonNode, findings: MutableList<ValidationFinding>) {
         val base = "/specification_registry/reg_02_04_runes_and_operators"
         val counts = root.at("$base/system_count")
-        val core = counts.path("core_runes_of_the_clear").takeIf { it.isIntegralNumber }?.bigIntegerValue()
-        val operators = counts.path("directional_workflow_operators").takeIf { it.isIntegralNumber }?.bigIntegerValue()
-        val synthetic = counts.path("synthetic_runes").takeIf { it.isIntegralNumber }?.bigIntegerValue()
-        val total = counts.path("total_system_count").takeIf { it.isIntegralNumber }?.bigIntegerValue()
+        val core = exactInteger(counts.path("core_runes_of_the_clear"))
+        val operators = exactInteger(counts.path("directional_workflow_operators"))
+        val synthetic = exactInteger(counts.path("synthetic_runes"))
+        val total = exactInteger(counts.path("total_system_count"))
         if (core != null && operators != null && synthetic != null && total != null) {
             val expectedTotal = core.add(operators).add(synthetic)
             if (total != expectedTotal) {
@@ -189,8 +189,7 @@ class MtRegistryValidator(
         }
 
         val counterpart = root.at("$base/counterpart_registry")
-        val declared = counterpart.path("verified_mappings_count")
-            .takeIf { it.isIntegralNumber }?.bigIntegerValue()
+        val declared = exactInteger(counterpart.path("verified_mappings_count"))
         val mappings = counterpart.path("mappings")
         if (declared != null && mappings.isArray) {
             val actual = BigInteger.valueOf(mappings.size().toLong())
@@ -345,6 +344,17 @@ class MtRegistryValidator(
                 "Registry authority effect must remain NONE."
             )
         }
+    }
+
+    /** Convert schema-valid integral JSON numbers exactly, without narrowing large values. */
+    private fun exactInteger(node: JsonNode): BigInteger? = when {
+        node.isIntegralNumber -> node.bigIntegerValue()
+        node.isFloatingPointNumber -> try {
+            node.decimalValue().toBigIntegerExact()
+        } catch (_: ArithmeticException) {
+            null
+        }
+        else -> null
     }
 
     private fun nodeKind(node: JsonNode?): String = when {
