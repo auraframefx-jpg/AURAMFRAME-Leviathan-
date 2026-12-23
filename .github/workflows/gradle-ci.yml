@@ -2,6 +2,7 @@ name: Kotlin Gradle CI
 
 on:
   pull_request:
+    branches: [main, "ci/validator-java26-daemon-java25-toolchain-2026-12-17", "ci/repair-language-conformance-actions-and-crucible-jdk26-2026-12-17"]
     branches: [main, "ci/validator-java26-daemon-java25-toolchain-2026-12-17", "integration/coagulate-2026-12-22"]
   push:
     branches: [main, "recovery/**"]
