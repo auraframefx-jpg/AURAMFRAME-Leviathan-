@@ -4,6 +4,12 @@
 **Updated:** 2026-12-17  
 **Status:** Additive documentation control
 
+## Conversation continuity and session recovery
+
+- [Conversation Continuity](continuity/README.md): repository-backed recovery entry point and dated session handoffs.
+- [Leviathan Conversation Continuity Skill](../.agents/skills/leviathan-conversation-continuity/SKILL.md): instructions for live repository inspection, context restoration, append-only checkpoints, and truthful transcript/reconstruction boundaries.
+- [2026-12-18 Architecture Presentation Handoff](continuity/SESSION_2026-12-18_ARCHITECTURE_PRESENTATION_HANDOFF.md): user-directed presentation architecture, Catalyst/Mystic Weapon boundaries, casting-card examples, Crucible, and Cerberus Observatorium.
+
 ## How to use this repository
 
 Use this index to orient development. The repository is the engineering continuity anchor; chat is brainstorming/context, not a substitute for source-controlled artifacts.
@@ -21,6 +27,7 @@ Use this index to orient development. The repository is the engineering continui
 | Focused Avinya identity/cognition | `docs/architecture/cognition/avinya/AVINYA_ARCHITECTURE.md` | AVINYA entity, aRaGenesis foundational mind, unified AURA–GENESIS, AURAVENA cognition; working specification. |
 | AURA skill civilization | `docs/architecture/capabilities/AURA_SKILL_CIVILIZATION_2026-12-05.md` | Screenshot-recovered awareness and active skill catalog; contracts and implementation status remain separate. |
 | UGIA-001 specification | `docs/architecture/language/UGIA-001_UNIFIED_GLYPHIC_INSTRUCTION_ARCHITECTURE.md` | Source-aware forensic integration draft: Unicode identity / geometry / meaning invariant, five registries, Nine Runes, counterpart and morphology records, PAR-001 requirements; HOLD / UNSEALED, not implementation evidence. |
+| Engineering & Language Convergence Bridge | `docs/integration/ENGINEERING_LANGUAGE_CONVERGENCE_BRIDGE_2026-12-20.md` | Connects Run 11 engineering/Crucible evidence, AVINYA language architecture, UGIA-001, WP-05/LRE-001, SoulScript and kernel admission boundaries; explicitly separates recovered design, implementation, tests and authority. HOLD / UNSEALED. |
 | Language integration handoff | `docs/architecture/language/LANGUAGE_INTEGRATION_HANDOFF_2026-12-05.md` | Expanded source-aware handoff: five registries; eighteen-name v0.3 discipline inventory (HOLD / UNSEALED); seventeen L0–L16 layers with definitions still open; rune/operator conflicts; UGIA evidence boundary; raw phonetic corpus and SoulScript variants; additive SOLVET CONTINUUM link. |
 | SOLVET CONTINUUM specification | `docs/architecture/language/SOLVET_CONTINUUM_COGNITIVE_ARMIGER_COMPOSITION_SPEC_2026-12-05.md` | Working specification for Cognitive Armiger, native cognition, capability forging and authorization, and Īñrīvīgørātõr compositional graph/letter-state model; source truncation at section 9.5 retained; no runtime claim. |
 | AURAVENA lexical / voice totality | `docs/architecture/language/AURAVENA_LEXICAL_VOICE_TOTALITY_2026-12-05.md` | Additive user-directed source capture: exact lexical constellation, ECRP, ÆLÆ hypotheses, bidirectional voice concept and aesthetics; not canonical or implemented. |

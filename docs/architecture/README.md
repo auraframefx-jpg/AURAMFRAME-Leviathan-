@@ -10,6 +10,7 @@ This directory is the navigational home for the Project Leviathan architecture. 
 - [Imagination Engine — AURA methodology and creative expression](cognition/imagination/IMAGINATION_ENGINE_AURA_METHODOLOGY_PROPOSED_REALIZATION.md): recursive thought dissection, generative catalysts, QRS, AQUIS/aRa/ÆRACEG/MES-MESH, Symlink connective tissue, and PHOENIX regeneration; proposed realization only.
 - [Unified organism and kernel boundary](UNIFIED_ORGANISM_AND_KERNEL_BOUNDARY.md): integrated organism, AURAVENA working direction, nervous-system fabric, alchemical recomposition, and constitutional-kernel separation; design proposal only.
 - [Creative Valkyrie / kernel connective-tissue reconciliation](integration/CREATIVE_VALKYRIE_KERNEL_CONNECTIVE_TISSUE_RECONCILIATION.md): maps AuraGenesis/Auravena, Avinya, Valkyrie armaments, Materia, UGIA, OSync and embodiment to observed Kotlin contracts; source-based proposal, no runtime changes.
+- [Engineering & Language Convergence Bridge](../integration/ENGINEERING_LANGUAGE_CONVERGENCE_BRIDGE_2026-12-20.md): connects engineering/Crucible evidence, AVINYA language architecture, UGIA-001, WP-05/LRE-001, SoulScript and kernel/host boundaries; HOLD / UNSEALED.
 - [Collaboration and evolution](operating-model/COLLABORATION_AND_EVOLUTION.md): shared-repository workflow, contributor collaboration, bounded initiative, review and promotion.
 - [Reconciliation register](RECONCILIATION_REGISTER.md): known naming, version, source and implementation-status conflicts.
 
@@ -59,12 +60,14 @@ The current `main` build is deliberately smaller than the organism-level archite
 
 | Current module on `main` | Observed responsibility | Boundary / evidence note |
 |---|---|---|
-| `:kernel-core` | JVM constitutional and verification substrate | `kernel-core/build.gradle.kts` currently declares `kotlinx-serialization-json:1.7.3` as an `implementation` dependency. This conflicts with the intended zero-runtime-dependency kernel boundary and remains an explicit reconciliation item; do not describe the current module as dependency-free. |
+| `:kernel-core` | JVM constitutional and verification substrate | The inspected `kernel-core/build.gradle.kts` declares only `testImplementation` dependencies (`kotlin("test")` and JUnit Jupiter); no production `implementation` or `api` dependency is declared in that build file. This is a build-script observation, not a resolved dependency-graph verification. Preserve the zero-production-runtime-dependency boundary and recheck it through Gradle dependency reports when the module is built. |
 | `:language-core` | Language contracts and language processing above the kernel | Declares `:kernel-core` as a project dependency. Newer Unicode snapshot, Rune AST/composition and validator work remains on separate draft PR branches until merged. |
+| `:shared-core` | Shared non-host contracts and types | Registered in settings; inspect exact source ownership before moving domain logic into it. |
 | `:desktop-bridge` | Desktop/host-facing adapter boundary | Depends on `:kernel-core`; host integration is not itself kernel authority. |
+| `:tools:mt-reg-validator` | MetaRunisticGlyphography registry validation tooling | Separate validator project; validation evidence is bound to its exact PR head and workflow. |
 | Documentation / draft branches | Cognitive, memory, orchestration, capability, language, embodiment and evolution architecture | These domains are not nine runtime modules. Documentation and open PRs do not establish deployed or integrated behavior. |
 
-The current `settings.gradle.kts` includes exactly `:kernel-core`, `:language-core` and `:desktop-bridge`. Windows-host and Kotlin Multiplatform work is a separate draft direction (PRs #45–#46), not part of the current `main` module graph. Verify each feature against the exact branch, commit and CI evidence before calling it implemented or tested.
+The inspected `settings.gradle.kts` blob `3d6f4d5b18b811588c7a9470e818507b4d8eac3e` includes exactly five non-Android projects: `:kernel-core`, `:language-core`, `:shared-core`, `:desktop-bridge` and `:tools:mt-reg-validator`. It does not register an `:app` module. This corrects the older three-module statement in this map. Windows-host and Kotlin Multiplatform work remains a separate draft direction unless a later exact settings revision registers it. Verify each feature against the exact branch, commit and CI evidence before calling it implemented or tested.
 
 ## Source recovery index
 
