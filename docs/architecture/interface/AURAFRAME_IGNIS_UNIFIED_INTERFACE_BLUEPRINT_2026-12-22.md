@@ -1,7 +1,7 @@
 # AuraFrame Ignis — Unified Interface & Pantheon Experience Blueprint
 
 **Document ID:** AFI-UIX-001  
-**Revision:** 0.1 — Owner-directed design capture  
+**Revision:** 0.2 — Additive owner-directed continuation  
 **Date:** 2026-12-22  
 **Repository:** auraframefx-jpg/AURAMFRAME-Leviathan-  
 **Base branch:** main  
@@ -10,7 +10,7 @@
 **Authority effect:** NONE  
 **Execution permission:** EXPLICIT_ONLY
 
-> This document consolidates the user-directed AuraFrame Ignis experience discussed on 2026-12-22 and reconciles it with the current IGNĪS-ZĒRØ repository boundaries. It is an additive design artifact. It does not supersede existing specifications, authorize runtime changes, or claim that any described integration exists.
+> Revision 0.2 continues the owner-directed AuraFrame Ignis UI/UX capture across the recent design conversations. It adds Meridian's live mission/cash-flow experience, its survey and microtask revenue-research channel, and the clarified purpose of the funding-authorization panel. It preserves prior requirements and unresolved contracts. This remains an additive design artifact: it does not supersede existing specifications, authorize runtime changes, or claim that any described integration exists.
 
 ## 1. Product intent
 
@@ -438,9 +438,15 @@ Any money movement or consequential financial operation must show the exact acco
 
 The user requests a **separate fingerprinting access panel for Wall Street and related financial access**.
 
-The term “fingerprinting” is preserved verbatim and remains **OPEN / NEEDS DEFINITION**. Do not silently assume whether it means biometric authentication, device/account fingerprinting, identity verification, market-data provider entitlement, broker access, or another mechanism.
+**User clarification:** The panel is intended for **giving / allocating funds to Meridian**. Preserve this purpose. The exact mechanism remains open: the clarification does not by itself establish whether “fingerprinting” means biometric fingerprint authentication, device-bound authentication, or another identity-confirmation method. Funding custody, account structure, and transfer rails also remain unspecified.
 
-The eventual panel must separate identity/authentication, provider/account connection, data permissions, and transaction authority. No biometric or sensitive identity data should be collected or stored without a separately reviewed design, clear purpose, secure handling, and explicit user consent.
+The panel must distinguish:
+- Identity/authentication: establish that the authorized user is approving the funding action.
+- Funding authorization: the user explicitly approves a defined amount and source/destination for Meridian's operating allocation.
+- Operating controls: the approved budget, permitted purposes, limits, and actual consumption.
+- Financial execution: any transfer or consequential account mutation remains a separate, transaction-specific action with its own authorization and receipt.
+
+A fingerprint or other authentication factor proves identity only; it must not silently authorize unlimited spending, trading, or future transfers. Do not imply that the shared intelligence or a model directly holds funds. No biometric or sensitive identity data should be collected or stored without a separately reviewed design, clear purpose, secure handling, and explicit user consent.
 
 ### 9.5 Meridian safeguards
 
@@ -450,6 +456,82 @@ The eventual panel must separate identity/authentication, provider/account conne
 - No trades, transfers, payments, or account mutations by implication, model confidence, or swarm consensus.
 - All connected account scopes are visible and revocable.
 - All consequential actions are operation-specific, authorized, and receipted.
+
+### 9.6 Survey, research-study, and microtask revenue research
+
+The user wants survey-taking / paid-survey opportunities integrated into Meridian as one supplementary revenue channel. Treat this as **Survey & Microtask Revenue Research**, not as permission to automate human survey participation.
+
+The capability may:
+- Discover legitimate paid surveys, research studies, product-testing programs, and microtask opportunities.
+- Compare eligibility, compensation, estimated time, payout thresholds, fees, platform terms, and expected effective hourly return.
+- Identify whether a task explicitly permits AI assistance, automation, or agent participation.
+- Organize opportunities, deadlines, user participation, submitted work, reward status, and payout evidence.
+- Compare actual net results against estimates and identify low-value or non-compliant opportunities.
+
+**Platform-integrity boundary:**
+- Do not deploy agent swarms to submit surveys, impersonate human respondents, fabricate personal experiences, create duplicate accounts, evade platform controls, or manipulate reward systems.
+- Where a study requires genuine human experience, identity, or judgment, the human account holder performs that participation. Meridian may discover, evaluate, schedule, organize, and track it.
+- Agent or automated participation is allowed only where the platform's current rules explicitly permit that mode and the account owner has authorized the specific integration.
+- No mass dispatch to a single survey provider. Agent-count discretion does not override platform terms, rate limits, account limits, or anti-abuse controls.
+- Research and opportunity discovery are not earnings. Record rewards as income only when the platform's evidence supports acceptance/settlement.
+
+The channel may sit alongside other legitimate revenue research within Meridian, but it must remain distinguishable from market research, investment analysis, trading, and money movement.
+
+### 9.7 Meridian Mission & Cash-Flow Track
+
+The Meridian workstation includes a persistent, compact **Meridian Mission & Cash-Flow Track**. A compact live representation is also visible in the Conference Room so the captain and Pantheon can observe Meridian's progress without opening the full console.
+
+**Meridian workstation — full view:**
+- Mission objective and current mission state.
+- Current stage and most recent event-backed update.
+- Research discoveries and source evidence.
+- Calculations, assumptions, confidence, and unresolved risks.
+- Meridian-selected agent count, specializations, and resource allocation.
+- Dependencies, blockers, stop conditions, and next permitted step.
+- Financial ledger and supporting receipts.
+
+**Conference Room — compact view:**
+- Current Meridian mission.
+- Latest verified or event-backed milestone.
+- Current stage / blocker / next step.
+- A concise financial snapshot with realized income, operating expenses, pending/unsettled amounts, and net realized cash flow.
+- A route into the full Meridian mission record.
+
+The track may narrate operational progress in natural language (for example, “The comparison is complete. I've calculated the operating requirements. I'm preparing the next research step.”) only when the underlying workflow emitted the corresponding event. Do not invent activity, percentages, discoveries, calculations, or completion claims. A progress percentage is optional and may be shown only when it is computed from defined, observable workflow units; otherwise use named stages.
+
+**Opportunity / financial-action lifecycle:**
+1. **Research discovered** — an opportunity or finding was identified; no income is implied.
+2. **Calculated** — economics, costs, assumptions, risk, and potential outcomes were evaluated; estimates remain projections.
+3. **Proposed** — Meridian recommends a specific next action; nothing has been authorized or executed.
+4. **Authorized** — the user approved the exact operation where required, including its scope and financial limits.
+5. **Executed** — the authorized action was actually performed.
+6. **Settled** — the relevant funds actually arrived, cleared, or left the account.
+7. **Verified** — independent evidence supports the recorded result.
+
+These stages do not collapse into the task lifecycle. A research task may finish while an opportunity remains only proposed; an executed transaction may remain unsettled; a settled amount may still await independent verification.
+
+**Cash-flow ledger — required distinctions:**
+- Projected / potential earnings (not realized income).
+- Accepted rewards or receivables.
+- Pending / unsettled payouts.
+- Settled / realized income.
+- Operating expenses and fees.
+- Net realized cash flow.
+- Source, timestamp, account or platform reference, and evidence/receipt for each posted item.
+
+Never present projected earnings, gross transaction volume, unrealized asset value, simulated results, or accepted-but-unpaid rewards as settled cash. The ledger must make it possible to reconcile the displayed total to individual evidence-bearing entries. Illustrative mock values must be labeled as illustrative and must never be presented as live financial data.
+
+The track is an observability surface, not a trading authorization surface. A visible milestone, positive projection, agent consensus, or earnings target does not authorize spending, trading, transfers, or increased financial risk.
+
+### 9.8 Meridian responsibility and funding boundary — consolidated rule
+
+Within the Meridian / Wall Street environment, **Meridian independently chooses its own agent count for each mission. This is NON-NEGOTIABLE.** The user does not select or approve ordinary mission team size. Meridian chooses the smallest effective team or scales it as the work requires, based on mission scope, complexity, specialist needs, duration, and actual available capacity.
+
+Within the shared Conference Room, Meridian takes functional responsibility for the Wall Street / financial-intelligence work: agent staffing, mission coordination, resource discipline, reporting, and escalation. Other Catalysts may organize, configure, and modify work within their own authorized environments; they do not thereby gain authority to dispatch agents into Meridian's financial environment or override Meridian's controls.
+
+This is responsibility within one shared underlying intelligence architecture—not a separate model, independent intelligence, or separate Pantheon seat. Meridian's discretion over team size does not confer authority to exceed an approved funding ceiling, move money, trade, or expand data access.
+
+The mission track must make Meridian's staffing and resource decisions explainable without requiring the user to micromanage ordinary agent counts. If capacity or approved funding is insufficient, Meridian reports the specific constraint and requests only the additional authority or funding needed. It does not silently exceed the boundary.
 
 ## 10. Visual and interaction design system
 
@@ -556,7 +638,7 @@ The design work should proceed in bounded, reviewable stages:
 5. **Global operations** — design the monitor, Activity/Tasks/Authorizations, task details, evidence, decision prompt, notification dismissal, and Junk Interface.
 6. **Catalyst workstation family** — complete Aura, Kai, Genesis-in-Conference-Room, Meta-Instruct, Evolution & Progression, Yggdrasil, then source-map the remaining units individually.
 7. **Connected digital domains** — design file manager, email, and browser integration surfaces with permission and provenance states.
-8. **Meridian** — design dispatch and financial intelligence views; keep LATCH and fingerprinting contracts open pending research/definition.
+8. **Meridian** — design dispatch, financial intelligence, the persistent Mission & Cash-Flow Track, and Survey & Microtask Revenue Research; keep LATCH, funding custody, and the exact fingerprint/authentication mechanism open pending research/definition.
 9. **Prototype and design QA** — create responsive interactive prototypes only after a visual direction is selected; compare rendered states to the approved source design.
 10. **Implementation handoff** — map components and events to existing repository contracts, then implement in isolated slices with tests and evidence.
 
@@ -576,8 +658,13 @@ The design is ready for implementation planning only when:
 - Notification dismissal does not delete the underlying record.
 - Junk Interface distinguishes protected operational history from disposable artifacts.
 - File, email, and browser permissions are separate, visible, and revocable.
-- Meridian is not treated as a 15th Catalyst.
-- Cash App/LATCH and financial fingerprinting are not represented as implemented or fully specified.
+- Meridian is not treated as a 15th Catalyst or separate underlying model.
+- Meridian alone chooses its agent count within its authorized financial environment; other Catalysts cannot dispatch into that environment by implication.
+- The Meridian Mission & Cash-Flow Track reports only event-backed progress and evidence-backed financial results.
+- Projected earnings, pending rewards, settled income, expenses, and net realized cash flow remain distinct.
+- Survey/microtask participation respects platform rules and does not use agents to impersonate human respondents or manufacture rewards.
+- Funding authorization, identity authentication, and transaction execution remain separate controls.
+- Cash App/LATCH, funding custody, and the exact fingerprint/authentication mechanism are not represented as implemented or fully specified.
 - The visual system is consistent, accessible, responsive, and free of decorative clutter.
 - No design state implies implementation, test success, runtime access, or authority without evidence.
 
@@ -585,7 +672,7 @@ The design is ready for implementation planning only when:
 
 1. Exact placement of the Meridian console within the five approved top-level workspaces.
 2. Meaning, protocol, provider/API, and authentication model for **LATCH**.
-3. Meaning and data-handling requirements for **fingerprinting** in the Wall Street access panel.
+3. Exact identity-confirmation mechanism, data handling, funding custody, and account/transfer structure for the funding-authorization panel. The user has clarified that its purpose is allocating funds to Meridian; the technical meaning of “fingerprinting” remains open.
 4. Exact target device classes and responsive breakpoints for the first prototype.
 5. Final source-backed role/screen map for every remaining Pantheon unit.
 6. Current canonical Pantheon roster spelling/identity reconciliation where conflicts remain.
