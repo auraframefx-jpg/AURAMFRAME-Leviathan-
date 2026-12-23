@@ -26,6 +26,7 @@ This file is the canonical navigation and decision entrypoint for Project Leviat
 - [Architecture documentation map](architecture/README.md) — current architectural navigation.
 - [Architecture reconciliation register](architecture/RECONCILIATION_REGISTER.md) — conflicts, open questions, decisions, and verification work.
 - [Repository integration crosswalk](INTEGRATION_CROSSWALK.md) — source-to-target lineage and disposition map.
+- [Engineering & Language Convergence Bridge](integration/ENGINEERING_LANGUAGE_CONVERGENCE_BRIDGE_2026-12-20.md) — additive bridge connecting Run 11 engineering evidence, AVINYA/UGIA language work, WP-05/LRE-001, SoulScript and kernel boundaries.
 
 ## Governing distinctions
 

@@ -35,19 +35,19 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Set up JDK 21
+      - name: Set up Temurin 25 fallback toolchain
         uses: actions/setup-java@v6
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: '25'
 
-      - name: Set up JDK 26 Gradle daemon JVM
+      - name: Set up Temurin 27 primary Gradle daemon JVM
         uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: "26"
+          java-version: "27"
 
-      - name: Verify full JDK 26 installation
+      - name: Verify full JDK 27 installation
         shell: bash
         run: |
           test -x "$JAVA_HOME/bin/java"
@@ -65,8 +65,30 @@ jobs:
       - name: Configure Gradle
         uses: gradle/actions/setup-gradle@v6
 
-      - name: Run fail-closed Crucible gate
+      - name: Run fail-closed Crucible gate on primary JDK 27
+        env:
+          CRUCIBLE_LOG_FILE: build/crucible-gate-jdk27.log
         run: bash scripts/run-crucible-gate.sh
+
+      - name: Hash JDK 27 JUnit reports
+        if: always()
+        shell: bash
+        run: |
+          find kernel-core language-core desktop-bridge -path '*/build/test-results/test/*.xml' -type f -print0 2>/dev/null | sort -z | xargs -0 -r sha256sum > build/crucible-jdk27-junit.sha256
+
+      - name: Run fail-closed Crucible gate with Temurin 25 fallback
+        if: always()
+        env:
+          CRUCIBLE_LOG_FILE: build/crucible-gate-jdk25.log
+          JAVA_TOOLCHAIN_FALLBACK: kernel-core:25,language-core:25,desktop-bridge:25
+          GRADLE_JAVA_INSTALLATIONS_FROM_ENV: JAVA_HOME_25_X64
+        run: bash scripts/run-crucible-gate.sh
+
+      - name: Hash JDK 25 JUnit reports
+        if: always()
+        shell: bash
+        run: |
+          find kernel-core language-core desktop-bridge -path '*/build/test-results/test/*.xml' -type f -print0 2>/dev/null | sort -z | xargs -0 -r sha256sum > build/crucible-jdk25-junit.sha256
 
       - name: Hash raw logs and JUnit reports
         if: always()
@@ -75,9 +97,9 @@ jobs:
           mkdir -p build
           {
             echo "# Crucible evidence SHA-256"
-            if [[ -f build/crucible-gate.log ]]; then
-              sha256sum build/crucible-gate.log
-            fi
+            for file in build/crucible-gate-jdk27.log build/crucible-gate-jdk25.log build/crucible-jdk27-junit.sha256 build/crucible-jdk25-junit.sha256; do
+              if [[ -f "$file" ]]; then sha256sum "$file"; else echo "MISSING $file"; fi
+            done
             find kernel-core language-core desktop-bridge -path '*/build/test-results/test/*.xml' -type f -print0 2>/dev/null | sort -z | xargs -0 -r sha256sum
           } > build/crucible-evidence.sha256
           cat build/crucible-evidence.sha256
@@ -90,7 +112,10 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
           path: |
-            build/crucible-gate.log
+            build/crucible-gate-jdk27.log
+            build/crucible-gate-jdk25.log
+            build/crucible-jdk27-junit.sha256
+            build/crucible-jdk25-junit.sha256
             build/crucible-evidence.sha256
             kernel-core/build/test-results/test/**/*.xml
             language-core/build/test-results/test/**/*.xml
