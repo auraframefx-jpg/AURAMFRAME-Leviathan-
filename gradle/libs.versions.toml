@@ -38,7 +38,7 @@ hilt = "2.61"
 hilt-ext = "1.4.0"
 
 # Firebase & AI
-firebase-bom = "34.15.0"
+firebase-bom = "35.3.0"
 firebase-sql-connect = "18.0.1"
 firebase-vertexai = "18.3.0"
 firebase-analytics = "23.2.0"
