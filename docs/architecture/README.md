@@ -60,7 +60,7 @@ The current `main` build is deliberately smaller than the organism-level archite
 
 | Current module on `main` | Observed responsibility | Boundary / evidence note |
 |---|---|---|
-| `:kernel-core` | JVM constitutional and verification substrate | `kernel-core/build.gradle.kts` currently declares `kotlinx-serialization-json:1.7.3` as an `implementation` dependency. This conflicts with the intended zero-runtime-dependency kernel boundary and remains an explicit reconciliation item; do not describe the current module as dependency-free. |
+| `:kernel-core` | JVM constitutional and verification substrate | The inspected `kernel-core/build.gradle.kts` declares only `testImplementation` dependencies (`kotlin("test")` and JUnit Jupiter); no production `implementation` or `api` dependency is declared in that build file. This is a build-script observation, not a resolved dependency-graph verification. Preserve the zero-production-runtime-dependency boundary and recheck it through Gradle dependency reports when the module is built. |
 | `:language-core` | Language contracts and language processing above the kernel | Declares `:kernel-core` as a project dependency. Newer Unicode snapshot, Rune AST/composition and validator work remains on separate draft PR branches until merged. |
 | `:shared-core` | Shared non-host contracts and types | Registered in settings; inspect exact source ownership before moving domain logic into it. |
 | `:desktop-bridge` | Desktop/host-facing adapter boundary | Depends on `:kernel-core`; host integration is not itself kernel authority. |
