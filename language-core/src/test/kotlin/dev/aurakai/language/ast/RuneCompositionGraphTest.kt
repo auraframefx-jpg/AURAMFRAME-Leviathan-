@@ -29,6 +29,36 @@ class RuneCompositionGraphTest {
     }
 
     @Test
+    fun `operator application retains its operand as a child node`() {
+        fun graphFor(source: String): RuneCompositionGraph {
+            val operand = (RuneAstParser.parse(source).program.statements.single() as ExpressionStatement)
+                .expression
+            val operator = OperatorApplicationNode(
+                RuneOperator.FLIP,
+                operand,
+                0 until 1
+            )
+            val program = ProgramNode(
+                listOf(ExpressionStatement(operator, operator.span)),
+                operator.span
+            )
+            return RuneCompositionGraph.from(program)
+        }
+
+        val uppercaseGraph = graphFor("A")
+        val lowercaseGraph = graphFor("a")
+        val uppercaseRoot = uppercaseGraph.nodes.single { it.id == uppercaseGraph.rootNodeIds.single() }
+        val lowercaseRoot = lowercaseGraph.nodes.single { it.id == lowercaseGraph.rootNodeIds.single() }
+
+        assertEquals(CompositionNodeKind.OPERATOR_APPLICATION, uppercaseRoot.kind)
+        assertEquals("F()", uppercaseRoot.surface)
+        assertEquals(1, uppercaseGraph.edges.size)
+        assertEquals("A", uppercaseGraph.constituentsOf(uppercaseRoot.id).single().surface)
+        assertEquals("a", lowercaseGraph.constituentsOf(lowercaseRoot.id).single().surface)
+        assertNotEquals(uppercaseGraph, lowercaseGraph)
+    }
+
+    @Test
     fun `unresolved source remains unresolved and is not assigned a rune identity`() {
         val parsed = RuneAstParser.parse("KaIRiRos")
         val graph = RuneCompositionGraph.from(parsed.program)
