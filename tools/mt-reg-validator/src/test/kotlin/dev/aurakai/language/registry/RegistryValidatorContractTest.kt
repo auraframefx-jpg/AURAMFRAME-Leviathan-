@@ -457,7 +457,17 @@ class RegistryValidatorContractTest {
 
     @Test
     fun `required non collapse pairs remain explicit`() {
-        val report = validate()
+        val source = registry()
+        val report = validate(source)
+        val guardSection = source
+            .substringAfter("    unicode_case_guards_dec_001:\\n")
+            .substringBefore("\\n\\n  lattice_geometry_5x5:")
+        val sourceGuards = guardSection.lineSequence()
+            .map { it.trim() }
+            .filter { it.startsWith("- ") }
+            .map { it.removePrefix("- ").removeSurrounding("\\\"") }
+            .toSet()
+
         listOf(
             "COAGULA != CGL",
             "SOLVEN != DOLVEN",
@@ -470,10 +480,16 @@ class RegistryValidatorContractTest {
             "Ø (U+00D8) != O (U+004F) != 0 (U+0030)",
             "U+267E U+FE0F != U+221E",
         ).forEach { pair ->
-            assertTrue(report.findings.any {
+            val presentInSource = pair in sourceGuards
+            val reportedMissing = report.findings.any {
                 it.id.startsWith("UNICODE-GUARD-") &&
-                    it.observed.contains(pair)
-            })
+                    it.observed == "missing: $pair"
+            }
+            assertEquals(
+                presentInSource,
+                !reportedMissing,
+                "Guard must be present in the source or explicitly reported missing: $pair",
+            )
         }
     }
 
