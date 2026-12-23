@@ -2,6 +2,30 @@ package dev.aurakai.language.registry
 
 import java.io.File
 
+/**
+ * Renders every evidence-bearing field without reducing a finding to its message.
+ * Values remain literal source/report data; this formatter makes no interpretation.
+ */
+internal fun renderFinding(finding: ValidationFinding): String = buildString {
+    append(finding.severity)
+    append(' ')
+    append(finding.id)
+    append(" [")
+    append(finding.pass)
+    append("] ")
+    append(finding.sourcePath)
+    append(": ")
+    append(finding.message)
+    append(" | observed=")
+    append(finding.observed)
+    append(" | expected=")
+    append(finding.expected)
+    append(" | provenanceRef=")
+    append(finding.provenanceRef ?: "null")
+    append(" | authorityEffect=")
+    append(finding.authorityEffect)
+}
+
 fun main(args: Array<String>) {
     require(args.size == 2) {
         "Usage: mt-reg-validator <registry.yaml> <schema.json>"
@@ -14,9 +38,7 @@ fun main(args: Array<String>) {
     println("disposition=${report.disposition}")
     println("sourceSha256=${report.sourceSha256}")
     println("authorityEffect=${report.authorityEffect}")
-    report.findings.forEach {
-        println("${it.severity} ${it.id} [${it.pass}] ${it.sourcePath}: ${it.message}")
-    }
+    report.findings.forEach { println(renderFinding(it)) }
     if (report.disposition == ValidationDisposition.REJECTED) {
         throw IllegalStateException("Registry validation rejected; inspect findings above.")
     }
