@@ -40,7 +40,7 @@ hilt-ext = "1.4.0-beta01"
 # Firebase & AI
 firebase-bom = "34.15.0"
 firebase-sql-connect = "18.0.1"
-firebase-vertexai = "17.13.0"
+firebase-vertexai = "18.3.0"
 firebase-analytics = "23.2.0"
 langchain4j = "1.25.0"
 executorch = "1.5.1"
