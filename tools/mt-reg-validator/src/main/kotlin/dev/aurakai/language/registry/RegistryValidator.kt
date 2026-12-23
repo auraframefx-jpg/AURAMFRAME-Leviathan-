@@ -5,7 +5,7 @@ import com.fasterxml.jackson.databind.DeserializationFeature
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory
-import com.networknt.schema.Dialects
+import com.networknt.schema.dialect.Dialects
 import com.networknt.schema.SchemaRegistry
 import java.math.BigInteger
 import java.nio.charset.StandardCharsets
