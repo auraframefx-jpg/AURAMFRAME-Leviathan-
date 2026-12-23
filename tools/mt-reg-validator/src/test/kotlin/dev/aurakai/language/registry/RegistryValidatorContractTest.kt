@@ -379,8 +379,8 @@ class RegistryValidatorContractTest {
             "SIGL != SIGIL",
             "A (U+0041) != a (U+0061)",
             "Я (U+042F) != R (U+0052)",
-            "aЯ (U+0430/042F) != Яa",
-            "A != a != ᴀ",
+            "aЯa (U+0430/042F/0430) != aYa (U+0061/0059/0061)",
+            "A (U+0041) != a (U+0061) != ᴀ (U+1D00)",
             "Ø (U+00D8) != O (U+004F) != 0 (U+0030)",
             "U+267E U+FE0F != U+221E",
         ).forEach { pair ->
