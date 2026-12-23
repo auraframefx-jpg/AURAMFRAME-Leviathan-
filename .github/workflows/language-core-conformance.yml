@@ -37,13 +37,13 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Set up JDK 26
-        uses: actions/setup-java@v8
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "26"
 
       - name: Configure Gradle
-        uses: gradle/actions/setup-gradle@v8
+        uses: gradle/actions/setup-gradle@v4
 
       - name: Run language-core tests
         shell: bash
@@ -72,7 +72,7 @@ jobs:
 
       - name: Upload language-core evidence
         if: always()
-        uses: actions/upload-artifact@v8
+        uses: actions/upload-artifact@v4
         with:
           name: language-core-evidence-${{ github.run_id }}-${{ github.run_attempt }}
           if-no-files-found: warn
