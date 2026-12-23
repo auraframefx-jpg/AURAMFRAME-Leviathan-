@@ -79,7 +79,7 @@ turbine = "1.2.1"
 google-services = "4.6.0"
 firebase-crashlytics = "3.0.8"
 desugar-jdk-libs = "2.1.5"
-remote-creation-compose = "1.0.0-alpha14"
+remote-creation-compose = "1.0.0-alpha26"
 
 [libraries]
 # Build Logic Dependencies
