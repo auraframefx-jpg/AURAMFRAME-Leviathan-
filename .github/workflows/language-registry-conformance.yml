@@ -1,0 +1,104 @@
+name: Language and Registry Conformance
+
+on:
+  pull_request:
+    paths:
+      - "language-core/**"
+      - "kernel-core/**"
+      - "tools/mt-reg-validator/**"
+      - "gradle/**"
+      - "gradle/libs.versions.toml"
+      - "gradlew"
+      - "settings.gradle.kts"
+      - "build.gradle.kts"
+      - "docs/language/MT-REG-VALIDATOR-001.md"
+      - "docs/**"
+      - ".github/workflows/language-registry-conformance.yml"
+  push:
+    branches: [main]
+    paths:
+      - "language-core/**"
+      - "kernel-core/**"
+      - "tools/mt-reg-validator/**"
+      - "gradle/**"
+      - "gradle/libs.versions.toml"
+      - "gradlew"
+      - "settings.gradle.kts"
+      - "build.gradle.kts"
+      - "docs/language/MT-REG-VALIDATOR-001.md"
+      - "docs/**"
+      - ".github/workflows/language-registry-conformance.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: language-registry-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  registry-validator:
+    name: MT registry validator contract tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Set up Java 27
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "27"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Run registry validator tests
+        run: ./gradlew :tools:mt-reg-validator:test --no-daemon --stacktrace --console=plain
+      - name: Generate validator JUnit SHA-256 manifest
+        if: always()
+        run: |
+          mkdir -p build/mt-reg-validator-evidence
+          if [ -d tools/mt-reg-validator/build/test-results/test ]; then
+            find tools/mt-reg-validator/build/test-results/test -type f -name '*.xml' -print0 | sort -z | xargs -0 -r sha256sum > build/mt-reg-validator-evidence/junit-sha256.txt
+          else
+            : > build/mt-reg-validator-evidence/junit-sha256.txt
+          fi
+      - name: Upload validator JUnit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mt-reg-validator-junit-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            tools/mt-reg-validator/build/test-results/test/*.xml
+            build/mt-reg-validator-evidence/junit-sha256.txt
+          if-no-files-found: warn
+          retention-days: 14
+
+  language-core:
+    name: language-core unit and conformance tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Set up Java 27
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "27"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Run language-core tests
+        run: ./gradlew :language-core:test --no-daemon --stacktrace --console=plain
+      - name: Generate language-core JUnit SHA-256 manifest
+        if: always()
+        run: |
+          mkdir -p build/language-core-evidence
+          if [ -d language-core/build/test-results/test ]; then
+            find language-core/build/test-results/test -type f -name '*.xml' -print0 | sort -z | xargs -0 -r sha256sum > build/language-core-evidence/junit-sha256.txt
+          else
+            : > build/language-core-evidence/junit-sha256.txt
+          fi
+      - name: Upload language-core JUnit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: language-core-junit-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            language-core/build/test-results/test/*.xml
+            build/language-core-evidence/junit-sha256.txt
+          if-no-files-found: warn
+          retention-days: 14

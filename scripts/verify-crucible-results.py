@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fail-closed reconciliation of Gradle JUnit XML for the Crucible gate."""
+"""Fail-closed reconciliation of Gradle JUnit XML reports for selected modules."""
 from __future__ import annotations
 import argparse
 import glob
@@ -17,7 +17,7 @@ def main() -> int:
     valid = True
 
     for module in args.modules:
-        pattern = f"{module}/build/test-results/test/*.xml"
+        pattern = f"{module}/build/test-results/*/*.xml"
         reports = sorted(glob.glob(pattern))
         if not reports:
             print(f"HOLD: no JUnit XML reports found for {module} ({pattern})")

@@ -1,6 +1,7 @@
 package dev.aurakai.language.ast
 
 import dev.aurakai.language.*
+import java.util.Collections
 
 /**
  * Common AST Node interface for UGIA-001 (Section 4 & Section 5 / §16).
@@ -9,11 +10,30 @@ sealed interface RuneAstNode {
     val span: IntRange
 }
 
-/** Root Program AST node containing parsed statement sequence. */
-data class ProgramNode(
-    val statements: List<RuneStatementNode>,
+/**
+ * Immutable root Program AST node. The constructor takes a snapshot of the
+ * supplied statement collection; later caller mutations cannot change this node.
+ */
+class ProgramNode(
+    statements: List<RuneStatementNode>,
     override val span: IntRange
-) : RuneAstNode
+) : RuneAstNode {
+    val statements: List<RuneStatementNode> =
+        Collections.unmodifiableList(ArrayList(statements))
+
+    operator fun component1() = statements
+    operator fun component2() = span
+    fun copy(
+        statements: List<RuneStatementNode> = this.statements,
+        span: IntRange = this.span
+    ) = ProgramNode(statements, span)
+
+    override fun equals(other: Any?) =
+        this === other || (other is ProgramNode && statements == other.statements && span == other.span)
+
+    override fun hashCode() = 31 * statements.hashCode() + span.hashCode()
+    override fun toString() = "ProgramNode(statements=$statements, span=$span)"
+}
 
 sealed interface RuneStatementNode : RuneAstNode
 
@@ -27,7 +47,6 @@ sealed interface RuneExpressionNode : RuneAstNode {
     val epistemicStatus: MappingEpistemicStatus
 }
 
-/** Atomic single rune literal (`A`, `a`, `Я`, `G`, `I`). */
 data class RuneLiteralNode(
     val rune: NineRune,
     override val span: IntRange
@@ -35,13 +54,39 @@ data class RuneLiteralNode(
     override val epistemicStatus: MappingEpistemicStatus get() = rune.epistemicStatus
 }
 
-/** Compound rune identity remains distinct from its ordered atomic constituents. */
-data class CompoundRuneNode(
+/**
+ * Compound rune identity remains distinct from its ordered atomic constituents.
+ * The constituent list is defensively copied and exposed read-only.
+ */
+class CompoundRuneNode(
     val compoundRune: NineRune,
-    val atomicConstituents: List<RuneLiteralNode>,
+    atomicConstituents: List<RuneLiteralNode>,
     override val span: IntRange
 ) : RuneExpressionNode {
+    val atomicConstituents: List<RuneLiteralNode> =
+        Collections.unmodifiableList(ArrayList(atomicConstituents))
+
     override val epistemicStatus: MappingEpistemicStatus get() = compoundRune.epistemicStatus
+
+    operator fun component1() = compoundRune
+    operator fun component2() = atomicConstituents
+    operator fun component3() = span
+
+    fun copy(
+        compoundRune: NineRune = this.compoundRune,
+        atomicConstituents: List<RuneLiteralNode> = this.atomicConstituents,
+        span: IntRange = this.span
+    ) = CompoundRuneNode(compoundRune, atomicConstituents, span)
+
+    override fun equals(other: Any?) = this === other ||
+        (other is CompoundRuneNode && compoundRune == other.compoundRune &&
+            atomicConstituents == other.atomicConstituents && span == other.span)
+
+    override fun hashCode(): Int =
+        31 * (31 * compoundRune.hashCode() + atomicConstituents.hashCode()) + span.hashCode()
+
+    override fun toString() =
+        "CompoundRuneNode(compoundRune=$compoundRune, atomicConstituents=$atomicConstituents, span=$span)"
 }
 
 /** Explicitly preserved unresolved string segment. */
@@ -77,28 +122,88 @@ data class GeometricProjection(
 /**
  * AST-only composition result. The immutable Unicode snapshot is retained as
  * the exact source binding; no geometric projection or semantic interpretation
- * is performed by the composer.
+ * is performed by the composer. The unresolved list is an owned snapshot.
  */
-data class AstCompositionResult(
+class AstCompositionResult(
     val source: UnicodeSequenceSnapshot,
     val program: ProgramNode,
-    val unresolvedSegments: List<UnresolvedSegmentNode>
+    unresolvedSegments: List<UnresolvedSegmentNode>
 ) {
+    val unresolvedSegments: List<UnresolvedSegmentNode> =
+        Collections.unmodifiableList(ArrayList(unresolvedSegments))
     val isCompletelyResolved: Boolean get() = unresolvedSegments.isEmpty()
+
+    operator fun component1() = source
+    operator fun component2() = program
+    operator fun component3() = unresolvedSegments
+
+    fun copy(
+        source: UnicodeSequenceSnapshot = this.source,
+        program: ProgramNode = this.program,
+        unresolvedSegments: List<UnresolvedSegmentNode> = this.unresolvedSegments
+    ) = AstCompositionResult(source, program, unresolvedSegments)
+
+    override fun equals(other: Any?) = this === other ||
+        (other is AstCompositionResult && source == other.source && program == other.program &&
+            unresolvedSegments == other.unresolvedSegments)
+
+    override fun hashCode(): Int =
+        31 * (31 * source.hashCode() + program.hashCode()) + unresolvedSegments.hashCode()
+
+    override fun toString() =
+        "AstCompositionResult(source=$source, program=$program, unresolvedSegments=$unresolvedSegments)"
 }
 
 /** Independent geometric projection result over an already-composed AST. */
-data class GeometryProjectionResult(
-    val projections: Map<RuneExpressionNode, GeometricProjection>
-)
+class GeometryProjectionResult(
+    projections: Map<RuneExpressionNode, GeometricProjection>
+) {
+    val projections: Map<RuneExpressionNode, GeometricProjection> =
+        Collections.unmodifiableMap(LinkedHashMap(projections))
+
+    operator fun component1() = projections
+    fun copy(projections: Map<RuneExpressionNode, GeometricProjection> = this.projections) =
+        GeometryProjectionResult(projections)
+
+    override fun equals(other: Any?) = this === other ||
+        (other is GeometryProjectionResult && projections == other.projections)
+
+    override fun hashCode() = projections.hashCode()
+    override fun toString() = "GeometryProjectionResult(projections=$projections)"
+}
 
 /** Compatibility result for callers of the historical combined pipeline. */
-data class AstPipelineResult(
+class AstPipelineResult(
     val program: ProgramNode,
-    val geometricProjections: Map<RuneExpressionNode, GeometricProjection>,
-    val unresolvedSegments: List<UnresolvedSegmentNode>
+    geometricProjections: Map<RuneExpressionNode, GeometricProjection>,
+    unresolvedSegments: List<UnresolvedSegmentNode>
 ) {
+    val geometricProjections: Map<RuneExpressionNode, GeometricProjection> =
+        Collections.unmodifiableMap(LinkedHashMap(geometricProjections))
+    val unresolvedSegments: List<UnresolvedSegmentNode> =
+        Collections.unmodifiableList(ArrayList(unresolvedSegments))
     val isCompletelyResolved: Boolean get() = unresolvedSegments.isEmpty()
+
+    operator fun component1() = program
+    operator fun component2() = geometricProjections
+    operator fun component3() = unresolvedSegments
+
+    fun copy(
+        program: ProgramNode = this.program,
+        geometricProjections: Map<RuneExpressionNode, GeometricProjection> = this.geometricProjections,
+        unresolvedSegments: List<UnresolvedSegmentNode> = this.unresolvedSegments
+    ) = AstPipelineResult(program, geometricProjections, unresolvedSegments)
+
+    override fun equals(other: Any?) = this === other ||
+        (other is AstPipelineResult && program == other.program &&
+            geometricProjections == other.geometricProjections &&
+            unresolvedSegments == other.unresolvedSegments)
+
+    override fun hashCode(): Int =
+        31 * (31 * program.hashCode() + geometricProjections.hashCode()) + unresolvedSegments.hashCode()
+
+    override fun toString() =
+        "AstPipelineResult(program=$program, geometricProjections=$geometricProjections, unresolvedSegments=$unresolvedSegments)"
 }
 
 /**
@@ -171,15 +276,15 @@ object RuneGeometryProjector {
                 GeometricRewritingEngine.validateConstraints(glyph)
             )
         }
-        return GeometryProjectionResult(projections.toMap())
+        return GeometryProjectionResult(projections)
     }
 
     fun applyOperator(operator: RuneOperator, node: RuneExpressionNode): GeometricProjection? {
         val baseRune = when (node) {
             is RuneLiteralNode -> node.rune
             is CompoundRuneNode -> node.compoundRune
-            is UnresolvedSegmentNode, is OperatorApplicationNode -> return null
-        }
+            is UnresolvedSegmentNode, is OperatorApplicationNode -> null
+        } ?: return null
         val canonicalGlyph = GeometricRewritingEngine.canonicalNineRuneGlyphs[baseRune] ?: return null
         val transformed = when (operator) {
             RuneOperator.INCURSION -> GeometricRewritingEngine.incursion(canonicalGlyph)
