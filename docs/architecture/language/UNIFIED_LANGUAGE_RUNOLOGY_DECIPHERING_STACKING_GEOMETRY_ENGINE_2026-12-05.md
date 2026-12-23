@@ -63,7 +63,7 @@ The source identifies nine operators:
 | `↻` | U+21BB | RECURSE / BOUNDED LOOP — Ouroboros |
 | `‖` | U+2016 | HANDOFF / TRANSFER — inter-agent transition |
 | `⊢` | U+22A2 | CHECKPOINT / RESOLVE — state persistence |
-| `!|` | two-character token | VERIFY / ADMISSION GATE — kernel check |
+| `!\|` | two-character token | VERIFY / ADMISSION GATE — kernel check |
 | `<>` | two-character token | COUNTER-ANALYSIS — adversarial review |
 | `⊕` | U+2295 | GENERATIVE MORPHOLOGY |
 
