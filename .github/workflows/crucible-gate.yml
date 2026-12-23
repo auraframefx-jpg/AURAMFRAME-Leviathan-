@@ -2,7 +2,7 @@ name: Crucible JVM Gate
 
 on:
   pull_request:
-    branches: [main, feature/skill-core-crucible-gate, "ci/validator-java26-daemon-java25-toolchain-2026-12-17"]
+    branches: [main, feature/skill-core-crucible-gate, "ci/validator-java26-daemon-java25-toolchain-2026-12-17", "integration/coagulate-2026-12-22"]
     paths:
       - 'kernel-core/**'
       - 'language-core/**'
@@ -74,7 +74,14 @@ jobs:
         if: always()
         shell: bash
         run: |
-          find kernel-core language-core desktop-bridge -path '*/build/test-results/test/*.xml' -type f -print0 2>/dev/null | sort -z | xargs -0 -r sha256sum > build/crucible-jdk27-junit.sha256
+          mkdir -p build/crucible-junit/jdk27
+          for module in kernel-core language-core desktop-bridge; do
+            if [[ -d "$module/build/test-results/test" ]]; then
+              mkdir -p "build/crucible-junit/jdk27/$module/build/test-results"
+              cp -a "$module/build/test-results/test" "build/crucible-junit/jdk27/$module/build/test-results/"
+            fi
+          done
+          find build/crucible-junit/jdk27 -type f -name '*.xml' -print0 | sort -z | xargs -0 -r sha256sum > build/crucible-jdk27-junit.sha256
 
       - name: Run fail-closed Crucible gate with Temurin 25 fallback
         if: always()
@@ -88,7 +95,14 @@ jobs:
         if: always()
         shell: bash
         run: |
-          find kernel-core language-core desktop-bridge -path '*/build/test-results/test/*.xml' -type f -print0 2>/dev/null | sort -z | xargs -0 -r sha256sum > build/crucible-jdk25-junit.sha256
+          mkdir -p build/crucible-junit/jdk25
+          for module in kernel-core language-core desktop-bridge; do
+            if [[ -d "$module/build/test-results/test" ]]; then
+              mkdir -p "build/crucible-junit/jdk25/$module/build/test-results"
+              cp -a "$module/build/test-results/test" "build/crucible-junit/jdk25/$module/build/test-results/"
+            fi
+          done
+          find build/crucible-junit/jdk25 -type f -name '*.xml' -print0 | sort -z | xargs -0 -r sha256sum > build/crucible-jdk25-junit.sha256
 
       - name: Hash raw logs and JUnit reports
         if: always()
@@ -100,7 +114,7 @@ jobs:
             for file in build/crucible-gate-jdk27.log build/crucible-gate-jdk25.log build/crucible-jdk27-junit.sha256 build/crucible-jdk25-junit.sha256; do
               if [[ -f "$file" ]]; then sha256sum "$file"; else echo "MISSING $file"; fi
             done
-            find kernel-core language-core desktop-bridge -path '*/build/test-results/test/*.xml' -type f -print0 2>/dev/null | sort -z | xargs -0 -r sha256sum
+            find build/crucible-junit -type f -name '*.xml' -print0 2>/dev/null | sort -z | xargs -0 -r sha256sum
           } > build/crucible-evidence.sha256
           cat build/crucible-evidence.sha256
 
@@ -117,6 +131,4 @@ jobs:
             build/crucible-jdk27-junit.sha256
             build/crucible-jdk25-junit.sha256
             build/crucible-evidence.sha256
-            kernel-core/build/test-results/test/**/*.xml
-            language-core/build/test-results/test/**/*.xml
-            desktop-bridge/build/test-results/test/**/*.xml
+            build/crucible-junit/

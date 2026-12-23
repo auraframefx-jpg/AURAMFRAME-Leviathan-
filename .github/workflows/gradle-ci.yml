@@ -2,7 +2,7 @@ name: Kotlin Gradle CI
 
 on:
   pull_request:
-    branches: [main, "ci/validator-java26-daemon-java25-toolchain-2026-12-17"]
+    branches: [main, "ci/validator-java26-daemon-java25-toolchain-2026-12-17", "integration/coagulate-2026-12-22"]
   push:
     branches: [main, "recovery/**"]
     paths-ignore:
@@ -45,8 +45,14 @@ jobs:
         if: always()
         shell: bash
         run: |
-          mkdir -p build
-          find . -path '*/build/test-results/*/*.xml' -type f -print0 2>/dev/null | sort -z | xargs -0 -r sha256sum > build/gradle-jdk27-junit.sha256
+          mkdir -p build/gradle-junit/jdk27
+          for module in kernel-core language-core shared-core desktop-bridge tools/mt-reg-validator; do
+            if [[ -d "$module/build/test-results" ]]; then
+              mkdir -p "build/gradle-junit/jdk27/$module/build"
+              cp -a "$module/build/test-results" "build/gradle-junit/jdk27/$module/build/"
+            fi
+          done
+          find build/gradle-junit/jdk27 -type f -name '*.xml' -print0 | sort -z | xargs -0 -r sha256sum > build/gradle-jdk27-junit.sha256
       - name: Run full module tests with Temurin 25 fallback
         if: always()
         env:
@@ -65,8 +71,14 @@ jobs:
         if: always()
         shell: bash
         run: |
-          mkdir -p build
-          find . -path '*/build/test-results/*/*.xml' -type f -print0 2>/dev/null | sort -z | xargs -0 -r sha256sum > build/gradle-jdk25-junit.sha256
+          mkdir -p build/gradle-junit/jdk25
+          for module in kernel-core language-core shared-core desktop-bridge tools/mt-reg-validator; do
+            if [[ -d "$module/build/test-results" ]]; then
+              mkdir -p "build/gradle-junit/jdk25/$module/build"
+              cp -a "$module/build/test-results" "build/gradle-junit/jdk25/$module/build/"
+            fi
+          done
+          find build/gradle-junit/jdk25 -type f -name '*.xml' -print0 | sort -z | xargs -0 -r sha256sum > build/gradle-jdk25-junit.sha256
       - name: Upload test reports
         if: always()
         uses: actions/upload-artifact@v7
@@ -77,6 +89,7 @@ jobs:
             build/gradle-jdk27-junit.sha256
             build/gradle-jdk25-junit.sha256
             build/gradle-jdk27-test-summary.txt
+            build/gradle-junit/
             build/gradle-jdk25-test-summary.txt
           if-no-files-found: warn
           retention-days: 14
