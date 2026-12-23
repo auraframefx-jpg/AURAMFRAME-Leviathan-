@@ -5,9 +5,8 @@ import com.fasterxml.jackson.databind.DeserializationFeature
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory
-import com.networknt.schema.InputFormat
-import com.networknt.schema.JsonSchemaFactory
-import com.networknt.schema.SpecVersion
+import com.networknt.schema.Dialects
+import com.networknt.schema.SchemaRegistry
 import java.math.BigInteger
 import java.nio.charset.StandardCharsets
 import java.security.MessageDigest
@@ -74,7 +73,7 @@ class MtRegistryValidator(
             return report(root, findings, sourceDigest)
         }
 
-        val jsonSchema = JsonSchemaFactory.getInstance(SpecVersion.VersionFlag.V202012)
+        val jsonSchema = SchemaRegistry.withDialect(Dialects.getDraft202012())
             .getSchema(schema)
         jsonSchema.validate(root).forEachIndexed { index, message ->
             findings += finding(
