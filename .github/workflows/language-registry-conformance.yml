@@ -41,7 +41,7 @@ jobs:
     name: MT registry validator contract tests
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Set up Java 27
         uses: actions/setup-java@v6
         with:
@@ -74,7 +74,7 @@ jobs:
     name: language-core unit and conformance tests
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Set up Java 27
         uses: actions/setup-java@v6
         with:
