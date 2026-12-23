@@ -47,6 +47,7 @@ class MtRegistryValidator(
     init {
         yamlMapper.enable(JsonParser.Feature.STRICT_DUPLICATE_DETECTION)
         yamlMapper.enable(DeserializationFeature.FAIL_ON_TRAILING_TOKENS)
+        yamlMapper.enable(DeserializationFeature.USE_BIG_DECIMAL_FOR_FLOATS)
         yamlMapper.setNodeFactory(JsonNodeFactory.withExactBigDecimals(true))
     }
 
