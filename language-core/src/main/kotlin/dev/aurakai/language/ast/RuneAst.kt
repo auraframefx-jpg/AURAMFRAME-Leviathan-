@@ -1,6 +1,7 @@
 package dev.aurakai.language.ast
 
 import dev.aurakai.language.*
+import java.util.Collections
 
 /**
  * Common AST Node interface for UGIA-001 (Section 4 & Section 5 / §16).
@@ -9,9 +10,7 @@ sealed interface RuneAstNode {
     val span: IntRange
 }
 
-/**
- * Root Program AST node containing parsed statement sequence.
- */
+/** Root Program AST node containing parsed statement sequence. */
 data class ProgramNode(
     val statements: List<RuneStatementNode>,
     override val span: IntRange
@@ -24,16 +23,12 @@ data class ExpressionStatement(
     override val span: IntRange
 ) : RuneStatementNode
 
-/**
- * Epistemic-aware expression node in the Rune grammar.
- */
+/** Epistemic-aware expression node in the Rune grammar. */
 sealed interface RuneExpressionNode : RuneAstNode {
     val epistemicStatus: MappingEpistemicStatus
 }
 
-/**
- * Atomic single rune literal (`A`, `a`, `Я`, `G`, `I`).
- */
+/** Atomic single rune literal (`A`, `a`, `Я`, `G`, `I`). */
 data class RuneLiteralNode(
     val rune: NineRune,
     override val span: IntRange
@@ -41,9 +36,7 @@ data class RuneLiteralNode(
     override val epistemicStatus: MappingEpistemicStatus get() = rune.epistemicStatus
 }
 
-/**
- * Compound rune node (`aЯ`, `Ia`, `aЯG`, `aЯa`) retaining atomic constituent sequence.
- */
+/** Compound rune node retaining its ordered atomic constituent sequence. */
 data class CompoundRuneNode(
     val compoundRune: NineRune,
     val atomicConstituents: List<RuneLiteralNode>,
@@ -52,9 +45,7 @@ data class CompoundRuneNode(
     override val epistemicStatus: MappingEpistemicStatus get() = compoundRune.epistemicStatus
 }
 
-/**
- * Explicitly preserved unresolved string segment (e.g., `KaIRiRos` -> `RiRos`).
- */
+/** Explicitly preserved unresolved string segment. */
 data class UnresolvedSegmentNode(
     val rawText: String,
     override val span: IntRange
@@ -62,9 +53,7 @@ data class UnresolvedSegmentNode(
     override val epistemicStatus: MappingEpistemicStatus get() = MappingEpistemicStatus.UNRESOLVED
 }
 
-/**
- * Geometric Transformation Operator applied to a rune expression.
- */
+/** Geometric transformation operator application in the AST grammar. */
 enum class RuneOperator(val symbol: String, val description: String) {
     INCURSION("I()", "Incursion operator (X-axis reflection / inward contraction)"),
     RECURSION("R()", "Recursion operator (Y-axis reflection completing central inversion)"),
@@ -80,18 +69,27 @@ data class OperatorApplicationNode(
     override val epistemicStatus: MappingEpistemicStatus get() = operand.epistemicStatus
 }
 
-/**
- * Complete Geometric Projection on the 5x5 discrete lattice M = {-2..2}^2.
- */
+/** Complete geometric projection on the 5x5 discrete lattice. */
 data class GeometricProjection(
     val glyph: LatticeGlyph,
     val validationResult: ConstraintValidationResult
 )
 
 /**
- * Full output of the 5-Stage UGIA-001 Pipeline.
- * Pure and deterministic with zero platform or clock dependencies.
+ * AST-only composition result. It carries structural nodes and unresolved source,
+ * but no geometric projection or semantic interpretation.
  */
+class AstCompositionResult internal constructor(
+    val program: ProgramNode,
+    unresolvedSegments: List<UnresolvedSegmentNode>
+) {
+    val unresolvedSegments: List<UnresolvedSegmentNode> =
+        Collections.unmodifiableList(ArrayList(unresolvedSegments))
+
+    val isCompletelyResolved: Boolean get() = unresolvedSegments.isEmpty()
+}
+
+/** Compatibility result combining the AST-only result with its geometric projection. */
 data class AstPipelineResult(
     val program: ProgramNode,
     val geometricProjections: Map<RuneExpressionNode, GeometricProjection>,
@@ -101,68 +99,92 @@ data class AstPipelineResult(
 }
 
 /**
- * 5-Stage UGIA-001 Rune AST Parser & Geometric Projection Engine:
- * 1. Lexical Tokenization (NineRune.tokenize)
- * 2. Syntax Grammar Analysis
- * 3. AST Tree Construction
- * 4. Semantic Constraint Validation (ANCHOR, INTERSECT, NO_FREE_STROKE, LATTICE, ROTATION)
- * 5. Discrete 5x5 Lattice Projection
+ * AST composition and geometric projection are separate operations.
+ * parseStructure performs token recognition and structural construction only.
+ * projectGeometry performs the independent canonical-glyph lookup and validation.
+ * parse remains the compatibility composition of those two operations.
  */
 object RuneAstParser {
 
-    fun parse(input: String): AstPipelineResult {
-        // Stage 1: Lexical Tokenization with case and script preservation
-        val tokens = NineRune.tokenize(input)
+    fun parseStructure(input: String): AstCompositionResult {
+        val statements = ArrayList<RuneStatementNode>()
+        val unresolved = ArrayList<UnresolvedSegmentNode>()
 
-        // Stage 2 & 3: Syntax Analysis and AST Node Construction
-        val statements = mutableListOf<RuneStatementNode>()
-        val unresolved = mutableListOf<UnresolvedSegmentNode>()
-        val projections = mutableMapOf<RuneExpressionNode, GeometricProjection>()
-
-        for (token in tokens) {
+        for (token in NineRune.tokenize(input)) {
             when (token) {
                 is RuneToken.RecognizedRune -> {
-                    val expr: RuneExpressionNode = if (token.rune.isCompound) {
+                    val expression: RuneExpressionNode = if (token.rune.isCompound) {
                         var currentOffset = token.startIndex
                         val constituents = token.rune.atomicConstituents().map { atomic ->
-                            val atomLen = atomic.surfaceForm.length
-                            val node = RuneLiteralNode(atomic, currentOffset until (currentOffset + atomLen))
-                            currentOffset += atomLen
-                            node
+                            val atomLength = atomic.surfaceForm.length
+                            RuneLiteralNode(
+                                atomic,
+                                currentOffset until (currentOffset + atomLength)
+                            ).also { currentOffset += atomLength }
                         }
-                        CompoundRuneNode(token.rune, constituents, token.startIndex until token.endIndex)
+                        CompoundRuneNode(
+                            token.rune,
+                            Collections.unmodifiableList(ArrayList(constituents)),
+                            token.startIndex until token.endIndex
+                        )
                     } else {
                         RuneLiteralNode(token.rune, token.startIndex until token.endIndex)
                     }
-                    statements.add(ExpressionStatement(expr, token.startIndex until token.endIndex))
-
-                    // Stage 4 & 5: Semantic Constraint Validation & 5x5 Geometric Projection
-                    val canonicalGlyph = GeometricRewritingEngine.canonicalNineRuneGlyphs[token.rune]
-                    if (canonicalGlyph != null) {
-                        val validation = GeometricRewritingEngine.validateConstraints(canonicalGlyph)
-                        projections[expr] = GeometricProjection(canonicalGlyph, validation)
-                    }
+                    statements += ExpressionStatement(
+                        expression,
+                        token.startIndex until token.endIndex
+                    )
                 }
                 is RuneToken.UnresolvedSegment -> {
-                    val unres = UnresolvedSegmentNode(token.surface, token.startIndex until token.endIndex)
-                    statements.add(ExpressionStatement(unres, token.startIndex until token.endIndex))
-                    unresolved.add(unres)
+                    val segment = UnresolvedSegmentNode(
+                        token.surface,
+                        token.startIndex until token.endIndex
+                    )
+                    statements += ExpressionStatement(
+                        segment,
+                        token.startIndex until token.endIndex
+                    )
+                    unresolved += segment
                 }
             }
         }
 
-        val program = ProgramNode(statements, 0 until input.length)
+        val program = ProgramNode(
+            Collections.unmodifiableList(ArrayList(statements)),
+            0 until input.length
+        )
+        return AstCompositionResult(program, unresolved)
+    }
 
+    fun projectGeometry(program: ProgramNode): Map<RuneExpressionNode, GeometricProjection> {
+        val projections = LinkedHashMap<RuneExpressionNode, GeometricProjection>()
+        for (statement in program.statements) {
+            val expression = (statement as? ExpressionStatement)?.expression ?: continue
+            val rune = when (expression) {
+                is RuneLiteralNode -> expression.rune
+                is CompoundRuneNode -> expression.compoundRune
+                else -> null
+            } ?: continue
+            val glyph = GeometricRewritingEngine.canonicalNineRuneGlyphs[rune] ?: continue
+            projections[expression] = GeometricProjection(
+                glyph,
+                GeometricRewritingEngine.validateConstraints(glyph)
+            )
+        }
+        return Collections.unmodifiableMap(LinkedHashMap(projections))
+    }
+
+    /** Compatibility entry point preserving the existing combined result contract. */
+    fun parse(input: String): AstPipelineResult {
+        val composition = parseStructure(input)
         return AstPipelineResult(
-            program = program,
-            geometricProjections = projections,
-            unresolvedSegments = unresolved
+            program = composition.program,
+            geometricProjections = projectGeometry(composition.program),
+            unresolvedSegments = composition.unresolvedSegments
         )
     }
 
-    /**
-     * Applies a geometric operator to an AST expression, generating a transformed LatticeGlyph.
-     */
+    /** Applies a geometric operator to an AST expression, generating a transformed glyph. */
     fun applyOperator(operator: RuneOperator, node: RuneExpressionNode): GeometricProjection? {
         val baseRune = when (node) {
             is RuneLiteralNode -> node.rune
@@ -178,7 +200,9 @@ object RuneAstParser {
             RuneOperator.ROTATE_CCW -> GeometricRewritingEngine.rotate90Ccw(canonicalGlyph)
         }
 
-        val validation = GeometricRewritingEngine.validateConstraints(transformedGlyph)
-        return GeometricProjection(transformedGlyph, validation)
+        return GeometricProjection(
+            transformedGlyph,
+            GeometricRewritingEngine.validateConstraints(transformedGlyph)
+        )
     }
 }
