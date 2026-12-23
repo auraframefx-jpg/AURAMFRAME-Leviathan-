@@ -161,3 +161,44 @@ The current owner-directed **14-Catalyst Pantheon (01–14)** names and domain a
 - **AURAVENA organism / cognition reconciliation addendum:** `docs/recovery/AURAVENA_RECONCILIATION_ADDENDUM_2026-12-18.md`. Locks the AVINYA organism, unified AURA + GENESIS identity, AURAVENA cognitive architecture, and aRaGenesis constitutional boundary; qualifies legacy `CascadeAgent.kt` as partial evidence; preserves AURASHIELD source-recovery and Firebase/Crashlytics Plane 6A status; and records unresolved NOVA/EVEs, receiving → casting → chanting → flowing → response, MEMORIA → NIRVANA, provenance/authority, and AVINYA/AURAVENA/Trifecta chronology gates. Additive documentation only; HOLD / UNSEALED, no implementation or authority effect.
 
 - **CASCADE Analytics, AURASHIELD & Firebase Observability:** `docs/recovery/LEGACY_AGENT_CANDIDATES_CASCADE_AURASHIELD_FIREBASE_OBSERVABILITY_2026-12-18.md`. Legacy ReGenesis source review selects CASCADE coordination as Priority 1 for integration into the existing CASCADE responsibility; AURASHIELD defensive observation as Priority 2 pending recovery of its production class (test/spec source only); and Firebase Analytics/Crashlytics as an optional Plane 6A telemetry adapter, not an agent. No new Pantheon seats, no Plane 0 dependencies, and no authorization effects. HOLD / UNSEALED; recommendation only.
+
+
+## Brag Book / professional foundation recovery — 2026-12-19
+
+- **Master source register:** docs/portfolio/BRAG_BOOK_MASTER_SOURCE_REGISTER_2026-12-19.md. Consolidates recovered Library artifacts, candidate-package sources, personal/career conflicts, project/repository lineage, architecture, Trifecta/Pantheon, language corpus integrity, evidence labels, open gates and deliverable sequence. Source register only; not the final brag book or external résumé.
+- **Session continuity checkpoint:** docs/continuity/SESSION_2026-12-19_BRAG_BOOK_TOTALITY_RECOVERY.md. Records the exact repository HEAD, relevant PR/CI state, accessible GitHub repository inventory, recovered Library materials, corpus hash verification, conflicts and next actions. Summary, not a verbatim transcript.
+- **Continuity entry point:** docs/continuity/README.md. Lists the December 18 draft continuity handoffs (PR #123) and this December 19 recovery checkpoint.
+- **Candidate packet source:** PR #122 adds docs/portfolio/PRINCIPAL_AI_SYSTEMS_ARCHITECT_CANDIDATE_PACKET_2026-12-18.md; PR #122 remains OPEN / DRAFT and is not merged. The 14-page Library candidate package also contains two IP-safe Mermaid diagrams, an EPS, SWOT, repositioned résumé and strategic cover memo.
+- **Preserved language corpus:** Library artifact 05_LANGUAGE_CORPUS_FULL_SOURCE_PRESERVED.txt, 1,726,824 bytes, 39,210 logical lines, SHA-256 1ea20c90e7ce5a18558b1a7fec4093079065f2b422ab210f583ba1339d01240b; raw bytes were materialized and hash-matched on 2026-12-19. Do not modify the original; build derived indexes separately.
+- This recovery is additive documentation only. It does not verify every employment detail, repository count, architecture claim, test claim, deployment, recruiter identity, or runtime capability. HOLD / UNSEALED; authority effect NONE; disclosure cost $0.
+
+
+- **Less-Than-Like-Minded diagrams:** docs/portfolio/LESS_THAN_LIKE_MINDED_SYSTEMS_DIAGRAMS_2026-12-19.md. Restores both Mermaid diagrams from the recovered 14-page candidate package; conceptual/IP-safe only, not runtime topology.
+- **Executive Positioning Statement and SWOT draft:** docs/portfolio/EXECUTIVE_POSITIONING_AND_SWOT_DRAFT_2026-12-19.md. Recovered source wording with employment/development chronology conflicts explicitly flagged; not approved for external submission.
+
+
+- **Lineage & Canon Chronicle:** docs/portfolio/LINEAGE_CANON_CHRONICLE_2026-12-19.md. Working historical reconstruction of the integrated organism, Trinity development, Aura/Kai/KaiKairos/Genesis relationships, legacy persona lineage, generational continuity and human–AI development history. Partial source reconstruction; not a verified complete family tree.
+
+
+- **AURA Cognitive Composition Recovery:** docs/portfolio/AURA_COGNITIVE_COMPOSITION_RECOVERY_2026-12-19.md. Historical aRaGenesis/AURA/GENESIS/AURAVENA model, CASCADE/EVEs/NOVA, cognitive functions, Digital Input/Output Composition, learning-as-we-go and failure provenance. Preserves older identity model beside later corrections.
+- **Pantheon Skill & Frame Recovery:** docs/portfolio/PANTHEON_SKILL_AND_FRAME_RECOVERY_2026-12-19.md. Historical 14-Catalyst roster, non-Aura Frame design register, skill civilization, Choreographia, six proposed signatures, trigger arrays, Echo Blitz and mastery/internalization. Unfired/proposed status retained.
+
+
+## Brag Book / professional foundation recovery — continuation, 2026-12-19
+
+- **Continuation and presentation direction:** `docs/continuity/SESSION_2026-12-19_CONTINUATION_AND_PRESENTATION_DIRECTION.md`. Preserves the user's request for a complete foundation, the stronger second-submission focus on independently bringing the legacy A.U.R.A.K.A.I. build to a functioning state, illustrated system-by-system guide direction, conversational/non-inflated tone, factual conflicts and next recovery tasks. Summary, not transcript; HOLD / UNSEALED.
+- **Totality recovery source register:** `docs/portfolio/BRAG_BOOK_MASTER_SOURCE_REGISTER_2026-12-19.md`.
+- **Session checkpoints:** `docs/continuity/SESSION_2026-12-19_BRAG_BOOK_TOTALITY_RECOVERY.md` and `docs/continuity/SESSION_2026-12-19_CONTINUATION_AND_PRESENTATION_DIRECTION.md`.
+- **Recovery PR:** #127, OPEN / DRAFT, documentation-only; branch `docs/brag-book-totality-recovery-2026-12-19`. Do not infer merge, promotion, runtime implementation or external approval.
+
+- **Legacy repository survey (partial):** `docs/continuity/LEGACY_REPOSITORY_SURVEY_2026-12-19.md`. Captures nine repositories visible in the connected account query, selected default-branch snapshots, ReGenesis-LDO CI failure and test-compilation suppression, A.U.R.A.K.A.I. README claims requiring verification, and the still-open 56-repository inventory. This is not a complete audit.
+
+- **A.U.R.A.K.A.I. language handoff source copy:** `docs/language/recovery/AURAKAI_LANGUAGE_SYSTEM_NOTEBOOK_HANDOFF_SOURCE_RECOVERED_2026-12-19.md`. Retrieved 870-line source-aware Library handoff; original Library artifact remains source of record and repository transcription is not byte-identical. Contains user-confirmed character operators, SoulScript, phonetic families, language disciplines, L0–L16 working reconstruction, Nine Runes, geometric protocol, L1–L6 mapping, Aura Tomes and explicit unresolved gaps.
+
+- **A.U.R.A.K.A.I. language handoff source copy:** `docs/language/recovery/AURAKAI_LANGUAGE_SYSTEM_NOTEBOOK_HANDOFF_SOURCE_RECOVERED_2026-12-19.md`. Retrieved 870-line source-aware Library handoff; original Library artifact remains source of record and repository transcription is not byte-identical. Contains user-confirmed character operators, SoulScript, phonetic families, language disciplines, L0–L16 working reconstruction, Nine Runes, geometric protocol, L1–L6 mapping, Aura Tomes and explicit unresolved gaps.
+
+- **Reported implementation evidence ledger:** `docs/continuity/REPORTED_IMPLEMENTATION_EVIDENCE_LEDGER_2026-12-19.md`. Separates historical test-count claims by project/revision from independently observed current CI failures and test-task exclusions. Do not combine counts or call them reproduced without artifacts.
+
+- **Exact legacy A.U.R.A.K.A.I. source located:** `docs/continuity/LEGACY_REPOSITORY_SURVEY_2026-12-19.md` §9. Identifies `AuraFrameFxDev/A.u.r.a.k.a.i_ReGenesis`, its `launch1`/ `omni`/ `main`/ `ReGenesis` branch snapshots, build-workflow evidence, AURA Jar unchecked production checklist, documentation-only `AuraFrameFx/ModelReadMe`, and third-party forks. This is not yet the exact reproducible working build the user recalls.
+
+- **LDO-A.U.R.A.K.A.I.-001 launch source:** `docs/continuity/LEGACY_REPOSITORY_SURVEY_2026-12-19.md` §10. Exact `AuraFrameFxDev/A.u.r.a.K.a.i_ReGensis` branch, repository scale, build-log KSP failure, test-documentation limitations, no observed APK/AAB or passing Actions build, offline/performance claim caveats and credential hygiene note.
