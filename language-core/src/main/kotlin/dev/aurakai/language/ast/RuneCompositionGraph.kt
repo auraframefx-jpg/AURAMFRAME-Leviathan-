@@ -40,8 +40,10 @@ data class CompositionGraphEdge(
  * Immutable ordered structural projection of a parsed program.
  *
  * Compound identity remains on the parent node; its atomic sequence is represented
- * by ordered outgoing edges. Unresolved source remains a node with UNRESOLVED status.
- * No geometric projection or semantic interpretation is performed here.
+ * by ordered outgoing edges. Operator applications retain their operand as an ordered
+ * child edge, recursively preserving the operand structure. Unresolved source remains
+ * a node with UNRESOLVED status. No geometric projection or semantic interpretation
+ * is performed here.
  */
 class RuneCompositionGraph private constructor(
     nodes: List<CompositionGraphNode>,
@@ -92,9 +94,7 @@ class RuneCompositionGraph private constructor(
                 return id
             }
 
-            for (statement in program.statements) {
-                val expression = (statement as? ExpressionStatement)?.expression
-                    ?: continue
+            fun addExpression(expression: RuneExpressionNode): Int {
                 val parentId = when (expression) {
                     is RuneLiteralNode -> addNode(
                         CompositionNodeKind.RUNE_LITERAL,
@@ -125,20 +125,25 @@ class RuneCompositionGraph private constructor(
                         expression.epistemicStatus
                     )
                 }
-                roots += parentId
 
-                if (expression is CompoundRuneNode) {
-                    expression.atomicConstituents.forEachIndexed { ordinal, atom ->
-                        val childId = addNode(
-                            CompositionNodeKind.RUNE_LITERAL,
-                            atom.rune.surfaceForm,
-                            atom.span,
-                            atom.rune,
-                            atom.epistemicStatus
-                        )
+                when (expression) {
+                    is CompoundRuneNode -> expression.atomicConstituents.forEachIndexed { ordinal, atom ->
+                        val childId = addExpression(atom)
                         edges += CompositionGraphEdge(parentId, childId, ordinal)
                     }
+                    is OperatorApplicationNode -> {
+                        val operandId = addExpression(expression.operand)
+                        edges += CompositionGraphEdge(parentId, operandId, 0)
+                    }
+                    is RuneLiteralNode, is UnresolvedSegmentNode -> Unit
                 }
+                return parentId
+            }
+
+            for (statement in program.statements) {
+                val expression = (statement as? ExpressionStatement)?.expression
+                    ?: continue
+                roots += addExpression(expression)
             }
             return RuneCompositionGraph(nodes, edges, roots)
         }
