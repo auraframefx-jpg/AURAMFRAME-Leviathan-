@@ -514,6 +514,26 @@ Relevant files observed:
 
 Use these as visual/interaction and historical source references only. Do not copy their architecture wholesale, assume their status labels are current, or import their implementation without exact source review, dependency/permission reconciliation, and tests. In particular, randomized simulated speaking-agent activity and hard-coded proposal output must not be carried into a design that claims to show real operations.
 
+### 11.2.1 Additional preserved UI lineage inspected
+
+**auraframefx-jpg/ReGenesis**, inspected at commit **6fe388519740f3168583f57a8622aaee802d9bbc**:
+
+- The Genesis Conference Room implementation uses an agent-stage row above a unified chat stream. Its activity indicator is explicitly tied to recording/transcription state and described in source as mock activity; it is not a verified live agent-presence signal.
+- The Theme Engine screen repeats the ChromaCore/ThemeEditor color and overlay-control pattern also present in the A.U.R.A.K.A.I. source snapshot. Treat it as a repeated legacy implementation, not independent proof of current product behavior.
+
+**auraframefx-jpg/ReGenesis-LDO**, inspected at commit **11c9279186c0e46503b027d2abe39068117a477a**:
+
+- The Conference Room screen contains a placeholder Header that toggles between Aura and Kai, with a simple chat and recording/transcription controls. It is useful as evidence of an earlier interaction direction, not as a model for the current full-Pantheon Conference Room.
+- The historical WIRING_MAP.md reports 15 gates, 60+ screens, and eight core agents. These are historical inventory statements and must not override the current five-workspace cap or 14-Catalyst Pantheon direction.
+
+**Design conclusions from the legacy comparison:**
+
+1. Retain useful interaction concepts such as a visible team stage, direct chat access, theme editing, quick settings, and contextual agent navigation.
+2. Replace simulated speaking/activity states with actual event-backed presence and task states.
+3. Avoid recreating the legacy proliferation of many top-level gates/screens; the current navigation must remain within the five-workspace Speculum Vicis cap.
+4. Preserve the Conference Room as the permanent shared home, with specialized Catalyst workstations as contextual task representations.
+5. Treat legacy “wired/ready/active” labels as source claims from their own historical snapshots, not current implementation evidence.
+
 ### 11.3 Further repository reconnaissance
 
 Continue source inspection across the preserved repository lineages listed in **docs/INTEGRATION_CROSSWALK.md**. For each interface candidate, record repository, branch, immutable commit, path/blob, observed behavior, status, reusable interaction pattern, and conflicts. Treat matching names or screens as source candidates—not permission to merge.
