@@ -4,6 +4,7 @@ import com.fasterxml.jackson.core.JsonParser
 import com.fasterxml.jackson.databind.DeserializationFeature
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
+import com.fasterxml.jackson.databind.node.JsonNodeFactory
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory
 import com.networknt.schema.dialect.Dialects
 import com.networknt.schema.SchemaRegistry
@@ -46,6 +47,8 @@ class MtRegistryValidator(
     init {
         yamlMapper.enable(JsonParser.Feature.STRICT_DUPLICATE_DETECTION)
         yamlMapper.enable(DeserializationFeature.FAIL_ON_TRAILING_TOKENS)
+        yamlMapper.enable(DeserializationFeature.USE_BIG_DECIMAL_FOR_FLOATS)
+        yamlMapper.setNodeFactory(JsonNodeFactory.withExactBigDecimals(true))
     }
 
     fun validate(yamlText: String, schemaText: String): ValidationReport {
@@ -223,10 +226,19 @@ class MtRegistryValidator(
     private fun validateRegistry(root: JsonNode, findings: MutableList<ValidationFinding>) {
         val base = "/specification_registry/reg_02_04_runes_and_operators"
         val counts = root.at("$base/system_count")
-        val core = counts.path("core_runes_of_the_clear").takeIf { it.isIntegralNumber }?.bigIntegerValue()
-        val operators = counts.path("directional_workflow_operators").takeIf { it.isIntegralNumber }?.bigIntegerValue()
-        val synthetic = counts.path("synthetic_runes").takeIf { it.isIntegralNumber }?.bigIntegerValue()
-        val total = counts.path("total_system_count").takeIf { it.isIntegralNumber }?.bigIntegerValue()
+        fun exactCount(node: JsonNode, path: String, findingId: String): BigInteger? {
+            val value = exactInteger(node)
+            if (node.isNumber && value == null) findings += finding(
+                findingId, ValidationPass.REGISTRY, FindingSeverity.ERROR,
+                path, node.toString(), "an exact integral JSON number",
+                "Fractional count was not rounded or coerced."
+            )
+            return value
+        }
+        val core = exactCount(counts.path("core_runes_of_the_clear"), "$base/system_count/core_runes_of_the_clear", "REG-CORE-COUNT-INTEGRAL-001")
+        val operators = exactCount(counts.path("directional_workflow_operators"), "$base/system_count/directional_workflow_operators", "REG-OPERATOR-COUNT-INTEGRAL-001")
+        val synthetic = exactCount(counts.path("synthetic_runes"), "$base/system_count/synthetic_runes", "REG-SYNTHETIC-COUNT-INTEGRAL-001")
+        val total = exactCount(counts.path("total_system_count"), "$base/system_count/total_system_count", "REG-TOTAL-COUNT-INTEGRAL-001")
         if (core != null && operators != null && synthetic != null && total != null) {
             val expectedTotal = core.add(operators).add(synthetic)
             if (total != expectedTotal) {
@@ -260,8 +272,11 @@ class MtRegistryValidator(
         }
 
         val counterpart = root.at("$base/counterpart_registry")
-        val declared = counterpart.path("verified_mappings_count")
-            .takeIf { it.isIntegralNumber }?.bigIntegerValue()
+        val declared = exactCount(
+            counterpart.path("verified_mappings_count"),
+            "$base/counterpart_registry/verified_mappings_count",
+            "REG-COUNTERPART-COUNT-INTEGRAL-001"
+        )
         val mappings = counterpart.path("mappings")
         if (declared != null && mappings.isArray) {
             val actual = BigInteger.valueOf(mappings.size().toLong())
@@ -436,6 +451,17 @@ class MtRegistryValidator(
                 "Registry authority effect must remain NONE."
             )
         }
+    }
+
+    /** Convert schema-valid integral JSON numbers exactly, without narrowing large values. */
+    private fun exactInteger(node: JsonNode): BigInteger? = when {
+        node.isIntegralNumber -> node.bigIntegerValue()
+        node.isFloatingPointNumber -> try {
+            node.decimalValue().toBigIntegerExact()
+        } catch (_: ArithmeticException) {
+            null
+        }
+        else -> null
     }
 
     private fun nodeKind(node: JsonNode?): String = when {
