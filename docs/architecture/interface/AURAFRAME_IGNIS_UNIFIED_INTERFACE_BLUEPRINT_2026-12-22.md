@@ -400,7 +400,9 @@ The requested surface combines two related but distinguishable work areas:
 **A. Agent Dispatch**
 
 - Prepare and route research/analysis assignments to available specialist agents.
-- Show mission objective, assigned captain/team, quantity, specialization, source scope, resource budget, and stop conditions.
+- **Owner-delegated dispatch discretion (NON-NEGOTIABLE): Meridian chooses how many agents to take on a mission.** The user is explicitly delegating agent-count selection to Meridian; Meridian must size the team according to mission scope, complexity, specialization needs, expected duration, and available execution capacity. The user should not have to choose or approve the agent count for each ordinary dispatch.
+- Show the mission objective, assigned captain/team, Meridian-selected quantity, specialization, source scope, resource budget, and stop conditions so the choice remains observable.
+- This delegation concerns **agent-count selection only**. It does not grant authority to spend funds, exceed an approved resource/budget ceiling, access unapproved data, change mission scope, or perform consequential external actions. If the mission cannot be staffed within available capacity or an approved budget, Meridian must explain the constraint and request the specific additional authorization needed.
 - Distinguish logical assignments from actual concurrent execution capacity.
 - Show queued, active, blocked, completed, and returned work using actual scheduler events.
 - Preserve assignment ownership, mission context, capability version, output provenance, and review state.
