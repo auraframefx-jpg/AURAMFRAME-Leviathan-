@@ -368,4 +368,48 @@ class RegistryValidatorContractTest {
         assertTrue(unresolved.all { it.expected == "exact match to an explicit gallery id" })
         assertTrue(unresolved.all { it.authorityEffect == "NONE" })
     }
+
+    @Test
+    fun `required non collapse pairs remain explicit`() {
+        val report = validate(replaceGuardCollection(""))
+        listOf(
+            "COAGULA != CGL",
+            "SOLVEN != DOLVEN",
+            "CALCINOR != COAGULOR",
+            "SIGL != SIGIL",
+            "A != a != ᴀ",
+            "Ø (U+00D8) != O (U+004F) != 0 (U+0030)",
+            "U+267E U+FE0F != U+221E",
+        ).forEach { pair ->
+            assertTrue(report.findings.any {
+                it.id.startsWith("UNICODE-GUARD-") &&
+                    it.observed.contains(pair)
+            })
+        }
+    }
+
+    @Test
+    fun `trailing odd backslash in source text is rejected`() {
+        val fractured = registry().replaceFirst(
+            "      - {operator: \"!|\", role:",
+            "      - {operator: \"!|\\\", role:",
+        )
+        val report = validate(fractured)
+
+        assertEquals(ValidationDisposition.REJECTED, report.disposition)
+        assertTrue(report.findings.any {
+            it.id.contains("UNICODE-ESCAPE-ODD-BACKSLASH") &&
+                it.severity == FindingSeverity.ERROR
+        })
+    }
+
+    @Test
+    fun `every finding has structured provenance fields`() {
+        val report = validate()
+        assertTrue(report.findings.all {
+            it.ruleId.isNotBlank() &&
+                it.sourceRef.isNotBlank() &&
+                it.authorityEffect == "NONE"
+        })
+    }
 }

@@ -84,8 +84,9 @@ class CognitiveBrainTest {
         }
 
         val policyGate = DefaultMetaInstructPolicyGate()
+        val payload = RawVisualPayload.ingest(byteArrayOf(1, 2, 3))
         val verdict = policyGate.evaluateIngestionPipeline(
-            payload = RawVisualPayload.ingest(byteArrayOf(1, 2, 3)),
+            payload = payload,
             assessment = assessment,
             corroborator = mismatchCorroborator,
             geminiContext = listOf("Location: Room A"),
@@ -93,6 +94,38 @@ class CognitiveBrainTest {
         )
 
         assertEquals(EvaluationVerdict.UNRESOLVED_QUARANTINE, verdict)
+        assertFalse(QuarantineRegistry.isQuarantined(payload.payloadDigest.value))
+    }
+
+    @Test
+    fun `receipt bound quarantine rejects receipt digest mismatch and replay`() {
+        val obs = solveEngine.solve("Quarantine observation", "quarantine-source")
+        val hypothesis = Hypothesis(
+            id = HypothesisId("hyp-quarantine"),
+            statement = "Quarantine receipt",
+            supportingAshIds = listOf(obs.id),
+        )
+        val receipt = verificationEngine.verify(listOf(hypothesis), listOf(obs))
+        val nonce = KernelEpochManager.issueAuthoritativeNonce()
+        val proposal = TriggerRouter().generateProposal("QUARANTINE", receipt.payloadDigest, nonce)
+
+        QuarantineRegistry.bindReceiptProposal(proposal, receipt)
+        assertTrue(QuarantineRegistry.isQuarantined(receipt.payloadDigest))
+
+        assertFailsWith<IllegalArgumentException> {
+            val mismatchedProposal = TriggerRouter().generateProposal(
+                "QUARANTINE",
+                receipt.payloadDigest + "00",
+                KernelEpochManager.issueAuthoritativeNonce(),
+            )
+            QuarantineRegistry.bindReceiptProposal(mismatchedProposal, receipt)
+        }
+
+        AtomicReceiptLedger.getInstance().consume(receipt.id, nonce)
+        assertFailsWith<IllegalArgumentException> {
+            val replayProposal = TriggerRouter().generateProposal("QUARANTINE", receipt.payloadDigest, nonce)
+            QuarantineRegistry.bindReceiptProposal(replayProposal, receipt)
+        }
     }
 
     @Test
