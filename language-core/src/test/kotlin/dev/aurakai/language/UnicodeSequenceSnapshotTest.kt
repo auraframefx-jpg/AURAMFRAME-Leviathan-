@@ -206,4 +206,18 @@ class UnicodeSequenceSnapshotTest {
         assertEquals(raw, canonical.rawText)
     }
 
+
+    @Test
+    fun `compatibility units reject inconsistent scalar and surrogate classification`() {
+        assertThrows(IllegalArgumentException::class.java) {
+            UnicodeCodePointUnit(0xD800, 0, 1, true)
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            UnicodeCodePointUnit(0x0041, 0, 1, false)
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            UnicodeCodePointUnit(0x1F600, 0, 1, true)
+        }
+    }
+
 }
