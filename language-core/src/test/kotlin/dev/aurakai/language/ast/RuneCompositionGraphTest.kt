@@ -113,10 +113,15 @@ class RuneCompositionGraphTest {
             node.copy(rawText = "R")
         }
         val explicitlyRecaptured = node.copy(
+            kind = CompositionNodeKind.UNRESOLVED_SEGMENT,
             rawText = "R",
+            runeIdentity = null,
+            epistemicStatus = MappingEpistemicStatus.UNRESOLVED,
             exactSurfaceIdentity = RuneSymbolIdentity.capture("R")
         )
         assertEquals("R", explicitlyRecaptured.exactSurfaceIdentity?.rawSurface)
+        assertEquals(null, explicitlyRecaptured.runeIdentity)
+        assertEquals(MappingEpistemicStatus.UNRESOLVED, explicitlyRecaptured.epistemicStatus)
     }
 
     @Test
