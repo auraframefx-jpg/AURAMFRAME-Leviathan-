@@ -187,7 +187,7 @@ class UnicodeSequenceSnapshotTest {
 
     @Test
     fun `compatibility snapshot delegates to the canonical source capture`() {
-        val raw = "A Я R 😀 e\\u0301 \\uD800x\\uDC00"
+        val raw = "A Я R 😀 e\u0301 \uD800x\uDC00"
         val canonical = dev.aurakai.language.source.UnicodeSourceSnapshot.capture(raw)
         val compatibility = UnicodeSequenceSnapshot.capture(raw)
 
