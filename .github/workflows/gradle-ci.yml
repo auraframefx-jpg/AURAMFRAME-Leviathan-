@@ -2,10 +2,9 @@ name: Kotlin Gradle CI
 
 on:
   pull_request:
-    branches: [main, "ci/validator-java26-daemon-java25-toolchain-2026-12-17", "ci/repair-language-conformance-actions-and-crucible-jdk26-2026-12-17"]
-    branches: [main, "ci/validator-java26-daemon-java25-toolchain-2026-12-17", "integration/coagulate-2026-12-22"]
+    branches: [main, "ci/validator-java26-daemon-java25-toolchain-2026-12-17", "ci/repair-language-conformance-actions-and-crucible-jdk26-2026-12-17", "integration/coagulate-2026-12-22", "feat/unicode-sequence-snapshot-canonical-adapter-pr151-2026-12-24"]
   push:
-    branches: [main, "recovery/**"]
+    branches: [main, "recovery/**", "fix/workflow-trigger-coverage-pr153-2026-12-24"]
     paths-ignore:
       - "docs/BUILD_CONTINUITY_CHECKPOINT.md"
   workflow_dispatch:
