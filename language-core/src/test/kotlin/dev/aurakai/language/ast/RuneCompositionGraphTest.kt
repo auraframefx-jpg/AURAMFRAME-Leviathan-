@@ -2,6 +2,7 @@ package dev.aurakai.language.ast
 
 import dev.aurakai.language.MappingEpistemicStatus
 import dev.aurakai.language.NineRune
+import dev.aurakai.language.RuneSymbolIdentity
 import dev.aurakai.language.UnicodeSequenceSnapshot
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
@@ -60,6 +61,7 @@ class RuneCompositionGraphTest {
             it.epistemicStatus == MappingEpistemicStatus.UNRESOLVED
         })
         assertTrue(unresolved.all { it.runeIdentity == null })
+        assertTrue(unresolved.all { it.exactSurfaceIdentity?.rawSurface == it.rawText })
     }
 
     @Test
@@ -76,6 +78,64 @@ class RuneCompositionGraphTest {
         assertTrue(graph.source.hasMalformedSurrogates)
         assertEquals(source, unresolved.rawText)
         assertEquals(SourceSpan(0, 3), unresolved.span)
+        assertEquals(source, unresolved.exactSurfaceIdentity?.rawSurface)
+        assertEquals(listOf(0x1F600, 0xD800), unresolved.exactSurfaceIdentity?.codePoints)
+        assertTrue(unresolved.exactSurfaceIdentity?.hasMalformedSurrogateUnits == true)
+    }
+
+    @Test
+    fun `exact surface identity remains separate from recognition and status`() {
+        val source = "ЯR aЯ"
+        val composition = RuneAstComposer.compose(source)
+        val graph = RuneCompositionGraphBuilder.build(composition.source, composition.program)
+        val cyrillic = graph.node("program/statement-0")!!
+        val latin = graph.node("program/statement-1")!!
+        val compound = graph.node("program/statement-2")!!
+
+        assertEquals(NineRune.RUNE_3_FLIPPED_RETURN, cyrillic.runeIdentity)
+        assertEquals("Я", cyrillic.exactSurfaceIdentity?.rawSurface)
+        assertEquals(listOf(0x042F), cyrillic.exactSurfaceIdentity?.codePoints)
+        assertEquals("R", latin.exactSurfaceIdentity?.rawSurface)
+        assertEquals(listOf(0x0052), latin.exactSurfaceIdentity?.codePoints)
+        assertFalse(cyrillic.exactSurfaceIdentity == latin.exactSurfaceIdentity)
+        assertEquals("aЯ", compound.exactSurfaceIdentity?.rawSurface)
+        assertEquals(listOf(0x0061, 0x042F), compound.exactSurfaceIdentity?.codePoints)
+        assertEquals(MappingEpistemicStatus.UNRESOLVED, latin.epistemicStatus)
+    }
+
+    @Test
+    fun `copy cannot detach exact identity from changed source text`() {
+        val composition = RuneAstComposer.compose("Я")
+        val graph = RuneCompositionGraphBuilder.build(composition.source, composition.program)
+        val node = graph.node("program/statement-0")!!
+
+        assertThrows(IllegalArgumentException::class.java) {
+            node.copy(rawText = "R")
+        }
+        val explicitlyRecaptured = node.copy(
+            kind = CompositionNodeKind.UNRESOLVED_SEGMENT,
+            rawText = "R",
+            runeIdentity = null,
+            epistemicStatus = MappingEpistemicStatus.UNRESOLVED,
+            exactSurfaceIdentity = RuneSymbolIdentity.capture("R")
+        )
+        assertEquals("R", explicitlyRecaptured.exactSurfaceIdentity?.rawSurface)
+        assertEquals(null, explicitlyRecaptured.runeIdentity)
+        assertEquals(MappingEpistemicStatus.UNRESOLVED, explicitlyRecaptured.epistemicStatus)
+    }
+
+    @Test
+    fun `constructor rejects an identity for a different exact surface`() {
+        assertThrows(IllegalArgumentException::class.java) {
+            CompositionGraphNode(
+                id = "mismatch",
+                kind = CompositionNodeKind.UNRESOLVED_SEGMENT,
+                rawText = "Я",
+                span = SourceSpan(0, 1),
+                epistemicStatus = MappingEpistemicStatus.UNRESOLVED,
+                exactSurfaceIdentity = RuneSymbolIdentity.capture("R")
+            )
+        }
     }
 
     @Test
