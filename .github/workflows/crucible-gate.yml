@@ -17,7 +17,6 @@ on:
   push:
     branches:
       - feature/skill-core-crucible-gate
-      - "fix/mt-reg-validator-known-field-shapes-pr148-2026-12-26"
   workflow_dispatch:
 
 permissions:
