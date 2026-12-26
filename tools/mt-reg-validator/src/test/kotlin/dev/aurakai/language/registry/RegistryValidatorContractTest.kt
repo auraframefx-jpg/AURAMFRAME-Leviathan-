@@ -548,8 +548,8 @@ class RegistryValidatorContractTest {
         }
 
         val annotated = source.replaceFirst(
-            "  skill_choreographia_001:\\n",
-            "  skill_choreographia_001:\\n    source_annotation: \"preserved\"\\n"
+            "  skill_choreographia_001:\n",
+            "  skill_choreographia_001:\n    source_annotation: \"preserved\"\n"
         )
         assertFalse(annotated == source)
         assertFalse(
