@@ -231,13 +231,67 @@ sealed interface RuneToken {
  * Registry of observed compound/cipher strings from Section 4 (`GRACCHEONIUM`, `ORRICILIUM`, `BARRACILLOA`, `GRCHNMOILUBA`, `KaIRiRos`).
  * Preserves unresolved segments (`R i R o S = UNRESOLVED`) without fabricating translations.
  */
-data class CipherArtifactRecord(
+/**
+ * Source-preserving registry record. The unresolved portions are an owned,
+ * ordered snapshot; this boundary does not interpret or resolve their content.
+ *
+ * This regular class preserves the former data-class source API explicitly:
+ * constructor order/names, component functions, copy defaults, value equality,
+ * hash code, and data-class-shaped string representation.
+ */
+class CipherArtifactRecord(
     val exactString: String,
     val observedStructure: String,
     val epistemicStatus: MappingEpistemicStatus,
-    val unresolvedPortions: List<String>,
+    unresolvedPortions: List<String>,
     val notes: String
-)
+) {
+    val unresolvedPortions: List<String> =
+        Collections.unmodifiableList(ArrayList(unresolvedPortions))
+
+    operator fun component1() = exactString
+    operator fun component2() = observedStructure
+    operator fun component3() = epistemicStatus
+    operator fun component4() = unresolvedPortions
+    operator fun component5() = notes
+
+    fun copy(
+        exactString: String = this.exactString,
+        observedStructure: String = this.observedStructure,
+        epistemicStatus: MappingEpistemicStatus = this.epistemicStatus,
+        unresolvedPortions: List<String> = this.unresolvedPortions,
+        notes: String = this.notes
+    ) = CipherArtifactRecord(
+        exactString,
+        observedStructure,
+        epistemicStatus,
+        unresolvedPortions,
+        notes
+    )
+
+    override fun equals(other: Any?): Boolean =
+        this === other || (
+            other is CipherArtifactRecord &&
+                exactString == other.exactString &&
+                observedStructure == other.observedStructure &&
+                epistemicStatus == other.epistemicStatus &&
+                unresolvedPortions == other.unresolvedPortions &&
+                notes == other.notes
+            )
+
+    override fun hashCode(): Int {
+        var result = exactString.hashCode()
+        result = 31 * result + observedStructure.hashCode()
+        result = 31 * result + epistemicStatus.hashCode()
+        result = 31 * result + unresolvedPortions.hashCode()
+        result = 31 * result + notes.hashCode()
+        return result
+    }
+
+    override fun toString() =
+        "CipherArtifactRecord(exactString=$exactString, observedStructure=$observedStructure, " +
+            "epistemicStatus=$epistemicStatus, unresolvedPortions=$unresolvedPortions, notes=$notes)"
+}
 
 object NineRunesAtlasRegistry {
     val cipherArtifacts: List<CipherArtifactRecord> = listOf(
