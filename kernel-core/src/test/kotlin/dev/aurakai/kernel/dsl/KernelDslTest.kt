@@ -4,6 +4,7 @@ import dev.aurakai.kernel.domain.*
 import dev.aurakai.kernel.engine.*
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class KernelDslTest {
