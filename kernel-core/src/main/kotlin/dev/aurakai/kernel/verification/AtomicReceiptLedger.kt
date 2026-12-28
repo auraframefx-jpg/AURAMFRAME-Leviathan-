@@ -5,9 +5,7 @@ import dev.aurakai.kernel.epistemic.KernelTimestamp
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicLong
 
-/**
- * Immutable audit record marking single-use consumption of an authoritative verification receipt.
- */
+/** Immutable audit record marking single-use consumption of an authoritative verification receipt. */
 data class ReceiptConsumptionRecord(
     val receiptId: ReceiptId,
     val nonceValue: String,
@@ -17,10 +15,8 @@ data class ReceiptConsumptionRecord(
 )
 
 /**
- * Authoritative Thread-Safe Atomic Receipt & Nonce Consumption Ledger (GAP-02 / H-003, H-004).
- *
- * Guarantees effectively-once execution semantics by enforcing atomic check-and-set
- * on both the ReceiptId and the EpochNonce in a single atomic operation.
+ * Thread-safe process-local receipt and nonce consumption ledger.
+ * Durable replay protection across process restarts requires a persistent ledger provider.
  */
 class AtomicReceiptLedger private constructor() {
 
@@ -28,12 +24,6 @@ class AtomicReceiptLedger private constructor() {
     private val consumedNonces = ConcurrentHashMap<String, ReceiptId>()
     private val monotonicSequence = AtomicLong(0L)
 
-    /**
-     * Atomically consumes both the ReceiptId and EpochNonce.
-     *
-     * @return [ReceiptConsumptionRecord] if consumption succeeded.
-     * @throws ConstitutionalViolationException if either the receipt or nonce was previously consumed.
-     */
     @Synchronized
     fun consume(
         receiptId: ReceiptId,
@@ -54,8 +44,12 @@ class AtomicReceiptLedger private constructor() {
             )
         }
 
-        // Also cross-register with EpochNonce companion for backward compatibility
-        EpochNonce.consume(epochNonce.nonceValue)
+        // The shared nonce registry also protects against consumption by another ledger instance.
+        if (!EpochNonce.consume(epochNonce.nonceValue)) {
+            throw ConstitutionalViolationException(
+                "NONCE REPLAY DETECTED: EpochNonce ${epochNonce.nonceValue} was already consumed."
+            )
+        }
 
         val seq = monotonicSequence.incrementAndGet()
         val record = ReceiptConsumptionRecord(
@@ -72,21 +66,13 @@ class AtomicReceiptLedger private constructor() {
     }
 
     fun isReceiptConsumed(receiptId: ReceiptId): Boolean = consumedReceipts.containsKey(receiptId)
-
     fun isNonceConsumed(nonceValue: String): Boolean = consumedNonces.containsKey(nonceValue)
-
     fun getConsumptionRecord(receiptId: ReceiptId): ReceiptConsumptionRecord? = consumedReceipts[receiptId]
-
     fun totalConsumedCount(): Int = consumedReceipts.size
 
     companion object {
         private val INSTANCE = AtomicReceiptLedger()
-
         fun getInstance(): AtomicReceiptLedger = INSTANCE
-
-        /**
-         * Creates an isolated ledger instance for concurrent stress testing.
-         */
         fun createIsolated(): AtomicReceiptLedger = AtomicReceiptLedger()
 
         fun resetForTesting() {
