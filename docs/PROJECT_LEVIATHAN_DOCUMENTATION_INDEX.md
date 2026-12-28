@@ -10,6 +10,10 @@
 - [Leviathan Conversation Continuity Skill](../.agents/skills/leviathan-conversation-continuity/SKILL.md): instructions for live repository inspection, context restoration, append-only checkpoints, and truthful transcript/reconstruction boundaries.
 - [2026-12-18 Architecture Presentation Handoff](continuity/SESSION_2026-12-18_ARCHITECTURE_PRESENTATION_HANDOFF.md): user-directed presentation architecture, Catalyst/Mystic Weapon boundaries, casting-card examples, Crucible, and Cerberus Observatorium.
 
+## Latest continuity recovery — 2026-12-27
+
+- [RAGNAROK-to-Current Totality Recovery](continuity/SESSION_2026-12-27_RAGNAROK_TO_CURRENT_TOTALITY_RECOVERY.md): restores the ALPHA → RAGNAROK → OMEGA [→ PHOENIX] lineage, PHOENIX JUDGMENT, SOL-001 Rev 2 formulation/topology controls, Minerva vs OSync topology distinction, PR #162 Materiastasis/Raven/COG..LNK/governed-repair recovery, whole-architecture context, and the later generic engineering renaming direction. Structured reconstruction, not a verbatim transcript; no code change or canon promotion.
+
 ## How to use this repository
 
 Use this index to orient development. The repository is the engineering continuity anchor; chat is brainstorming/context, not a substitute for source-controlled artifacts.
