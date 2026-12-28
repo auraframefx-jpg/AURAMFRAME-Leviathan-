@@ -257,3 +257,36 @@ Consolidation target:
 This sweep inspected the pinned legacy repository tree and the specific source files listed above. It did not inspect every historical branch or all external repositories. It did not import legacy code, modify source, execute tests, run builds, or verify runtime device behavior. Markdown module descriptions are treated as design claims only.
 
 **Result:** a source-grounded memory/transport/host-bridge map, several concrete delivery, persistence, crypto, thermal, and admission defects, and a function-first consolidation plan. No legacy component is declared integrated into the target architecture.
+
+
+## 9. Dependency-injection and activation trace
+
+This section distinguishes source presence from actual binding and call-site evidence.
+
+### 9.1 Memory and transport bindings
+
+- `MemoryManager` is bound through the legacy memory module to `DefaultMemoryManager`. The active interface binding therefore resolves to the process-local ConcurrentHashMap implementation, not to the Room-backed memory repository.
+- The Room-backed `NexusMemoryRepository` has a Hilt provider in its own module and a Room database/DAO. A repository search at the pinned revision found its interface, implementation, and provider, but no additional consuming call site. It is DI-provided, but active use by a consumer was not established.
+- The separate agent-memory DAO/repository is another persistence path. Its consumers and owning database lifecycle still require a full call-site/DI trace.
+- The collective message bus is bound to `RealAgentMessageBus`, so the implementation with broadcast-only SharedFlow delivery is the actual DI binding for the interface in this revision.
+- The coordination service interface is bound to `RealCascadeAIServiceAdapter`; its request path returns a canned success response, history is a stub string, and the injected coordinator is not used by the inspected request implementation.
+- The audio service has a Hilt provider, but the companion agent class remains a placeholder and does not establish a working learning/context chain.
+- The capability-unlock service is Hilt-bound through its module, so its unconditional unlock behavior is not merely an unused source file.
+
+### 9.2 Boot and activation paths
+
+- The boot coordinator calls `NexusMemoryCore.initialize(context)` asynchronously on an IO dispatcher. This establishes one observed initialization call site, not a complete restoration workflow.
+- The initialization method restores no identity-state object in the inspected path; it reads a record and logs an anchor match, then writes boot/default records.
+- The subsystem documentation mentions a restoration worker, but the pinned tree contains no worker implementation file. No scheduled worker lifecycle was established.
+- The thermal reward orchestrator calls the thermal wall check in its own cycle. A search found this internal call site; a complete external activation schedule for the orchestrator was not established in this pass.
+- The root/host service and module declarations do not establish that every reported device action is real. Several service methods still return simulated values.
+
+### 9.3 Provider stubs and credential exposure
+
+- The DI module provides placeholder model engines that return canned text, and a cloud-drive API implementation that reports fixed active state and simulated sync results. These are provider stubs, not live provider integrations.
+- The domain module's Gradle configuration contains a hard-coded fallback API credential literal used to populate build configuration when a local property is absent. The value is intentionally not reproduced here. Its validity is unknown; if it is or was active, treat it as exposed, revoke/rotate it, and remove the fallback from source history through an appropriate secret-management process.
+- A repository-wide secret scan and build-configuration review remains required. No credentials should be copied into the recovery architecture or new source.
+
+### 9.4 Activation conclusion
+
+The legacy repository does have real DI bindings and selected active initialization paths. However, the bound implementations include in-memory stores, canned providers, broadcast-only transport, and placeholder service methods. DI binding proves which implementation is selected by the graph; it does not prove that the selected implementation fulfills its documented behavior or that the full lifecycle is active.
