@@ -26,13 +26,12 @@ class VerificationGate(
         }
 
         // Derivation of Verification Flags from Validated Receipts
-        val verifiedL4 = candidate.runtimeReceipts.any { validator.validateL4(it) }
+        val verifiedRuntimeReceipts = candidate.runtimeReceipts.filter { validator.validateL4(it) }
+        val verifiedL4 = verifiedRuntimeReceipts.isNotEmpty()
         val verifiedL5 = candidate.causalReceipts.any { validator.validateL5(it) }
 
-        // Store valid receipts only after proof succeeds
-        if (verifiedL4) {
-            candidate.runtimeReceipts.forEach { l4Store.save(it) }
-        }
+        // Persist only the exact receipts that independently passed validation.
+        verifiedRuntimeReceipts.forEach(l4Store::save)
 
         val effective = candidate.copy(
             hasRuntimeVerification = verifiedL4,
