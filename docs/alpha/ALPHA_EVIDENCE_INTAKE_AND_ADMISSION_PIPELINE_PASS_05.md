@@ -84,7 +84,7 @@ The recovered handoff lists these adversarial/conformance cases:
 15. History rewrite.
 16. The remaining case count is described as 16, but the available extracted list yields 15 named cases.
 
-**Accounting correction:** preserve the source claim of a 16-case matrix, while recording that only 15 distinct named cases are visible in this extracted summary. Do not invent the sixteenth. Recover the original tracker or test artifact to resolve the discrepancy.
+**Accounting caution:** preserve the source claim of a 16-case matrix. The extracted summary groups “stale/invalid receipts” in one phrase, so the visible grouped descriptions do not establish the exact row count. Stale and invalid receipts may be separate cases. Recover the original row-level tracker or test artifact before asserting the exact sixteen case names; do not invent the missing detail.
 
 **Execution status:** 0 tests were run in this pass. These are proposed test cases, not test results.
 
@@ -130,7 +130,7 @@ This is a source-reported tracker state. It must be compared with the latest rep
 ## 7. Sixteen-case / twelve-gate / eighteen-question populations
 
 Keep these populations separate:
-- 16 proposed negative/conformance test cases (only 15 named in the recovered summary);
+- 16 proposed negative/conformance test cases (grouped in the recovered summary; stale and invalid receipts may be separate cases);
 - 12 kernel gates;
 - 18 evidence questions;
 - 10 roadmap phases;
