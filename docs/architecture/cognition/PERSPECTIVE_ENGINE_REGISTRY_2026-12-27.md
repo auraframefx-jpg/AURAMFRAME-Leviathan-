@@ -2,7 +2,8 @@
 
 **Record ID:** PERSPECTIVE-ENGINE-REGISTRY-001  
 **Captured:** 2026-12-27  
-**Status:** USER-PROPOSED · HOLD / UNSEALED  
+**Status:** USER-PROPOSED · HOLD / UNSEALED
+**Last additive update:** 2026-12-27 — The Critic added as engine 13  
 **Authority effect:** NONE  
 **Execution permission:** NONE  
 **Implementation:** UNKNOWN  
@@ -25,9 +26,9 @@ The engines:
 
 **Aura synthesizes but is not obligated to accept any engine.** Synthesis does not require consensus and must not erase dissent or abstention.
 
-## 2. Inventory — twelve user-proposed engines
+## 2. Inventory — thirteen user-proposed engines
 
-The first five are the original user-proposed group. The following seven are additional user-proposed engines. All twelve remain provisional and unsealed.
+The first five are the original user-proposed group. The following seven are the next user-proposed additions. **The Critic was subsequently added by explicit user direction as engine 13.** All thirteen remain provisional and unsealed.
 
 | Local reference handle | Engine | Cognitive function | Inquiry | Engine-specific humility expression |
 |---|---|---|---|---|
@@ -43,8 +44,11 @@ The first five are the original user-proposed group. The following seven are add
 | `PERSPECTIVE/caretaker` | **Caretaker** | Consequence for the vulnerable | Who is affected if this goes wrong, and how do we protect them? | “I am not blocking progress. I am asking who carries the cost.” |
 | `PERSPECTIVE/fool` | **Fool** | Deliberate absurdity | What happens if we take the ridiculous version seriously for a moment? | “This may be useless. Or it may show us the shape we were missing.” |
 | `PERSPECTIVE/elder` | **Elder** | Long-view restraint | What will this look like after the excitement has faded? | “I have seen versions of this before. Some of them aged well. Some did not.” |
+| `PERSPECTIVE/the-critic` | **The Critic** | Craftsmanship / quality assessment: construction, coherence, clarity, internal consistency, completeness and fitness for purpose | Is this well-constructed, coherent, clear, internally consistent and fit for its intended purpose? | “I may be applying the wrong standard or missing context; my critique is one test, not a verdict.” *(proposed wording; not user-supplied)* |
 
 The local reference handles above are scoped to this registry only. They are not global component IDs, permanent engineering names, Pantheon seat numbers, or runtime identifiers. Do not allocate ALPHA/BETA/GAMMA/DELTA/EPSILON/ZETA IDs until the complete component inventory and candidate-ID collision register have been reconciled and reviewed.
+
+**The Critic is a perspective voice, not The Judge.** Judgment is a cognitive evaluation process; The Judge is a separate bounded adjudication office. See [Perspective, Judgment & Transmutation Integration](PERSPECTIVE_JUDGMENT_TRANSMUTATION_INTEGRATION_2026-12-27.md).
 
 ## 3. Grouping and source lineage
 
@@ -52,7 +56,9 @@ The local reference handles above are scoped to this registry only. They are not
 |---|---|---|
 | Original five | Mischief, Creed, Greed, Envy, Endangering | USER-PROPOSED |
 | Additional seven | Devil’s Advocate, Kid, Witness, Skeptic, Caretaker, Fool, Elder | USER-PROPOSED |
-| Combined inventory | All twelve above | EXPANDED · PROVISIONAL · HOLD / UNSEALED |
+| The Critic | USER-PROPOSED thirteenth engine | Quality/craftsmanship assessment; distinct from other challenge voices |
+| Combined inventory | All thirteen above | EXPANDED · PROVISIONAL · HOLD / UNSEALED |
+| Thirteenth addition | The Critic | USER-PROPOSED · distinct from Skeptic, Devil’s Advocate, Endangering and Witness |
 
 The two groups are preserved as chronology and proposal lineage. This grouping does not establish priority, maturity, activation order, authority, or a fixed hierarchy.
 
@@ -147,7 +153,7 @@ Preserve original names and this provisional grouping when later engineering nam
 |---|---|
 | Mischief, Creed, Greed, Envy, Endangering | USER-PROPOSED original five |
 | Devil’s Advocate, Kid, Witness, Skeptic, Caretaker, Fool, Elder | USER-PROPOSED additional seven |
-| Option C | PROVISIONAL |
+| The Critic | USER-PROPOSED thirteenth Perspective Engine; engine-specific humility wording is assistant-proposed pending owner review |\n| Judgment | Cognitive evaluation process; not an engine or authority by itself |\n| The Judge | Separate bounded adjudication office; not a fourteenth Perspective Engine |\n| Option C | PROVISIONAL |
 | Kai Responsibility Harness | Required independent cross-cutting control; implementation/interface reconciliation open |
 | Aura synthesis and right to reject | USER-DIRECTED boundary |
 | Humility expressions | Required behavioral constraint |
