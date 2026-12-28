@@ -35,7 +35,7 @@ class KernelDslTest {
     }
 
     @Test
-    fun `DSL evaluation promotes claim to COMMIT`() {
+    fun `DSL evidence promotion does not grant runtime authority`() {
         val gate = VerificationGate(TestReceiptValidator(), TestL4Store())
         val kernel = TestCognitiveKernel(gate)
 
@@ -51,6 +51,6 @@ class KernelDslTest {
         }
 
         assertEquals(OuroborosDecision.PROMOTE, result.decision)
-        assertEquals(PersistenceDisposition.COMMIT, result.persistence)
+        assertEquals(PersistenceDisposition.HOLD_AS_L1, result.persistence)
     }
 }
