@@ -559,7 +559,11 @@ class ExecutionAdmissionGate {
 
         // Atomic Check-and-Consume Nonce & Receipt via AtomicReceiptLedger
         val consumptionRecord = try {
-            AtomicReceiptLedger.getInstance().consume(receipt.id, proposal.epochNonce)
+            KernelEpochManager.consumeIfActive(proposal.epochNonce, receipt.id)
+                ?: return AdmissionDecision.Denied(
+                    "EXECUTION ADMISSION REFUSED [${KernelRefusalReason.StaleEpoch.code}]: Epoch advanced before receipt/nonce consumption.",
+                    KernelRefusalReason.StaleEpoch
+                )
         } catch (e: ConstitutionalViolationException) {
             return AdmissionDecision.Denied(
                 "EXECUTION ADMISSION REFUSED [${KernelRefusalReason.ReplayAttackRejection.code}]: ${e.message}",
