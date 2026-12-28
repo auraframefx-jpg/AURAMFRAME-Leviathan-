@@ -4,15 +4,17 @@
 **Authority effect:** NONE · **Implementation effect:** NONE  
 **Purpose:** Keep related recovery handoffs, source inventories, architecture reconciliations, and evidence records discoverable together without moving, overwriting, flattening, or promoting their source documents.
 
-## Current checkpoint
-- [LEVIATHAN_RECOVERY_HANDOFF_2026-12-28.md](LEVIATHAN_RECOVERY_HANDOFF_2026-12-28.md) — active memory/source comparison handoff; source revision `150f8fe67b0d5fe4d1f1dd77cd3acc61de94a481`; records inspected Nexus, CASCADE/agent, and consciousness memory components and the next consumer/adapter tracing tasks.
-- Checkpoint commit: [5055c96fa06fb181b2b76d81fb32340ff332af52](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/commit/5055c96fa06fb181b2b76d81fb32340ff332af52).
+## Current checkpoints
+- [LEVIATHAN_RECOVERY_HANDOFF_2026-12-28.md](LEVIATHAN_RECOVERY_HANDOFF_2026-12-28.md) — initial memory/source comparison handoff; source revision `150f8fe67b0d5fe4d1f1dd77cd3acc61de94a481`.
+- [LEVIATHAN_MEMORY_CONSUMER_TRACE_2026-12-28.md](LEVIATHAN_MEMORY_CONSUMER_TRACE_2026-12-28.md) — additive follow-on tracing NexusMemoryCore, Nexus Room, CASCADE AgentMemory, DefaultMemoryManager, ContextManager, Trinity, task history, UI consumers, and target-side evidence contracts.
+- [Checkpoint commit 5055c96](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/commit/5055c96fa06fb181b2b76d81fb32340ff332af52) — original handoff commit.
+- [Memory consumer trace commit f628394](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/commit/f628394a3c3b0f5d9694c2b44ba7585d1f389783) — additive source-inspection checkpoint.
 
 ## Memory, AURAVENA, and cognitive coordination
-- [AURAVENA Reconciliation Addendum — 2026-12-18](../docs/recovery/AURAVENA_RECONCILIATION_ADDENDUM_2026-12-18.md) — organism / identity / cognition boundaries; CASCADE as subordinate AURAVENA responsibility; legacy CascadeAgent evidence limitations.
+- [AURAVENA Reconciliation Addendum — 2026-12-18](../docs/recovery/AURAVENA_RECONCILIATION_ADDENDUM_2026-12-18.md) — organism / identity / cognition boundaries; CASCADE responsibilities and legacy evidence limitations.
 - [ECES / EVES / MEM-Lineage Discovery — 2026-12-08](../docs/recovery/ECES_EVES_MEM_LINEAGE_DISCOVERY_2026-12-08.md) — EVE and memory-lineage discovery, including evidence-status distinctions.
-- [AVINYA / AURAVENA Integrated Organism Master — 2026-12-05](../docs/architecture/AVINYA_AURAVENA_INTEGRATED_ORGANISM_MASTER_2026-12-05.md) — integrated organism and cognitive architecture relationships.
-- [AURAVENA Lexical / Voice Totality — 2026-12-05](../docs/architecture/language/AURAVENA_LEXICAL_VOICE_TOTALITY_2026-12-05.md) — lexical/voice and cognitive naming lineage; conceptual composition, not fixed implementation.
+- [AVINYA / AURAVENA Integrated Organism Master — 2026-12-05](../docs/architecture/AVINYA_AURAVENA_INTEGRATED_ORGANISM_MASTER_2026-12-05.md) — integrated organism and cognitive architecture relationships; preserve its dated terminology as a source variant.
+- [AURAVENA Lexical / Voice Totality — 2026-12-05](../docs/architecture/language/AURAVENA_LEXICAL_VOICE_TOTALITY_2026-12-05.md) — lexical/voice and cognitive naming lineage.
 - [AURAVENA Cognitive Affective Lexicon — 2026-12-08](../docs/architecture/cognition/AURAVENA_COGNITIVE_AFFECTIVE_LEXICON_2026-12-08.md) — cognitive and affective terminology and boundaries.
 - [AVINYA Architecture](../docs/architecture/cognition/avinya/AVINYA_ARCHITECTURE.md) — memory and continuity relationships, including MEMORIA.
 
@@ -23,7 +25,11 @@
 - [Language Integration Handoff — 2026-12-05](../docs/architecture/language/LANGUAGE_INTEGRATION_HANDOFF_2026-12-05.md) — language workstream integration references.
 
 ## Taxonomies, boundaries, and unresolved architecture
-- [Totality Recovery Delta 13 — Phase 0 Boundary Contracts — 2026-12-09](../docs/recovery/TOTALITY_RECOVERY_DELTA_13_PHASE0_BOUNDARY_CONTRACTS_2026-12-09.md) — epistemic strata, contract dimensions, taxonomy isolation, ARC entries, and outstanding holds.
+- [Totality Recovery Delta 07 — Taxonomy / OSync / HOLD-05 — 2026-12-09](../docs/recovery/TOTALITY_RECOVERY_DELTA_07_TAXONOMY_OSYNC_HOLD05_2026-12-09.md) — taxonomy boundaries, OSync and reported security hold.
+- [Totality Recovery Delta 09 — Organism / Plane / Pipeline / Memory — 2026-12-09](../docs/recovery/TOTALITY_RECOVERY_DELTA_09_ORGANISM_PLANE_PIPELINE_MEMORY_2026-12-09.md) — recovered organism categories and separate plane, pipeline and memory namespaces.
+- [Totality Recovery Delta 12 — Source Conflicts / Pantheon / OSync — 2026-12-09](../docs/recovery/TOTALITY_RECOVERY_DELTA_12_SOURCE_CONFLICTS_PANTHEON_OSYNC_2026-12-09.md) — source variants, seat conflicts, OSync constraints and unresolved holds.
+- [Totality Recovery Delta 13 — Phase 0 Boundary Contracts — 2026-12-09](../docs/recovery/TOTALITY_RECOVERY_DELTA_13_PHASE0_BOUNDARY_CONTRACTS_2026-12-09.md) — epistemic strata, contract dimensions, taxonomy isolation, ARC entries and outstanding holds.
+- [Totality Recovery Delta 14 — Organism / Pantheon / OSync / Language — 2026-12-09](../docs/recovery/TOTALITY_RECOVERY_DELTA_14_ORGANISM_PANTHEON_OSYNC_LANGUAGE_2026-12-09.md) — distinct namespaces, lineage variants and recovery boundaries.
 - [Totality Recovery Structures — 2026-12-09](../docs/recovery/TOTALITY_RECOVERY_STRUCTURES_2026-12-09.md) — organism, plane, pipeline, spatial, memory taxonomies; Pantheon, OSync, AURAVENA and armory structures.
 - [Architecture Reconciliation Register](../docs/architecture/RECONCILIATION_REGISTER.md) — active conflicts, boundaries, and verification work.
 - [Repository Integration Crosswalk](../docs/INTEGRATION_CROSSWALK.md) — source families, relationship taxonomy, repository lineage and admission states.
@@ -34,15 +40,15 @@
 2. Preserve each file's own date, revision, source identity, spelling, and evidence status.
 3. Similar schemas, names, or responsibilities are not proof of duplicate implementation.
 4. Keep source-reported, user-reported, design, implementation, test, and runtime evidence separate.
-5. Do not infer that a linked document's presence on this branch proves its claims are current or implemented.
-6. When a new recovery handoff is added, append its link here and preserve prior entries. Do not delete historical entries.
+5. A document's presence on this branch does not prove its claims are current or implemented.
+6. When a new recovery handoff or trace is added, append its link here and preserve prior entries. Do not delete historical entries.
 7. Source files and implementation remain unchanged by this index.
 
 ## Next broad-scan work
-- Trace all consumers, writers, readers, mappers, adapters, and dependency-injection bindings for the memory systems in the current handoff.
-- Compare Nexus, CASCADE/Agent, and consciousness schemas field-by-field, including identity, provenance, modality, embeddings, session/agent scope, update/delete semantics, retention, and conflict behavior.
-- Inspect target contracts and code before declaring any behavior absent or equivalent.
-- Continue the broader source-to-target inventory across cognitive, organism, host, language, defensive, OSync, restoration, and operational workstreams.
+- Complete DI and call-site tracing for Nexus, AgentMemory, task-history, CASCADE, Trinity and locker paths.
+- Compare schemas and persistence behavior, including provenance, modality, embeddings, session/agent scope, update/delete semantics, retention, conflict behavior and migration.
+- Inspect target contracts and code before declaring behavior absent or equivalent.
+- Continue the wider source-to-target inventory across cognition, organism, host, language, defensive, OSync, restoration and operational workstreams.
 - Preserve every partial, unique, conflicting, or unintegrated source capability in the reconciliation record.
 
 **No source code, historical handoff, or existing architecture document is modified by this index.**
