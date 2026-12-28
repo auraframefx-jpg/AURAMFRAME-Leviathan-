@@ -9,6 +9,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
+import kotlin.test.assertIs
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 
@@ -99,26 +100,20 @@ class CognitiveBrainTest {
 
     @Test
     fun `test_proposed_action_never_equals_executed_action`() {
-        val proposal = triggerRouter.generateProposal("PURGE_CACHE", "digest-123", KernelEpochManager.issueAuthoritativeNonce())
-        assertFalse(proposal.isExecuted, "TriggerProposal must never be constructed as executed.")
-
         val obs = solveEngine.solve("Obs for execution", "src")
         val h = Hypothesis(id = HypothesisId("hyp-exec"), statement = "Stmt", supportingAshIds = listOf(obs.id))
         val receipt = verificationEngine.verify(listOf(h), listOf(obs))
+        val binding = SnapshotBinding(receipt.payloadDigest, listOf(obs.id.value), "trace-admission", receipt.payloadDigest)
+        val proposal = triggerRouter.generateProposal("DOM_PROJECTION", receipt.payloadDigest, KernelEpochManager.issueAuthoritativeNonce(), binding)
+        assertFalse(proposal.isExecuted, "TriggerProposal must never be constructed as executed.")
 
-        val matchingProposal = triggerRouter.generateProposal(ProposedActionType.DOM_PROJECTION, receipt.payloadDigest)
-        val executionReceipt = admissionGate.evaluateAdmission(
-            proposal = matchingProposal,
-            receipt = receipt,
-            thermalTelemetry = ThermalTelemetry.evaluate(35.0, 2),
-            isQuarantined = false
-        )
-
-        assertNotNull(executionReceipt)
-        assertEquals(matchingProposal.proposalId, executionReceipt.proposalId)
-        assertEquals(ProposedActionType.DOM_PROJECTION, executionReceipt.actionType)
+        val decision = admissionGate.authorize(proposal, receipt)
+        assertIs<AdmissionDecision.Authorized>(decision)
+        assertEquals(proposal.proposalId, proposal.proposalId)
+        assertEquals("DOM_PROJECTION", decision.token.actionType)
+        assertEquals(receipt.payloadDigest, decision.token.payloadDigest)
+        assertFalse(proposal.isExecuted, "Authorization does not prove execution.")
     }
-
     @Test
     fun `test_meta_instruct_cannot_directly_mutate_kernel`() {
         val policyGate = DefaultMetaInstructPolicyGate(initialVerifiedInsightCount = 50L)
@@ -295,34 +290,25 @@ class CognitiveBrainTest {
 
     @Test
     fun `test_admission_revalidates_exact_verified_payload`() {
-        val originalBytes = byteArrayOf(50, 60, 70)
-        val payload = RawVisualPayload.ingest(originalBytes)
-
         val obs = solveEngine.solve("Visual telemetry", "camera")
         val h = Hypothesis(id = HypothesisId("hyp-admit"), statement = "Stmt", supportingAshIds = listOf(obs.id))
-
         val receipt = verificationEngine.verify(listOf(h), listOf(obs))
-        val proposal = triggerRouter.generateProposal(ProposedActionType.CHAT, receipt.payloadDigest)
+        val binding = SnapshotBinding(receipt.payloadDigest, listOf(obs.id.value), "trace-exact-admission", receipt.payloadDigest)
+        val proposal = triggerRouter.generateProposal("CHAT", receipt.payloadDigest, KernelEpochManager.issueAuthoritativeNonce(), binding)
 
-        val executionReceipt = admissionGate.evaluateAdmission(
-            proposal = proposal,
-            receipt = receipt,
-            thermalTelemetry = ThermalTelemetry.evaluate(30.0, 2),
-            isQuarantined = false,
-            payload = payload
-        )
-
-        assertNotNull(executionReceipt)
-        assertEquals(proposal.proposalId, executionReceipt.proposalId)
+        val decision = admissionGate.authorize(proposal, receipt)
+        assertIs<AdmissionDecision.Authorized>(decision)
+        assertEquals("CHAT", decision.token.actionType)
+        assertEquals(receipt.payloadDigest, decision.token.payloadDigest)
+        assertFalse(proposal.isExecuted)
     }
-
     @Test
     fun `test_forged_verification_receipt_cannot_authorize_execution`() {
         val obs = solveEngine.solve("Valid obs", "src")
         val h = Hypothesis(id = HypothesisId("hyp-forged-rcpt"), statement = "Stmt", supportingAshIds = listOf(obs.id))
         val realReceipt = verificationEngine.verify(listOf(h), listOf(obs))
 
-        val forgedProposal = triggerRouter.generateProposal(ProposedActionType.DOM_PROJECTION, "forged-payload-digest-000")
+        val forgedProposal = triggerRouter.generateProposal("DOM_PROJECTION", "forged-payload-digest-000")
 
         assertFailsWith<ConstitutionalViolationException> {
             admissionGate.evaluateAdmission(
@@ -335,15 +321,14 @@ class CognitiveBrainTest {
     }
 
     @Test
-    fun `test_trigger_action_type_is_strongly_typed`() {
-        val proposal = triggerRouter.generateProposal(ProposedActionType.EVOLUTION_PROPOSAL, "digest-typed")
-        assertEquals(ProposedActionType.EVOLUTION_PROPOSAL, proposal.actionType)
-        assertTrue(proposal.actionType is ProposedActionType, "TriggerProposal action type must be a strongly typed enum/sealed domain contract.")
+    fun `test_trigger_action_type_is_preserved_verbatim`() {
+        val actionIdentifier = "EVOLUTION_PROPOSAL:custom/v1"
+        val proposal = triggerRouter.generateProposal(actionIdentifier, "digest-typed")
+        assertEquals(actionIdentifier, proposal.actionType)
     }
-
     @Test
     fun `test_execution_state_is_not_mutable_proposal_state`() {
-        val proposal = triggerRouter.generateProposal(ProposedActionType.CHAT, "digest-immutable")
+        val proposal = triggerRouter.generateProposal("CHAT", "digest-immutable")
         val fields = proposal::class.java.declaredFields.map { it.name }
         assertFalse(fields.contains("isExecuted"), "TriggerProposal must NOT maintain mutable execution state.")
     }
@@ -367,7 +352,7 @@ class CognitiveBrainTest {
         val obs = solveEngine.solve("Pending visual obs", "mesh")
         val h = Hypothesis(id = HypothesisId("hyp-freeze"), statement = "Stmt", supportingAshIds = listOf(obs.id))
         val receipt = verificationEngine.verify(listOf(h), listOf(obs))
-        val proposal = triggerRouter.generateProposal(ProposedActionType.CHAT, receipt.payloadDigest)
+        val proposal = triggerRouter.generateProposal("CHAT", receipt.payloadDigest)
 
         assertFailsWith<ConstitutionalViolationException> {
             admissionGate.evaluateAdmission(
