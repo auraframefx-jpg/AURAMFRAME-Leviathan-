@@ -1,16 +1,14 @@
 package dev.aurakai.kernel.verification
 
 import dev.aurakai.kernel.epistemic.KernelTimestamp
-import java.security.MessageDigest
+import java.security.SecureRandom
 import java.util.Collections
 import java.util.concurrent.ConcurrentHashMap
 
 @JvmInline
 value class EpochId(val value: Long)
 
-/**
- * Kernel-owned single-use Epoch Nonce for anti-replay enforcement.
- */
+/** Kernel-owned single-use Epoch Nonce for anti-replay enforcement. */
 @ConsistentCopyVisibility
 data class EpochNonce private constructor(
     val epoch: EpochId,
@@ -19,20 +17,17 @@ data class EpochNonce private constructor(
 ) {
     companion object {
         private val consumedNonces = ConcurrentHashMap.newKeySet<String>()
+        private val secureRandom = SecureRandom()
 
         internal fun generate(epoch: EpochId = EpochId(1L), timestamp: KernelTimestamp = KernelTimestamp(System.currentTimeMillis())): EpochNonce {
-            val digestBytes = MessageDigest.getInstance("SHA-256").digest(
-                "${epoch.value}:${timestamp.epochMillis}:${System.nanoTime()}".toByteArray()
-            )
-            val nonceHex = digestBytes.joinToString("") { "%02x".format(it) }
+            val randomBytes = ByteArray(32).also(secureRandom::nextBytes)
+            val nonceHex = randomBytes.joinToString("") { "%02x".format(it) }
             return EpochNonce(epoch, nonceHex, timestamp)
         }
 
         fun isConsumed(nonceHex: String): Boolean = consumedNonces.contains(nonceHex)
 
-        internal fun consume(nonceHex: String): Boolean {
-            return consumedNonces.add(nonceHex)
-        }
+        internal fun consume(nonceHex: String): Boolean = consumedNonces.add(nonceHex)
 
         fun clearConsumedForTesting() {
             consumedNonces.clear()
@@ -58,9 +53,7 @@ data class SnapshotBinding(
     }
 }
 
-/**
- * Immutable Quarantine Scar recording state rejection into permanent Ouroboros lineage.
- */
+/** Immutable rejection record retaining the state transition evidence. */
 data class QuarantineScar(
     val scarId: String,
     val fromEpoch: EpochId,
