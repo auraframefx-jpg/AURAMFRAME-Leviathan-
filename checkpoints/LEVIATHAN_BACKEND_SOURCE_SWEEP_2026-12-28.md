@@ -25,13 +25,13 @@ Observed:
 - `CognitiveKernel` computes `supporting` representatives but does not use that collection to derive `hasIndependentEvidence`.
 - Instead, `hasIndependentEvidence` is set from `groupedRepresentatives.size >= 2`, which counts all relationship classes, including CONTRADICTS, IRRELEVANT, and UNRESOLVED.
 - The classifier is currently content-marker-based (substring checks such as “implemented”, “missing”, “contradicts”), not a semantic or source-grounded assessment.
-- The independence resolver groups all internally claimed and CANON-typed sources together, external audits by author ID, and config sources by author ID. The source type is caller-claimed; this code does not independently authenticate it.
+- The independence resolver groups all internally claimed sources together, external audits by author ID, and config sources by author ID. The source category is caller-claimed; it does not independently authenticate origin. The source type is caller-claimed; this code does not independently authenticate it.
 - The input `relationshipHint` is accepted by the DSL but not consumed by the inspected classifier.
 - The `RawEvidenceItem.timestampMs` and several DSL defaults use wall-clock time.
 
 Consolidation target:
 - One evidence-processing pipeline and one resolved-evidence contract.
-- Provenance digest is derived from canonical source bytes and source identity, not a placeholder ID.
+- Provenance digest is derived from a deterministic byte representation and source identity, not a placeholder ID.
 - Relationship assessment carries method, assessor, evidence references, uncertainty, and challenge outcome.
 - Independence is based on source lineage and dependency relationships, not a user-supplied type or author string alone.
 - Only independently supported evidence can satisfy support thresholds; contradictions and unresolved evidence remain distinct and cannot count as support.
