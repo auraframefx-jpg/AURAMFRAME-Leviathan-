@@ -183,10 +183,22 @@ class AuraPulseIntegrationTest {
     }
 
     @Test
-    fun `AP-005-12 Atomic kernel token binding prevents unadmitted self-authorization`() {
+    fun `AP-005-12 task-step policy and kernel admission issue one bound authorization`() {
         val obs = solveEngine.solve("Valid pulse observation", "sensor-pulse")
         val h = Hypothesis(id = HypothesisId("hyp-pulse"), statement = "Statement pulse", supportingAshIds = listOf(obs.id))
         val receipt = verificationEngine.verify(listOf(h), listOf(obs))
+
+        val taskId = "task-pulse-authorized"
+        val stepName = "PULSE_ACTION"
+        pulseGate.registerTask(
+            PulseTaskContext(
+                taskId = taskId,
+                objective = "Perform admitted pulse step",
+                completedSteps = emptyList(),
+                pendingSteps = listOf(stepName),
+                lastCheckpointDigest = "checkpoint-pulse-01"
+            )
+        )
 
         val nonce = KernelEpochManager.issueAuthoritativeNonce()
         val binding = SnapshotBinding(
@@ -197,16 +209,70 @@ class AuraPulseIntegrationTest {
         )
         val proposal = triggerRouter.generateProposal("PULSE_ACTION", receipt.payloadDigest, nonce, binding)
 
-        // Admitted through kernel gate via pulseGate
-        val token = pulseGate.executeAdmittedProposal(proposal, receipt)
-        assertNotNull(token)
-        assertEquals("PULSE_ACTION", token.actionType)
-        assertEquals(receipt.payloadDigest, token.payloadDigest)
+        val decision = pulseGate.authorizeTaskStep(
+            taskId = taskId,
+            stepName = stepName,
+            requiredLevel = PulsePermissionLevel.L2_PREPARATION,
+            proposal = proposal,
+            receipt = receipt
+        )
+        assertIs<PulseTaskAuthorizationDecision.Authorized>(decision)
+        assertEquals(taskId, decision.action.taskId)
+        assertEquals(stepName, decision.action.stepName)
+        assertEquals("checkpoint-pulse-01", decision.action.taskCheckpointDigest)
+        assertEquals("PULSE_ACTION", decision.action.kernelToken.actionType)
+        assertEquals(receipt.payloadDigest, decision.action.kernelToken.payloadDigest)
 
-        // Replay attempt must be rejected
+        // Replay attempt must be refused by kernel admission.
         val proposal2 = triggerRouter.generateProposal("PULSE_ACTION_2", receipt.payloadDigest, nonce, binding)
-        assertFailsWith<ConstitutionalViolationException> {
-            pulseGate.executeAdmittedProposal(proposal2, receipt)
-        }
+        val replay = pulseGate.authorizeTaskStep(
+            taskId = taskId,
+            stepName = stepName,
+            requiredLevel = PulsePermissionLevel.L2_PREPARATION,
+            proposal = proposal2,
+            receipt = receipt
+        )
+        assertIs<PulseTaskAuthorizationDecision.Refused>(replay)
+        assertEquals(KernelRefusalReason.ReplayAttackRejection.code, replay.violationCode)
+    }
+
+    @Test
+    fun `AP-005 paused task cannot obtain a kernel authorization token`() {
+        val obs = solveEngine.solve("Paused task observation", "sensor-pulse")
+        val hypothesis = Hypothesis(
+            id = HypothesisId("hyp-pulse-paused"),
+            statement = "Paused task cannot authorize",
+            supportingAshIds = listOf(obs.id)
+        )
+        val receipt = verificationEngine.verify(listOf(hypothesis), listOf(obs))
+        val nonce = KernelEpochManager.issueAuthoritativeNonce()
+        val binding = SnapshotBinding(
+            blueprintDigest = receipt.payloadDigest,
+            observationDigests = listOf(obs.id.value),
+            falsificationTraceDigest = "trace-pulse-paused",
+            snapshotDigest = receipt.payloadDigest
+        )
+        val proposal = triggerRouter.generateProposal("PULSE_ACTION_PAUSED", receipt.payloadDigest, nonce, binding)
+        pulseGate.registerTask(
+            PulseTaskContext(
+                taskId = "task-pulse-paused",
+                objective = "Paused",
+                completedSteps = emptyList(),
+                pendingSteps = listOf("PULSE_ACTION_PAUSED"),
+                isPaused = true
+            )
+        )
+
+        val decision = pulseGate.authorizeTaskStep(
+            taskId = "task-pulse-paused",
+            stepName = "PULSE_ACTION_PAUSED",
+            requiredLevel = PulsePermissionLevel.L2_PREPARATION,
+            proposal = proposal,
+            receipt = receipt
+        )
+
+        assertIs<PulseTaskAuthorizationDecision.Refused>(decision)
+        assertEquals("TASK_PAUSED", decision.violationCode)
+        assertFalse(EpochNonce.isConsumed(nonce.nonceValue))
     }
 }
