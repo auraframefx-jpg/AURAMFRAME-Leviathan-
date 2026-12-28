@@ -1,5 +1,6 @@
 package dev.aurakai.desktop.bridge
 
+import dev.aurakai.kernel.domain.*
 import dev.aurakai.kernel.engine.*
 import kotlin.test.Test
 import kotlin.test.assertFailsWith
