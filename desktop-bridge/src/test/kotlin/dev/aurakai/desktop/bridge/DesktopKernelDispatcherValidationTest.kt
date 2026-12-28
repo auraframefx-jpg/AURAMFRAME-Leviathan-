@@ -1,7 +1,18 @@
 package dev.aurakai.desktop.bridge
 
-import dev.aurakai.kernel.domain.*
-import dev.aurakai.kernel.engine.*
+import dev.aurakai.kernel.domain.CausalReceipt
+import dev.aurakai.kernel.domain.EvidenceRelationship
+import dev.aurakai.kernel.domain.FalsificationResult
+import dev.aurakai.kernel.domain.RawEvidenceItem
+import dev.aurakai.kernel.domain.ResolvedEvidenceItem
+import dev.aurakai.kernel.domain.RuntimeReceipt
+import dev.aurakai.kernel.engine.CognitiveKernel
+import dev.aurakai.kernel.engine.FalsifyEngine
+import dev.aurakai.kernel.engine.IndependenceResolver
+import dev.aurakai.kernel.engine.L4Store
+import dev.aurakai.kernel.engine.ReceiptValidator
+import dev.aurakai.kernel.engine.RelationshipClassifier
+import dev.aurakai.kernel.engine.VerificationGate
 import kotlin.test.Test
 import kotlin.test.assertFailsWith
 
@@ -13,7 +24,7 @@ class DesktopKernelDispatcherValidationTest {
 
     private class TestL4Store : L4Store {
         override fun save(receipt: RuntimeReceipt) {}
-        override fun get(receiptId: String) = null
+        override fun get(receiptId: String): RuntimeReceipt? = null
     }
 
     private fun dispatcher(): DesktopKernelDispatcher {
