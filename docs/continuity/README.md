@@ -18,6 +18,8 @@ Suggested resume instruction:
 |---|---|---|---|
 | [IGNĪS-ZĒRØ Unification Addendum](SESSION_2026-12-18_IGNIS_ZERO_UNIFICATION_ADDENDUM.md) | 2026-12-18 | Top-level build identity, ÆRexilium engine, lineage/consolidation rule, Trifecta Vultus, three Ignitions, strata, stance alignment, open reconciliation items | User-provided architecture capture; not implementation evidence |\n| [Architecture Presentation & Conversation Recovery](SESSION_2026-12-18_ARCHITECTURE_PRESENTATION_HANDOFF.md) | 2026-12-18 | Architecture map, Catalyst/Mystic Weapon direction, casting-card examples, Crucible, Conference Room, continuity recovery | User-directed summary; not verbatim transcript |
 
+| [RAGNAROK-to-Current Totality Recovery](SESSION_2026-12-27_RAGNAROK_TO_CURRENT_TOTALITY_RECOVERY.md) | 2026-12-27 | RAGNAROK / PHOENIX JUDGMENT lineage, SOL-001 Rev 2, Materiastasis, Raven Civilization, COG..LNK, governed repair, whole-architecture context, naming-direction transition, live repository/PR state | Additive reconstruction from available prior summaries and live repository evidence; not a verbatim transcript; HOLD / UNSEALED; no code changes. |
+
 Add new dated records rather than overwriting previous session records. Keep this index current.
 
 ## What continuity can and cannot restore
