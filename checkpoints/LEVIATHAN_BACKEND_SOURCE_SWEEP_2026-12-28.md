@@ -275,3 +275,27 @@ The inspected components converge on these shared responsibilities:
 This sweep directly inspected the listed target-repository files at the pinned revision. It did not inspect every legacy repository, every PR diff, every historical branch, or every Library notebook attachment. It did not modify source code, execute tests, run Gradle, or verify runtime behavior.
 
 **Result:** nine additional source-grounded findings, an explicit unified responsibility map, and a prioritized next sweep. The connective system remains a target architecture, not a completed implementation.
+
+
+## 7. Pull-request and historical test-status correction
+
+The supplied map describes PR #6 as still open/unmerged. Live GitHub metadata shows that **PR #6 was merged into `main` on 2026-11-09**, merge commit `6b8fe16a5393d43dfc6ba8907290d3c61a04787e`. It is not an open PR.
+
+The merged PR included the initial standing-protocol/recovery documents, kernel hardening work, the first desktop bridge, language foundation, and the AURA-PULSE specification/contracts. Its merge status does not mean every gate was permanently closed or every design claim is currently implemented.
+
+The repository's `docs/CONTINUED_WORK_AND_CHECKPOINTS.md` records later historical checkpoints as:
+- Phase 2 remediation marked complete, with a reported 69/69 kernel test result.
+- Phase 3/4 desktop foundation and language work marked complete, with a reported 84/84 test result.
+- AURA-PULSE contracts and integration marked complete, with a reported 90/90 result.
+- A later provenance/desktop bridge checkpoint marked complete, with a reported 91/91 result.
+
+These are **historical document-reported results**, not tests executed in this sweep. The current source at the pinned revision must be assessed independently. In particular, current task-step admission gaps, process-local replay storage, receipt-persistence behavior, egress payload forwarding, and ingress validation defects documented in this checkpoint remain visible in the inspected source.
+
+The current repository also contains `AuraPulseContracts.kt`, `PulseTaskContext`, `PulsePermissionLevel`, `PulseAdmissionDecision`, and `AuraPulseGate` inside `kernel-core`. This is an existing kernel-side task/permission gate. It is **not** the same thing as the proposed shared `PULSE` transport envelope. Keep those responsibilities separate when consolidating:
+- task/permission policy and step admission;
+- shared event/message transport and routing;
+- verification receipt;
+- execution admission token;
+- host-side pre-execution revalidation.
+
+PR #33 and the structural-language stack (#164–168) remain separate open work at the inspected time. Their code must be evaluated at exact head revisions and integrated as a coherent capability rather than merged by title or branch order alone.
