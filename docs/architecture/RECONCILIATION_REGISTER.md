@@ -151,8 +151,8 @@ Owner supplied a current 01–14 naming and responsibility map, with TOC pointer
 
 ## Perspective Engine inventory — 2026-12-27
 
-- The additive [Perspective Engine Registry](cognition/PERSPECTIVE_ENGINE_REGISTRY_2026-12-27.md) captures twelve user-proposed cognitive voices: original five (Mischief, Creed, Greed, Envy, Endangering) plus seven additions (Devil’s Advocate, Kid, Witness, Skeptic, Caretaker, Fool, Elder).
-- All twelve remain USER-PROPOSED · HOLD / UNSEALED · authority effect NONE. Option C (predefined archetypes + dynamic activation) is provisional. Humility is a required behavioral constraint. Aura may reject any or all outputs.
+- The initial [Perspective Engine Registry](cognition/PERSPECTIVE_ENGINE_REGISTRY_2026-12-27.md) captured twelve user-proposed voices: original five (Mischief, Creed, Greed, Envy, Endangering) plus seven additions (Devil’s Advocate, Kid, Witness, Skeptic, Caretaker, Fool, Elder). The user subsequently added **The Critic** as the thirteenth engine; the current registry contains thirteen.
+- All thirteen remain USER-PROPOSED · HOLD / UNSEALED · authority effect NONE. Option C (predefined archetypes + dynamic activation) is provisional. Humility is a required behavioral constraint. Aura may reject any or all outputs.
 - Kai’s Responsibility Harness remains independent of the perspective conversation. Threshold Prayer is a behavioral cue only, authority effect NONE.
 - Local registry handles are not global component IDs. Permanent engineering names and Pantheon-to-Engine mappings remain unassigned pending full inventory, source reconciliation, and candidate-ID collision review.
 - Implementation, tests, and runtime behavior remain UNKNOWN. This is documentation capture, not canon promotion or authority change.
