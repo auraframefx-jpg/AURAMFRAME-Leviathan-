@@ -43,3 +43,14 @@ Source revision: 150f8fe67b0d5fe4d1f1dd77cd3acc61de94a481, under misc/scrapped-d
 - Additional source candidates located but not yet inspected: agents/growthmetrics/nexusmemory/ (repository, database, DAO, entity); core/src/main/kotlin/dev/aurakai/auraframefx/core/database/ (AgentMemoryDao/Entity); domains/src/main/java/dev/aurakai/auraframefx/domains/cascade/ (memory models and repository).
 - Target branch filename search found docs/recovery/TOTALITY_RECOVERY_DELTA_09_ORGANISM_PLANE_PIPELINE_MEMORY_2026-12-09.md, a historical taxonomy, not proof of runtime equivalence. Search other target names and inspect contracts before deciding overlap.
 - Disposition: UNRESOLVED. No duplicate removal or capability integration performed. Next: compare the remaining source memory implementations and target contracts, separating storage, query, identity, import and host adapter responsibilities. Preserve source lineage and missing behavior.
+
+## Memory scan — repository and ledger comparison
+Source revision 150f8fe67b0d5fe4d1f1dd77cd3acc61de94a481, under misc/scrapped-data/agents/growthmetrics/nexusmemory/src/main/kotlin/dev/aurakai/auraframefx/agents/growthmetrics/nexusmemory/:
+- domain/repository/NexusMemoryRepository.kt: save, multimodal valence save, lookup by ID/key, reactive listing/type/search/importance, update/delete.
+- data/repository/NexusMemoryRepositoryImpl.kt: DAO-backed operations; valence path requests embeddings and can store an absent vector after failure. Modality tags and requested dimensions are retained. Host/model dependencies are separate from pure kernel.
+- data/local/entity/MemoryEntity.kt: typed memory, tags, importance, embedding/dimensions, modality and related IDs. Types CONVERSATION, OBSERVATION, REFLECTION, FACT, EMOTION, VALENCE.
+- data/local/dao/MemoryDao.kt: Room persistence, replace-on-conflict, update/delete, text search, importance ordering. Database behavior is not equivalent to immutable observation history.
+
+Target branch inspected: kernel-core/src/main/kotlin/dev/aurakai/kernel/verification/AshLedger.kt, AtomicReceiptLedger.kt, epistemic/Provenance.kt. AshLedger records in-memory observations, scars and transitions; AtomicReceiptLedger records receipt consumption; Provenance carries raw original value and parent references. These are related but not evidence of a general-purpose persistent memory repository. Provenance's default sourceDigest is based on hashCode, while computeDigest uses SHA-256; distinguish the two.
+Disposition: partial functional adjacency, not proven duplicate. General memory CRUD, ranked retrieval, multimodal vectors, and import/distribution remain comparison candidates; do not assert absent without broader review. Keep storage adapters separate from pure kernel.
+Next: inspect remaining AgentMemoryDao/Entity and Cascade memory models; compare against other target contracts and documentation before consolidation. No code changes, builds or tests performed.
