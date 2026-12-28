@@ -51,7 +51,7 @@ open class CognitiveKernel(
             claimId = targetClaimId,
             claimText = targetClaimText,
             targetLevel = targetLevel,
-            hasIndependentEvidence = groupedRepresentatives.size >= 2,
+            hasIndependentEvidence = supporting.size >= 2,
             hasIndependentContradiction = contradicting.isNotEmpty(),
             reliesSolelyOnCanon = groupedRepresentatives.all { it.independenceGroupId == "origin-internal-canon-consensus" },
             falsificationResult = falsificationResult,
