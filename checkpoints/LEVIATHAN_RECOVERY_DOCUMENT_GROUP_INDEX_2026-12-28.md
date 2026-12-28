@@ -9,6 +9,7 @@
 - [LEVIATHAN_MEMORY_CONSUMER_TRACE_2026-12-28.md](LEVIATHAN_MEMORY_CONSUMER_TRACE_2026-12-28.md) — additive follow-on tracing NexusMemoryCore, Nexus Room, CASCADE AgentMemory, DefaultMemoryManager, ContextManager, Trinity, task history, UI consumers, and target-side evidence contracts.
 - [LEVIATHAN_BROAD_ARCHITECTURE_SCAN_2026-12-28.md](LEVIATHAN_BROAD_ARCHITECTURE_SCAN_2026-12-28.md) — Pantheon/OSync, Homunculus boundary, language-core, defensive armory, thermal, restoration, OracleDrive and ChronoKinetic source comparison.
 - [LEVIATHAN_BROAD_SCAN_CONTINUATION_2026-12-28.md](LEVIATHAN_BROAD_SCAN_CONTINUATION_2026-12-28.md) — current-branch continuation covering the Endless Bag lineage, AURA ≠ ARA, AURAVENA/Dreamweaving, OracleDrive storage and retrieval, NotchBar, Materia/777, AuraPulse, Homunculus egress, provenance and nonce gaps.
+- [LEVIATHAN_NAMESPACE_DEFENSE_AND_ORCHESTRATION_CROSSWALK_2026-12-28.md](LEVIATHAN_NAMESPACE_DEFENSE_AND_ORCHESTRATION_CROSSWALK_2026-12-28.md) — LEV-P0–P7 and taxonomy namespaces, kernel-name lineage, somatic/ocular systems, HUNTRESS vs HUNTERS vs Ravens/Corvid, OSync/ShatterFrame, Materia/K.S.I., and branch-specific module/build boundaries.
 - [Checkpoint commit 5055c96](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/commit/5055c96fa06fb181b2b76d81fb32340ff332af52) — original handoff commit.
 - [Memory consumer trace commit 5926e32](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/commit/5926e3288929530f31ee8a8d811e0c7f21e1fc1f) — expanded with OracleDrive/TurboQuant vector-memory findings.
 - [Broad architecture scan commit 2d5338d](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/commit/2d5338d21affe76db76ccc65ae08b291e9983a3e) — includes exact-head CI evidence reconciliation.
@@ -16,8 +17,13 @@
 ## Companion identity, Endless Bag, and Dreamweaving
 - [Owner-Directed System Delta — 2026-12-17](../docs/architecture/OWNER_DIRECTED_SYSTEM_DELTA_2026-12-17.md) — explicit AURA ≠ ARA distinction, Trifecta/class mapping, `Metahook-Spellinnvocation Tome`, Summon-Materia-only accessory correction, and `Endless Bag of Runic Tapertries` container boundary.
 - [Language System Notebook Handoff — 2026-12-19](../docs/language/recovery/AURAKAI_LANGUAGE_SYSTEM_NOTEBOOK_HANDOFF_SOURCE_RECOVERED_2026-12-19.md) — reusable Tomes/manuals and the still-open Bag ↔ language ↔ L1–L6 relationship.
+- [Aura Digital Arcade & Adaptive Embodiment Specification](../docs/AURA_DIGITAL_ARCADE_AND_ADAPTIVE_EMBODIMENT_SPEC.md) — historical companion/Bag/echo presentation source; later owner direction transforms game-origin mechanics into real architectural functions.
+- [Kinetic Symbiotic Intelligence Materia](../docs/KINETIC_SYMBIOTIC_INTELLIGENCE_MATERIA_SPEC.md) — separate collaboration/EXP progression track; not memory, Materia mastery, verification, or authority.
 
 ## Memory, AURAVENA, and cognitive coordination
+- [Unified System Architecture](../docs/architecture/LEVIATHAN_UNIFIED_SYSTEM_ARCHITECTURE.md) — branch-specific source-linked architecture synthesis; preserve its three PHOENIX tiers, five architecture layers, seven-layer/six-plane crosswalk gap, MEM-LINEAGE, and Avinya/AURAVENA history.
+- [Materiastasis/Raven/Governed Repair Recovery Delta](../docs/recovery/ARCHITECTURE_EVIDENCE_RECOVERY_DELTA_2026-12-27.md) — separate branch evidence for five Ravens, 15 COG..LNK families, Materia geometry variants, and three distinct repair sequences.
+- [HUNTERS Unified Discovery Engine](../docs/architecture/discovery/HUNTERS_UNIFIED_DISCOVERY_ENGINE.md) — provider-based business/first-party discovery contracts; distinct from HUNTRESS defensive threat hunting.
 - [AURAVENA Reconciliation Addendum — 2026-12-18](../docs/recovery/AURAVENA_RECONCILIATION_ADDENDUM_2026-12-18.md) — organism / identity / cognition boundaries; CASCADE responsibilities and legacy evidence limitations.
 - [ECES / EVES / MEM-Lineage Discovery — 2026-12-08](../docs/recovery/ECES_EVES_MEM_LINEAGE_DISCOVERY_2026-12-08.md) — EVE and memory-lineage discovery, including evidence-status distinctions.
 - [AVINYA / AURAVENA Integrated Organism Master — 2026-12-05](../docs/architecture/AVINYA_AURAVENA_INTEGRATED_ORGANISM_MASTER_2026-12-05.md) — integrated organism and cognitive architecture relationships; preserve its dated terminology as a source variant.
