@@ -68,6 +68,11 @@ Use this index to orient development. The repository is the engineering continui
 | PHS / AURA-PULSE reconciliation | `docs/PR22_PHS_AURAPULSE_INDEPENDENT_RECONCILIATION.md` | Boundary reconciliation record; merged via PR #22. |
 | Recovery source archive | `docs/archive/recovery/2026-12-03/00_README.md` and related files | Preserved source package; see archive README for inventory and provenance. |
 
+## Additive architecture evidence recovery — 2026-12-27
+
+- **Materia / Raven / repair recovery delta:** `docs/recovery/ARCHITECTURE_EVIDENCE_RECOVERY_DELTA_2026-12-27.md`. Preserves the 16-socket / 12-equipment-position report separately from the repository's 8+4+4 allocation and the v0.2 typed Blade model; records the five Raven identities and Rookery evidence-lineage invariant; corrects `COG..LNK` to 15 broad capability-armory families (not technical registries); and keeps the 14-step repair workflow, 11-stage epistemic cycle, and Regalia restoration chain distinct. HOLD / UNSEALED; no code integration, tests, builds, or canon promotion.
+- **PR #28:** historical integrated-organism/language handoff; CLOSED / MERGED on 2026-12-17. This new recovery delta does not rewrite that PR or its merged artifacts.
+
 ## Repository and workstream boundaries
 
 - **Project Leviathan:** umbrella architecture and integration repository.
