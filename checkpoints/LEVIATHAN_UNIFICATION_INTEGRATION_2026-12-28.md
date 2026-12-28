@@ -73,6 +73,8 @@ Changes:
 
 The existing `homunculus-boundary` module is now included in the root Gradle project so its contracts and regression tests can participate in normal root build/test tasks.
 
+The Gradle CI workflow now includes the module in both toolchain passes, JUnit reconciliation, and report collection. Its branch filters now include the recovery/alpha workstream for subsequent CI runs.
+
 This inclusion is an integration change, not proof that the module compiles or its tests pass. Build verification is pending.
 
 ## Architecture state after these changes
@@ -103,7 +105,7 @@ The code changes above close selected local gaps but do not yet establish one en
 - Changes were committed on the separate integration branch listed above.
 - Regression tests were added for egress minimization, strict ingress parsing, and HTTP request-size enforcement.
 - No local Gradle build or test execution has been performed in this pass.
-- GitHub Actions status has not yet reported a completed run for the latest test commit.
+- GitHub Actions has no run or status associated with the latest integration head. The pull request targets a recovery branch whose current base-branch workflow configuration does not include that target in its pull-request branch filter; the updated workflow configuration is present on the integration head but cannot retroactively trigger this run.
 - No pull request has been merged and no default-branch source has been changed.
 
 **Conclusion:** selected broken handoffs are now repaired in the working branch, while the remaining authority, durability, and end-to-end binding gaps are explicitly retained as open implementation work.
