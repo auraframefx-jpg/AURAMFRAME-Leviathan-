@@ -3,6 +3,7 @@ package dev.aurakai.kernel.engine
 import dev.aurakai.kernel.domain.*
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNotEquals
 import kotlin.test.assertTrue
 
 class EvidencePipelineTest {
@@ -42,5 +43,24 @@ class EvidencePipelineTest {
 
         assertEquals(EvidenceRelationship.CONTRADICTS, resolved.first().relationship)
         assertTrue(resolved.first().independenceGroupId.contains("origin-external-audit-"))
+    }
+
+    @Test
+    fun `provenance hash binds content rather than caller supplied evidence id`() {
+        val sameContentDifferentIds = listOf(
+            RawEvidenceItem("source-id-a", "identical raw content", "source-a", SourceType.EXTERNAL_AUDIT, timestampMs = 1L),
+            RawEvidenceItem("source-id-b", "identical raw content", "source-b", SourceType.EXTERNAL_AUDIT, timestampMs = 2L)
+        )
+        val differentContent = RawEvidenceItem(
+            "source-id-c", "changed raw content", "source-c", SourceType.EXTERNAL_AUDIT, timestampMs = 3L
+        )
+
+        val sameContentResolved = pipeline.processEvidence("claim", sameContentDifferentIds)
+        val changedContentResolved = pipeline.processEvidence("claim", listOf(differentContent))
+
+        assertEquals(sameContentResolved[0].provenanceHash, sameContentResolved[1].provenanceHash)
+        assertNotEquals(sameContentDifferentIds[0].id, sameContentResolved[0].provenanceHash)
+        assertNotEquals(sameContentResolved[0].provenanceHash, changedContentResolved[0].provenanceHash)
+        assertTrue(sameContentResolved.all { it.provenanceHash.matches(Regex("^[0-9a-f]{64}$")) })
     }
 }

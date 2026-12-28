@@ -1,7 +1,6 @@
 package dev.aurakai.kernel.engine
 
 import dev.aurakai.kernel.domain.*
-import java.security.MessageDigest
 
 open class CognitiveKernel(
     private val relationshipClassifier: RelationshipClassifier,
@@ -9,6 +8,7 @@ open class CognitiveKernel(
     private val falsifyEngine: FalsifyEngine,
     private val verificationGate: VerificationGate
 ) {
+    private val evidencePipeline = EvidencePipeline(relationshipClassifier, independenceResolver)
 
     fun ingest(
         targetClaimId: String,
@@ -17,67 +17,49 @@ open class CognitiveKernel(
         untrustedNodeResults: List<NodeResult>
     ): GateResult {
 
-        // 1. Flatten all raw evidence submitted across all Nexus nodes
+        // 1. Flatten raw evidence while preserving each source item.
         val rawEvidencePool = untrustedNodeResults.flatMap { it.evidence }
 
-        // 2. Engine-owned relationship & independence resolution
-        val resolvedItems = rawEvidencePool.map { raw ->
-            ResolvedEvidenceItem(
-                rawItem = raw,
-                provenanceHash = sha256(raw.rawContent),
-                independenceGroupId = independenceResolver.resolveGroup(raw),
-                relationship = relationshipClassifier.classifyRelationship(targetClaimText, raw),
-                effectiveWeight = deriveEngineWeight(raw)
-            )
-        }
+        // 2. Use the shared evidence-resolution path for relationship, lineage,
+        //    source weighting, and content-derived provenance.
+        val resolvedItems = evidencePipeline.processEvidence(targetClaimText, rawEvidencePool)
 
-        // 3. Independent anti-consensus grouping (collapse internal echo chambers)
+        // 3. Group by independence without allowing a weighted representative
+        //    to erase a contradiction elsewhere in the same group.
         val groupedByIndependence = resolvedItems.groupBy { it.independenceGroupId }
         val groupedRepresentatives = groupedByIndependence.values
             .map { group -> group.maxBy { it.effectiveWeight } }
 
-        // Preserve both sides of a conflict inside one independence group; selecting
-        // a single weighted representative must not erase a contradictory observation.
         val supportingGroups = groupedByIndependence.values.filter { group ->
             group.any { it.relationship == EvidenceRelationship.SUPPORTS }
         }
         val contradictingGroups = groupedByIndependence.values.filter { group ->
             group.any { it.relationship == EvidenceRelationship.CONTRADICTS }
         }
-        // 4. Run adversarial falsification challenge
+
+        // 4. Run adversarial falsification challenge over the same resolved evidence.
         val falsificationResult = falsifyEngine.challenge(
             claim = targetClaimText,
             items = resolvedItems
         )
 
-        // 5. Construct immutable candidate payload
+        // 5. Construct the candidate from the shared evidence result.
         val candidate = EvaluatedClaim(
             claimId = targetClaimId,
             claimText = targetClaimText,
             targetLevel = targetLevel,
             hasIndependentEvidence = supportingGroups.size >= 2,
             hasIndependentContradiction = contradictingGroups.isNotEmpty(),
-            reliesSolelyOnCanon = groupedRepresentatives.all { it.independenceGroupId == "origin-internal-canon-consensus" },
+            reliesSolelyOnCanon = groupedRepresentatives.all {
+                it.independenceGroupId == "origin-internal-canon-consensus"
+            },
             falsificationResult = falsificationResult,
             runtimeReceipts = untrustedNodeResults.flatMap { it.runtimeReceipts },
             causalReceipts = untrustedNodeResults.flatMap { it.causalReceipts }
         )
 
-        // 6. VerificationGate makes final state commitment
+        // 6. The gate remains the single state-commit decision point.
         return verificationGate.evaluate(candidate)
-    }
-
-    private fun deriveEngineWeight(item: RawEvidenceItem): Double {
-        return when (item.claimedSourceType) {
-            SourceType.EXTERNAL_AUDIT -> 0.95
-            SourceType.CONFIG -> 0.30
-            SourceType.CANON, SourceType.INTERNAL -> 0.25
-        }
-    }
-
-    private fun sha256(input: String): String {
-        val bytes = MessageDigest.getInstance("SHA-256").digest(input.encodeToByteArray())
-        return bytes.joinToString("") { "%02x".format(it) }
     }
 }
 
