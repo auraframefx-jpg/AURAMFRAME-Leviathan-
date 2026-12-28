@@ -426,3 +426,72 @@ These are source-derived design contracts/proposals. They are not evidence of a 
 - Reconcile all branch-specific implementations before claiming merged or current behavior.
 
 **No source code, tests, builds, or runtime state were modified or verified by this document.**
+
+
+## 13. AURA-PULSE permission, presence, and session invitation
+
+The AURA-PULSE v1.3 specification and the current `AuraPulseContracts.kt` agree on the six-tier permission names:
+
+| Tier | Name | Scope |
+|---|---|---|
+| L0 | `CONVERSATION` | Discussion, brainstorming, companion interaction |
+| L1 | `AUTHORIZED_INFO` | Querying memory, reading docs, local lookup |
+| L2 | `PREPARATION` | Drafting code, staging plans, building ASTs |
+| L3 | `ROUTINE_REVERSIBLE` | Pre-approved routine local operations |
+| L4 | `CONSEQUENTIAL` | Git push, external API mutation, device changes, financial dispatch |
+| L5 | `SENSITIVE_IRREVERSIBLE` | Destructive deletion, key rotation, irreversible system/financial actions |
+
+Authorization model in the specification:
+- L0 is open/ambient.
+- L1 requires active session/scoped access.
+- L2 is autonomous within scope.
+- L3 requires pre-authorized, revocable policy.
+- L4 requires explicit approval.
+- L5 requires strong confirmation and applicable dual verification.
+
+The current Kotlin enum uses the same tier identifiers. Its `PulseTaskContext.maxPermittedLevel` defaults to L3. The code-level task-state gaps recorded in the previous broad-scan continuation remain open: pause/pending/completed-step enforcement and task-step binding are not established merely by the matching enum.
+
+**Potential Bag mapping (INFERENCE / PROPOSAL only):**
+- Discussing or planning Bag contents: L0.
+- Retrieving scoped records, reading documents, local lookup: L1.
+- Drafting a synthesis, index proposal, or research plan: L2.
+- Saving/reorganizing a local versioned Bag artifact could fit L3 only if pre-authorized, reversible, and governed by retention/provenance policy.
+- External provider calls, Git pushes, device changes, financial dispatch: L4.
+- Destructive deletion, key rotation, or other sensitive irreversible storage actions: L5.
+
+This is a proposed mapping of Bag operations to the AURA-PULSE tiers, not an existing Bag implementation. Memory access is not authority; stored knowledge cannot approve an action.
+
+### 13.1 Presence states and conversational behavior
+
+The AURA-PULSE specification records:
+- `ACTIVE`: full conversational responsiveness and two-way interaction.
+- `SELECTIVE`: attentive; acts on direct address or high-confidence intent.
+- `QUIET`: does not initiate speech; permitted background services may continue only within configured scope.
+
+It also describes configurable conversational patience, immediate yield/barge-in when the user starts speaking, and recognition of thinking pauses/fillers without prematurely completing the user's sentence.
+
+### 13.2 PHS / notification surface
+
+The specification places PHS as the presentation surface:
+- AURA-PULSE coordinates relevance, grouping, priority, and companion formatting.
+- It emits a typed notification payload for PHS to render.
+- PHS must not create a competing notification decision engine.
+- Sources may include OSync, Oracle Drive, AURA::PRECOGNITION, Regalia, Eirwyn, and verification services.
+- Delivery classes include silent inbox/history, compact ticker, AuraFrame expression, spoken announcement, optional permitted call-style alert, and urgent protective escalation.
+- User controls include per-source/severity preferences, grouped completion summaries, quiet hours/DND, separate voice/overlay/call permissions, and immediate revocation.
+
+A completion notice must distinguish operation completion from verification. A real telephone call requires a separate permitted telephony adapter; an in-app voice announcement is not a phone call. Notification acknowledgement is not authorization.
+
+### 13.3 Optional session invitation and speech uncertainty
+
+The separate session-invitation contract describes a small, dismissible, optional companion panel. It may offer an arcade/optional activity without interrupting or delaying the underlying session. Declining must not imply harm to Aura, cancel the actual task, or cause repeated prompts.
+
+The same contract states:
+- transcript ≠ confirmed intent;
+- recognition hypothesis ≠ user instruction;
+- invitation ≠ authorization;
+- presentation state ≠ OSync state;
+- declining optional play ≠ task cancellation.
+
+Speech-to-text output should retain available confidence/uncertainty metadata. A materially ambiguous token should trigger clarification rather than invention. A user correction attaches to the current interaction and supersedes the misrecognized token. A one-off recognition artifact must not become a product term, feature name, command, or registry entry.
+
