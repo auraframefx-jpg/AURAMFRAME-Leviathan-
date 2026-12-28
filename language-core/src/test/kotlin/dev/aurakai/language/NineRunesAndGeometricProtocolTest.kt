@@ -298,4 +298,42 @@ class NineRunesAndGeometricProtocolTest {
         assertEquals("?", tokens[1].surface)
     }
 
+
+    @Test
+    fun `cipher artifact unresolved portions are defensively owned without changing value API`() {
+        val callerOwned = mutableListOf("R i R o S")
+        val record = CipherArtifactRecord(
+            exactString = "KaIRiRos",
+            observedStructure = "source text",
+            epistemicStatus = MappingEpistemicStatus.UNRESOLVED,
+            unresolvedPortions = callerOwned,
+            notes = "preserve verbatim"
+        )
+
+        callerOwned[0] = "changed"
+        callerOwned += "not part of the original record"
+        assertEquals(listOf("R i R o S"), record.unresolvedPortions)
+        assertThrows(UnsupportedOperationException::class.java) {
+            (record.unresolvedPortions as MutableList<String>).add("attempted mutation")
+        }
+
+        val copyInput = mutableListOf("R i R o S")
+        val copied = record.copy(unresolvedPortions = copyInput)
+        copyInput.clear()
+        assertEquals(record, copied)
+        assertEquals(record.hashCode(), copied.hashCode())
+        assertEquals(record, record.copy())
+
+        val (exactString, observedStructure, status, unresolved, notes) = record
+        assertEquals("KaIRiRos", exactString)
+        assertEquals("source text", observedStructure)
+        assertEquals(MappingEpistemicStatus.UNRESOLVED, status)
+        assertEquals(listOf("R i R o S"), unresolved)
+        assertEquals("preserve verbatim", notes)
+        assertEquals(
+            "CipherArtifactRecord(exactString=KaIRiRos, observedStructure=source text, " +
+                "epistemicStatus=UNRESOLVED, unresolvedPortions=[R i R o S], notes=preserve verbatim)",
+            record.toString()
+        )
+    }
 }
