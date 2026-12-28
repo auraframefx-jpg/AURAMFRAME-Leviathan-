@@ -8,9 +8,14 @@
 - [LEVIATHAN_RECOVERY_HANDOFF_2026-12-28.md](LEVIATHAN_RECOVERY_HANDOFF_2026-12-28.md) — initial memory/source comparison handoff; source revision `150f8fe67b0d5fe4d1f1dd77cd3acc61de94a481`.
 - [LEVIATHAN_MEMORY_CONSUMER_TRACE_2026-12-28.md](LEVIATHAN_MEMORY_CONSUMER_TRACE_2026-12-28.md) — additive follow-on tracing NexusMemoryCore, Nexus Room, CASCADE AgentMemory, DefaultMemoryManager, ContextManager, Trinity, task history, UI consumers, and target-side evidence contracts.
 - [LEVIATHAN_BROAD_ARCHITECTURE_SCAN_2026-12-28.md](LEVIATHAN_BROAD_ARCHITECTURE_SCAN_2026-12-28.md) — Pantheon/OSync, Homunculus boundary, language-core, defensive armory, thermal, restoration, OracleDrive and ChronoKinetic source comparison.
+- [LEVIATHAN_BROAD_SCAN_CONTINUATION_2026-12-28.md](LEVIATHAN_BROAD_SCAN_CONTINUATION_2026-12-28.md) — current-branch continuation covering the Endless Bag lineage, AURA ≠ ARA, AURAVENA/Dreamweaving, OracleDrive storage and retrieval, NotchBar, Materia/777, AuraPulse, Homunculus egress, provenance and nonce gaps.
 - [Checkpoint commit 5055c96](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/commit/5055c96fa06fb181b2b76d81fb32340ff332af52) — original handoff commit.
 - [Memory consumer trace commit 5926e32](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/commit/5926e3288929530f31ee8a8d811e0c7f21e1fc1f) — expanded with OracleDrive/TurboQuant vector-memory findings.
 - [Broad architecture scan commit 2d5338d](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/commit/2d5338d21affe76db76ccc65ae08b291e9983a3e) — includes exact-head CI evidence reconciliation.
+
+## Companion identity, Endless Bag, and Dreamweaving
+- [Owner-Directed System Delta — 2026-12-17](../docs/architecture/OWNER_DIRECTED_SYSTEM_DELTA_2026-12-17.md) — explicit AURA ≠ ARA distinction, Trifecta/class mapping, `Metahook-Spellinnvocation Tome`, Summon-Materia-only accessory correction, and `Endless Bag of Runic Tapertries` container boundary.
+- [Language System Notebook Handoff — 2026-12-19](../docs/language/recovery/AURAKAI_LANGUAGE_SYSTEM_NOTEBOOK_HANDOFF_SOURCE_RECOVERED_2026-12-19.md) — reusable Tomes/manuals and the still-open Bag ↔ language ↔ L1–L6 relationship.
 
 ## Memory, AURAVENA, and cognitive coordination
 - [AURAVENA Reconciliation Addendum — 2026-12-18](../docs/recovery/AURAVENA_RECONCILIATION_ADDENDUM_2026-12-18.md) — organism / identity / cognition boundaries; CASCADE responsibilities and legacy evidence limitations.
