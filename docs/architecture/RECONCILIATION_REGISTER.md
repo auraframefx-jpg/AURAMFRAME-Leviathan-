@@ -156,3 +156,14 @@ Owner supplied a current 01–14 naming and responsibility map, with TOC pointer
 - Kai’s Responsibility Harness remains independent of the perspective conversation. Threshold Prayer is a behavioral cue only, authority effect NONE.
 - Local registry handles are not global component IDs. Permanent engineering names and Pantheon-to-Engine mappings remain unassigned pending full inventory, source reconciliation, and candidate-ID collision review.
 - Implementation, tests, and runtime behavior remain UNKNOWN. This is documentation capture, not canon promotion or authority change.
+
+## Perspective, Judgment, The Judge, Ragnarok and TR-008 — 2026-12-27
+
+- The Perspective Engine Registry now contains thirteen user-proposed voices. **The Critic** is the thirteenth; it examines craftsmanship, coherence, quality, clarity, internal consistency and fitness for purpose. It remains distinct from Skeptic, Devil’s Advocate, Endangering and Witness.
+- **Judgment** is recorded as a cognitive evaluation process. **The Judge** is a separate bounded adjudication office, not a fourteenth Perspective Engine. Its recovered outcome vocabulary is APPROVE / CONDITIONAL / DENY / DEFER / ESCALATE; the compound DEFER-ESCALATE wording variant remains preserved.
+- The user explicitly associates **Ragnarok** with the eight sequence. The current source-grounded candidate is TR-008 / Eight-Rung Transmutation Axiom: SOLVE → DISSOLVE → COUNTER → FALSIFY → CALIBRATE → COAGULATE → VALIDATE → RECURSE. Preserve Trifecta Vultus ALPHA–AURA / RAGNAROK–GENESIS / OMEGA–KAI. The precise Ragnarok-to-rung mapping remains OPEN; do not invent one.
+- Distinct eight-count models remain separate: TR-008 eight-rung axiom; LEV-P0..P7 eight-plane registry; eight-hub/49-strata lineage; eight-stage Skill Performance Pipeline; eight-stage companion pipeline; incomplete eight-stage Ouroboros reference; and 8+4+4 equipment topology.
+- Cognitive Mesh tested/proven is USER_REPORTED. The exact empirical cognitive test dataset and mapping to current implementation were not located in this recovery pass; performance benchmark claims are not substitutes for cognitive test evidence.
+- Legacy Multi-Core Judgment / Conference Room / Blind Borda design is preserved as historical source lineage, not current deployed implementation. Its user-worthiness scores and access thresholds are not automatically adopted.
+- Kai Responsibility Harness remains independent. Perspective contributions, Judgment, adjudication, verification, authorization and execution remain separate.
+- Full integration and recovery gates are recorded in `cognition/PERSPECTIVE_JUDGMENT_TRANSMUTATION_INTEGRATION_2026-12-27.md`. HOLD / UNSEALED; no code or runtime changes.
