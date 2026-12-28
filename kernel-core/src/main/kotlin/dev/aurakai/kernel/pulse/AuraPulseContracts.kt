@@ -60,6 +60,27 @@ sealed class PulseAdmissionDecision {
 }
 
 /**
+ * Task-scoped capability authorization result. A kernel token is only returned
+ * after both task-step policy and kernel admission succeed.
+ */
+data class PulseAuthorizedAction internal constructor(
+    val taskId: String,
+    val stepName: String,
+    val permissionLevel: PulsePermissionLevel,
+    val taskCheckpointDigest: String,
+    val kernelToken: AuthorizedActionToken
+)
+
+sealed interface PulseTaskAuthorizationDecision {
+    data class Authorized(val action: PulseAuthorizedAction) : PulseTaskAuthorizationDecision
+    data class RequiresUserConfirmation(
+        val level: PulsePermissionLevel,
+        val prompt: String
+    ) : PulseTaskAuthorizationDecision
+    data class Refused(val reason: String, val violationCode: String) : PulseTaskAuthorizationDecision
+}
+
+/**
  * AURA-PULSE Operational Gate (AP-005 v1.1).
  *
  * Enforces the Twelve Invariants:
@@ -83,12 +104,14 @@ class AuraPulseGate(
     private val activeTasks = ConcurrentHashMap<String, PulseTaskContext>()
     private val failedProcedures = ConcurrentHashMap.newKeySet<String>()
 
+    @Synchronized
     fun registerTask(context: PulseTaskContext) {
         activeTasks[context.taskId] = context
     }
 
     fun getTask(taskId: String): PulseTaskContext? = activeTasks[taskId]
 
+    @Synchronized
     fun recordFailedProcedure(procedureDigest: String) {
         failedProcedures.add(procedureDigest)
     }
@@ -99,6 +122,7 @@ class AuraPulseGate(
     /**
      * Evaluates whether a task step can execute autonomously or requires confirmation (AP-005-05, AP-005-06, AP-005-11).
      */
+    @Synchronized
     fun evaluateStepAdmission(
         taskId: String,
         stepName: String,
@@ -158,17 +182,48 @@ class AuraPulseGate(
     }
 
     /**
-     * Binds an admitted Pulse operation to the constitutional kernel for atomic token issuance.
-     * Enforces that AURA-PULSE proposals cannot self-authorize without kernel admission.
+     * Joins task-step policy and kernel admission in one synchronized decision.
+     * No kernel token is returned for paused, revoked, non-pending, failed, or
+     * confirmation-required task steps.
      */
-    fun executeAdmittedProposal(
+    @Synchronized
+    fun authorizeTaskStep(
+        taskId: String,
+        stepName: String,
+        requiredLevel: PulsePermissionLevel,
         proposal: TriggerProposal,
-        receipt: VerificationReceipt
-    ): AuthorizedActionToken {
-        val decision = admissionGate.authorize(proposal, receipt)
-        when (decision) {
-            is dev.aurakai.kernel.brain.AdmissionDecision.Authorized -> return decision.token
-            is dev.aurakai.kernel.brain.AdmissionDecision.Denied -> throw ConstitutionalViolationException(decision.reason)
+        receipt: VerificationReceipt,
+        procedureDigest: String? = null
+    ): PulseTaskAuthorizationDecision {
+        return when (val taskDecision = evaluateStepAdmission(taskId, stepName, requiredLevel, procedureDigest)) {
+            is PulseAdmissionDecision.Refused ->
+                PulseTaskAuthorizationDecision.Refused(taskDecision.reason, taskDecision.violationCode)
+            is PulseAdmissionDecision.RequiresUserConfirmation ->
+                PulseTaskAuthorizationDecision.RequiresUserConfirmation(taskDecision.level, taskDecision.prompt)
+            is PulseAdmissionDecision.ProceedAutonomous -> {
+                val task = activeTasks[taskId]
+                    ?: return PulseTaskAuthorizationDecision.Refused(
+                        "Task '$taskId' is no longer registered.",
+                        "TASK_NOT_FOUND"
+                    )
+                when (val kernelDecision = admissionGate.authorize(proposal, receipt)) {
+                    is dev.aurakai.kernel.brain.AdmissionDecision.Authorized ->
+                        PulseTaskAuthorizationDecision.Authorized(
+                            PulseAuthorizedAction(
+                                taskId = taskId,
+                                stepName = stepName,
+                                permissionLevel = taskDecision.level,
+                                taskCheckpointDigest = task.lastCheckpointDigest,
+                                kernelToken = kernelDecision.token
+                            )
+                        )
+                    is dev.aurakai.kernel.brain.AdmissionDecision.Denied ->
+                        PulseTaskAuthorizationDecision.Refused(
+                            kernelDecision.reason,
+                            kernelDecision.refusalReason.code
+                        )
+                }
+            }
         }
     }
 }
