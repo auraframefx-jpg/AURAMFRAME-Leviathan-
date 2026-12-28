@@ -2,6 +2,7 @@ package dev.aurakai.language.ast
 
 import dev.aurakai.language.MappingEpistemicStatus
 import dev.aurakai.language.NineRune
+import dev.aurakai.language.RuneSymbolIdentity
 import dev.aurakai.language.UnicodeSequenceSnapshot
 import java.util.Collections
 
@@ -34,8 +35,20 @@ data class CompositionGraphNode(
     val span: SourceSpan,
     val runeIdentity: NineRune? = null,
     val operator: RuneOperator? = null,
-    val epistemicStatus: MappingEpistemicStatus? = null
-)
+    val epistemicStatus: MappingEpistemicStatus? = null,
+    /** Exact source identity; independent of recognition, lexical claims, geometry, or status. */
+    val exactSurfaceIdentity: RuneSymbolIdentity? =
+        rawText.takeIf { it.isNotEmpty() }?.let { RuneSymbolIdentity.capture(it) }
+) {
+    init {
+        val expectedIdentity = rawText
+            .takeIf { it.isNotEmpty() }
+            ?.let { RuneSymbolIdentity.capture(it) }
+        require(exactSurfaceIdentity == expectedIdentity) {
+            "Exact surface identity must match rawText; non-empty surfaces require an identity."
+        }
+    }
+}
 
 data class CompositionGraphEdge(
     val fromNodeId: String,
