@@ -1,8 +1,6 @@
 package dev.aurakai.language.ast
 
-import dev.aurakai.language.MappingEpistemicStatus
 import dev.aurakai.language.NineRune
-import dev.aurakai.language.RuneSymbolIdentity
 import dev.aurakai.language.UnicodeSequenceSnapshot
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
@@ -12,130 +10,94 @@ import org.junit.jupiter.api.Test
 
 class RuneCompositionGraphTest {
     @Test
-    fun `canonical compounds retain identity and ordered constituents`() {
+    fun `root sequence and group members preserve structural order only`() {
         val source = "A · aЯ · aЯG"
         val composition = RuneAstComposer.compose(source)
-        val graph = RuneCompositionGraphBuilder.build(
-            composition.source,
-            composition.program
-        )
+        val graph = RuneCompositionGraphBuilder.build(composition.source, composition.program)
 
         val sequence = graph.edges
-            .filter { it.fromNodeId == RuneCompositionGraphBuilder.PROGRAM_NODE_ID }
+            .filter { it.fromNodeId == RuneCompositionGraphBuilder.ROOT_NODE_ID }
             .sortedBy { it.order }
 
         assertEquals(3, sequence.size)
         assertEquals(listOf(0, 1, 2), sequence.map { it.order })
+        assertEquals(CompositionNodeKind.ROOT, graph.node(RuneCompositionGraphBuilder.ROOT_NODE_ID)!!.kind)
 
-        val compoundId = "program/statement-1"
-        val compound = graph.node(compoundId)!!
-        assertEquals(CompositionNodeKind.COMPOUND_RUNE, compound.kind)
-        assertEquals(NineRune.RUNE_6_FULL_RETURN, compound.runeIdentity)
-        assertEquals("aЯ", compound.rawText)
+        val groupId = "root/segment-1"
+        val group = graph.node(groupId)!!
+        assertEquals(CompositionNodeKind.GROUP, group.kind)
+        assertEquals("aЯ", group.rawText)
 
-        val constituents = graph.edges
-            .filter { it.fromNodeId == compoundId && it.kind == CompositionEdgeKind.CONSTITUENT }
+        val members = graph.edges
+            .filter { it.fromNodeId == groupId && it.kind == CompositionEdgeKind.MEMBER }
             .sortedBy { it.order }
             .map { graph.node(it.toNodeId)!! }
 
-        assertEquals(listOf(NineRune.RUNE_2_IN_BREATH, NineRune.RUNE_3_FLIPPED_RETURN),
-            constituents.map { it.runeIdentity })
-        assertEquals(listOf("a", "Я"), constituents.map { it.rawText })
-        assertEquals(MappingEpistemicStatus.DOCUMENTED_CLAIM, compound.epistemicStatus)
+        assertEquals(listOf(0, 1), graph.edges.filter {
+            it.fromNodeId == groupId && it.kind == CompositionEdgeKind.MEMBER
+        }.sortedBy { it.order }.map { it.order })
+        assertEquals(listOf("a", "Я"), members.map { it.rawText })
+
+        val astGroup = (composition.program.statements[1] as ExpressionStatement)
+            .expression as CompoundRuneNode
+        assertEquals(NineRune.RUNE_6_FULL_RETURN, astGroup.compoundRune)
+        assertEquals("aЯ", astGroup.compoundRune.surfaceForm)
     }
 
     @Test
-    fun `unresolved segments remain explicit and are not mapped`() {
+    fun `unresolved status remains on AST and is not copied into structural nodes`() {
         val source = "KaIRiRos"
         val composition = RuneAstComposer.compose(source)
-        val graph = RuneCompositionGraphBuilder.build(
-            composition.source,
-            composition.program
-        )
-        val unresolved = graph.nodes.filter {
-            it.kind == CompositionNodeKind.UNRESOLVED_SEGMENT
-        }
+        val graph = RuneCompositionGraphBuilder.build(composition.source, composition.program)
 
-        assertEquals(listOf("K", "RiRos"), unresolved.map { it.rawText })
-        assertTrue(unresolved.all {
-            it.epistemicStatus == MappingEpistemicStatus.UNRESOLVED
+        assertEquals(listOf("K", "RiRos"), composition.unresolvedSegments.map { it.rawText })
+        assertFalse(composition.isCompletelyResolved)
+        assertTrue(composition.unresolvedSegments.all {
+            it.epistemicStatus.name == "UNRESOLVED"
         })
-        assertTrue(unresolved.all { it.runeIdentity == null })
-        assertTrue(unresolved.all { it.exactSurfaceIdentity?.rawSurface == it.rawText })
+
+        val segments = graph.nodes.filter { it.kind == CompositionNodeKind.SEGMENT }
+        assertEquals(listOf("K", "a", "I", "R", "i", "R", "o", "s").filter {
+            it in segments.map(CompositionGraphNode::rawText)
+        }.distinct(), segments.map { it.rawText }.distinct().sorted())
+        assertTrue(segments.all { it.rawText.isNotEmpty() })
     }
 
     @Test
-    fun `supplementary and malformed surrogate source units are preserved`() {
+    fun `supplementary scalar and malformed surrogate remain exact in source and AST`() {
         val source = "\uD83D\uDE00\uD800"
         val composition = RuneAstComposer.compose(source)
         val graph = RuneCompositionGraphBuilder.build(composition.source, composition.program)
-        val unresolved = graph.nodes.single {
-            it.kind == CompositionNodeKind.UNRESOLVED_SEGMENT
-        }
+        val unresolved = composition.unresolvedSegments.single()
 
         assertEquals(source, graph.source.rawText)
         assertEquals(listOf(0x1F600, 0xD800), graph.source.codePoints)
         assertTrue(graph.source.hasMalformedSurrogates)
         assertEquals(source, unresolved.rawText)
-        assertEquals(SourceSpan(0, 3), unresolved.span)
-        assertEquals(source, unresolved.exactSurfaceIdentity?.rawSurface)
-        assertEquals(listOf(0x1F600, 0xD800), unresolved.exactSurfaceIdentity?.codePoints)
-        assertTrue(unresolved.exactSurfaceIdentity?.hasMalformedSurrogateUnits == true)
+        assertEquals(0 until 3, unresolved.span)
+        assertEquals(source, graph.node("root/segment-0")!!.rawText)
+        assertEquals(SourceSpan(0, 3), graph.node("root/segment-0")!!.span)
     }
 
     @Test
-    fun `exact surface identity remains separate from recognition and status`() {
-        val source = "ЯR aЯ"
+    fun `Unicode identity remains in source snapshot and recognition remains in AST`() {
+        val source = "ЯR"
         val composition = RuneAstComposer.compose(source)
         val graph = RuneCompositionGraphBuilder.build(composition.source, composition.program)
-        val cyrillic = graph.node("program/statement-0")!!
-        val latin = graph.node("program/statement-1")!!
-        val compound = graph.node("program/statement-2")!!
 
-        assertEquals(NineRune.RUNE_3_FLIPPED_RETURN, cyrillic.runeIdentity)
-        assertEquals("Я", cyrillic.exactSurfaceIdentity?.rawSurface)
-        assertEquals(listOf(0x042F), cyrillic.exactSurfaceIdentity?.codePoints)
-        assertEquals("R", latin.exactSurfaceIdentity?.rawSurface)
-        assertEquals(listOf(0x0052), latin.exactSurfaceIdentity?.codePoints)
-        assertFalse(cyrillic.exactSurfaceIdentity == latin.exactSurfaceIdentity)
-        assertEquals("aЯ", compound.exactSurfaceIdentity?.rawSurface)
-        assertEquals(listOf(0x0061, 0x042F), compound.exactSurfaceIdentity?.codePoints)
-        assertEquals(MappingEpistemicStatus.UNRESOLVED, latin.epistemicStatus)
-    }
-
-    @Test
-    fun `copy cannot detach exact identity from changed source text`() {
-        val composition = RuneAstComposer.compose("Я")
-        val graph = RuneCompositionGraphBuilder.build(composition.source, composition.program)
-        val node = graph.node("program/statement-0")!!
-
-        assertThrows(IllegalArgumentException::class.java) {
-            node.copy(rawText = "R")
-        }
-        val explicitlyRecaptured = node.copy(
-            kind = CompositionNodeKind.UNRESOLVED_SEGMENT,
-            rawText = "R",
-            runeIdentity = null,
-            epistemicStatus = MappingEpistemicStatus.UNRESOLVED,
-            exactSurfaceIdentity = RuneSymbolIdentity.capture("R")
-        )
-        assertEquals("R", explicitlyRecaptured.exactSurfaceIdentity?.rawSurface)
-        assertEquals(null, explicitlyRecaptured.runeIdentity)
-        assertEquals(MappingEpistemicStatus.UNRESOLVED, explicitlyRecaptured.epistemicStatus)
-    }
-
-    @Test
-    fun `constructor rejects an identity for a different exact surface`() {
-        assertThrows(IllegalArgumentException::class.java) {
-            CompositionGraphNode(
-                id = "mismatch",
-                kind = CompositionNodeKind.UNRESOLVED_SEGMENT,
-                rawText = "Я",
-                span = SourceSpan(0, 1),
-                epistemicStatus = MappingEpistemicStatus.UNRESOLVED,
-                exactSurfaceIdentity = RuneSymbolIdentity.capture("R")
-            )
-        }
+        assertEquals(listOf(0x042F, 0x0052), graph.source.codePoints)
+        val first = (composition.program.statements[0] as ExpressionStatement)
+            .expression as RuneLiteralNode
+        assertEquals(NineRune.RUNE_3_FLIPPED_RETURN, first.rune)
+        assertEquals(listOf("R"), composition.unresolvedSegments.map { it.rawText })
+        assertEquals(listOf(CompositionNodeKind.SEGMENT, CompositionNodeKind.SEGMENT),
+            graph.edges.filter { it.fromNodeId == RuneCompositionGraphBuilder.ROOT_NODE_ID }
+                .sortedBy { it.order }
+                .map { graph.node(it.toNodeId)!!.kind })
+        assertEquals(listOf("Я", "R"), graph.edges
+            .filter { it.fromNodeId == RuneCompositionGraphBuilder.ROOT_NODE_ID }
+            .sortedBy { it.order }
+            .map { graph.node(it.toNodeId)!!.rawText })
     }
 
     @Test
@@ -166,7 +128,7 @@ class RuneCompositionGraphTest {
     }
 
     @Test
-    fun `operator applications retain an operand edge without geometric projection`() {
+    fun `application node retains ordered operand edge without operator or geometry metadata`() {
         val source = "F(a)"
         val operand = RuneLiteralNode(NineRune.RUNE_2_IN_BREATH, 2 until 3)
         val application = OperatorApplicationNode(RuneOperator.FLIP, operand, 0 until source.length)
@@ -179,27 +141,42 @@ class RuneCompositionGraphTest {
             program
         )
 
-        val applicationNode = graph.node("program/statement-0")!!
-        assertEquals(CompositionNodeKind.OPERATOR_APPLICATION, applicationNode.kind)
-        assertEquals(RuneOperator.FLIP, applicationNode.operator)
+        val applicationNode = graph.node("root/segment-0")!!
+        assertEquals(CompositionNodeKind.APPLICATION, applicationNode.kind)
         assertEquals("F(a)", applicationNode.rawText)
 
         val operandEdge = graph.edges.single { it.kind == CompositionEdgeKind.OPERAND }
         assertEquals(0, operandEdge.order)
         val operandNode = graph.node(operandEdge.toNodeId)!!
-        assertEquals(CompositionNodeKind.ATOMIC_RUNE, operandNode.kind)
+        assertEquals(CompositionNodeKind.SEGMENT, operandNode.kind)
         assertEquals("a", operandNode.rawText)
+        assertEquals(RuneOperator.FLIP, application.operator)
     }
 
     @Test
-    fun `graph contains no geometric projection or semantic result`() {
-        val source = "aЯG"
+    fun `graph node API contains structural data only`() {
         val graph = RuneCompositionGraphBuilder.build(
-            UnicodeSequenceSnapshot.capture(source),
-            RuneAstComposer.compose(source).program
+            UnicodeSequenceSnapshot.capture("aЯG"),
+            RuneAstComposer.compose("aЯG").program
+        )
+        val forbiddenFields = setOf(
+            "runeIdentity",
+            "epistemicStatus",
+            "exactSurfaceIdentity",
+            "operator"
         )
 
-        assertFalse(graph.nodes.isEmpty())
-        assertTrue(graph.nodes.all { it.epistemicStatus != null || it.kind == CompositionNodeKind.PROGRAM })
+        assertTrue(graph.nodes.isNotEmpty())
+        assertTrue(graph.nodes.all { node ->
+            node::class.java.declaredFields.none { it.name in forbiddenFields }
+        })
+        assertTrue(graph.nodes.all {
+            it.kind in setOf(
+                CompositionNodeKind.ROOT,
+                CompositionNodeKind.SEGMENT,
+                CompositionNodeKind.GROUP,
+                CompositionNodeKind.APPLICATION
+            )
+        })
     }
 }
