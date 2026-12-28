@@ -161,7 +161,6 @@ object KernelEpochManager {
     }
 
     @Synchronized
-    @Synchronized
     fun isNonceFromActiveEpoch(nonce: EpochNonce): Boolean {
         return nonce.epoch.value == activeEpochValue.get()
     }
@@ -180,6 +179,7 @@ object KernelEpochManager {
         return AtomicReceiptLedger.getInstance().consume(receiptId, nonce)
     }
 
+    @Synchronized
     internal fun resetForTesting() {
         activeEpochValue.set(1L)
     }
