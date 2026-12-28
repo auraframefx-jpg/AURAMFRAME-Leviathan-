@@ -56,11 +56,13 @@ class RuneCompositionGraphTest {
             it.epistemicStatus.name == "UNRESOLVED"
         })
 
-        val segments = graph.nodes.filter { it.kind == CompositionNodeKind.SEGMENT }
-        assertEquals(listOf("K", "a", "I", "R", "i", "R", "o", "s").filter {
-            it in segments.map(CompositionGraphNode::rawText)
-        }.distinct(), segments.map { it.rawText }.distinct().sorted())
-        assertTrue(segments.all { it.rawText.isNotEmpty() })
+        val sequence = graph.edges
+            .filter { it.fromNodeId == RuneCompositionGraphBuilder.ROOT_NODE_ID }
+            .sortedBy { it.order }
+            .map { graph.node(it.toNodeId)!! }
+
+        assertEquals(listOf("K", "a", "I", "RiRos"), sequence.map { it.rawText })
+        assertTrue(sequence.all { it.kind == CompositionNodeKind.SEGMENT })
     }
 
     @Test
