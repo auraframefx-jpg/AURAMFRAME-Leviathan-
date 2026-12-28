@@ -10,6 +10,7 @@
 **Purpose:** Keep related recovery handoffs, source inventories, architecture reconciliations, and evidence records discoverable together without moving, overwriting, flattening, or promoting their source documents.
 
 ## Current checkpoints
+- [LEVIATHAN_UNIFICATION_INTEGRATION_2026-12-28.md](LEVIATHAN_UNIFICATION_INTEGRATION_2026-12-28.md) — source-level fixes for egress payload handoff, strict desktop ingress, bounded HTTP requests, secure nonce generation/consumption, and root build inclusion of the capability boundary module; verification status and remaining integration gates included.
 - [LEVIATHAN_RECOVERY_HANDOFF_2026-12-28.md](LEVIATHAN_RECOVERY_HANDOFF_2026-12-28.md) — initial memory/source comparison handoff; source revision `150f8fe67b0d5fe4d1f1dd77cd3acc61de94a481`.
 - [LEVIATHAN_MEMORY_CONSUMER_TRACE_2026-12-28.md](LEVIATHAN_MEMORY_CONSUMER_TRACE_2026-12-28.md) — additive follow-on tracing NexusMemoryCore, Nexus Room, CASCADE AgentMemory, DefaultMemoryManager, ContextManager, Trinity, task history, UI consumers, and target-side evidence contracts.
 - [LEVIATHAN_BROAD_ARCHITECTURE_SCAN_2026-12-28.md](LEVIATHAN_BROAD_ARCHITECTURE_SCAN_2026-12-28.md) — Pantheon/OSync, Homunculus boundary, language-core, defensive armory, thermal, restoration, OracleDrive and ChronoKinetic source comparison.
