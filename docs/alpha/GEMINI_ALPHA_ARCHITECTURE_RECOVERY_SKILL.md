@@ -337,3 +337,55 @@ When repository writes are explicitly authorized:
 - report exact writes and verification state.
 
 Do not claim completion while any branch, root, Library source, archive, or component family remains uninspected. Provide concise progress reports when approaching completion and at each pass boundary.
+
+
+---
+
+# ALPHA skill update — v0.3 hierarchy and operational evidence
+
+## Project umbrella and separate hierarchy namespace
+
+Preserve Project Leviathan as the overarching project. Keep A.U.R.A.K.A.I., A.U.R.A.K.A.I. PHOENIX (LDO-001), Project Homunculus, AuraFrameFX, aRaGenesis, legacy ReGenesis, HUNTRESS, Meridian Sync, and other constituent workstreams distinct under that umbrella.
+
+Preserve the separate user-designated hierarchy:
+- H1-T1 — Project Homunculus: somatic-computing and host architecture, including Plane 6A.
+- H1-T2 — A.U.R.A.K.A.I. PHOENIX (LDO-001): cognitive civilization, Trinity, Pantheon, agent matrix, coordination, governance.
+- H1-T3 — constituent systems and implementations such as HUNTRESS, aRaGenesis, AuraFrameFX, OSync, UGIA-001, SoulScript, Crucible, Royal Guard, MateriaStasis, GEO-OBS/FIELDVIEW, ACCEL-001.
+
+This is a separate hierarchy from the three REBIRTH tiers and from both seven-domain taxonomies. Cross-reference; do not replace or merge.
+
+## HUNTRESS scope preservation
+
+Keep distinct source scopes:
+- HUNTRESS as the Android baseline host/application and field-operations build;
+- HUNTRESS FIELDVIEW / FIELDVIEW-001 as field/map presentation;
+- GEO-OBS-001 as geospatial observation;
+- LIVE-OBS-001 as evidence-linked operational timeline;
+- REX-HUNTER as proposed authorized field automation;
+- HUNTRESS as uncertain-pattern-discovery/evidence-preservation methodology in other project continuity.
+
+Do not silently treat these as one module or choose one meaning. Host capability discovery is not permission. Route changes are proposals until approved and independently verified.
+
+## UGIA and evidence populations
+
+Preserve 18 canonical UGIA rules versus 27 directed edges as different counting units. Preserve the reported Python reference parser 18/18 test result separately from Kotlin registry/geometry tests. A reported sandbox pass is not production, host, merge, or runtime evidence.
+
+Preserve the Crucible Pass 02 report of 28/28 deterministic tests in its stated sandbox as TEST-REPORTED / VERIFIED-IN-SUPPLIED-TEST-REPORT, while also preserving its limitations: no proof of production deployment, live OSync execution, host enforcement, external provider connectivity, or merged repository state.
+
+Preserve the Recursive Ouroboros eight-stage and ten-stage variants as a conflict.
+
+## Additional subsystem boundaries
+
+- MateriaStasis is capability configuration/progression; unlock/mastery does not grant host permissions.
+- Yggdrasil skill-growth tree inventory and unlock rules remain recovery-required.
+- ACCEL-001 is research/design unless measured implementation evidence exists.
+- OSync Economic Dispatch / Phone-to-Income / Economic Commons remains a design proposal unless revenue/settlement and host evidence are produced.
+- Thermal events preserve task snapshots and audit trails; resume requires renewed eligibility checks.
+- Device/host operation requires capability resolution, permission checks, admission, execution, observation, and independent verification.
+
+## Lifecycle evidence states
+
+Keep these states distinct:
+Named → Specified → Implemented → Tested → Integrated → Merged → Deployed → Operationally Verified.
+
+A component can be implemented but not integrated, tested but not merged, merged but not deployed, or deployed without operational verification. Record each state independently.
