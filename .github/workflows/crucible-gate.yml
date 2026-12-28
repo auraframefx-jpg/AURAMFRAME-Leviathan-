@@ -17,6 +17,7 @@ on:
   push:
     branches:
       - feature/skill-core-crucible-gate
+      - fix/main-workflow-duplicate-branch-keys-2026-12-23
   workflow_dispatch:
 
 permissions:
