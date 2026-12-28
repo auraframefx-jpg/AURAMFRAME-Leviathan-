@@ -184,4 +184,40 @@ class UnicodeSequenceSnapshotTest {
         assertEquals("different\uDC00", second.rawText)
         assertTrue(second.hasMalformedSurrogates)
     }
+
+    @Test
+    fun `compatibility snapshot delegates to the canonical source capture`() {
+        val raw = "A Я R 😀 e\u0301 \uD800x\uDC00"
+        val canonical = dev.aurakai.language.source.UnicodeSourceSnapshot.capture(raw)
+        val compatibility = UnicodeSequenceSnapshot.capture(raw)
+
+        assertEquals(raw, compatibility.rawText)
+        assertEquals(canonical.utf16Length, compatibility.utf16Length)
+        assertEquals(
+            canonical.units.map { listOf(it.rawValue, it.utf16Start, it.utf16EndExclusive) },
+            compatibility.units.map { listOf(it.codePoint, it.utf16Start, it.utf16EndExclusive) }
+        )
+        assertEquals(
+            canonical.units.map { it.kind == dev.aurakai.language.source.UnicodeSourceUnitKind.UNICODE_SCALAR },
+            compatibility.units.map { it.isWellFormed }
+        )
+        assertEquals(canonical.units.map { it.rawValue }, compatibility.codePoints)
+        assertEquals(!canonical.isWellFormedUnicode, compatibility.hasMalformedSurrogates)
+        assertEquals(raw, canonical.rawText)
+    }
+
+
+    @Test
+    fun `compatibility units reject inconsistent scalar and surrogate classification`() {
+        assertThrows(IllegalArgumentException::class.java) {
+            UnicodeCodePointUnit(0xD800, 0, 1, true)
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            UnicodeCodePointUnit(0x0041, 0, 1, false)
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            UnicodeCodePointUnit(0x1F600, 0, 1, true)
+        }
+    }
+
 }
