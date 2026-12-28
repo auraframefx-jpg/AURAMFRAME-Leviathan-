@@ -3,7 +3,7 @@
 **Working branch:** `alpha/unification-integration-2026-12-28`  
 **Base branch:** `alpha/totality-recovery-2026-12-27`  
 **Scope:** source-level integration and hardening; backend and host boundary only.  
-**Status:** IMPLEMENTATION CHANGES COMMITTED TO WORKING BRANCH / BUILD AND TEST VERIFICATION PENDING.
+**Status:** FIRST INTEGRATION TRANCHE BUILD- AND TEST-VERIFIED ON BOTH CONFIGURED TOOLCHAINS; FOLLOW-ON EVIDENCE AND THERMAL CORRECTIONS COMMITTED, VERIFICATION PENDING.
 
 ## Change summary
 
@@ -67,7 +67,23 @@ Changes:
 
 **Remaining limitation:** the receipt and nonce ledgers remain process-local. This change strengthens nonce quality and in-process cross-ledger collision/replay handling; it does not provide durable replay protection across process restarts or machines. A persistent atomic ledger provider and crash-consistent transaction boundary remain required.
 
-### 5. The boundary module is included in the root build
+### 5. Independent evidence now counts supporting groups only
+
+**File:** `kernel-core/src/main/kotlin/dev/aurakai/kernel/engine/CognitiveKernel.kt`
+
+The independent-evidence flag previously counted every grouped representative, including contradictions and irrelevant items. It now counts only distinct independence-group representatives classified as `SUPPORTS`. Contradiction remains separately represented by `hasIndependentContradiction`.
+
+A regression test was added to prove that one independent support plus one independent contradiction does not satisfy the independent-support requirement.
+
+### 6. Missing thermal telemetry now fails closed
+
+**File:** `kernel-core/src/main/kotlin/dev/aurakai/kernel/brain/CognitiveBrainRuntime.kt`
+
+The authoritative thermal monitor previously initialized and reset to a synthetic 35°C nominal reading. It now initializes to an explicit `SENSOR_UNAVAILABLE` state and refuses execution admission until an authoritative thermal update is received. Test fixtures that require nominal conditions now set 35°C explicitly after reset. A regression test verifies that unavailable telemetry denies admission.
+
+This closes the synthetic-healthy-default defect. It does not yet establish a production hardware sensor adapter, telemetry freshness/expiry, or a trustworthy sensor attestation path. Those remain open.
+
+### 7. The boundary module is included in the root build
 
 **File:** `settings.gradle.kts`
 
@@ -75,7 +91,7 @@ The existing `homunculus-boundary` module is now included in the root Gradle pro
 
 The Gradle CI workflow now includes the module in both toolchain passes, JUnit reconciliation, and report collection. Its branch filters now include the recovery/alpha workstream for subsequent CI runs.
 
-This inclusion is an integration change, not proof that the module compiles or its tests pass. Build verification is pending.
+The first integration head completed the configured module tests and builds on both Temurin 27 and Temurin 25, including JUnit reconciliation and report hashing. Follow-on evidence-grouping and thermal fail-closed changes were committed afterward and require their own CI run.
 
 ## Architecture state after these changes
 
