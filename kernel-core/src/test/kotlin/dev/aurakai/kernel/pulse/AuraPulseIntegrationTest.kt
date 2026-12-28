@@ -322,6 +322,14 @@ class AuraPulseIntegrationTest {
         )
         assertIs<ActionTokenValidation.Invalid>(wrongBinding)
 
+        val wrongActionType = ExecutionAdmissionGate().validateToken(
+            token = authorized.action.kernelToken,
+            expectedActionType = "OTHER_ACTION",
+            expectedPayloadDigest = evaluation.verificationReceipt.payloadDigest,
+            expectedOperationBindingDigest = authorized.action.operationBindingDigest
+        )
+        assertIs<ActionTokenValidation.Invalid>(wrongActionType)
+
         val replay = pulseGate.authorizeTaskStep(
             taskId = taskId,
             stepName = stepName,
@@ -358,5 +366,4 @@ class AuraPulseIntegrationTest {
         assertEquals("TASK_PAUSED", refused.violationCode)
         assertEquals(0, AtomicReceiptLedger.getInstance().totalConsumedCount())
     }
-}
 }

@@ -207,7 +207,8 @@ class AuraPulseGate(
                         "Task '$taskId' is no longer registered.",
                         "TASK_NOT_FOUND"
                     )
-                val operationBindingDigest = taskStepBindingDigest(task, stepName, taskDecision.level)
+                require(actionType.isNotBlank()) { "Action type cannot be blank." }
+                val operationBindingDigest = taskStepBindingDigest(task, stepName, taskDecision.level, actionType)
                 when (val kernelDecision = kernelCoordinator.authorize(
                     evaluation = evaluation,
                     actionType = actionType,
@@ -249,15 +250,22 @@ class AuraPulseGate(
     private fun taskStepBindingDigest(
         task: PulseTaskContext,
         stepName: String,
-        permissionLevel: PulsePermissionLevel
+        permissionLevel: PulsePermissionLevel,
+        actionType: String
     ): String {
         val fields = listOf(
             "AURA_PULSE_TASK_STEP",
             task.taskId,
+            task.objective,
             stepName,
+            actionType,
             permissionLevel.name,
-            task.lastCheckpointDigest
-        )
+            task.maxPermittedLevel.name,
+            task.isPaused.toString(),
+            task.isRevoked.toString(),
+            task.lastCheckpointDigest,
+            "COMPLETED_STEPS"
+        ) + task.completedStepsReadOnly + listOf("PENDING_STEPS") + task.pendingStepsReadOnly
         val canonical = fields.joinToString("|") { it.length.toString() + ":" + it }
         val bytes = MessageDigest.getInstance("SHA-256").digest(canonical.encodeToByteArray())
         return bytes.joinToString("") { "%02x".format(it) }

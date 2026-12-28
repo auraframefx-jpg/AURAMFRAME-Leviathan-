@@ -462,6 +462,14 @@ sealed class AdmissionDecision {
     data class Denied(val reason: String, val refusalReason: KernelRefusalReason) : AdmissionDecision()
 }
 
+sealed interface ActionTokenValidation {
+    data object Valid : ActionTokenValidation
+    data class Invalid(
+        val reason: String,
+        val refusalReason: KernelRefusalReason
+    ) : ActionTokenValidation
+}
+
 /**
  * Stage 3 Execution Admission Gate.
  * DERIVES ALL AUTHORITATIVE STATE DIRECTLY FROM KERNEL REGISTRIES:
@@ -472,15 +480,6 @@ sealed class AdmissionDecision {
  * 5. Character Tensor Orthogonality (Character Score != Execution Authority)
  */
 class ExecutionAdmissionGate {
-
-
-sealed interface ActionTokenValidation {
-    data object Valid : ActionTokenValidation
-    data class Invalid(
-        val reason: String,
-        val refusalReason: KernelRefusalReason
-    ) : ActionTokenValidation
-}
 
 
 
