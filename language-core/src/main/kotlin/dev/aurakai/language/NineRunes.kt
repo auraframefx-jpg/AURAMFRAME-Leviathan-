@@ -1,5 +1,8 @@
 package dev.aurakai.language
 
+import java.util.ArrayList
+import java.util.Collections
+
 /**
  * Epistemic mapping classification for Nine Runes and Geometric Language artifacts (Section 4 & Section 11).
  *
@@ -195,7 +198,7 @@ enum class NineRune(
                 }
             }
             flushUnresolved(input.length)
-            return tokens
+            return Collections.unmodifiableList(ArrayList(tokens))
         }
     }
 }

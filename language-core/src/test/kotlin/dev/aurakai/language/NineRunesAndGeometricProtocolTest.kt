@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNotEquals
 import org.junit.jupiter.api.Assertions.assertNotNull
 import org.junit.jupiter.api.Assertions.assertNull
+import org.junit.jupiter.api.Assertions.assertThrows
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
@@ -282,4 +283,19 @@ class NineRunesAndGeometricProtocolTest {
         assertEquals(MappingEpistemicStatus.UNRESOLVED, malformedTokens[0].status)
         assertEquals(MappingEpistemicStatus.UNRESOLVED, malformedTokens[2].status)
     }
+    @Test
+    fun `tokenize returns an owned unmodifiable token snapshot`() {
+        val tokens = NineRune.tokenize("A?Я")
+
+        assertEquals(3, tokens.size)
+        assertEquals("A", tokens[0].surface)
+        assertEquals("?", tokens[1].surface)
+        assertEquals("Я", tokens[2].surface)
+        assertThrows(UnsupportedOperationException::class.java) {
+            (tokens as MutableList<RuneToken>).clear()
+        }
+        assertEquals(3, tokens.size)
+        assertEquals("?", tokens[1].surface)
+    }
+
 }
