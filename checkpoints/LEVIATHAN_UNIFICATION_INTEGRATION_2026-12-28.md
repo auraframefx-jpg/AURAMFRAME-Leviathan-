@@ -3,7 +3,7 @@
 **Working branch:** `alpha/unification-integration-2026-12-28`  
 **Base branch:** `alpha/totality-recovery-2026-12-27`  
 **Scope:** source-level integration and hardening; backend and host boundary only.  
-**Status:** FIRST INTEGRATION TRANCHE BUILD- AND TEST-VERIFIED ON BOTH CONFIGURED TOOLCHAINS; FOLLOW-ON EVIDENCE AND THERMAL CORRECTIONS COMMITTED, VERIFICATION PENDING.
+**Status:** INITIAL INTEGRATION TRANCHE VERIFIED ON BOTH CONFIGURED TOOLCHAINS; EVIDENCE, THERMAL, EPOCH-RACE, AND RECEIPT-PERSISTENCE FOLLOW-ON FIXES COMMITTED, LATEST VERIFICATION PENDING.
 
 ## Change summary
 
@@ -83,7 +83,21 @@ The authoritative thermal monitor previously initialized and reset to a syntheti
 
 This closes the synthetic-healthy-default defect. It does not yet establish a production hardware sensor adapter, telemetry freshness/expiry, or a trustworthy sensor attestation path. Those remain open.
 
-### 7. The boundary module is included in the root build
+### 7. Epoch advancement and nonce consumption share one synchronization boundary
+
+**File:** `kernel-core/src/main/kotlin/dev/aurakai/kernel/brain/CognitiveBrainRuntime.kt`
+
+The admission path previously checked whether a nonce belonged to the active epoch and consumed it later through a separate ledger call. An epoch transition could occur between those operations. The manager now serializes epoch advancement and the `consumeIfActive` check-and-consume operation on the same monitor. If the epoch has advanced before consumption, the receipt/nonce pair is not consumed and admission is denied as stale.
+
+A regression test verifies that an epoch-1 nonce cannot be consumed after advancing to epoch 2. This closes the identified in-process validation/consumption race; durable cross-process epoch coordination remains unimplemented.
+
+### 8. Only individually validated runtime receipts are persisted
+
+**File:** `kernel-core/src/main/kotlin/dev/aurakai/kernel/engine/VerificationGate.kt`
+
+Previously, if any runtime receipt validated, the gate persisted every supplied runtime receipt, including invalid ones. The gate now filters the candidate receipt list through the validator and persists only the exact validated receipts. A mixed-validity regression test checks that the valid receipt is stored and the invalid receipt is not.
+
+### 9. The boundary module is included in the root build
 
 **File:** `settings.gradle.kts`
 
@@ -91,7 +105,7 @@ The existing `homunculus-boundary` module is now included in the root Gradle pro
 
 The Gradle CI workflow now includes the module in both toolchain passes, JUnit reconciliation, and report collection. Its branch filters now include the recovery/alpha workstream for subsequent CI runs.
 
-The first integration head completed the configured module tests and builds on both Temurin 27 and Temurin 25, including JUnit reconciliation and report hashing. Follow-on evidence-grouping and thermal fail-closed changes were committed afterward and require their own CI run.
+The first integration head completed configured module tests and builds on both Temurin 27 and Temurin 25, including JUnit reconciliation and report hashing. Subsequent evidence-grouping, thermal fail-closed, epoch-transition, and receipt-persistence corrections were committed afterward and require their own CI run.
 
 ## Architecture state after these changes
 
