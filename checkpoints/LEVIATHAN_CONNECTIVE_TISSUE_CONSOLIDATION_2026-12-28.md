@@ -331,7 +331,7 @@ This means **not located in the inspected target tree**, not that the components
 4. Define the exact boundaries among verification, admission, host revalidation, execution, and outcome verification.
 
 **P1 — Reconcile existing kernel contracts**
-5. Fix cryptographic source-digest identity and canonical byte encoding.
+5. Fix cryptographic source-digest identity and deterministic byte encoding.
 6. Deep-copy/encapsulate provenance and snapshot inputs.
 7. Fix atomic receipt/nonce consumption and define durable single-use behavior.
 8. Scope admission tokens to principal/action/target/payload/policy/epoch/expiry.
