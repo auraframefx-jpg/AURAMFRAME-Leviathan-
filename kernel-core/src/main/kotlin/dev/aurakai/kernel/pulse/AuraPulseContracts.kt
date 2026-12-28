@@ -119,6 +119,22 @@ class AuraPulseGate(
             )
         }
 
+        // A paused task cannot advance until it is explicitly resumed.
+        if (task.isPaused) {
+            return PulseAdmissionDecision.Refused(
+                "Task '$taskId' is paused; step '$stepName' cannot proceed.",
+                "TASK_PAUSED"
+            )
+        }
+
+        // Only a step in the immutable pending-step snapshot may be admitted.
+        if (stepName !in task.pendingStepsReadOnly) {
+            return PulseAdmissionDecision.Refused(
+                "Step '$stepName' is not pending for task '$taskId'.",
+                "STEP_NOT_PENDING"
+            )
+        }
+
         // AP-005-02: Recognize known failed procedure
         if (procedureDigest != null && isProcedureBlacklisted(procedureDigest)) {
             return PulseAdmissionDecision.Refused(
