@@ -116,6 +116,25 @@ The DI module binds this implementation as `MemoryManager`. This is the dependen
 
 Disposition: **PROCESS-LOCAL MEMORY IMPLEMENTATION; NOT EQUIVALENT TO THE ROOM AGENT-MEMORY REPOSITORY OR NEXUS ROOM REPOSITORY**.
 
+### 2.6 OracleDrive / TurboQuant vector store — additional memory surface
+
+Sources:
+- `genesis/oracledrive/.../CorpusChunker.kt`
+- `genesis/oracledrive/.../SovereignEmbedder.kt`
+- `genesis/oracledrive/.../VectorIngestService.kt`
+- `genesis/oracledrive/.../TurboQuantVectorStore.kt`
+- `genesis/oracledrive/.../PinealGateway.kt`
+
+Observed:
+- The ingestion path is chunk → Vertex embedding → `TurboQuantVectorStore.addShard`.
+- The vector store holds shards in a `ConcurrentHashMap` and calculates cosine-similarity top-K results in process memory.
+- Its source comment says production would additionally write to an OracleDrive SQLite/NoSQL substrate; that durable write is not present in the inspected implementation.
+- `VectorIngestService.igniteDriveStream(driveId)` logs a Drive-stream message but contains no Drive API integration in the inspected method.
+- `PinealGateway` routes event data to `ImmutableChronicle`; the inspected chronicle logs and retains a TODO for permanent OracleDrive/L1 persistence.
+- Ingestion IDs include wall-clock time; the inspected shard metadata does not establish a stable source digest or complete provenance chain.
+
+Disposition: **ADDITIONAL PROCESS-LOCAL VECTOR STORE / DURABLE ORACLEDRIVE BACKING AND SOURCE PROVENANCE UNRESOLVED**. This store must remain distinct from Nexus Room, NexusMemoryCore L1, and AgentMemoryDao.
+
 ## 3. Consumer and adapter trace
 
 ### 3.1 CASCADE agent state
@@ -221,7 +240,7 @@ Disposition: **TEST/SOURCE VERSION DIVERGENCE REPORTED BY DIRECT COMPARISON**. N
 
 ## 7. Newly exposed reconciliation items
 
-1. **MEM-TRACE-01:** distinguish the three Room/process-local stores and Nexus DataStore/L1/Firestore surfaces.
+1. **MEM-TRACE-01:** distinguish the Room stores, DefaultMemoryManager, OracleDrive/TurboQuant, and Nexus DataStore/L1/Firestore surfaces.
 2. **MEM-TRACE-02:** identify all DI bindings and consumers for AgentMemoryRepository and TaskHistoryRepository.
 3. **MEM-TRACE-03:** reconcile CASCADE MemoryItem/MemoryQuery fields against AgentMemoryEntity and Nexus MemoryEntity without lossy conversion.
 4. **MEM-TRACE-04:** determine whether Nexus multimodal vectors are ever queried by similarity; inspected DAO exposes no vector-search operation.
@@ -230,6 +249,7 @@ Disposition: **TEST/SOURCE VERSION DIVERGENCE REPORTED BY DIRECT COMPARISON**. N
 7. **MEM-TRACE-07:** reconcile the NexusMemoryCore test file with the inspected implementation revision.
 8. **MEM-TRACE-08:** trace task-history DAO registration and consumers; compare it with AIPipelineProcessor's placeholder history.
 9. **MEM-TRACE-09:** locate all memory consumers and adapters by source references, not only filenames.
+10. **MEM-TRACE-10:** recover OracleDrive backing-store ownership, persistence, source digests, ingestion failure receipts, and Drive connector behavior.
 
 ## 8. Next broad-scan sequence
 
