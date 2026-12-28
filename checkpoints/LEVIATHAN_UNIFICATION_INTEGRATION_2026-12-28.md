@@ -71,9 +71,9 @@ Changes:
 
 **File:** `kernel-core/src/main/kotlin/dev/aurakai/kernel/engine/CognitiveKernel.kt`
 
-The independent-evidence flag previously counted every grouped representative, including contradictions and irrelevant items. It now counts only distinct independence-group representatives classified as `SUPPORTS`. Contradiction remains separately represented by `hasIndependentContradiction`.
+The independent-evidence flag previously counted every grouped representative, including contradictions and irrelevant items. It now counts distinct independence groups containing at least one `SUPPORTS` item. Contradiction remains separately represented by `hasIndependentContradiction`. The grouping logic also checks every item inside a group for contradiction, so choosing a highest-weight representative cannot erase a lower-weight conflicting observation.
 
-A regression test was added to prove that one independent support plus one independent contradiction does not satisfy the independent-support requirement.
+Regression tests prove that one independent support plus one independent contradiction does not satisfy the independent-support requirement, and that a contradiction inside the same independence group is retained even when another item in that group has equal or greater weight.
 
 ### 6. Missing thermal telemetry now fails closed
 
@@ -151,7 +151,7 @@ The current desktop ingress dispatcher calls the evidence-oriented `CognitiveKer
 
 - Source files were inspected from the working branch before each change.
 - CI run `52384156098` completed successfully on commit `94bdf44dc6a27ae948dc0dc9ceccdb442b20b519`: configured module tests and builds passed on Temurin 27 and Temurin 25; JUnit reconciliation and report hashing also passed. This run predates all follow-on fixes in sections 5–10.
-- CI run `52384781203` includes the independent-evidence and thermal fail-closed changes. Temurin 27 tests, build, JUnit reconciliation, and report hashing passed; Temurin 25 tests were still running at last inspection.
+- CI run `52384781203` includes the independent-evidence and thermal fail-closed changes. All steps completed successfully on Temurin 27 and Temurin 25, including module tests, configured-module builds, JUnit reconciliation, report hashing, and artifact upload.
 - CI run `52385086521` was queued for the epoch-transition and receipt-persistence source changes.
 - CI run `52385253624` was queued for the AURA-PULSE task-state changes. The subsequent non-authoritative persistence correction was committed after that run was created and still requires a CI run against its source head.
 - No local Gradle build or test execution was performed.
