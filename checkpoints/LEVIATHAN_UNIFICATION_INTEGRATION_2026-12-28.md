@@ -3,7 +3,7 @@
 **Working branch:** `alpha/unification-integration-2026-12-28`  
 **Base branch:** `alpha/totality-recovery-2026-12-27`  
 **Scope:** source-level integration and hardening; backend and host boundary only.  
-**Status:** INITIAL AND SHARED-EVIDENCE TRANCHE VERIFIED; KERNEL EVALUATION/ADMISSION COORDINATION ADDED; CI-DISCOVERED COUNTER-ASSESSMENT SNAPSHOT BUG FIXED; FULL COORDINATOR CI PENDING.
+**Status:** SHARED-EVIDENCE TRANCHE VERIFIED; KERNEL EVALUATION/ADMISSION COORDINATION PASSED TEMURIN 27 TESTS/BUILD; TEMURIN 25 FALLBACK PENDING.
 
 ## Change summary
 
@@ -214,3 +214,10 @@ CI exposed that `windows-host` directly consumes `RuntimeDescriptor` through `Wi
 - Commit `040f67f39f4e50202a27e7c0f035155c950825fd` adds the direct `shared-core` dependency; CI run `52391379040` was in progress at the latest check.
 - Commit `af1cec94d9be53b252789ba65d1564a8ace83ed4` corrects counter-assessment merge precedence and adds a copy-preservation assertion; CI run `52391772163` was in progress at the latest check.
 - The failures are not being represented as passing verification. No local Gradle build or test execution was performed.
+
+
+### Verification follow-up — 2026-12-28
+
+- CI run `52391379040` failed on the pre-counter-fix test state. Its logs no longer contained the prior `windows-host` `RuntimeDescriptor` classpath failure, indicating the direct `shared-core` dependency corrected that compile path; the run still failed because the counter-assessment fix was not yet present in its source commit.
+- CI run `52391772163`, for commit `af1cec94d9be53b252789ba65d1564a8ace83ed4`, completed the Temurin 27 module tests and configured-module build successfully. The Temurin 25 fallback test/build and report reconciliation were still in progress at the latest check.
+- CI run `52391874550`, for the subsequent checkpoint/test update, also completed the Temurin 27 module tests successfully; its configured-module build was still in progress at the latest check.
