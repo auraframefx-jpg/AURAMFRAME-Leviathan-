@@ -1,6 +1,7 @@
 # Project Leviathan — Recovery Document Group Index
 
 - [LEVIATHAN_FUNCTIONAL_MEGA-SYSTEM_CONSOLIDATION_MAP_2026-12-28.md](LEVIATHAN_FUNCTIONAL_MEGA-SYSTEM_CONSOLIDATION_MAP_2026-12-28.md) — function-first unified architecture map merging overlapping memory, cognition, language, capability, orchestration, security, recovery, resource, embodiment, and interaction responsibilities; includes current repository graph, PR stack, source-level defects, and migration order.
+- [LEVIATHAN_CONNECTIVE_TISSUE_CONSOLIDATION_2026-12-28.md](LEVIATHAN_CONNECTIVE_TISSUE_CONSOLIDATION_2026-12-28.md) — backend-only connective architecture: typed signal envelope, one routing fabric, task/lease lifecycle, unified memory, deterministic admission, host adapters, current source findings, and migration gates; excludes UI surfaces.
 **Date:** 2026-12-28  
 **Status:** ADDITIVE INDEX / HOLD / UNSEALED  
 **Authority effect:** NONE · **Implementation effect:** NONE  
