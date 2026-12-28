@@ -24,6 +24,7 @@ Use this index to orient development. The repository is the engineering continui
 | Area | Document | Status |
 |---|---|---|
 | Integrated organism master | `docs/architecture/AVINYA_AURAVENA_INTEGRATED_ORGANISM_MASTER_2026-12-05.md` | Current user-directed working reconstruction; canonical promotion pending; no runtime claim. |
+| Perspective, Judgment & Transmutation Integration | `docs/architecture/cognition/PERSPECTIVE_JUDGMENT_TRANSMUTATION_INTEGRATION_2026-12-27.md` | Integrates 13 Perspective Engines including The Critic; separates Judgment and The Judge; records Ragnarok ↔ Genesis ↔ TR-008; maps Cognitive Mesh, Conference Room, governance and distinct eight-count architectures. HOLD / UNSEALED; no implementation claim. |
 | Perspective Engine Registry | `docs/architecture/cognition/PERSPECTIVE_ENGINE_REGISTRY_2026-12-27.md` | Twelve user-proposed cognitive voices; Option C provisional; humility required; Aura may reject; Kai Responsibility Harness independent; HOLD / UNSEALED, authority NONE, no implementation claim. |
 | Focused Avinya identity/cognition | `docs/architecture/cognition/avinya/AVINYA_ARCHITECTURE.md` | AVINYA entity, aRaGenesis foundational mind, unified AURA–GENESIS, AURAVENA cognition; working specification. |
 | AURA skill civilization | `docs/architecture/capabilities/AURA_SKILL_CIVILIZATION_2026-12-05.md` | Screenshot-recovered awareness and active skill catalog; contracts and implementation status remain separate. |
