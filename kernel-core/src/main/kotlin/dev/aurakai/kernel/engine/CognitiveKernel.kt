@@ -32,13 +32,20 @@ open class CognitiveKernel(
         }
 
         // 3. Independent anti-consensus grouping (collapse internal echo chambers)
-        val groupedRepresentatives = resolvedItems
-            .groupBy { it.independenceGroupId }
-            .values
+        val groupedByIndependence = resolvedItems.groupBy { it.independenceGroupId }
+        val groupedRepresentatives = groupedByIndependence.values
             .map { group -> group.maxBy { it.effectiveWeight } }
 
-        val supporting = groupedRepresentatives.filter { it.relationship == EvidenceRelationship.SUPPORTS }
-        val contradicting = groupedRepresentatives.filter { it.relationship == EvidenceRelationship.CONTRADICTS }
+        // Preserve both sides of a conflict inside one independence group; selecting
+        // a single weighted representative must not erase a contradictory observation.
+        val supportingGroups = groupedByIndependence.values.filter { group ->
+            group.any { it.relationship == EvidenceRelationship.SUPPORTS }
+        }
+        val contradictingGroups = groupedByIndependence.values.filter { group ->
+            group.any { it.relationship == EvidenceRelationship.CONTRADICTS }
+        }
+        val supporting = supportingGroups.map { group -> group.maxBy { it.effectiveWeight } }
+        val contradicting = contradictingGroups.map { group -> group.maxBy { it.effectiveWeight } }
 
         // 4. Run adversarial falsification challenge
         val falsificationResult = falsifyEngine.challenge(
@@ -51,8 +58,8 @@ open class CognitiveKernel(
             claimId = targetClaimId,
             claimText = targetClaimText,
             targetLevel = targetLevel,
-            hasIndependentEvidence = supporting.size >= 2,
-            hasIndependentContradiction = contradicting.isNotEmpty(),
+            hasIndependentEvidence = supportingGroups.size >= 2,
+            hasIndependentContradiction = contradictingGroups.isNotEmpty(),
             reliesSolelyOnCanon = groupedRepresentatives.all { it.independenceGroupId == "origin-internal-canon-consensus" },
             falsificationResult = falsificationResult,
             runtimeReceipts = untrustedNodeResults.flatMap { it.runtimeReceipts },
