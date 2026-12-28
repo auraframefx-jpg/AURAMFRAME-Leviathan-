@@ -4,6 +4,7 @@ import dev.aurakai.kernel.domain.*
 import dev.aurakai.kernel.dsl.evaluate
 import dev.aurakai.kernel.engine.CognitiveKernel
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
 @Serializable
@@ -42,9 +43,8 @@ data class IngressGateEvaluationResponse(
 )
 
 /**
- * Platform-independent Ingress Dispatcher Interface.
- * Implements pure evaluation dispatching without coupling to socket, HTTP, or OS network stacks.
- * Complies with constitutional host-independence boundary (zero com.sun.net.httpserver imports in kernel-core).
+ * Platform-independent ingress contract. Parsing and validation fail closed:
+ * malformed enum values and incomplete claims are rejected, never normalized.
  */
 interface KernelIngressChannel {
     fun evaluatePayload(payload: NexusIngressPayload): GateResult
@@ -56,15 +56,22 @@ class DesktopKernelDispatcher(
 ) : KernelIngressChannel {
 
     private val jsonMapper = Json {
-        ignoreUnknownKeys = true
-        isLenient = true
+        ignoreUnknownKeys = false
+        isLenient = false
     }
 
     override fun evaluatePayload(payload: NexusIngressPayload): GateResult {
+        require(payload.claimId.isNotBlank()) { "claimId must not be blank." }
+        require(payload.claimText.isNotBlank()) { "claimText must not be blank." }
+        payload.evidenceItems.forEach { item ->
+            require(item.id.isNotBlank() && item.content.isNotBlank() && item.authorId.isNotBlank()) {
+                "Evidence id, content, and authorId must not be blank."
+            }
+        }
         return kernel.evaluate {
             claimId = payload.claimId
             claimText = payload.claimText
-            targetLevel = parseEpistemicLevel(payload.targetLevel)
+            targetLevel = EpistemicLevel.valueOf(payload.targetLevel)
 
             evidence {
                 payload.evidenceItems.forEach { item ->
@@ -72,8 +79,8 @@ class DesktopKernelDispatcher(
                         id = item.id,
                         content = item.content,
                         authorId = item.authorId,
-                        sourceType = parseSourceType(item.sourceType),
-                        relationshipHint = parseHint(item.relationshipHint)
+                        sourceType = SourceType.valueOf(item.sourceType),
+                        relationshipHint = RelationshipHint.valueOf(item.relationshipHint)
                     )
                 }
             }
@@ -91,28 +98,16 @@ class DesktopKernelDispatcher(
     }
 
     override fun dispatchJson(jsonString: String): String {
+        require(jsonString.isNotBlank()) { "Request body must not be blank." }
         val payload = jsonMapper.decodeFromString<NexusIngressPayload>(jsonString)
         val gateResult = evaluatePayload(payload)
-        return serializeGateResult(gateResult)
-    }
-
-    private fun parseEpistemicLevel(str: String): EpistemicLevel =
-        runCatching { EpistemicLevel.valueOf(str) }.getOrDefault(EpistemicLevel.L1_DOCUMENTED)
-
-    private fun parseSourceType(str: String): SourceType =
-        runCatching { SourceType.valueOf(str) }.getOrDefault(SourceType.INTERNAL)
-
-    private fun parseHint(str: String): RelationshipHint =
-        runCatching { RelationshipHint.valueOf(str) }.getOrDefault(RelationshipHint.NONE)
-
-    private fun serializeGateResult(result: GateResult): String {
-        return """
-            {
-              "decision": "${result.decision}",
-              "persistence": "${result.persistence}",
-              "hasRuntimeVerification": ${result.effectiveCandidate.hasRuntimeVerification},
-              "hasCausalVerification": ${result.effectiveCandidate.hasCausalVerification}
-            }
-        """.trimIndent()
+        return jsonMapper.encodeToString(
+            IngressGateEvaluationResponse(
+                decision = gateResult.decision.name,
+                persistence = gateResult.persistence.name,
+                hasRuntimeVerification = gateResult.effectiveCandidate.hasRuntimeVerification,
+                hasCausalVerification = gateResult.effectiveCandidate.hasCausalVerification
+            )
+        )
     }
 }
