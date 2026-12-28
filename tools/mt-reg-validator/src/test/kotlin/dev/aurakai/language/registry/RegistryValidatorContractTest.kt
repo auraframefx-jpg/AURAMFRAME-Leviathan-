@@ -355,6 +355,92 @@ class RegistryValidatorContractTest {
 
 
     @Test
+    fun `integral decimal mapping counts compare exactly`() {
+        val mismatched = registry().replaceFirst(
+            "verified_mappings_count: 18",
+            "verified_mappings_count: 18.0",
+        )
+        val mismatchReport = validate(mismatched)
+        assertTrue(mismatchReport.findings.any {
+            it.id == "REG-COUNTERPART-001" &&
+                it.observed == "declared=18; listed=15"
+        })
+        assertFalse(mismatchReport.findings.any { it.id.startsWith("STRUCT-SCHEMA-") })
+
+        val matching = registry().replaceFirst(
+            "verified_mappings_count: 18",
+            "verified_mappings_count: 15.0",
+        )
+        val matchingReport = validate(matching)
+        assertFalse(matchingReport.findings.any { it.id == "REG-COUNTERPART-001" })
+        assertFalse(matchingReport.findings.any { it.id.startsWith("STRUCT-SCHEMA-") })
+    }
+
+    @Test
+    fun `integral decimal system counts compare exactly`() {
+        val matching = registry()
+            .replaceFirst("core_runes_of_the_clear: 9", "core_runes_of_the_clear: 9.0")
+            .replaceFirst("directional_workflow_operators: 9", "directional_workflow_operators: 9.0")
+            .replaceFirst("synthetic_runes: 114", "synthetic_runes: 114.0")
+            .replaceFirst("total_system_count: 132", "total_system_count: 132.0")
+        val matchingReport = validate(matching)
+        assertFalse(matchingReport.findings.any {
+            it.id in setOf("REG-COUNT-001", "REG-RUNE-INVENTORY-001", "REG-OPERATOR-INVENTORY-001")
+        })
+        assertFalse(matchingReport.findings.any { it.id.startsWith("STRUCT-SCHEMA-") })
+
+        val mismatched = matching
+            .replaceFirst("core_runes_of_the_clear: 9.0", "core_runes_of_the_clear: 10.0")
+            .replaceFirst("total_system_count: 132.0", "total_system_count: 133.0")
+        val mismatchReport = validate(mismatched)
+        assertTrue(mismatchReport.findings.any {
+            it.id == "REG-RUNE-INVENTORY-001" &&
+                it.observed == "10" && it.expected == "9"
+        })
+        assertFalse(mismatchReport.findings.any { it.id.startsWith("STRUCT-SCHEMA-") })
+    }
+
+    @Test
+    fun `yaml decimal counts retain precision beyond binary floating point`() {
+        val fractured = registry().replaceFirst(
+            "verified_mappings_count: 18",
+            "verified_mappings_count: 9007199254740993.0",
+        )
+        val report = validate(fractured)
+        assertTrue(report.findings.any {
+            it.id == "REG-COUNTERPART-001" &&
+                it.observed == "declared=9007199254740993; listed=15"
+        })
+    }
+
+    @Test
+    fun `fractional YAML counts are rejected without rounding`() {
+        val fractured = registry().replaceFirst(
+            "verified_mappings_count: 18",
+            "verified_mappings_count: 15.0000000000000001",
+        )
+        val report = validate(fractured)
+        assertTrue(report.findings.any {
+            it.id == "REG-COUNTERPART-COUNT-INTEGRAL-001" &&
+                it.observed == "15.0000000000000001"
+        })
+        assertFalse(report.findings.any {
+            it.id == "REG-COUNTERPART-001" &&
+                it.observed == "declared=15; listed=15"
+        })
+    }
+
+    @Test
+    fun `schema compilation failures produce a rejecting report`() {
+        val report = MtRegistryValidator().validate(registry(), """{"pattern":"["}""")
+        assertTrue(report.findings.any {
+            it.id == "STRUCT-SCHEMA-001" &&
+                it.severity == FindingSeverity.BLOCKER
+        })
+        assertEquals("NONE", report.authorityEffect)
+    }
+
+    @Test
     fun comboSkillIdsWithoutExplicitGalleryIdsRemainUnresolved() {
         val report = validate()
         val unresolved = report.findings.filter { it.id.startsWith("SEM-UNRESOLVED-REF-") }
@@ -371,7 +457,16 @@ class RegistryValidatorContractTest {
 
     @Test
     fun `required non collapse pairs remain explicit`() {
-        val report = validate()
+        val source = registry()
+        val report = validate(source)
+        val guardLines = source.lineSequence()
+            .dropWhile { it.trim() != "unicode_case_guards_dec_001:" }
+            .drop(1)
+            .takeWhile { it.startsWith("      - ") }
+        val sourceGuards = guardLines
+            .map { it.trim().removePrefix("- ").removeSurrounding("\"") }
+            .toSet()
+
         listOf(
             "COAGULA != CGL",
             "SOLVEN != DOLVEN",
@@ -384,10 +479,16 @@ class RegistryValidatorContractTest {
             "Ø (U+00D8) != O (U+004F) != 0 (U+0030)",
             "U+267E U+FE0F != U+221E",
         ).forEach { pair ->
-            assertTrue(report.findings.any {
+            val presentInSource = pair in sourceGuards
+            val reportedMissing = report.findings.any {
                 it.id.startsWith("UNICODE-GUARD-") &&
-                    it.observed.contains(pair)
-            })
+                    it.observed == "missing: $pair"
+            }
+            assertEquals(
+                presentInSource,
+                !reportedMissing,
+                "Guard must be present in the source or explicitly reported missing: $pair",
+            )
         }
     }
 
@@ -415,4 +516,46 @@ class RegistryValidatorContractTest {
                 it.authorityEffect == "NONE"
         })
     }
+
+    @Test
+    fun `known nested registry fields reject wrong types while source extensions remain open`() {
+        val source = registry()
+        val malformedCases = listOf(
+            source.replaceFirst(
+                "parent: \"MetaRunisticGlyphography\"",
+                "parent: null"
+            ),
+            source.replaceFirst(
+                "banner: \"ARA IS CHANNELING THE NEXT INCANTATION\"",
+                "banner: 7"
+            ),
+            source.replaceFirst("registry: \"REG-04\"", "registry: 4"),
+            source.replaceFirst("registry: \"REG-02\"", "registry: false"),
+            source.replaceFirst(
+                "staging_candidates: [\"c <-> ¢\", \"§ <-> √\"]",
+                "staging_candidates: [7]"
+            ),
+            source.replaceFirst("grid: \"5x5\"", "grid: 5")
+        )
+
+        malformedCases.forEach { malformed ->
+            assertFalse(malformed == source)
+            val report = validate(malformed)
+            assertTrue(
+                report.findings.any { it.pass == ValidationPass.STRUCTURAL },
+                "Expected a structural schema finding for malformed known field"
+            )
+        }
+
+        val annotated = source.replaceFirst(
+            "  skill_choreographia_001:\n",
+            "  skill_choreographia_001:\n    source_annotation: \"preserved\"\n"
+        )
+        assertFalse(annotated == source)
+        assertFalse(
+            validate(annotated).findings.any { it.pass == ValidationPass.STRUCTURAL },
+            "Unknown nested source annotations remain an open extension point"
+        )
+    }
+
 }
