@@ -44,9 +44,6 @@ open class CognitiveKernel(
         val contradictingGroups = groupedByIndependence.values.filter { group ->
             group.any { it.relationship == EvidenceRelationship.CONTRADICTS }
         }
-        val supporting = supportingGroups.map { group -> group.maxBy { it.effectiveWeight } }
-        val contradicting = contradictingGroups.map { group -> group.maxBy { it.effectiveWeight } }
-
         // 4. Run adversarial falsification challenge
         val falsificationResult = falsifyEngine.challenge(
             claim = targetClaimText,
