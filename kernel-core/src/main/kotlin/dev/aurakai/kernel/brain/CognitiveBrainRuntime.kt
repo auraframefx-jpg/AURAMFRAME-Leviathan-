@@ -150,16 +150,34 @@ object KernelEpochManager {
 
     fun getActiveEpoch(): EpochId = EpochId(activeEpochValue.get())
 
+    @Synchronized
     fun advanceEpoch(): EpochId {
         return EpochId(activeEpochValue.incrementAndGet())
     }
 
+    @Synchronized
     fun issueAuthoritativeNonce(): EpochNonce {
         return EpochNonce.generate(epoch = EpochId(activeEpochValue.get()))
     }
 
+    @Synchronized
+    @Synchronized
     fun isNonceFromActiveEpoch(nonce: EpochNonce): Boolean {
         return nonce.epoch.value == activeEpochValue.get()
+    }
+
+    /**
+     * Atomically checks the active epoch and consumes the receipt/nonce pair.
+     * Epoch advancement cannot interleave between validation and ledger consumption.
+     * Returns null when the nonce became stale before the consumption boundary.
+     */
+    @Synchronized
+    fun consumeIfActive(
+        nonce: EpochNonce,
+        receiptId: ReceiptId
+    ): ReceiptConsumptionRecord? {
+        if (!isNonceFromActiveEpoch(nonce)) return null
+        return AtomicReceiptLedger.getInstance().consume(receiptId, nonce)
     }
 
     internal fun resetForTesting() {
