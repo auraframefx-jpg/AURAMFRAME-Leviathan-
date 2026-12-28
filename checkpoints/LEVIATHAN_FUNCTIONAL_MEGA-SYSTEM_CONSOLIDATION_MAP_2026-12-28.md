@@ -224,7 +224,7 @@ Do not merge cognitive evaluation with authorization or execution. A decision re
 Merge:
 - skills, tools, methods, reusable procedures, and model/provider capabilities;
 - capability families and armory taxonomies;
-- Materia-like packages, typed links, sockets, attachments, and equipment/loadout models;
+- capability packages, typed links, sockets, attachments, and equipment/loadout models;
 - compositional recipes, synergies, fusion, summon/temporary activation, and reusable configurations;
 - mastery, collection, progression, and capability lifecycle;
 - manifests, contracts, requirements, resource ceilings, and compatibility checks.
@@ -461,7 +461,7 @@ The following are functional merge decisions for the working architecture. Histo
 | Multiple cognitive brains, perspective voices, specialist personas, research workers, and reasoning agents | One cognitive runtime with configurable analysis lenses and bounded worker profiles |
 | Multiple synchronization engines, task routers, agent buses, workflow runners, and collaboration rooms | One workflow/orchestration fabric with scheduler, event bus, worker pool, snapshots, leases, and reconciliation |
 | Multiple language, rune, glyph, phonetic, voice, and symbolic parsers | One typed multimodal language/representation pipeline with distinct source, structure, recognition, meaning, and geometry views |
-| Multiple capability taxonomies, skill catalogs, Materia families, armories, loadouts, and socket models | One capability catalog and composition model with facets, package versions, typed slots, compatibility, and progression |
+| Multiple capability taxonomies, skill catalogs, capability families, armories, loadouts, and socket models | One capability catalog and composition model with facets, package versions, typed slots, compatibility, and progression |
 | Multiple security guards, threat hunters, reconnaissance tools, validators, and repair roles | One defensive assurance pipeline with detection, policy, containment, remediation, and independent validation stages |
 | Multiple solve/repair/transmutation/epistemic step sequences | One workflow engine with a reusable stage library and separately configured workflow definitions |
 | Multiple notification centers, activity tickers, pulse surfaces, personal hubs, and status indicators | One event/activity model and notification policy feeding platform-specific presentation adapters |
@@ -500,7 +500,7 @@ Observed module facts:
 - `:shared-core` is Kotlin Multiplatform with JVM and iOS targets.
 - `:desktop-bridge` depends on `:kernel-core` and `:shared-core`, and declares Kotlin serialization JSON as a runtime dependency in the adapter.
 - `:tools:mt-reg-validator` uses Jackson YAML/JSON and a JSON Schema validator as tooling dependencies.
-- `homunculus-boundary/` exists in the tree but is **not included** in the inspected root Gradle settings.
+- The boundary module folder exists in the tree but is **not included** in the inspected root Gradle settings.
 - `windows-host/` exists in the tree but is **not included** in the inspected root Gradle settings.
 - `LegalPilot/` exists in the tree but is **not included** in the inspected root Gradle settings.
 - No Python runtime project is included in the inspected root settings.
