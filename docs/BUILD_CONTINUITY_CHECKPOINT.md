@@ -135,3 +135,14 @@
 | 2026-12-28 00:12:43 UTC | `main` | `4e3a77028525` | [run #52192832925](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/52192832925) | **success** | Push-triggered CI result; inspect run logs/artifacts for detail. |
 | 2026-12-28 00:14:27 UTC | `main` | `e88d4d7ddd80` | [run #52192999751](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/52192999751) | **success** | Push-triggered CI result; inspect run logs/artifacts for detail. |
 | 2026-12-28 00:21:47 UTC | `main` | `1f7ed0ab3615` | [run #52193874529](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/52193874529) | **success** | Push-triggered CI result; inspect run logs/artifacts for detail. |
+
+
+### 2026-12-27 — Ragnarok-to-current totality recovery checkpoint
+
+- **Continuity record:** [RAGNAROK-to-Current Totality Recovery](continuity/SESSION_2026-12-27_RAGNAROK_TO_CURRENT_TOTALITY_RECOVERY.md). This is an additive structured reconstruction from available prior-conversation summaries and live repository evidence, not a verbatim transcript.
+- **Repository state inspected:** `main` HEAD `2bcc9e7fcd348335fe506105242e6bf0e04729fa`; `alpha/totality-recovery-2026-12-27` pointed to the same SHA at inspection.
+- **Recovered lineage:** `ALPHA → RAGNAROK → OMEGA [→ PHOENIX]`; PHOENIX JUDGMENT; `TRIFECTA VULTUS` variants; `SOLVE → TRANSMUTA → COAGULA → RECOAGULA ↻`; separate unresolved `IUDICIUM` / `DECEM FOEDERA) relationship; SOL-001 Rev 2 explicit `FORMULATION_REF` / `TOPOLOGY_REF` bindings and refusal identifiers.
+- **Existing PR #162:** OPEN / DRAFT, documentation-only, head `c3c52eb576baeea8dbbd0fd0d977cceaace6ff88`; captures Materiastasis geometry variants, five-Raven roster/Rookery, COG..LNK taxonomy correction, 14-step repair, separate 11-stage epistemic cycle and Regalia restoration chain. Exact-head CI evidence is recorded in PR #162 comments; it does not validate the recovered architectural claims. PR #162 is not merged by this checkpoint.
+- **Naming direction:** the earlier `NAMING_FREEZE: ACTIVE` remains historical state in PR #162. A later explicit user instruction initiates whole-system generic engineering renaming as a design/recovery workstream; no source names or code were renamed here. Keep generic ALPHA domain IDs distinct from RAGNAROK-cycle ALPHA and historical ALPHA-00..15.
+- **Change boundary:** documentation-only continuity checkpoint and navigation links on a new branch; no runtime/Kotlin changes, tests, builds, authority changes, or canon promotion.
+- **Next:** continue totality source recovery and build the complete reversible source-name → generic-ID → proposed-name crosswalk before any code migration.
