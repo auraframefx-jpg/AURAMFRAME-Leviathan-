@@ -1,4 +1,6 @@
 # Project Leviathan — Recovery Document Group Index
+
+- [LEVIATHAN_FUNCTIONAL_MEGA-SYSTEM_CONSOLIDATION_MAP_2026-12-28.md](LEVIATHAN_FUNCTIONAL_MEGA-SYSTEM_CONSOLIDATION_MAP_2026-12-28.md) — function-first unified architecture map merging overlapping memory, cognition, language, capability, orchestration, security, recovery, resource, embodiment, and interaction responsibilities; includes current repository graph, PR stack, source-level defects, and migration order.
 **Date:** 2026-12-28  
 **Status:** ADDITIVE INDEX / HOLD / UNSEALED  
 **Authority effect:** NONE · **Implementation effect:** NONE  
