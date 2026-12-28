@@ -246,13 +246,35 @@ Disposition: **HISTORICAL IMPLEMENTATION SURFACES / BENCHMARK AND RUNTIME CLAIMS
 
 ## 8. Build and test evidence boundary
 
-The target branch contains a JVM Crucible gate and test sources. The recovery documents include prior CI failure receipts:
+The target repository's recovery documents contain both failed and successful CI evidence, but at different exact heads. These results must not be blended.
+
+### 8.1 Earlier failed runs
+
 - Run 46454290886 failed during `:kernel-core:compileKotlin` before test discovery.
 - Run 46490470277 repeated the compile failure on a different branch/head; it did not test the stated remediation branch.
 - No JUnit XML was produced in those runs; discovered tests were zero.
-- The gate document states execution is pending and requires Gradle success plus parsed, nonzero JUnit reports.
 
-Disposition: **FAIL / HOLD EVIDENCE EXISTS FOR THOSE RUNS; NO PASS OR TEST-VERIFIED CLAIM**. This scan did not run builds or tests.
+These are FAIL / HOLD results for those exact runs and heads, not evidence about every later revision.
+
+### 8.2 Later successful runs recorded in the engineering handoff
+
+The repository's `docs/integration/ENGINEERING_CRUCIBLE_HANDOFF_2026-12-21.md` records two successful PR #129 workflows for exact source head `f71a434dce7a49574839089632b609ef5e5a9ae3` (base `f30905f19154869cd35225fabd3fa74113afc9bc`):
+- Crucible JVM Gate run `50982492007`: the handoff reports 18 JUnit XML files, 140 tests, zero failures/errors/skips, and independently recalculated artifact hashes.
+- Kotlin Gradle CI run `50982491984`: the handoff reports HTML report summaries totaling 159 tests across four modules, zero failures/skips. These 159 are **not** XML-parsed tests.
+
+These are source-reported CI results in the handoff; they are not a fresh CI run in this recovery session.
+
+### 8.3 Exact-head applicability
+
+GitHub compare evidence shows the inspected recovery branch head `9498e328bac015db09fbfae1f724aa0e9995c24c` is 241 commits ahead of the successful test head `f71a434dce7a49574839089632b609ef5e5a9ae3`. The intervening diff includes changes to:
+- `kernel-core/src/main/kotlin/dev/aurakai/kernel/brain/CognitiveBrainRuntime.kt`;
+- language-core rune, Unicode snapshot, AST and geometric protocol code;
+- the registry validator and its schema/tests;
+- Gradle configuration and CI workflows.
+
+Therefore the successful runs establish results for their exact tested head, not for the current recovery branch head or every later code change. The branch still requires exact-head CI evidence before current test status can be called verified.
+
+Disposition: **MIXED HISTORICAL CI EVIDENCE / EXACT-HEAD BOUNDARY OPEN**. This scan did not run builds or tests.
 
 ## 9. Additional reconciliation register
 
