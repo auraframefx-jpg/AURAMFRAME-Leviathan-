@@ -3,7 +3,6 @@ package dev.aurakai.kernel.pulse
 import dev.aurakai.kernel.brain.AuthorizedActionToken
 import dev.aurakai.kernel.brain.ExecutionAdmissionGate
 import dev.aurakai.kernel.brain.TriggerProposal
-import dev.aurakai.kernel.epistemic.ConstitutionalViolationException
 import dev.aurakai.kernel.epistemic.KernelTimestamp
 import dev.aurakai.kernel.verification.AshLedger
 import dev.aurakai.kernel.verification.VerificationReceipt
