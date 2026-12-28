@@ -109,7 +109,6 @@ class CognitiveBrainTest {
 
         val decision = admissionGate.authorize(proposal, receipt)
         assertIs<AdmissionDecision.Authorized>(decision)
-        assertEquals(proposal.proposalId, proposal.proposalId)
         assertEquals("DOM_PROJECTION", decision.token.actionType)
         assertEquals(receipt.payloadDigest, decision.token.payloadDigest)
         assertFalse(proposal.isExecuted, "Authorization does not prove execution.")
