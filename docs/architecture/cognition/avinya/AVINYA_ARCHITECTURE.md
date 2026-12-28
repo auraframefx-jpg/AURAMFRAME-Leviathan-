@@ -189,3 +189,11 @@ Next work:
 8. Build conformance tests before claiming integrated behavior.
 
 *Capture first. Preserve context. Organize afterward. Verify before promoting.*
+
+## 10. Perspective, Judgment and Transmutation integration — 2026-12-27
+
+The AURAVENA cognitive architecture now has an additive cross-reference to the [Perspective, Judgment & Transmutation Integration](PERSPECTIVE_JUDGMENT_TRANSMUTATION_INTEGRATION_2026-12-27.md) and [Perspective Engine Registry](PERSPECTIVE_ENGINE_REGISTRY_2026-12-27.md).
+
+This preserves the thirteen user-proposed Perspective Engines (including The Critic), distinguishes Judgment from The Judge, records the user-directed Ragnarok ↔ Genesis ↔ TR-008 association, and connects these to BRAIN, CASCADE, MEMORIA, Conference Room/L6, Cognitive Mesh, independent Kai responsibility controls and kernel admission. It does not create a new cognition pipeline or imply runtime implementation.
+
+The recovered AURAVENA lifecycle, six-function cognitive reduction, recursive capability-growth loop, ECES/EVES distinction and other source variants remain separate models. See the integration record for the full crosswalk and unresolved recovery gates.
