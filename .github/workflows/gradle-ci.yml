@@ -61,18 +61,18 @@ jobs:
       - name: Build configured modules with Temurin 25 fallback
         if: always()
         env:
-          ORG_GRADLE_PROJECT_javaToolchainFallback: kernel-core:25,language-core:25,shared-core:25,desktop-bridge:25,mt-reg-validator:25
+          ORG_GRADLE_PROJECT_javaToolchainFallback: kernel-core:25,language-core:25,shared-core:25,desktop-bridge:25,homunculus-boundary:25,mt-reg-validator:25
         run: ./gradlew --no-daemon build --rerun-tasks -Dorg.gradle.java.installations.fromEnv=JAVA_HOME_25_X64
       - name: Reconcile Temurin 25 JUnit counts
         if: always()
         run: |
-          python3 scripts/verify-crucible-results.py kernel-core language-core shared-core desktop-bridge tools/mt-reg-validator | tee build/gradle-jdk25-test-summary.txt
+          python3 scripts/verify-crucible-results.py kernel-core language-core shared-core desktop-bridge homunculus-boundary tools/mt-reg-validator | tee build/gradle-jdk25-test-summary.txt
       - name: Hash Temurin 25 JUnit reports
         if: always()
         shell: bash
         run: |
           mkdir -p build/gradle-junit/jdk25
-          for module in kernel-core language-core shared-core desktop-bridge tools/mt-reg-validator; do
+          for module in kernel-core language-core shared-core desktop-bridge homunculus-boundary tools/mt-reg-validator; do
             if [[ -d "$module/build/test-results" ]]; then
               mkdir -p "build/gradle-junit/jdk25/$module/build"
               cp -a "$module/build/test-results" "build/gradle-junit/jdk25/$module/build/"
