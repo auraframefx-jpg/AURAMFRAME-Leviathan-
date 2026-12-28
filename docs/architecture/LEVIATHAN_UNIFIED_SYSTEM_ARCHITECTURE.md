@@ -998,3 +998,9 @@ This yields a more precise lineage:
 The legacy code provides fragments of visualization, orchestration, blueprint-record handling and symbolic transmutation vocabulary. The complete blueprinting/arbitration laboratory remains the current user-directed architecture; implementation completeness is not established by these fragments.
 
 The Russian construction resource schedule is useful as a separate example of a costed resource/BOM input: source item code, specification, unit, quantity, unit price, extended cost and material/equipment class. It must remain separate from the legacy source archive and must not be represented as an Alchemic Fusion Reactor design or as proof of procurement.
+
+## Cognitive deliberation, Judgment and TR-008 integration — 2026-12-27
+
+See the additive [Perspective, Judgment & Transmutation Integration](cognition/PERSPECTIVE_JUDGMENT_TRANSMUTATION_INTEGRATION_2026-12-27.md) for the source-preserving crosswalk among the thirteen Perspective Engines, The Critic, Judgment, The Judge, Ragnarok / Genesis / the Eight-Rung Transmutation Axiom (TR-008), Cognitive Mesh, Conference Room/L6, Kai's independent responsibility controls, and the existing kernel verification/admission boundary.
+
+The integration preserves the separate eight-count architecture models and historical sequence variants. It does not alter this document's existing source lineages or imply code/runtime implementation.
