@@ -93,6 +93,50 @@ class AuraPulseIntegrationTest {
         assertEquals(PulsePermissionLevel.L2_PREPARATION, decision.level)
     }
 
+
+    @Test
+    fun `AP-005 paused task refuses pending step`() {
+        pulseGate.registerTask(
+            PulseTaskContext(
+                taskId = "task-paused",
+                objective = "Paused work",
+                completedSteps = emptyList(),
+                pendingSteps = listOf("Resume after review"),
+                isPaused = true
+            )
+        )
+
+        val decision = pulseGate.evaluateStepAdmission(
+            taskId = "task-paused",
+            stepName = "Resume after review",
+            requiredLevel = PulsePermissionLevel.L1_AUTHORIZED_INFO
+        )
+
+        assertIs<PulseAdmissionDecision.Refused>(decision)
+        assertEquals("TASK_PAUSED", decision.violationCode)
+    }
+
+    @Test
+    fun `AP-005 refuses a step absent from pending snapshot`() {
+        pulseGate.registerTask(
+            PulseTaskContext(
+                taskId = "task-step-scope",
+                objective = "Bounded work",
+                completedSteps = emptyList(),
+                pendingSteps = listOf("Allowed step")
+            )
+        )
+
+        val decision = pulseGate.evaluateStepAdmission(
+            taskId = "task-step-scope",
+            stepName = "Unregistered step",
+            requiredLevel = PulsePermissionLevel.L1_AUTHORIZED_INFO
+        )
+
+        assertIs<PulseAdmissionDecision.Refused>(decision)
+        assertEquals("STEP_NOT_PENDING", decision.violationCode)
+    }
+
     @Test
     fun `AP-005-06 Stop and require user confirmation before consequential L4 or L5 operations`() {
         val taskId = "task-consequential"
