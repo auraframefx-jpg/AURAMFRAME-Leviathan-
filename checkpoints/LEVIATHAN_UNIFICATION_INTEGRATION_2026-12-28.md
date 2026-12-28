@@ -3,7 +3,7 @@
 **Working branch:** `alpha/unification-integration-2026-12-28`  
 **Base branch:** `alpha/totality-recovery-2026-12-27`  
 **Scope:** source-level integration and hardening; backend and host boundary only.  
-**Status:** INITIAL AND SELECTED FOLLOW-ON FIXES VERIFIED; SHARED EVIDENCE RESOLUTION AND KERNEL EVALUATION/ADMISSION COORDINATION ADDED; LATEST COORDINATOR CI IN PROGRESS.
+**Status:** INITIAL AND SHARED-EVIDENCE TRANCHE VERIFIED; KERNEL EVALUATION/ADMISSION COORDINATION ADDED; CI-DISCOVERED COUNTER-ASSESSMENT SNAPSHOT BUG FIXED; FULL COORDINATOR CI PENDING.
 
 ## Change summary
 
@@ -190,3 +190,27 @@ The coordinator runs `CognitiveKernel`/`VerificationGate` and `VerificationEngin
 - Commit `4e52527c5ec193fc90fa38306dd2d922319ce845`: Kotlin Gradle CI run `52390782499` was in progress at the latest status check.
 - Commit `1ea4f86193424a3aea17975b4687c1a19b4fc75c`: Kotlin Gradle CI run `52391039184` was in progress at the latest status check. It includes the combined coordinator, admission join, and immutable snapshot binding changes.
 - No local Gradle build or test execution was performed. Do not treat authored tests or queued/in-progress CI as passing evidence.
+
+
+## CI-discovered integration corrections — 2026-12-28
+
+### 15. Explicit counter assessments now survive hypothesis snapshots
+
+**File:** `kernel-core/src/main/kotlin/dev/aurakai/kernel/epistemic/Hypothesis.kt`.
+
+The coordinator's defensive snapshot called `Hypothesis.copy()`. That exposed an existing merge-order defect: `Hypothesis.create()` combined ID-only counter references (materialized as `UNRESOLVED`) before explicit `CounterEvidence`, then deduplicated by ASH ID. A copied hypothesis could therefore lose a stronger explicit `CONTRADICTORY` assessment and degrade to `UNRESOLVED`. The merge order now gives explicit counter assessments precedence over ID-only placeholders. The coordinator regression test asserts the assessment survives a copy and that the combined verification path returns `VETOED`.
+
+### 16. Windows host declares its shared runtime model dependency
+
+**File:** `windows-host/build.gradle.kts`.
+
+CI exposed that `windows-host` directly consumes `RuntimeDescriptor` through `WindowsRuntimeAdapter.describeHost()` but did not declare `shared-core` as a direct dependency. `implementation(project(":shared-core"))` is now declared alongside `desktop-bridge`. This is a module dependency correction; no desktop presentation code was changed.
+
+### CI failure analysis and current verification state
+
+- CI run `52390782499` failed. `kernel-core` compiled, but `KernelEvaluationCoordinatorTest` expected `VETOED` and received `UNRESOLVED`; the run also reported the missing `RuntimeDescriptor` class in `windows-host`.
+- CI run `52391039184` failed on the same counter-assessment test and the `windows-host` missing dependency.
+- CI run `52391205699` failed on the same pre-fix source state.
+- Commit `040f67f39f4e50202a27e7c0f035155c950825fd` adds the direct `shared-core` dependency; CI run `52391379040` was in progress at the latest check.
+- Commit `af1cec94d9be53b252789ba65d1564a8ace83ed4` corrects counter-assessment merge precedence and adds a copy-preservation assertion; CI run `52391772163` was in progress at the latest check.
+- The failures are not being represented as passing verification. No local Gradle build or test execution was performed.
