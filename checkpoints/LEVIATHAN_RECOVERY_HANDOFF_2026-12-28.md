@@ -22,3 +22,13 @@ Incinerate redundancy and duplicate architectures only. Compare actual behavior,
 
 ## Limits
 No code consolidation, deletion, build, test or runtime verification is claimed by this checkpoint. Integration status remains unverified wherever source-to-target evidence is incomplete. Do not treat gameplay-origin architectural functions as gameplay-only: evaluate their current roles independently while retaining lineage.
+
+## Retry pass — source tree recovered
+The recursive Git tree request succeeded for Project-Leviathan- at the pinned source revision above; truncated=false. The direct directory request previously failed. No source code changed.
+
+### Memory / NexusMemoryCore — comparison lead
+- Source: misc/scrapped-data/core-module/src/main/kotlin/dev/aurakai/auraframefx/core/soulscript/NexusMemoryCore.kt at the source revision above.
+- Observed source features: NexusRecord and NexusBedrockStore; local DataStore immutable-record check; transient L1_Memory_Store; optional Firestore nexus_mesh write; IdentityAnchor and SHA-256 float-vector digest; query and insight recording.
+- Source caveats: verifyIdentity currently only logs in the inspected implementation. The local immutable-record check does not by itself establish equivalent protection for subsequent transient/cloud writes. Synthetic vectors and time/UUID defaults are present. Do not infer verified identity or encrypted storage from comments.
+- Target lead: docs/recovery/TOTALITY_RECOVERY_DELTA_09_ORGANISM_PLANE_PIPELINE_MEMORY_2026-12-09.md describes historical memory taxonomy and lineage, not an equivalent runtime implementation. No memory/nexus-named source file was found in the target branch tree by filename search; this does not prove equivalent behavior is absent elsewhere.
+- Disposition: UNRESOLVED / implementation comparison pending. Next inspect target contracts and other names for equivalent behavior before deciding what to integrate. Preserve host-specific adapters separately from pure kernel responsibilities.
