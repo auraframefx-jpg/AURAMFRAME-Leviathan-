@@ -3,7 +3,7 @@
 **Working branch:** `alpha/unification-integration-2026-12-28`  
 **Base branch:** `alpha/totality-recovery-2026-12-27`  
 **Scope:** source-level integration and hardening; backend and host boundary only.  
-**Status:** INITIAL INTEGRATION TRANCHE VERIFIED ON BOTH CONFIGURED TOOLCHAINS; EVIDENCE, THERMAL, EPOCH-RACE, AND RECEIPT-PERSISTENCE FOLLOW-ON FIXES COMMITTED, LATEST VERIFICATION PENDING.
+**Status:** INITIAL INTEGRATION TRANCHE VERIFIED ON BOTH CONFIGURED TOOLCHAINS; FOLLOW-ON EVIDENCE, THERMAL, EPOCH-RACE, RECEIPT-PERSISTENCE, TASK-STATE, AND AUTHORITY-SEPARATION FIXES COMMITTED; LATEST VERIFICATION PENDING.
 
 ## Change summary
 
@@ -105,7 +105,15 @@ Previously, if any runtime receipt validated, the gate persisted every supplied 
 
 This is a task-level admission correction, not a host execution receipt or durable task-state implementation.
 
-### 10. The boundary module is included in the root build
+### 10. Pre-runtime evidence promotion remains non-authoritative
+
+**File:** `kernel-core/src/main/kotlin/dev/aurakai/kernel/engine/VerificationGate.kt`
+
+The gate previously returned `PersistenceDisposition.COMMIT` for any promotable L1-L3 candidate, despite the disposition definition reserving `COMMIT` for authorized live runtime authority at L4+. It now returns `HOLD_AS_L1` for promotable L1-L3 evidence and reserves `COMMIT` for L4+ candidates that satisfy their runtime/causal verification requirements. The epistemic decision and the persistence/authority disposition remain separate outputs.
+
+Regression coverage checks both L1 evidence and an L3 executable candidate: each may receive an epistemic `PROMOTE` decision while remaining non-authoritative.
+
+### 11. The boundary module is included in the root build
 
 **File:** `settings.gradle.kts`
 
@@ -113,7 +121,7 @@ The existing `homunculus-boundary` module is now included in the root Gradle pro
 
 The Gradle CI workflow now includes the module in both toolchain passes, JUnit reconciliation, and report collection. Its branch filters now include the recovery/alpha workstream for subsequent CI runs.
 
-The first integration head completed configured module tests and builds on both Temurin 27 and Temurin 25, including JUnit reconciliation and report hashing. Subsequent evidence-grouping, thermal fail-closed, epoch-transition, and receipt-persistence corrections were committed afterward and require their own CI run.
+The first integration head completed configured module tests and builds on both Temurin 27 and Temurin 25, including JUnit reconciliation and report hashing. All later source corrections described in this checkpoint require CI verification against the corresponding later source head.
 
 ## Architecture state after these changes
 
@@ -127,6 +135,8 @@ The current functional path is still split:
 
 The code changes above close selected local gaps but do not yet establish one end-to-end path that carries a single immutable action envelope from observation through verification, admission, host dispatch, and independently verified outcome receipt.
 
+The current desktop ingress dispatcher calls the evidence-oriented `CognitiveKernel`/`VerificationGate` pipeline and returns a `GateResult`; it does not invoke `ExecutionAdmissionGate` or carry an `AuthorizedActionToken` to a host executor. AURA-PULSE calls `ExecutionAdmissionGate.authorize` and returns a token, but the inspected path ends at token return rather than a host-side invocation/verification boundary. These are distinct observed pathways, not a unified end-to-end implementation.
+
 ## Remaining high-priority integration gates
 
 1. Bind the kernel-issued `AuthorizedActionToken` to the actual host capability invocation; require token validation and one-time consumption at the host adapter.
@@ -139,11 +149,12 @@ The code changes above close selected local gaps but do not yet establish one en
 
 ## Verification record
 
-- Source files were read from the recovery branch before modification.
-- Changes were committed on the separate integration branch listed above.
-- Regression tests were added for egress minimization, strict ingress parsing, and HTTP request-size enforcement.
-- No local Gradle build or test execution has been performed in this pass.
-- GitHub Actions has no run or status associated with the latest integration head. The pull request targets a recovery branch whose current base-branch workflow configuration does not include that target in its pull-request branch filter; the updated workflow configuration is present on the integration head but cannot retroactively trigger this run.
+- Source files were inspected from the working branch before each change.
+- CI run `52384156098` completed successfully on commit `94bdf44dc6a27ae948dc0dc9ceccdb442b20b519`: configured module tests and builds passed on Temurin 27 and Temurin 25; JUnit reconciliation and report hashing also passed. This run predates all follow-on fixes in sections 5–10.
+- CI run `52384781203` includes the independent-evidence and thermal fail-closed changes. Temurin 27 tests, build, JUnit reconciliation, and report hashing passed; Temurin 25 tests were still running at last inspection.
+- CI run `52385086521` was queued for the epoch-transition and receipt-persistence source changes.
+- CI run `52385253624` was queued for the AURA-PULSE task-state changes. The subsequent non-authoritative persistence correction was committed after that run was created and still requires a CI run against its source head.
+- No local Gradle build or test execution was performed.
 - No pull request has been merged and no default-branch source has been changed.
 
-**Conclusion:** selected broken handoffs are now repaired in the working branch, while the remaining authority, durability, and end-to-end binding gaps are explicitly retained as open implementation work.
+**Conclusion:** selected dispatch, ingress, evidence, thermal, epoch, receipt-persistence, task-state, and authority-separation defects have source corrections and regression tests in the working branch. The initial tranche is verified on both configured toolchains; the follow-on source changes remain pending their matching CI results. Host token binding, live snapshot revalidation, durable replay protection, authenticated IPC, and independently verified execution receipts remain open.
