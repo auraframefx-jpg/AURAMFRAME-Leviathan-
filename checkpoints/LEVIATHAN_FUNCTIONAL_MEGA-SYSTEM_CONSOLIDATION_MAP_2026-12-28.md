@@ -415,7 +415,7 @@ The core contains only platform-independent data structures and deterministic tr
 - source and payload identity records;
 - provenance and lineage relations;
 - hypothesis and claim representations;
-- deterministic canonical encoding/digest operations;
+- deterministic deterministic encoding/digest operations;
 - evidence relationship and independence evaluation;
 - verification criteria and results;
 - pure policy/admission evaluation contracts;
