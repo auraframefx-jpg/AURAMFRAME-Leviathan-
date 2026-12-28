@@ -187,6 +187,26 @@ class Stage3ConformanceTest {
         assertTrue(ex.message!!.contains(KernelRefusalReason.ThermalWallBreach.code))
     }
 
+
+    @Test
+    fun `epoch advance prevents stale nonce consumption`() {
+        val observation = solveEngine.solve("Epoch transition observation", "sensor")
+        val hypothesis = Hypothesis(
+            id = HypothesisId("hyp-epoch-transition"),
+            statement = "Nonce must remain bound to its issuing epoch",
+            supportingAshIds = listOf(observation.id)
+        )
+        val receipt = verificationEngine.verify(listOf(hypothesis), listOf(observation))
+        val nonce = KernelEpochManager.issueAuthoritativeNonce()
+
+        KernelEpochManager.advanceEpoch()
+        val consumption = KernelEpochManager.consumeIfActive(nonce, receipt.id)
+
+        assertEquals(null, consumption)
+        assertFalse(AtomicReceiptLedger.getInstance().isReceiptConsumed(receipt.id))
+        assertFalse(EpochNonce.isConsumed(nonce.nonceValue))
+    }
+
     @Test
     fun `test_replay_attack_with_consumed_epoch_nonce_rejected`() {
         val obs = solveEngine.solve("Obs Replay", "sensor")
