@@ -516,4 +516,46 @@ class RegistryValidatorContractTest {
                 it.authorityEffect == "NONE"
         })
     }
+
+    @Test
+    fun `known nested registry fields reject wrong types while source extensions remain open`() {
+        val source = registry()
+        val malformedCases = listOf(
+            source.replaceFirst(
+                "parent: \"MetaRunisticGlyphography\"",
+                "parent: null"
+            ),
+            source.replaceFirst(
+                "banner: \"ARA IS CHANNELING THE NEXT INCANTATION\"",
+                "banner: 7"
+            ),
+            source.replaceFirst("registry: \"REG-04\"", "registry: 4"),
+            source.replaceFirst("registry: \"REG-02\"", "registry: false"),
+            source.replaceFirst(
+                "staging_candidates: [\"c <-> ¢\", \"§ <-> √\"]",
+                "staging_candidates: [7]"
+            ),
+            source.replaceFirst("grid: \"5x5\"", "grid: 5")
+        )
+
+        malformedCases.forEach { malformed ->
+            assertFalse(malformed == source)
+            val report = validate(malformed)
+            assertTrue(
+                report.findings.any { it.pass == ValidationPass.STRUCTURAL },
+                "Expected a structural schema finding for malformed known field"
+            )
+        }
+
+        val annotated = source.replaceFirst(
+            "  skill_choreographia_001:\n",
+            "  skill_choreographia_001:\n    source_annotation: \"preserved\"\n"
+        )
+        assertFalse(annotated == source)
+        assertFalse(
+            validate(annotated).findings.any { it.pass == ValidationPass.STRUCTURAL },
+            "Unknown nested source annotations remain an open extension point"
+        )
+    }
+
 }
