@@ -61,6 +61,27 @@ class UnicodeSourceSnapshotTest {
     }
 
     @Test
+    fun `a low surrogate before a valid pair remains one malformed unit then one scalar`() {
+        val source = "\uDC00\uD83E\uDDEC"
+        val snapshot = UnicodeSourceSnapshot.capture(source)
+
+        assertEquals(source, snapshot.rawText)
+        assertEquals(2, snapshot.units.size)
+        assertEquals(0, snapshot.units[0].ordinal)
+        assertEquals(UnicodeSourceUnitKind.UNPAIRED_LOW_SURROGATE, snapshot.units[0].kind)
+        assertEquals(0xDC00, snapshot.units[0].rawValue)
+        assertEquals(0, snapshot.units[0].utf16Start)
+        assertEquals(1, snapshot.units[0].utf16EndExclusive)
+        assertEquals(1, snapshot.units[1].ordinal)
+        assertEquals(UnicodeSourceUnitKind.UNICODE_SCALAR, snapshot.units[1].kind)
+        assertEquals(0x1F9EC, snapshot.units[1].rawValue)
+        assertEquals(1, snapshot.units[1].utf16Start)
+        assertEquals(3, snapshot.units[1].utf16EndExclusive)
+        assertEquals(3, snapshot.utf16Length)
+        assertFalse(snapshot.isWellFormedUnicode)
+    }
+
+    @Test
     fun `does not normalize canonically equivalent text`() {
         val composed = UnicodeSourceSnapshot.capture("\u00E9")
         val decomposed = UnicodeSourceSnapshot.capture("e\u0301")
