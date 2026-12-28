@@ -3,7 +3,7 @@
 **Working branch:** `alpha/unification-integration-2026-12-28`  
 **Base branch:** `alpha/totality-recovery-2026-12-27`  
 **Scope:** source-level integration and hardening; backend and host boundary only.  
-**Status:** SHARED-EVIDENCE TRANCHE VERIFIED; KERNEL EVALUATION/ADMISSION COORDINATION PASSED TEMURIN 27 TESTS/BUILD; TEMURIN 25 FALLBACK PENDING.
+**Status:** KERNEL EVALUATION/ADMISSION COORDINATION PASSED BOTH CONFIGURED TOOLCHAINS; AURA-PULSE TASK-STEP JOIN AND TOKEN-BINDING VALIDATOR ADDED; LATEST PULSE CI PENDING.
 
 ## Change summary
 
@@ -221,3 +221,28 @@ CI exposed that `windows-host` directly consumes `RuntimeDescriptor` through `Wi
 - CI run `52391379040` failed on the pre-counter-fix test state. Its logs no longer contained the prior `windows-host` `RuntimeDescriptor` classpath failure, indicating the direct `shared-core` dependency corrected that compile path; the run still failed because the counter-assessment fix was not yet present in its source commit.
 - CI run `52391772163`, for commit `af1cec94d9be53b252789ba65d1564a8ace83ed4`, completed the Temurin 27 module tests and configured-module build successfully. The Temurin 25 fallback test/build and report reconciliation were still in progress at the latest check.
 - CI run `52391874550`, for the subsequent checkpoint/test update, also completed the Temurin 27 module tests successfully; its configured-module build was still in progress at the latest check.
+
+
+## AURA-PULSE attachment to the unified kernel — 2026-12-28
+
+### 17. Task-step authorization now consumes the combined kernel evaluation
+
+**Files:** `kernel-core/src/main/kotlin/dev/aurakai/kernel/pulse/AuraPulseContracts.kt`, `kernel-core/src/main/kotlin/dev/aurakai/kernel/engine/KernelEvaluationCoordinator.kt`.
+
+`AuraPulseGate.authorizeTaskStep(...)` now receives a `KernelEvaluation` and delegates admission to `KernelEvaluationCoordinator`. It no longer accepts a separately assembled `TriggerProposal` and `VerificationReceipt`, so the AURA-PULSE task path cannot independently bypass the combined claim/evidence and ASH/Hypothesis evaluation coordinator. Paused, revoked, non-pending, failed-procedure, and confirmation-required task steps still refuse before kernel admission.
+
+The coordinator can attach an optional SHA-256 operation-binding digest to the proposal and resulting `AuthorizedActionToken`. AURA-PULSE computes that digest from task identity/objective, step name, action type, required and maximum permission levels, pause/revocation state, checkpoint digest, and ordered completed/pending step snapshots. `PulseAuthorizedAction` carries the same digest.
+
+### 18. Kernel token validation added for host adapters
+
+**File:** `kernel-core/src/main/kotlin/dev/aurakai/kernel/brain/CognitiveBrainRuntime.kt`.
+
+`ExecutionAdmissionGate.validateToken(...)` checks the expected action type, verified receipt payload digest, operation-binding digest, active epoch, and exact matching process-local receipt/nonce consumption record. It is a validation check, not an invocation or side-effect receipt. Durable replay protection across restarts and cryptographic cross-process authentication remain open. A host adapter must recompute the operation-binding digest from its prepared operation and validate immediately before invocation.
+
+Regression coverage now checks successful task-bound authorization, wrong operation-binding rejection, wrong action-type rejection, receipt replay rejection, and paused-task refusal without nonce/receipt consumption.
+
+### Current verification
+
+- The kernel evaluation/admission coordinator and counter-assessment snapshot fix passed Temurin 27 and Temurin 25 in CI run `52391772163`.
+- AURA-PULSE coordinator attachment and operation-bound token validation are committed in `0dd0cecb5d99d8018422618e73f3b2df552e4c0f`; CI run `52392688490` was in progress at the latest check. Do not promote this tranche to verified until the run completes.
+- The next host boundary is `homunculus-boundary` `LocalFallbackCoordinator`: it must prepare/minimize/egress-review the exact operation, request a token bound to that prepared operation, validate it, and only then call the executor. Its actual side-effect outcome still needs an independent receipt.
