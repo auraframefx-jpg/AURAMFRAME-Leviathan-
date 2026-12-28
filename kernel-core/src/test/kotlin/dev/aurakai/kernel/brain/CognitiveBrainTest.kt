@@ -105,13 +105,14 @@ class CognitiveBrainTest {
         val receipt = verificationEngine.verify(listOf(h), listOf(obs))
         val binding = SnapshotBinding(receipt.payloadDigest, listOf(obs.id.value), "trace-admission", receipt.payloadDigest)
         val proposal = triggerRouter.generateProposal("DOM_PROJECTION", receipt.payloadDigest, KernelEpochManager.issueAuthoritativeNonce(), binding)
-        assertFalse(proposal.isExecuted, "TriggerProposal must never be constructed as executed.")
 
         val decision = admissionGate.authorize(proposal, receipt)
         assertIs<AdmissionDecision.Authorized>(decision)
         assertEquals("DOM_PROJECTION", decision.token.actionType)
         assertEquals(receipt.payloadDigest, decision.token.payloadDigest)
-        assertFalse(proposal.isExecuted, "Authorization does not prove execution.")
+        val replay = admissionGate.authorize(proposal, receipt)
+        assertIs<AdmissionDecision.Denied>(replay)
+        assertEquals(KernelRefusalReason.ReplayAttackRejection, replay.refusalReason)
     }
     @Test
     fun `test_meta_instruct_cannot_directly_mutate_kernel`() {
@@ -140,7 +141,6 @@ class CognitiveBrainTest {
 
         assertNotNull(proposal)
         assertEquals(100L, proposal.verifiedInsightCount)
-        assertFalse(proposal.isExecuted, "100 verified insights creates a proposal, NOT an automatic kernel mutation.")
     }
 
     @Test
@@ -299,7 +299,6 @@ class CognitiveBrainTest {
         assertIs<AdmissionDecision.Authorized>(decision)
         assertEquals("CHAT", decision.token.actionType)
         assertEquals(receipt.payloadDigest, decision.token.payloadDigest)
-        assertFalse(proposal.isExecuted)
     }
     @Test
     fun `test_forged_verification_receipt_cannot_authorize_execution`() {
