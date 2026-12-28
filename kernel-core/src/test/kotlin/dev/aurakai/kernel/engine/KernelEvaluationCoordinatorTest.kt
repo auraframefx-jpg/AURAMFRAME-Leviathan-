@@ -162,6 +162,7 @@ class KernelEvaluationCoordinatorTest {
                 )
             )
         )
+        assertEquals(CounterAssessment.CONTRADICTORY, contradictedHypothesis.copy().counterEvidence.single().assessment)
         val contradictedRequest = base.copy(
             nodeResults = listOf(base.nodeResults.single().copy(evidence = base.nodeResults.single().evidence + rawCounter)),
             hypotheses = listOf(contradictedHypothesis),
