@@ -290,3 +290,73 @@ This section distinguishes source presence from actual binding and call-site evi
 ### 9.4 Activation conclusion
 
 The legacy repository does have real DI bindings and selected active initialization paths. However, the bound implementations include in-memory stores, canned providers, broadcast-only transport, and placeholder service methods. DI binding proves which implementation is selected by the graph; it does not prove that the selected implementation fulfills its documented behavior or that the full lifecycle is active.
+
+
+## 10. Overlapping coordination implementations
+
+Two additional legacy coordination implementations were inspected because their responsibilities overlap task routing, branch coordination, memory updates, and protective response.
+
+### 10.1 Request coordination and branch synthesis
+
+Source trace:
+- `domains/.../cascade/utils/cascade/CascadeAgent.kt`
+- `domains/.../cascade/utils/context/ContextManager.kt`
+- `core-module/.../core/messaging/AgentMessage.kt`
+
+Observed:
+- Capability lists are hard-coded for a small set of agents; they are not discovered from live provider contracts.
+- Request priority, collaboration need, and destination are derived from keyword matching.
+- Collaborative work calls the creative and security providers sequentially, then concatenates or selects text responses. There is no typed result reconciliation or evidence-aware synthesis.
+- `activeRequests`, agent capability maps, and collaboration history are mutable in-memory collections with no demonstrated synchronization across concurrent coroutines.
+- A request is removed from `activeRequests` only on the normal success path. Exceptions return a generic message without a finally cleanup.
+- Processing state is reset only after the provider call returns; provider exceptions can leave the processing state marked active.
+- The five-minute cleanup removes any request older than five minutes, even if it is still running; it is not a lease or timeout protocol.
+- No concurrency limit, admission, durable task checkpoint, cancellation token, retry policy, or deadline enforcement is established.
+- The ten-second collaboration monitor derives a success ratio from the latest history; an empty history yields a floating-point NaN rather than an explicit no-data state.
+- Several methods named for unified cognition, conflict resolution, or master-channel connection only log messages.
+- `getContinuousMemory()` returns a map of current in-memory state; it is not persistent continuity.
+
+Functional disposition:
+- Preserve distinct provider-selection heuristics only as optional scheduling strategies.
+- Consolidate the request/task state, concurrency, lease, timeout, cancellation, retry, and branch result contracts into the single shared coordinator.
+- Replace string synthesis with typed branch results and explicit reconciliation.
+- Move all task history to the unified memory/checkpoint fabric.
+
+### 10.2 Separate multi-provider orchestration and protective event handling
+
+Source trace:
+- `domains/.../cascade/utils/cascade/trinity/TrinityCoordinatorService.kt`
+
+Observed:
+- This service independently analyzes requests and routes to individual providers, a fusion provider, or parallel processing.
+- It performs parallel calls to two providers and then sends their outputs to a synthesis provider; this overlaps the request coordination and synthesis functions in the other coordinator.
+- Request routing is keyword-based, not based on a shared capability catalog or dependency graph.
+- The `ETHICAL_REVIEW` route currently invokes the creative provider. It does not itself implement a separate deterministic policy/verifier boundary.
+- Initialization sets two provider readiness flags to true without invoking or checking their initialization results; only the third provider has an observed initialization call.
+- Fusion activation converts a provider success response into a high confidence response. Provider success is not independent verification.
+- Its self-healing loop listens to drift/thermal streams and sends text requests to a synthesis provider. On a successful response it emits a “stable” signal; the inspected path does not independently verify the physical state transition.
+- On critical thermal events it sends a request to suspend fusion; this is not itself a hardware freeze or admission veto.
+- The class includes a host presentation/view-model linkage method. That linkage is excluded from this backend assembly; only provider orchestration and typed event handling are relevant.
+
+Functional disposition:
+- Merge the distinct parallel-provider and protective-event handling behaviors into the shared coordinator and protection branch.
+- Preserve provider parallelism as a scheduling strategy with explicit branch identity, timeouts, partial-failure semantics, and evidence-bearing outputs.
+- Ethical/policy review must use the deterministic policy boundary; it cannot be delegated to a creative response.
+- Protective signals require an authenticated event and an independently observable state-transition receipt.
+
+### 10.3 Shared transport envelope limitations
+
+The legacy `AgentMessage` is a useful transport precursor: it has message ID, source, optional recipient, content, priority, timestamp, type, string metadata, optional sender enum, and a confidence field.
+
+It does not establish:
+- schema version or typed payload union;
+- authenticated source and recipient identities;
+- correlation, parent, branch, and task-step identity;
+- immutable context/snapshot references;
+- evidence/provenance references;
+- permission/admission references that are validated rather than trusted;
+- hop/visited-set loop prevention;
+- payload digest, size bounds, or classification;
+- delivery acknowledgement, persistence, replay, or expiry.
+
+The message model, SharedFlow bus, event bus, and coordinator state are all partial contributors to the shared nervous system. They should converge on one typed transport/lifecycle contract rather than be ported as parallel buses.
