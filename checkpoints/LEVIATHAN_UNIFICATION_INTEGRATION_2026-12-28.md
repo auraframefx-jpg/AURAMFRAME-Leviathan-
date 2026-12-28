@@ -97,7 +97,15 @@ A regression test verifies that an epoch-1 nonce cannot be consumed after advanc
 
 Previously, if any runtime receipt validated, the gate persisted every supplied runtime receipt, including invalid ones. The gate now filters the candidate receipt list through the validator and persists only the exact validated receipts. A mixed-validity regression test checks that the valid receipt is stored and the invalid receipt is not.
 
-### 9. The boundary module is included in the root build
+### 9. Task admission now respects pause and pending-step state
+
+**File:** `kernel-core/src/main/kotlin/dev/aurakai/kernel/pulse/AuraPulseContracts.kt`
+
+`AuraPulseGate.evaluateStepAdmission` previously ignored `PulseTaskContext.isPaused` and could admit a step that was not in the task's pending-step snapshot. It now refuses paused tasks and rejects step names absent from `pendingStepsReadOnly`, which is the defensive immutable snapshot rather than the caller-owned list. Regression tests cover both refusal cases.
+
+This is a task-level admission correction, not a host execution receipt or durable task-state implementation.
+
+### 10. The boundary module is included in the root build
 
 **File:** `settings.gradle.kts`
 
