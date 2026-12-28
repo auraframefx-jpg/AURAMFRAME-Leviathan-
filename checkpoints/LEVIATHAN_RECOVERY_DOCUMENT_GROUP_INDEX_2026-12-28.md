@@ -3,6 +3,7 @@
 - [LEVIATHAN_FUNCTIONAL_MEGA-SYSTEM_CONSOLIDATION_MAP_2026-12-28.md](LEVIATHAN_FUNCTIONAL_MEGA-SYSTEM_CONSOLIDATION_MAP_2026-12-28.md) — function-first unified architecture map merging overlapping memory, cognition, language, capability, orchestration, security, recovery, resource, embodiment, and interaction responsibilities; includes current repository graph, PR stack, source-level defects, and migration order.
 - [LEVIATHAN_CONNECTIVE_TISSUE_CONSOLIDATION_2026-12-28.md](LEVIATHAN_CONNECTIVE_TISSUE_CONSOLIDATION_2026-12-28.md) — backend-only connective architecture: typed signal envelope, one routing fabric, task/lease lifecycle, unified memory, deterministic admission, host adapters, current source findings, and migration gates; excludes UI surfaces.
 - [LEVIATHAN_BACKEND_SOURCE_SWEEP_2026-12-28.md](LEVIATHAN_BACKEND_SOURCE_SWEEP_2026-12-28.md) — direct source audit of evidence processing, receipt persistence, egress payload integrity, desktop ingress, routing, permission enforcement, replay protection, Gradle module inclusion, and missing test gates.
+- [LEVIATHAN_LEGACY_MEMORY_TRANSPORT_HOST_BRIDGE_SWEEP_2026-12-28.md](LEVIATHAN_LEGACY_MEMORY_TRANSPORT_HOST_BRIDGE_SWEEP_2026-12-28.md) — pinned legacy-repository inspection of memory stores, context state, message/event transport, audio intake, vector retrieval, persistence, cryptographic adapters, thermal protection, and capability-unlock gaps.
 **Date:** 2026-12-28  
 **Status:** ADDITIVE INDEX / HOLD / UNSEALED  
 **Authority effect:** NONE · **Implementation effect:** NONE  
