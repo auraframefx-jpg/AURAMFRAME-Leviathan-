@@ -54,3 +54,15 @@ Source revision 150f8fe67b0d5fe4d1f1dd77cd3acc61de94a481, under misc/scrapped-da
 Target branch inspected: kernel-core/src/main/kotlin/dev/aurakai/kernel/verification/AshLedger.kt, AtomicReceiptLedger.kt, epistemic/Provenance.kt. AshLedger records in-memory observations, scars and transitions; AtomicReceiptLedger records receipt consumption; Provenance carries raw original value and parent references. These are related but not evidence of a general-purpose persistent memory repository. Provenance's default sourceDigest is based on hashCode, while computeDigest uses SHA-256; distinguish the two.
 Disposition: partial functional adjacency, not proven duplicate. General memory CRUD, ranked retrieval, multimodal vectors, and import/distribution remain comparison candidates; do not assert absent without broader review. Keep storage adapters separate from pure kernel.
 Next: inspect remaining AgentMemoryDao/Entity and Cascade memory models; compare against other target contracts and documentation before consolidation. No code changes, builds or tests performed.
+
+## Memory scan — CASCADE and agent database
+Source revision 150f8fe67b0d5fe4d1f1dd77cd3acc61de94a481, under misc/scrapped-data/:
+- core/src/main/kotlin/dev/aurakai/auraframefx/core/database/dao/AgentMemoryDao.kt: Room insert REPLACE; agent-type Flow ordered by descending timestamp.
+- core/src/main/kotlin/dev/aurakai/auraframefx/core/database/entity/AgentMemoryEntity.kt: auto-generated Long ID, agentType, memory string, timestamp.
+- domains/src/main/java/dev/aurakai/auraframefx/domains/cascade/MemoryModule.kt: Hilt singleton binding DefaultMemoryManager to MemoryManager.
+- same base models/CanonicalMemoryItem.kt: serializable ID, content, timestamp, importance, optional agent category and metadata.
+- same base utils/cascade/memory/AgentMemoryRepository.kt: thin DAO adapter for insert and agent Flow.
+- same base utils/cascade/memory/MemoryModel.kt: serializable MemoryItem, MemoryQuery and MemoryRetrievalResult. Includes context, priority, tags, metadata, agent/session/type, similarity threshold, max results, time range and agent filter. Query declarations do not demonstrate an executing retrieval algorithm.
+- No mapping preserving all richer fields is demonstrated by the inspected thin repository. REPLACE is not append-only. Timestamp-based default IDs do not demonstrate uniqueness.
+- Disposition UNRESOLVED. Preserve structured model, filtering, reactive retrieval and adapter behavior as separate comparison items; do not infer implementation from model declarations. No source code changed.
+Next: locate remaining target equivalents and source consumers/mappers; compare before any consolidation. No build, test or runtime verification performed.
