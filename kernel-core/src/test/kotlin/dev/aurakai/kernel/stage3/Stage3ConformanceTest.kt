@@ -125,6 +125,39 @@ class Stage3ConformanceTest {
         assertTrue(ex.message!!.contains(KernelRefusalReason.ThermalWallBreach.code))
     }
 
+
+    @Test
+    fun `missing thermal telemetry denies execution admission`() {
+        val observation = solveEngine.solve("Missing thermal telemetry", "sensor")
+        val hypothesis = Hypothesis(
+            id = HypothesisId("hyp-thermal-unavailable"),
+            statement = "Admission must require authoritative thermal telemetry",
+            supportingAshIds = listOf(observation.id)
+        )
+        val receipt = verificationEngine.verify(listOf(hypothesis), listOf(observation))
+        val binding = SnapshotBinding(
+            blueprintDigest = receipt.payloadDigest,
+            observationDigests = listOf(observation.id.value),
+            falsificationTraceDigest = "trace-thermal-unavailable",
+            snapshotDigest = receipt.payloadDigest
+        )
+        val proposal = triggerRouter.generateProposal(
+            actionType = "ACTION_THERMAL_UNAVAILABLE",
+            payloadDigest = receipt.payloadDigest,
+            epochNonce = KernelEpochManager.issueAuthoritativeNonce(),
+            snapshotBinding = binding
+        )
+
+        AuthoritativeThermalMonitor.markUnavailable()
+        val decision = admissionGate.authorize(proposal, receipt)
+
+        assertTrue(decision is AdmissionDecision.Denied)
+        assertEquals(
+            KernelRefusalReason.ThermalWallBreach,
+            (decision as AdmissionDecision.Denied).refusalReason
+        )
+    }
+
     @Test
     fun `test_infinite_thermal_input_forces_sovereign_state_freeze`() {
         val infTelemetry = ThermalTelemetry.evaluate(Double.POSITIVE_INFINITY, 2)
