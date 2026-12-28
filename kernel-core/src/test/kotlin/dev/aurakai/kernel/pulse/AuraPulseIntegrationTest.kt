@@ -1,8 +1,9 @@
 package dev.aurakai.kernel.pulse
 
 import dev.aurakai.kernel.brain.*
+import dev.aurakai.kernel.domain.*
+import dev.aurakai.kernel.engine.*
 import dev.aurakai.kernel.epistemic.*
-import dev.aurakai.kernel.pipeline.SolveEngine
 import dev.aurakai.kernel.verification.*
 import kotlin.test.*
 
@@ -12,11 +13,104 @@ import kotlin.test.*
  */
 class AuraPulseIntegrationTest {
 
-    private val solveEngine = SolveEngine()
     private val verificationEngine = VerificationEngine()
-    private val triggerRouter = TriggerRouter()
-    private val admissionGate = ExecutionAdmissionGate()
-    private val pulseGate = AuraPulseGate(admissionGate)
+    private val kernelCoordinator = createKernelCoordinator()
+    private val pulseGate = AuraPulseGate(kernelCoordinator)
+
+    private class TestReceiptValidator : ReceiptValidator {
+        override fun validateL4(receipt: RuntimeReceipt): Boolean = true
+        override fun validateL5(causal: CausalReceipt): Boolean = false
+    }
+
+    private class TestL4Store : L4Store {
+        private val records = mutableMapOf<String, RuntimeReceipt>()
+        override fun save(receipt: RuntimeReceipt) { records[receipt.receiptId] = receipt }
+        override fun get(receiptId: String): RuntimeReceipt? = records[receiptId]
+    }
+
+    private fun createKernelCoordinator(): KernelEvaluationCoordinator {
+        val cognitiveKernel = CognitiveKernel(
+            relationshipClassifier = object : RelationshipClassifier {
+                override fun classifyRelationship(targetClaim: String, item: RawEvidenceItem) =
+                    EvidenceRelationship.SUPPORTS
+            },
+            independenceResolver = object : IndependenceResolver {
+                override fun resolveGroup(item: RawEvidenceItem) = "source:" + item.authorId
+            },
+            falsifyEngine = object : FalsifyEngine {
+                override fun challenge(claim: String, items: List<ResolvedEvidenceItem>) =
+                    FalsificationResult(true, "Pulse test falsification completed.")
+            },
+            verificationGate = VerificationGate(TestReceiptValidator(), TestL4Store())
+        )
+        return KernelEvaluationCoordinator(cognitiveKernel, verificationEngine)
+    }
+
+    private fun evaluationForPulse(suffix: String, claim: String): KernelEvaluation {
+        val rawA = RawEvidenceItem(
+            id = "raw-pulse-a-" + suffix,
+            rawContent = "Pulse evidence A " + suffix,
+            authorId = "pulse-auditor-a",
+            claimedSourceType = SourceType.EXTERNAL_AUDIT,
+            relationshipHint = RelationshipHint.CLAIM_SUPPORTS,
+            timestampMs = 100L
+        )
+        val rawB = RawEvidenceItem(
+            id = "raw-pulse-b-" + suffix,
+            rawContent = "Pulse evidence B " + suffix,
+            authorId = "pulse-auditor-b",
+            claimedSourceType = SourceType.EXTERNAL_AUDIT,
+            relationshipHint = RelationshipHint.CLAIM_SUPPORTS,
+            timestampMs = 200L
+        )
+        val ashA = AshId("ash-pulse-a-" + suffix)
+        val ashB = AshId("ash-pulse-b-" + suffix)
+        val observations = listOf(
+            AshRecord(
+                ashA,
+                rawA.rawContent,
+                Provenance(ProvenanceId("prov-pulse-a-" + suffix), rawA.authorId, KernelTimestamp(100L), rawA.rawContent),
+                TelemetryType.AUDIT_EVENT
+            ),
+            AshRecord(
+                ashB,
+                rawB.rawContent,
+                Provenance(ProvenanceId("prov-pulse-b-" + suffix), rawB.authorId, KernelTimestamp(200L), rawB.rawContent),
+                TelemetryType.AUDIT_EVENT
+            )
+        )
+        val hypothesis = Hypothesis.create(
+            id = HypothesisId("hyp-pulse-" + suffix),
+            statement = claim,
+            supportingAshIds = listOf(ashA, ashB),
+            evidenceGrade = EvidenceGrade.DIRECT,
+            provenanceStatus = ProvenanceStatus.SOURCE_ATTESTED,
+            status = HypothesisStatus.SUPPORTED
+        )
+        val runtimeReceipt = RuntimeReceipt(
+            "runtime-pulse-" + suffix,
+            "pulse-code",
+            "pulse-input",
+            "pulse-environment",
+            "pulse-trace",
+            "pulse-attestation",
+            "pulse-verifier",
+            300L
+        )
+        return kernelCoordinator.evaluate(
+            KernelEvaluationRequest(
+                claimId = "claim-pulse-" + suffix,
+                claimText = claim,
+                targetLevel = EpistemicLevel.L4_RUNTIME,
+                nodeResults = listOf(NodeResult("pulse-node-" + suffix, "captured", listOf(rawA, rawB), listOf(runtimeReceipt))),
+                targetHypothesisId = hypothesis.id,
+                hypotheses = listOf(hypothesis),
+                observations = observations,
+                evidenceBindings = mapOf(rawA.id to ashA, rawB.id to ashB),
+                timestamp = KernelTimestamp(400L)
+            )
+        )
+    }
 
     @BeforeTest
     fun setUp() {
@@ -183,11 +277,8 @@ class AuraPulseIntegrationTest {
     }
 
     @Test
-    fun `AP-005-12 task-step policy and kernel admission issue one bound authorization`() {
-        val obs = solveEngine.solve("Valid pulse observation", "sensor-pulse")
-        val h = Hypothesis(id = HypothesisId("hyp-pulse"), statement = "Statement pulse", supportingAshIds = listOf(obs.id))
-        val receipt = verificationEngine.verify(listOf(h), listOf(obs))
-
+    fun `AP-005-12 task-step policy delegates to the unified kernel coordinator and binds the step`() {
+        val evaluation = evaluationForPulse("authorized", "Statement pulse")
         val taskId = "task-pulse-authorized"
         val stepName = "PULSE_ACTION"
         pulseGate.registerTask(
@@ -200,59 +291,51 @@ class AuraPulseIntegrationTest {
             )
         )
 
-        val nonce = KernelEpochManager.issueAuthoritativeNonce()
-        val binding = SnapshotBinding(
-            blueprintDigest = receipt.payloadDigest,
-            observationDigests = listOf(obs.id.value),
-            falsificationTraceDigest = "trace-pulse",
-            snapshotDigest = receipt.payloadDigest
-        )
-        val proposal = triggerRouter.generateProposal("PULSE_ACTION", receipt.payloadDigest, nonce, binding)
-
         val decision = pulseGate.authorizeTaskStep(
             taskId = taskId,
             stepName = stepName,
             requiredLevel = PulsePermissionLevel.L2_PREPARATION,
-            proposal = proposal,
-            receipt = receipt
+            evaluation = evaluation,
+            actionType = stepName
         )
-        assertIs<PulseTaskAuthorizationDecision.Authorized>(decision)
-        assertEquals(taskId, decision.action.taskId)
-        assertEquals(stepName, decision.action.stepName)
-        assertEquals("checkpoint-pulse-01", decision.action.taskCheckpointDigest)
-        assertEquals("PULSE_ACTION", decision.action.kernelToken.actionType)
-        assertEquals(receipt.payloadDigest, decision.action.kernelToken.payloadDigest)
+        val authorized = assertIs<PulseTaskAuthorizationDecision.Authorized>(decision)
+        assertEquals(taskId, authorized.action.taskId)
+        assertEquals(stepName, authorized.action.stepName)
+        assertEquals("checkpoint-pulse-01", authorized.action.taskCheckpointDigest)
+        assertEquals(stepName, authorized.action.kernelToken.actionType)
+        assertEquals(evaluation.verificationReceipt.payloadDigest, authorized.action.kernelToken.payloadDigest)
+        assertEquals(authorized.action.operationBindingDigest, authorized.action.kernelToken.operationBindingDigest)
 
-        // Replay attempt must be refused by kernel admission.
-        val proposal2 = triggerRouter.generateProposal("PULSE_ACTION_2", receipt.payloadDigest, nonce, binding)
+        val validation = ExecutionAdmissionGate().validateToken(
+            token = authorized.action.kernelToken,
+            expectedActionType = stepName,
+            expectedPayloadDigest = evaluation.verificationReceipt.payloadDigest,
+            expectedOperationBindingDigest = authorized.action.operationBindingDigest
+        )
+        assertIs<ActionTokenValidation.Valid>(validation)
+
+        val wrongBinding = ExecutionAdmissionGate().validateToken(
+            token = authorized.action.kernelToken,
+            expectedActionType = stepName,
+            expectedPayloadDigest = evaluation.verificationReceipt.payloadDigest,
+            expectedOperationBindingDigest = "0".repeat(64)
+        )
+        assertIs<ActionTokenValidation.Invalid>(wrongBinding)
+
         val replay = pulseGate.authorizeTaskStep(
             taskId = taskId,
             stepName = stepName,
             requiredLevel = PulsePermissionLevel.L2_PREPARATION,
-            proposal = proposal2,
-            receipt = receipt
+            evaluation = evaluation,
+            actionType = stepName
         )
-        assertIs<PulseTaskAuthorizationDecision.Refused>(replay)
-        assertEquals(KernelRefusalReason.ReplayAttackRejection.code, replay.violationCode)
+        val refused = assertIs<PulseTaskAuthorizationDecision.Refused>(replay)
+        assertEquals(KernelRefusalReason.ReplayAttackRejection.code, refused.violationCode)
     }
 
     @Test
     fun `AP-005 paused task cannot obtain a kernel authorization token`() {
-        val obs = solveEngine.solve("Paused task observation", "sensor-pulse")
-        val hypothesis = Hypothesis(
-            id = HypothesisId("hyp-pulse-paused"),
-            statement = "Paused task cannot authorize",
-            supportingAshIds = listOf(obs.id)
-        )
-        val receipt = verificationEngine.verify(listOf(hypothesis), listOf(obs))
-        val nonce = KernelEpochManager.issueAuthoritativeNonce()
-        val binding = SnapshotBinding(
-            blueprintDigest = receipt.payloadDigest,
-            observationDigests = listOf(obs.id.value),
-            falsificationTraceDigest = "trace-pulse-paused",
-            snapshotDigest = receipt.payloadDigest
-        )
-        val proposal = triggerRouter.generateProposal("PULSE_ACTION_PAUSED", receipt.payloadDigest, nonce, binding)
+        val evaluation = evaluationForPulse("paused", "Paused task cannot authorize")
         pulseGate.registerTask(
             PulseTaskContext(
                 taskId = "task-pulse-paused",
@@ -267,12 +350,13 @@ class AuraPulseIntegrationTest {
             taskId = "task-pulse-paused",
             stepName = "PULSE_ACTION_PAUSED",
             requiredLevel = PulsePermissionLevel.L2_PREPARATION,
-            proposal = proposal,
-            receipt = receipt
+            evaluation = evaluation,
+            actionType = "PULSE_ACTION_PAUSED"
         )
 
-        assertIs<PulseTaskAuthorizationDecision.Refused>(decision)
-        assertEquals("TASK_PAUSED", decision.violationCode)
-        assertFalse(EpochNonce.isConsumed(nonce.nonceValue))
+        val refused = assertIs<PulseTaskAuthorizationDecision.Refused>(decision)
+        assertEquals("TASK_PAUSED", refused.violationCode)
+        assertEquals(0, AtomicReceiptLedger.getInstance().totalConsumedCount())
     }
+}
 }

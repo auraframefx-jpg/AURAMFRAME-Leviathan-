@@ -345,7 +345,8 @@ data class TriggerProposal(
     val payloadDigest: String,
     val epochNonce: EpochNonce,
     val snapshotBinding: SnapshotBinding? = null,
-    val isExecuted: Boolean = false
+    val isExecuted: Boolean = false,
+    val operationBindingDigest: String? = null
 )
 
 class TriggerRouter {
@@ -353,7 +354,8 @@ class TriggerRouter {
         actionType: String,
         payloadDigest: String,
         epochNonce: EpochNonce = KernelEpochManager.issueAuthoritativeNonce(),
-        snapshotBinding: SnapshotBinding? = null
+        snapshotBinding: SnapshotBinding? = null,
+        operationBindingDigest: String? = null
     ): TriggerProposal {
         return TriggerProposal(
             proposalId = "prop-${System.currentTimeMillis()}-$payloadDigest",
@@ -361,7 +363,8 @@ class TriggerRouter {
             payloadDigest = payloadDigest,
             epochNonce = epochNonce,
             snapshotBinding = snapshotBinding,
-            isExecuted = false
+            isExecuted = false,
+            operationBindingDigest = operationBindingDigest
         )
     }
 }
@@ -447,7 +450,8 @@ data class ExplanatoryTrace(
 data class AuthorizedActionToken internal constructor(
     val actionType: String,
     val payloadDigest: String,
-    val consumptionRecord: ReceiptConsumptionRecord
+    val consumptionRecord: ReceiptConsumptionRecord,
+    val operationBindingDigest: String? = null
 )
 
 /**
@@ -468,6 +472,17 @@ sealed class AdmissionDecision {
  * 5. Character Tensor Orthogonality (Character Score != Execution Authority)
  */
 class ExecutionAdmissionGate {
+
+
+sealed interface ActionTokenValidation {
+    data object Valid : ActionTokenValidation
+    data class Invalid(
+        val reason: String,
+        val refusalReason: KernelRefusalReason
+    ) : ActionTokenValidation
+}
+
+
 
     /**
      * Authoritative admission evaluation returning an explicit sealed [AdmissionDecision].
@@ -574,9 +589,67 @@ class ExecutionAdmissionGate {
         val token = AuthorizedActionToken(
             actionType = proposal.actionType,
             payloadDigest = proposal.payloadDigest,
-            consumptionRecord = consumptionRecord
+            consumptionRecord = consumptionRecord,
+            operationBindingDigest = proposal.operationBindingDigest
         )
         return AdmissionDecision.Authorized(token)
+    }
+
+    /**
+     * Validates a previously admitted token at the host boundary.
+     * This is process-local validation: durable replay protection and
+     * cryptographic cross-process authentication require a persistent provider.
+     */
+    fun validateToken(
+        token: AuthorizedActionToken,
+        expectedActionType: String,
+        expectedPayloadDigest: String,
+        expectedOperationBindingDigest: String
+    ): ActionTokenValidation {
+        if (expectedActionType.isBlank() || token.actionType != expectedActionType) {
+            return ActionTokenValidation.Invalid(
+                "Action token does not match the requested operation.",
+                KernelRefusalReason.InvalidSnapshotBinding
+            )
+        }
+        if (token.payloadDigest != expectedPayloadDigest ||
+            !expectedPayloadDigest.matches(Regex("^[0-9a-f]{64}$"))
+        ) {
+            return ActionTokenValidation.Invalid(
+                "Action token payload digest does not match the verified receipt.",
+                KernelRefusalReason.InvalidSnapshotBinding
+            )
+        }
+        if (token.operationBindingDigest != expectedOperationBindingDigest ||
+            !expectedOperationBindingDigest.matches(Regex("^[0-9a-f]{64}$"))
+        ) {
+            return ActionTokenValidation.Invalid(
+                "Action token operation binding does not match the prepared host operation.",
+                KernelRefusalReason.InvalidSnapshotBinding
+            )
+        }
+
+        val record = token.consumptionRecord
+        if (record.epoch != KernelEpochManager.getActiveEpoch()) {
+            return ActionTokenValidation.Invalid(
+                "Action token belongs to a stale kernel epoch.",
+                KernelRefusalReason.StaleEpoch
+            )
+        }
+
+        val ledger = AtomicReceiptLedger.getInstance()
+        val storedRecord = ledger.getConsumptionRecord(record.receiptId)
+        if (storedRecord != record ||
+            !ledger.isReceiptConsumed(record.receiptId) ||
+            !ledger.isNonceConsumed(record.nonceValue) ||
+            !EpochNonce.isConsumed(record.nonceValue)
+        ) {
+            return ActionTokenValidation.Invalid(
+                "Action token has no matching single-use kernel consumption record.",
+                KernelRefusalReason.ReplayAttackRejection
+            )
+        }
+        return ActionTokenValidation.Valid
     }
 
     /**

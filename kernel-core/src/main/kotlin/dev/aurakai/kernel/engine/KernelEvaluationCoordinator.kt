@@ -145,8 +145,15 @@ class KernelEvaluationCoordinator(
      * The returned token is not a host invocation receipt; host adapters must
      * still bind and validate their exact operation, destination, and payload.
      */
-    fun authorize(evaluation: KernelEvaluation, actionType: String): KernelAdmissionDecision {
+    fun authorize(
+        evaluation: KernelEvaluation,
+        actionType: String,
+        operationBindingDigest: String? = null
+    ): KernelAdmissionDecision {
         require(actionType.isNotBlank()) { "Action type cannot be blank." }
+        require(operationBindingDigest == null || operationBindingDigest.matches(Regex("^[0-9a-f]{64}$"))) {
+            "Operation binding digest must be a SHA-256 value when supplied."
+        }
         if (!evaluation.upstreamChecksPassed) {
             return KernelAdmissionDecision.Held(
                 "Kernel evaluation did not pass both evidence and verification prerequisites."
@@ -164,7 +171,8 @@ class KernelEvaluationCoordinator(
             actionType = actionType,
             payloadDigest = receipt.payloadDigest,
             epochNonce = KernelEpochManager.issueAuthoritativeNonce(),
-            snapshotBinding = binding
+            snapshotBinding = binding,
+            operationBindingDigest = operationBindingDigest
         )
 
         return when (val decision = admissionGate.authorize(proposal, receipt)) {

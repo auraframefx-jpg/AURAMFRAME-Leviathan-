@@ -1,11 +1,12 @@
 package dev.aurakai.kernel.pulse
 
 import dev.aurakai.kernel.brain.AuthorizedActionToken
-import dev.aurakai.kernel.brain.ExecutionAdmissionGate
-import dev.aurakai.kernel.brain.TriggerProposal
+import dev.aurakai.kernel.engine.KernelAdmissionDecision
+import dev.aurakai.kernel.engine.KernelEvaluation
+import dev.aurakai.kernel.engine.KernelEvaluationCoordinator
 import dev.aurakai.kernel.epistemic.KernelTimestamp
 import dev.aurakai.kernel.verification.AshLedger
-import dev.aurakai.kernel.verification.VerificationReceipt
+import java.security.MessageDigest
 import java.util.Collections
 import java.util.concurrent.ConcurrentHashMap
 
@@ -67,6 +68,7 @@ data class PulseAuthorizedAction internal constructor(
     val stepName: String,
     val permissionLevel: PulsePermissionLevel,
     val taskCheckpointDigest: String,
+    val operationBindingDigest: String,
     val kernelToken: AuthorizedActionToken
 )
 
@@ -97,7 +99,7 @@ sealed interface PulseTaskAuthorizationDecision {
  * 12. USER CONTROL != CONSTANT USER INTERRUPTION
  */
 class AuraPulseGate(
-    private val admissionGate: ExecutionAdmissionGate = ExecutionAdmissionGate(),
+    private val kernelCoordinator: KernelEvaluationCoordinator,
     private val ashLedger: AshLedger = AshLedger.getInstance()
 ) {
     private val activeTasks = ConcurrentHashMap<String, PulseTaskContext>()
@@ -190,8 +192,8 @@ class AuraPulseGate(
         taskId: String,
         stepName: String,
         requiredLevel: PulsePermissionLevel,
-        proposal: TriggerProposal,
-        receipt: VerificationReceipt,
+        evaluation: KernelEvaluation,
+        actionType: String,
         procedureDigest: String? = null
     ): PulseTaskAuthorizationDecision {
         return when (val taskDecision = evaluateStepAdmission(taskId, stepName, requiredLevel, procedureDigest)) {
@@ -205,24 +207,59 @@ class AuraPulseGate(
                         "Task '$taskId' is no longer registered.",
                         "TASK_NOT_FOUND"
                     )
-                when (val kernelDecision = admissionGate.authorize(proposal, receipt)) {
-                    is dev.aurakai.kernel.brain.AdmissionDecision.Authorized ->
+                val operationBindingDigest = taskStepBindingDigest(task, stepName, taskDecision.level)
+                when (val kernelDecision = kernelCoordinator.authorize(
+                    evaluation = evaluation,
+                    actionType = actionType,
+                    operationBindingDigest = operationBindingDigest
+                )) {
+                    is KernelAdmissionDecision.Authorized -> {
+                        if (kernelDecision.token.operationBindingDigest != operationBindingDigest) {
+                            return PulseTaskAuthorizationDecision.Refused(
+                                "Kernel token operation binding does not match the active task step.",
+                                "ACTION_BINDING_MISMATCH"
+                            )
+                        }
                         PulseTaskAuthorizationDecision.Authorized(
                             PulseAuthorizedAction(
                                 taskId = taskId,
                                 stepName = stepName,
                                 permissionLevel = taskDecision.level,
                                 taskCheckpointDigest = task.lastCheckpointDigest,
+                                operationBindingDigest = operationBindingDigest,
                                 kernelToken = kernelDecision.token
                             )
                         )
-                    is dev.aurakai.kernel.brain.AdmissionDecision.Denied ->
+                    }
+                    is KernelAdmissionDecision.Denied ->
                         PulseTaskAuthorizationDecision.Refused(
                             kernelDecision.reason,
                             kernelDecision.refusalReason.code
                         )
+                    is KernelAdmissionDecision.Held ->
+                        PulseTaskAuthorizationDecision.Refused(
+                            kernelDecision.reason,
+                            "KERNEL_EVALUATION_HELD"
+                        )
                 }
             }
         }
+    }
+
+    private fun taskStepBindingDigest(
+        task: PulseTaskContext,
+        stepName: String,
+        permissionLevel: PulsePermissionLevel
+    ): String {
+        val fields = listOf(
+            "AURA_PULSE_TASK_STEP",
+            task.taskId,
+            stepName,
+            permissionLevel.name,
+            task.lastCheckpointDigest
+        )
+        val canonical = fields.joinToString("|") { it.length.toString() + ":" + it }
+        val bytes = MessageDigest.getInstance("SHA-256").digest(canonical.encodeToByteArray())
+        return bytes.joinToString("") { "%02x".format(it) }
     }
 }
