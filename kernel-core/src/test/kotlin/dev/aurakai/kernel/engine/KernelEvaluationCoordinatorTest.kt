@@ -1,12 +1,15 @@
 package dev.aurakai.kernel.engine
 
+import dev.aurakai.kernel.brain.*
 import dev.aurakai.kernel.domain.*
 import dev.aurakai.kernel.epistemic.*
 import dev.aurakai.kernel.verification.*
+import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertFailsWith
+import kotlin.test.assertIs
 import kotlin.test.assertTrue
 
 class KernelEvaluationCoordinatorTest {
@@ -20,6 +23,15 @@ class KernelEvaluationCoordinatorTest {
         private val receipts = mutableMapOf<String, RuntimeReceipt>()
         override fun save(receipt: RuntimeReceipt) { receipts[receipt.receiptId] = receipt }
         override fun get(receiptId: String): RuntimeReceipt? = receipts[receiptId]
+    }
+
+    @BeforeTest
+    fun resetAdmissionState() {
+        EpochNonce.clearConsumedForTesting()
+        QuarantineRegistry.resetForTesting()
+        AuthoritativeThermalMonitor.resetForTesting()
+        AuthoritativeThermalMonitor.updateTelemetry(35.0, 1)
+        KernelEpochManager.resetForTesting()
     }
 
     private fun coordinator(runtimeReceiptsValid: Boolean = true): KernelEvaluationCoordinator {
@@ -126,6 +138,7 @@ class KernelEvaluationCoordinatorTest {
         assertEquals(OuroborosDecision.PROMOTE, result.claimGateResult.decision)
         assertEquals(PersistenceDisposition.HOLD_AS_L1, result.claimGateResult.persistence)
         assertFalse(result.upstreamChecksPassed)
+        assertIs<KernelAdmissionDecision.Held>(coordinator().authorize(result, "ACTION_EXECUTE"))
     }
 
     @Test
@@ -160,5 +173,22 @@ class KernelEvaluationCoordinatorTest {
 
         assertEquals(VerificationStatus.VETOED, result.targetVerificationStatus)
         assertFalse(result.upstreamChecksPassed)
+        assertIs<KernelAdmissionDecision.Held>(coordinator().authorize(result, "ACTION_EXECUTE"))
+    }
+
+    @Test
+    fun `admission token is issued only after both evaluation paths and is single use`() {
+        val kernel = coordinator()
+        val evaluation = kernel.evaluate(request())
+
+        val first = kernel.authorize(evaluation, "ACTION_EXECUTE")
+        val authorized = assertIs<KernelAdmissionDecision.Authorized>(first)
+        assertEquals(evaluation.verificationReceipt.payloadDigest, authorized.proposal.payloadDigest)
+        assertEquals(evaluation.verificationReceipt.payloadDigest, authorized.token.payloadDigest)
+        assertFalse(authorized.proposal.isExecuted)
+
+        val replay = kernel.authorize(evaluation, "ACTION_EXECUTE")
+        val denied = assertIs<KernelAdmissionDecision.Denied>(replay)
+        assertEquals(KernelRefusalReason.ReplayAttackRejection, denied.refusalReason)
     }
 }

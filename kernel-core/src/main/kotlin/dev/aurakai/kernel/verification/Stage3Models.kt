@@ -37,20 +37,63 @@ data class EpochNonce private constructor(
 }
 
 /**
- * Immutable cryptographic binding linking action proposal directly to verified blueprint snapshot.
+ * Immutable binding linking an action proposal to the verified blueprint snapshot.
+ * The observation collection is copied before it becomes externally readable.
  */
-data class SnapshotBinding(
+class SnapshotBinding(
     val blueprintDigest: String,
-    val observationDigests: List<String>,
+    observationDigests: List<String>,
     val falsificationTraceDigest: String,
     val snapshotDigest: String
 ) {
-    val observationDigestsReadOnly: List<String> = Collections.unmodifiableList(observationDigests.toList())
+    val observationDigests: List<String> =
+        Collections.unmodifiableList(observationDigests.toList())
+
+    val observationDigestsReadOnly: List<String>
+        get() = observationDigests
 
     init {
         require(blueprintDigest.isNotBlank()) { "Blueprint digest cannot be blank." }
         require(snapshotDigest.isNotBlank()) { "Snapshot digest cannot be blank." }
     }
+
+    fun copy(
+        blueprintDigest: String = this.blueprintDigest,
+        observationDigests: List<String> = this.observationDigests,
+        falsificationTraceDigest: String = this.falsificationTraceDigest,
+        snapshotDigest: String = this.snapshotDigest
+    ): SnapshotBinding = SnapshotBinding(
+        blueprintDigest = blueprintDigest,
+        observationDigests = observationDigests,
+        falsificationTraceDigest = falsificationTraceDigest,
+        snapshotDigest = snapshotDigest
+    )
+
+    operator fun component1(): String = blueprintDigest
+    operator fun component2(): List<String> = observationDigests
+    operator fun component3(): String = falsificationTraceDigest
+    operator fun component4(): String = snapshotDigest
+
+    override fun equals(other: Any?): Boolean =
+        this === other || (
+            other is SnapshotBinding &&
+                blueprintDigest == other.blueprintDigest &&
+                observationDigests == other.observationDigests &&
+                falsificationTraceDigest == other.falsificationTraceDigest &&
+                snapshotDigest == other.snapshotDigest
+            )
+
+    override fun hashCode(): Int {
+        var result = blueprintDigest.hashCode()
+        result = 31 * result + observationDigests.hashCode()
+        result = 31 * result + falsificationTraceDigest.hashCode()
+        result = 31 * result + snapshotDigest.hashCode()
+        return result
+    }
+
+    override fun toString(): String =
+        "SnapshotBinding(blueprintDigest=$blueprintDigest, observationDigests=$observationDigests, " +
+            "falsificationTraceDigest=$falsificationTraceDigest, snapshotDigest=$snapshotDigest)"
 }
 
 /** Immutable rejection record retaining the state transition evidence. */

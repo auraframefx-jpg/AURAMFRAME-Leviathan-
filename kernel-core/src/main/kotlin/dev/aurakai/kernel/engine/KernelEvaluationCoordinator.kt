@@ -1,17 +1,23 @@
 package dev.aurakai.kernel.engine
 
+import dev.aurakai.kernel.brain.AdmissionDecision
+import dev.aurakai.kernel.brain.AuthorizedActionToken
+import dev.aurakai.kernel.brain.ExecutionAdmissionGate
+import dev.aurakai.kernel.brain.KernelEpochManager
+import dev.aurakai.kernel.brain.TriggerProposal
+import dev.aurakai.kernel.brain.TriggerRouter
 import dev.aurakai.kernel.domain.*
 import dev.aurakai.kernel.epistemic.*
+import dev.aurakai.kernel.verification.SnapshotBinding
 import dev.aurakai.kernel.verification.VerificationEngine
 import dev.aurakai.kernel.verification.VerificationReceipt
 import dev.aurakai.kernel.verification.VerificationStatus
+import java.security.MessageDigest
+import java.util.Collections
 
 /**
- * Coordinates the two existing kernel evaluation paths without conflating
- * their distinct evidence models or treating either result as execution authority.
- *
- * Raw Nexus evidence must be explicitly bound to the corresponding ASH observation
- * before either evaluation path is allowed to run.
+ * Coordinates the existing kernel evaluation paths without conflating their
+ * evidence models or treating evaluation results as execution authority.
  */
 data class KernelEvaluationRequest(
     val claimId: String,
@@ -25,22 +31,23 @@ data class KernelEvaluationRequest(
     val timestamp: KernelTimestamp
 )
 
-/**
- * Combined result of cognitive evidence evaluation and observation-bound verification.
- * This object is not an admission token and does not prove a host side effect occurred.
- */
+/** Combined result of cognitive evaluation and observation-bound verification. */
 class KernelEvaluation internal constructor(
     val claimId: String,
     val targetHypothesisId: HypothesisId,
     val targetLevel: EpistemicLevel,
     val claimGateResult: GateResult,
     val verificationReceipt: VerificationReceipt,
-    val targetVerificationStatus: VerificationStatus
+    val targetVerificationStatus: VerificationStatus,
+    observationDigests: List<String>,
+    val falsificationTraceDigest: String
 ) {
+    val observationDigests: List<String> =
+        Collections.unmodifiableList(observationDigests.toList())
+
     /**
-     * True only when both independent evaluation paths support the target claim
-     * at L4+ and the claim gate permits runtime persistence. A separate admission
-     * decision and host-side invocation boundary are still required.
+     * A prerequisite summary only. A separate admission decision is required,
+     * and this value does not prove that any host side effect occurred.
      */
     val upstreamChecksPassed: Boolean =
         targetLevel.rank >= EpistemicLevel.L4_RUNTIME.rank &&
@@ -50,16 +57,31 @@ class KernelEvaluation internal constructor(
             targetVerificationStatus == VerificationStatus.VERIFIED
 }
 
+sealed interface KernelAdmissionDecision {
+    data class Authorized(
+        val proposal: TriggerProposal,
+        val token: AuthorizedActionToken
+    ) : KernelAdmissionDecision
+
+    data class Denied(
+        val reason: String,
+        val refusalReason: KernelRefusalReason
+    ) : KernelAdmissionDecision
+
+    data class Held(val reason: String) : KernelAdmissionDecision
+}
+
 class KernelEvaluationCoordinator(
     private val cognitiveKernel: CognitiveKernel,
-    private val verificationEngine: VerificationEngine
+    private val verificationEngine: VerificationEngine,
+    private val admissionGate: ExecutionAdmissionGate = ExecutionAdmissionGate(),
+    private val triggerRouter: TriggerRouter = TriggerRouter()
 ) {
 
     fun evaluate(request: KernelEvaluationRequest): KernelEvaluation {
         require(request.claimId.isNotBlank()) { "Claim ID cannot be blank." }
         require(request.claimText.isNotBlank()) { "Claim text cannot be blank." }
 
-        // Snapshot caller-owned collections before validating their relationships.
         val nodeResults = request.nodeResults.map { node ->
             node.copy(
                 evidence = node.evidence.toList(),
@@ -77,12 +99,7 @@ class KernelEvaluationCoordinator(
         }
         val evidenceBindings = request.evidenceBindings.toMap()
 
-        validateEvidenceBindings(
-            nodeResults = nodeResults,
-            hypotheses = hypotheses,
-            observations = observations,
-            evidenceBindings = evidenceBindings
-        )
+        validateEvidenceBindings(nodeResults, hypotheses, observations, evidenceBindings)
 
         val targetHypothesis = hypotheses.singleOrNull { it.id == request.targetHypothesisId }
             ?: throw IllegalArgumentException(
@@ -92,7 +109,6 @@ class KernelEvaluationCoordinator(
             "Target hypothesis statement must exactly match the cognitive claim text."
         }
 
-        // Both evaluators consume the same captured request and explicitly linked evidence.
         val claimGateResult = cognitiveKernel.ingest(
             targetClaimId = request.claimId,
             targetClaimText = request.claimText,
@@ -106,6 +122,11 @@ class KernelEvaluationCoordinator(
         )
         val targetStatus = verificationReceipt.results[request.targetHypothesisId]
             ?: throw IllegalStateException("Verification receipt omitted the target hypothesis result.")
+        val trace = claimGateResult.effectiveCandidate.falsificationResult
+        val traceDigest = sha256(trace.survived.toString() + "|" + trace.challengeLog)
+        val observationDigests = observations
+            .sortedBy { it.id.value }
+            .map(::digestObservation)
 
         return KernelEvaluation(
             claimId = request.claimId,
@@ -113,8 +134,45 @@ class KernelEvaluationCoordinator(
             targetLevel = request.targetLevel,
             claimGateResult = claimGateResult,
             verificationReceipt = verificationReceipt,
-            targetVerificationStatus = targetStatus
+            targetVerificationStatus = targetStatus,
+            observationDigests = observationDigests,
+            falsificationTraceDigest = traceDigest
         )
+    }
+
+    /**
+     * Runs the kernel admission gate only after both evaluation paths pass.
+     * The returned token is not a host invocation receipt; host adapters must
+     * still bind and validate their exact operation, destination, and payload.
+     */
+    fun authorize(evaluation: KernelEvaluation, actionType: String): KernelAdmissionDecision {
+        require(actionType.isNotBlank()) { "Action type cannot be blank." }
+        if (!evaluation.upstreamChecksPassed) {
+            return KernelAdmissionDecision.Held(
+                "Kernel evaluation did not pass both evidence and verification prerequisites."
+            )
+        }
+
+        val receipt = evaluation.verificationReceipt
+        val binding = SnapshotBinding(
+            blueprintDigest = receipt.payloadDigest,
+            observationDigests = evaluation.observationDigests,
+            falsificationTraceDigest = evaluation.falsificationTraceDigest,
+            snapshotDigest = receipt.payloadDigest
+        )
+        val proposal = triggerRouter.generateProposal(
+            actionType = actionType,
+            payloadDigest = receipt.payloadDigest,
+            epochNonce = KernelEpochManager.issueAuthoritativeNonce(),
+            snapshotBinding = binding
+        )
+
+        return when (val decision = admissionGate.authorize(proposal, receipt)) {
+            is AdmissionDecision.Authorized ->
+                KernelAdmissionDecision.Authorized(proposal, decision.token)
+            is AdmissionDecision.Denied ->
+                KernelAdmissionDecision.Denied(decision.reason, decision.refusalReason)
+        }
     }
 
     private fun validateEvidenceBindings(
@@ -167,5 +225,21 @@ class KernelEvaluationCoordinator(
                 "Raw evidence timestamp does not match ASH provenance timestamp: " + raw.id + "."
             }
         }
+    }
+
+    private fun digestObservation(observation: AshRecord): String {
+        val fields = listOf(
+            observation.id.value,
+            observation.payload,
+            observation.provenance.computeDigest(),
+            observation.telemetryType.name
+        )
+        val canonical = fields.joinToString("|") { it.length.toString() + ":" + it }
+        return sha256(canonical)
+    }
+
+    private fun sha256(value: String): String {
+        val bytes = MessageDigest.getInstance("SHA-256").digest(value.encodeToByteArray())
+        return bytes.joinToString("") { "%02x".format(it) }
     }
 }
