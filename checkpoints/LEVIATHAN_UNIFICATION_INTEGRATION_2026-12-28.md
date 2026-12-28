@@ -101,9 +101,11 @@ Previously, if any runtime receipt validated, the gate persisted every supplied 
 
 **File:** `kernel-core/src/main/kotlin/dev/aurakai/kernel/pulse/AuraPulseContracts.kt`
 
-`AuraPulseGate.evaluateStepAdmission` previously ignored `PulseTaskContext.isPaused` and could admit a step that was not in the task's pending-step snapshot. It now refuses paused tasks and rejects step names absent from `pendingStepsReadOnly`, which is the defensive immutable snapshot rather than the caller-owned list. Regression tests cover both refusal cases.
+`AuraPulseGate.evaluateStepAdmission` previously ignored `PulseTaskContext.isPaused` and could admit a step that was not in the task's pending-step snapshot. It now refuses paused tasks and rejects step names absent from `pendingStepsReadOnly`, which is the defensive immutable snapshot rather than the caller-owned list.
 
-This is a task-level admission correction, not a host execution receipt or durable task-state implementation.
+The previous `executeAdmittedProposal(proposal, receipt)` method also allowed callers to obtain a kernel token without presenting task/step context. It has been replaced by `authorizeTaskStep(taskId, stepName, requiredLevel, proposal, receipt)`, which synchronizes task registration and admission, evaluates task pause/revocation/failure/pending-step/permission constraints, and only then invokes kernel admission. Successful results return a `PulseAuthorizedAction` carrying task ID, step, permission level, checkpoint digest, and the kernel token. Refused and confirmation-required outcomes remain distinct. Regression tests cover task-bound issuance, replay refusal, and a paused-task attempt that must not consume the nonce.
+
+This is a task-bound kernel authorization result, not a host execution receipt or durable task-state implementation. The host adapter still needs to validate the returned wrapper/token and independently record the actual side effect.
 
 ### 10. Pre-runtime evidence promotion remains non-authoritative
 
