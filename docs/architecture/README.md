@@ -6,7 +6,8 @@ This directory is the navigational home for the Project Leviathan architecture. 
 
 ## System map
 
-- [Perspective Engine Registry](cognition/PERSPECTIVE_ENGINE_REGISTRY_2026-12-27.md): twelve user-proposed cognitive voices, their inquiries and humility constraints; Option C remains provisional; Aura may reject; Kai Responsibility Harness remains independent; HOLD / UNSEALED, authority NONE, no implementation claim.\n- [Cognition — Avinya](cognition/avinya/AVINYA_ARCHITECTURE.md): existing unified cognitive and memory identity proposal; naming reconciliation remains open.
+- [Perspective Engine Registry](cognition/PERSPECTIVE_ENGINE_REGISTRY_2026-12-27.md): twelve user-proposed cognitive voices, their inquiries and humility constraints; Option C remains provisional; Aura may reject; Kai Responsibility Harness remains independent; HOLD / UNSEALED, authority NONE, no implementation claim.
+- [Cognition — Avinya](cognition/avinya/AVINYA_ARCHITECTURE.md): existing unified cognitive and memory identity proposal; naming reconciliation remains open.
 - [Imagination Engine — AURA methodology and creative expression](cognition/imagination/IMAGINATION_ENGINE_AURA_METHODOLOGY_PROPOSED_REALIZATION.md): recursive thought dissection, generative catalysts, QRS, AQUIS/aRa/ÆRACEG/MES-MESH, Symlink connective tissue, and PHOENIX regeneration; proposed realization only.
 - [Unified organism and kernel boundary](UNIFIED_ORGANISM_AND_KERNEL_BOUNDARY.md): integrated organism, AURAVENA working direction, nervous-system fabric, alchemical recomposition, and constitutional-kernel separation; design proposal only.
 - [Creative Valkyrie / kernel connective-tissue reconciliation](integration/CREATIVE_VALKYRIE_KERNEL_CONNECTIVE_TISSUE_RECONCILIATION.md): maps AuraGenesis/Auravena, Avinya, Valkyrie armaments, Materia, UGIA, OSync and embodiment to observed Kotlin contracts; source-based proposal, no runtime changes.
