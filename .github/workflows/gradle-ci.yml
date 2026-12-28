@@ -2,9 +2,9 @@ name: Kotlin Gradle CI
 
 on:
   pull_request:
-    branches: [main, "ci/validator-java26-daemon-java25-toolchain-2026-12-17", "ci/repair-language-conformance-actions-and-crucible-jdk26-2026-12-17", "integration/coagulate-2026-12-22", "fix/mt-reg-validator-networknt-jackson2-alignment-2026-12-23"]
+    branches: [main, "alpha/totality-recovery-2026-12-27", "ci/validator-java26-daemon-java25-toolchain-2026-12-17", "ci/repair-language-conformance-actions-and-crucible-jdk26-2026-12-17", "integration/coagulate-2026-12-22", "fix/mt-reg-validator-networknt-jackson2-alignment-2026-12-23"]
   push:
-    branches: [main, "recovery/**"]
+    branches: [main, "recovery/**", "alpha/**"]
     paths-ignore:
       - "docs/BUILD_CONTINUITY_CHECKPOINT.md"
   workflow_dispatch:
@@ -40,13 +40,13 @@ jobs:
       - name: Reconcile Temurin 27 JUnit counts
         if: always()
         run: |
-          python3 scripts/verify-crucible-results.py kernel-core language-core shared-core desktop-bridge tools/mt-reg-validator | tee build/gradle-jdk27-test-summary.txt
+          python3 scripts/verify-crucible-results.py kernel-core language-core shared-core desktop-bridge homunculus-boundary tools/mt-reg-validator | tee build/gradle-jdk27-test-summary.txt
       - name: Hash Temurin 27 JUnit reports
         if: always()
         shell: bash
         run: |
           mkdir -p build/gradle-junit/jdk27
-          for module in kernel-core language-core shared-core desktop-bridge tools/mt-reg-validator; do
+          for module in kernel-core language-core shared-core desktop-bridge homunculus-boundary tools/mt-reg-validator; do
             if [[ -d "$module/build/test-results" ]]; then
               mkdir -p "build/gradle-junit/jdk27/$module/build"
               cp -a "$module/build/test-results" "build/gradle-junit/jdk27/$module/build/"
@@ -56,7 +56,7 @@ jobs:
       - name: Run full module tests with Temurin 25 fallback
         if: always()
         env:
-          ORG_GRADLE_PROJECT_javaToolchainFallback: kernel-core:25,language-core:25,shared-core:25,desktop-bridge:25,mt-reg-validator:25
+          ORG_GRADLE_PROJECT_javaToolchainFallback: kernel-core:25,language-core:25,shared-core:25,desktop-bridge:25,homunculus-boundary:25,mt-reg-validator:25
         run: ./gradlew --no-daemon test --rerun-tasks -Dorg.gradle.java.installations.fromEnv=JAVA_HOME_25_X64
       - name: Build configured modules with Temurin 25 fallback
         if: always()
