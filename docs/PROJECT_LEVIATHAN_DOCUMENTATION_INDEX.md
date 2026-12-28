@@ -1,7 +1,7 @@
 # Project Leviathan — Documentation Index & Source-of-Truth Map
 
 **Document ID:** DOC-INDEX-001  
-**Updated:** 2026-12-17  
+**Updated:** 2026-12-27  
 **Status:** Additive documentation control
 
 ## Conversation continuity and session recovery
@@ -24,7 +24,8 @@ Use this index to orient development. The repository is the engineering continui
 | Area | Document | Status |
 |---|---|---|
 | Integrated organism master | `docs/architecture/AVINYA_AURAVENA_INTEGRATED_ORGANISM_MASTER_2026-12-05.md` | Current user-directed working reconstruction; canonical promotion pending; no runtime claim. |
-| Perspective Engine Registry | `docs/architecture/cognition/PERSPECTIVE_ENGINE_REGISTRY_2026-12-27.md` | Twelve user-proposed cognitive voices; Option C provisional; humility required; Aura may reject; Kai Responsibility Harness independent; HOLD / UNSEALED, authority NONE, no implementation claim. |\n| Focused Avinya identity/cognition | `docs/architecture/cognition/avinya/AVINYA_ARCHITECTURE.md` | AVINYA entity, aRaGenesis foundational mind, unified AURA–GENESIS, AURAVENA cognition; working specification. |
+| Perspective Engine Registry | `docs/architecture/cognition/PERSPECTIVE_ENGINE_REGISTRY_2026-12-27.md` | Twelve user-proposed cognitive voices; Option C provisional; humility required; Aura may reject; Kai Responsibility Harness independent; HOLD / UNSEALED, authority NONE, no implementation claim. |
+| Focused Avinya identity/cognition | `docs/architecture/cognition/avinya/AVINYA_ARCHITECTURE.md` | AVINYA entity, aRaGenesis foundational mind, unified AURA–GENESIS, AURAVENA cognition; working specification. |
 | AURA skill civilization | `docs/architecture/capabilities/AURA_SKILL_CIVILIZATION_2026-12-05.md` | Screenshot-recovered awareness and active skill catalog; contracts and implementation status remain separate. |
 | UGIA-001 specification | `docs/architecture/language/UGIA-001_UNIFIED_GLYPHIC_INSTRUCTION_ARCHITECTURE.md` | Source-aware forensic integration draft: Unicode identity / geometry / meaning invariant, five registries, Nine Runes, counterpart and morphology records, PAR-001 requirements; HOLD / UNSEALED, not implementation evidence. |
 | Engineering & Language Convergence Bridge | `docs/integration/ENGINEERING_LANGUAGE_CONVERGENCE_BRIDGE_2026-12-20.md` | Connects Run 11 engineering/Crucible evidence, AVINYA language architecture, UGIA-001, WP-05/LRE-001, SoulScript and kernel admission boundaries; explicitly separates recovered design, implementation, tests and authority. HOLD / UNSEALED. |
