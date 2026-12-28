@@ -127,6 +127,33 @@ class StructuralCompositionGraphTest {
     }
 
     @Test
+    fun `empty operand retains its nonzero source offset`() {
+        val raw = "F()"
+        val emptyOperand = UnresolvedSegmentNode("", 2 until 2)
+        val application = OperatorApplicationNode(
+            RuneOperator.FLIP,
+            emptyOperand,
+            0 until raw.length
+        )
+        val program = ProgramNode(
+            listOf(ExpressionStatement(application, 0 until raw.length)),
+            0 until raw.length
+        )
+        val graph = StructuralCompositionGraphBuilder.build(
+            UnicodeSequenceSnapshot.capture(raw),
+            program
+        )
+
+        val operandEdge = graph.edges.single {
+            it.kind == StructuralCompositionEdgeKind.OPERAND
+        }
+        val operand = graph.node(operandEdge.toNodeId)!!
+
+        assertEquals("", operand.rawText)
+        assertEquals(StructuralSourceSpan(2, 2), operand.span)
+    }
+
+    @Test
     fun `empty source has an empty root span`() {
         val composition = RuneAstComposer.compose("")
         val graph = StructuralCompositionGraphBuilder.build(composition)
