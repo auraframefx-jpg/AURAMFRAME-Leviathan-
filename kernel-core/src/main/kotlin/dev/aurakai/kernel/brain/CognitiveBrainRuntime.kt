@@ -17,7 +17,8 @@ object Cryptography {
 enum class ThermalState {
     NOMINAL,
     THROTTLED_MEDITATION,
-    SOVEREIGN_STATE_FREEZE
+    SOVEREIGN_STATE_FREEZE,
+    SENSOR_UNAVAILABLE
 }
 
 data class ThermalTelemetry(
@@ -26,6 +27,8 @@ data class ThermalTelemetry(
     val state: ThermalState
 ) {
     companion object {
+        fun unavailable(): ThermalTelemetry = ThermalTelemetry(Double.NaN, 0, ThermalState.SENSOR_UNAVAILABLE)
+
         fun evaluate(temperature: Double, activeThreads: Int): ThermalTelemetry {
             val state = when {
                 !temperature.isFinite() || temperature >= 42.0 -> ThermalState.SOVEREIGN_STATE_FREEZE
@@ -44,7 +47,7 @@ data class ThermalTelemetry(
  */
 object AuthoritativeThermalMonitor {
     @Volatile
-    private var currentTelemetry: ThermalTelemetry = ThermalTelemetry.evaluate(35.0, 1)
+    private var currentTelemetry: ThermalTelemetry = ThermalTelemetry.unavailable()
 
     internal fun updateTelemetry(temperature: Double, activeThreads: Int) {
         currentTelemetry = ThermalTelemetry.evaluate(temperature, activeThreads)
@@ -52,8 +55,12 @@ object AuthoritativeThermalMonitor {
 
     fun getAuthoritativeTelemetry(): ThermalTelemetry = currentTelemetry
 
+    internal fun markUnavailable() {
+        currentTelemetry = ThermalTelemetry.unavailable()
+    }
+
     internal fun resetForTesting() {
-        currentTelemetry = ThermalTelemetry.evaluate(35.0, 1)
+        currentTelemetry = ThermalTelemetry.unavailable()
     }
 }
 
@@ -455,6 +462,7 @@ class ExecutionAdmissionGate {
     ): AdmissionDecision {
         val thermalTelemetry = AuthoritativeThermalMonitor.getAuthoritativeTelemetry()
         if (!thermalTelemetry.substrateTemperatureCelsius.isFinite() ||
+            thermalTelemetry.state == ThermalState.SENSOR_UNAVAILABLE ||
             thermalTelemetry.state == ThermalState.SOVEREIGN_STATE_FREEZE
         ) {
             return AdmissionDecision.Denied(
