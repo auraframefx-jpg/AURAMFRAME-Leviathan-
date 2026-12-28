@@ -61,9 +61,15 @@ class VerificationGate(
         }
 
         return if (canPromote) {
+            val persistence = if (candidate.targetLevel.rank >= EpistemicLevel.L4_RUNTIME.rank) {
+                PersistenceDisposition.COMMIT
+            } else {
+                // L1-L3 evidence may be accepted as knowledge, but cannot create live runtime authority.
+                PersistenceDisposition.HOLD_AS_L1
+            }
             GateResult(
                 decision = OuroborosDecision.PROMOTE,
-                persistence = PersistenceDisposition.COMMIT,
+                persistence = persistence,
                 effectiveCandidate = candidate
             )
         } else {
