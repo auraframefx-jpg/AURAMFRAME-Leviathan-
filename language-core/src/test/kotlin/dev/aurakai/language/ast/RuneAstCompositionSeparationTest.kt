@@ -67,6 +67,6 @@ class RuneAstCompositionSeparationTest {
         )
 
         assertEquals("aЯG", graph.node("program/statement-0")!!.rawText)
-        assertTrue(graph.nodes.none { it.kind == CompositionNodeKind.OPERATOR_APPLICATION })
+        assertTrue(graph.nodes.none { it.kind == CompositionNodeKind.APPLICATION })
     }
 }
