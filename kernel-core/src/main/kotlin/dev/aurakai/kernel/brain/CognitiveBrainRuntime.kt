@@ -260,8 +260,7 @@ data class TriggerProposal(
     val actionType: String,
     val payloadDigest: String,
     val epochNonce: EpochNonce,
-    val snapshotBinding: SnapshotBinding? = null,
-    val isExecuted: Boolean = false
+    val snapshotBinding: SnapshotBinding? = null
 )
 
 class TriggerRouter {
@@ -276,8 +275,7 @@ class TriggerRouter {
             actionType = actionType,
             payloadDigest = payloadDigest,
             epochNonce = epochNonce,
-            snapshotBinding = snapshotBinding,
-            isExecuted = false
+            snapshotBinding = snapshotBinding
         )
     }
 }
@@ -465,12 +463,8 @@ class ExecutionAdmissionGate {
             )
         }
 
-        if (proposal.isExecuted) {
-            return AdmissionDecision.Denied(
-                "EXECUTION ADMISSION REFUSED [${KernelRefusalReason.ReplayAttackRejection.code}]: Proposal has already been executed.",
-                KernelRefusalReason.ReplayAttackRejection
-            )
-        }
+        // Replay protection is enforced by the kernel-owned atomic receipt/nonce ledger below.
+        // A proposal carries no caller-supplied execution state; admission is not execution.
 
         // Atomic Check-and-Consume Nonce & Receipt via AtomicReceiptLedger
         val consumptionRecord = try {
