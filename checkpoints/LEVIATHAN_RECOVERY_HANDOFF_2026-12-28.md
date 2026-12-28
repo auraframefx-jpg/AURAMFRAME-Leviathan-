@@ -66,3 +66,11 @@ Source revision 150f8fe67b0d5fe4d1f1dd77cd3acc61de94a481, under misc/scrapped-da
 - No mapping preserving all richer fields is demonstrated by the inspected thin repository. REPLACE is not append-only. Timestamp-based default IDs do not demonstrate uniqueness.
 - Disposition UNRESOLVED. Preserve structured model, filtering, reactive retrieval and adapter behavior as separate comparison items; do not infer implementation from model declarations. No source code changed.
 Next: locate remaining target equivalents and source consumers/mappers; compare before any consolidation. No build, test or runtime verification performed.
+
+## Memory scan — consciousness database and shared models
+Source revision 150f8fe67b0d5fe4d1f1dd77cd3acc61de94a481 under misc/scrapped-data/:
+- core-module/src/main/kotlin/dev/aurakai/auraframefx/core/consciousness/db/MemoryDao.kt: REPLACE insert, batch insert, update/delete, ID/key lookup, reactive all/type/text/importance queries.
+- same directory MemoryEntity.kt: sovereign_memories record with optional key, type, tags, importance, vector/dimensions, modality, related IDs and isEncrypted flag. Flag alone does not demonstrate encryption. MemoryType includes PROVENANCE.
+- domains/src/main/java/dev/aurakai/auraframefx/domains/cascade/utils/memory/MemoryManagerInterface.kt: annotation class, not a management interface.
+- same base models/InteractionEntry.kt: query, response, timestamp, optional agent type and relevance score.
+Disposition: UNRESOLVED. Compare with Nexus memory schema and target memory contracts; similar names do not establish identical storage or migration. No source code changes, build or tests.
