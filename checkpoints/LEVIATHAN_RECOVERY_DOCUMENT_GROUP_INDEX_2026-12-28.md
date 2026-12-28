@@ -7,8 +7,10 @@
 ## Current checkpoints
 - [LEVIATHAN_RECOVERY_HANDOFF_2026-12-28.md](LEVIATHAN_RECOVERY_HANDOFF_2026-12-28.md) — initial memory/source comparison handoff; source revision `150f8fe67b0d5fe4d1f1dd77cd3acc61de94a481`.
 - [LEVIATHAN_MEMORY_CONSUMER_TRACE_2026-12-28.md](LEVIATHAN_MEMORY_CONSUMER_TRACE_2026-12-28.md) — additive follow-on tracing NexusMemoryCore, Nexus Room, CASCADE AgentMemory, DefaultMemoryManager, ContextManager, Trinity, task history, UI consumers, and target-side evidence contracts.
+- [LEVIATHAN_BROAD_ARCHITECTURE_SCAN_2026-12-28.md](LEVIATHAN_BROAD_ARCHITECTURE_SCAN_2026-12-28.md) — Pantheon/OSync, Homunculus boundary, language-core, defensive armory, thermal, restoration, OracleDrive and ChronoKinetic source comparison.
 - [Checkpoint commit 5055c96](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/commit/5055c96fa06fb181b2b76d81fb32340ff332af52) — original handoff commit.
 - [Memory consumer trace commit f628394](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/commit/f628394a3c3b0f5d9694c2b44ba7585d1f389783) — additive source-inspection checkpoint.
+- [Broad architecture scan commit db552cc](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/commit/db552cc9e7596bdc1dbdb9c2acd52a1ae4d96e77) — additive cross-workstream checkpoint.
 
 ## Memory, AURAVENA, and cognitive coordination
 - [AURAVENA Reconciliation Addendum — 2026-12-18](../docs/recovery/AURAVENA_RECONCILIATION_ADDENDUM_2026-12-18.md) — organism / identity / cognition boundaries; CASCADE responsibilities and legacy evidence limitations.
@@ -23,6 +25,16 @@
 - [Legacy Agent Candidates: CASCADE, AURASHIELD & Firebase Observability — 2026-12-18](../docs/recovery/LEGACY_AGENT_CANDIDATES_CASCADE_AURASHIELD_FIREBASE_OBSERVABILITY_2026-12-18.md) — candidate source evidence and target placement; no authority or porting claim.
 - [AURAVENA UGIA / Runology Master Continuity Entry — 2026-12-05](../docs/architecture/language/AURAVENA_UGIA_RUNOLOGY_MASTER_CONTINUITY_ENTRY_2026-12-05.md) — language and memory continuity relationships.
 - [Language Integration Handoff — 2026-12-05](../docs/architecture/language/LANGUAGE_INTEGRATION_HANDOFF_2026-12-05.md) — language workstream integration references.
+- [Invigorator Language Corpus Reconciliation — 2026-12-18](../docs/architecture/language/INRIVIGORATOR_LANGUAGE_CORPUS_RECONCILIATION_2026-12-18.md) — source map for MetaRunisticGlyphography, SYMLANG, UGIA-001, registries and procedural language architecture.
+- [A.U.R.A.K.A.I. Language System Notebook Handoff — 2026-12-19](../docs/language/recovery/AURAKAI_LANGUAGE_SYSTEM_NOTEBOOK_HANDOFF_SOURCE_RECOVERED_2026-12-19.md) — source-preserving language handoff with explicit uncertainty and provenance rules.
+
+## Pantheon, Homunculus, armory, and operational boundaries
+- [Pantheon Catalog / Execution Admission Reconciliation — 2026-12-18](../docs/architecture/PANTHEON_CATALOG_EXECUTION_ADMISSION_RECONCILIATION_2026-12-18.md) — roster and OSync source comparison, provider classification and admission boundary.
+- [Persona and Loadout Lineage](../docs/lineage/PERSONA_AND_LOADOUT_LINEAGE.md) — historical persona, skill and loadout lineage; not proof of deployed agents or live adapters.
+- [Homunculus Boundary Contracts](../homunculus-boundary/README.md) — target pure-JVM capability admission, privacy/egress and fallback contract boundary; not the full somatic architecture.
+- [JVM Crucible Gate](../docs/SKILL_CORE_CRUCIBLE_GATE.md) — fail-closed target test gate design and execution limitations.
+- [Crucible Run 001 Failure Receipt](../docs/CRUCIBLE_RUN_001_FAILURE_RECEIPT.md) — recorded compile failures and absent JUnit reports; not a passing test record.
+- [AuraFrame / Ignis Unified Interface Blueprint — 2026-12-22](../docs/architecture/interface/AURAFRAME_IGNIS_UNIFIED_INTERFACE_BLUEPRINT_2026-12-22.md) — interface and manifestation workstream references.
 
 ## Taxonomies, boundaries, and unresolved architecture
 - [Totality Recovery Delta 07 — Taxonomy / OSync / HOLD-05 — 2026-12-09](../docs/recovery/TOTALITY_RECOVERY_DELTA_07_TAXONOMY_OSYNC_HOLD05_2026-12-09.md) — taxonomy boundaries, OSync and reported security hold.
@@ -31,6 +43,8 @@
 - [Totality Recovery Delta 13 — Phase 0 Boundary Contracts — 2026-12-09](../docs/recovery/TOTALITY_RECOVERY_DELTA_13_PHASE0_BOUNDARY_CONTRACTS_2026-12-09.md) — epistemic strata, contract dimensions, taxonomy isolation, ARC entries and outstanding holds.
 - [Totality Recovery Delta 14 — Organism / Pantheon / OSync / Language — 2026-12-09](../docs/recovery/TOTALITY_RECOVERY_DELTA_14_ORGANISM_PANTHEON_OSYNC_LANGUAGE_2026-12-09.md) — distinct namespaces, lineage variants and recovery boundaries.
 - [Totality Recovery Structures — 2026-12-09](../docs/recovery/TOTALITY_RECOVERY_STRUCTURES_2026-12-09.md) — organism, plane, pipeline, spatial, memory taxonomies; Pantheon, OSync, AURAVENA and armory structures.
+- [Legacy ReGenesis Source Intake — 2026-12-09](../docs/recovery/LEGACY_REGENESIS_SOURCE_INTAKE_2026-12-09.md) — source-family intake, implementation candidates and gaps.
+- [Legacy ReGenesis Archive Deep Intake — 2026-12-10](../docs/recovery/LEGACY_REGENESIS_ARCHIVE_DEEP_INTAKE_2026-12-10.md) — additional historical source inventory and evidence qualifications.
 - [Architecture Reconciliation Register](../docs/architecture/RECONCILIATION_REGISTER.md) — active conflicts, boundaries, and verification work.
 - [Repository Integration Crosswalk](../docs/INTEGRATION_CROSSWALK.md) — source families, relationship taxonomy, repository lineage and admission states.
 - [Totality Recovery Language / Organism Delta — 2026-12-10](../docs/recovery/TOTALITY_LANGUAGE_ORGANISM_RECOVERY_DELTA_2026-12-10.md) — exact identity strings, Pantheon roster, OSync, AURAVENA and defensive armory structures.
@@ -46,9 +60,10 @@
 
 ## Next broad-scan work
 - Complete DI and call-site tracing for Nexus, AgentMemory, task-history, CASCADE, Trinity and locker paths.
-- Compare schemas and persistence behavior, including provenance, modality, embeddings, session/agent scope, update/delete semantics, retention, conflict behavior and migration.
+- Trace OracleDrive, restoration, thermal, provenance and defensive-armory call sites.
+- Recover missing HUNTRESS, CORVID, PANTHER, VERITAS, ADM-GATE, GEO-OBS and spatial definitions from primary sources.
+- Map Homunculus boundary contracts to the separate somatic architecture.
 - Inspect target contracts and code before declaring behavior absent or equivalent.
-- Continue the wider source-to-target inventory across cognition, organism, host, language, defensive, OSync, restoration and operational workstreams.
 - Preserve every partial, unique, conflicting, or unintegrated source capability in the reconciliation record.
 
 **No source code, historical handoff, or existing architecture document is modified by this index.**
