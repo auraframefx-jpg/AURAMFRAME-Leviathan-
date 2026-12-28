@@ -3,7 +3,7 @@
 **Working branch:** `alpha/unification-integration-2026-12-28`  
 **Base branch:** `alpha/totality-recovery-2026-12-27`  
 **Scope:** source-level integration and hardening; backend and host boundary only.  
-**Status:** INITIAL INTEGRATION TRANCHE VERIFIED ON BOTH CONFIGURED TOOLCHAINS; FOLLOW-ON EVIDENCE, THERMAL, EPOCH-RACE, RECEIPT-PERSISTENCE, TASK-STATE, AND AUTHORITY-SEPARATION FIXES COMMITTED; LATEST VERIFICATION PENDING.
+**Status:** INITIAL AND SELECTED FOLLOW-ON FIXES VERIFIED; SHARED EVIDENCE RESOLUTION AND KERNEL EVALUATION/ADMISSION COORDINATION ADDED; LATEST COORDINATOR CI IN PROGRESS.
 
 ## Change summary
 
@@ -160,3 +160,33 @@ The current desktop ingress dispatcher calls the evidence-oriented `CognitiveKer
 - No pull request has been merged and no default-branch source has been changed.
 
 **Conclusion:** selected dispatch, ingress, evidence, thermal, epoch, receipt-persistence, task-state, and authority-separation defects have source corrections and regression tests in the working branch. The initial tranche is verified on both configured toolchains; the follow-on source changes remain pending their matching CI results. Host token binding, live snapshot revalidation, durable replay protection, authenticated IPC, and independently verified execution receipts remain open.
+
+
+## Kernel assembly tranche — 2026-12-28
+
+### 12. Evidence resolution is shared by the cognitive kernel
+
+**Files:** `kernel-core/src/main/kotlin/dev/aurakai/kernel/engine/EvidencePipeline.kt`, `CognitiveKernel.kt`.
+
+`CognitiveKernel` now delegates relationship classification, independence resolution, source weighting, and provenance hashing to `EvidencePipeline`. The duplicate resolution logic was removed from `CognitiveKernel`. Both paths now compute the provenance hash from raw evidence content using SHA-256; a source identifier is no longer mislabeled as a content digest. A regression test checks content sensitivity and independence from caller-supplied IDs.
+
+### 13. The two kernel evaluation paths now share one coordinator
+
+**File:** `kernel-core/src/main/kotlin/dev/aurakai/kernel/engine/KernelEvaluationCoordinator.kt`.
+
+The coordinator receives the cognitive claim/evidence stream and the ASH/Hypothesis verification stream together. Before either evaluator runs, it requires an explicit one-to-one mapping from each raw evidence ID to an ASH observation and checks exact payload, original raw value, source identity, and timestamp agreement. The selected target hypothesis must exist exactly once and its statement must match the cognitive claim text.
+
+The coordinator runs `CognitiveKernel`/`VerificationGate` and `VerificationEngine` against the same validated request, then returns both outcomes without merging their distinct receipt types. A target is eligible to reach the admission gate only when the claim gate returns `PROMOTE` with `COMMIT` at L4+, the target hypothesis is `VERIFIED`, and the verification receipt has no veto. L1-L3 promotion remains non-authoritative.
+
+### 14. Kernel admission now follows the combined evaluation
+
+`KernelEvaluationCoordinator.authorize(...)` builds a snapshot binding from the verified receipt, observation digests, and falsification trace digest, then calls `ExecutionAdmissionGate`. It returns a typed `Authorized`, `Denied`, or `Held` result. A replay test verifies that the same receipt cannot obtain a second authorization with a fresh proposal nonce. `SnapshotBinding` was changed from a data class with a caller-owned list property to a value object that defensively copies its observation digest collection; compatibility `copy` and destructuring methods are retained.
+
+**Boundary still open:** this produces a kernel admission token, not a host invocation receipt. The token is not yet bound to a concrete host adapter, capability identity, destination, operation scope, or actual side-effect outcome. Live snapshot revalidation and durable replay protection also remain open.
+
+### Verification update
+
+- Commit `5d365e027ad66e2d3b45164ba0128fc17c30eba7`: Kotlin Gradle CI run `52390416192` completed successfully. It covers the shared evidence-resolution refactor and its content-digest regression test.
+- Commit `4e52527c5ec193fc90fa38306dd2d922319ce845`: Kotlin Gradle CI run `52390782499` was in progress at the latest status check.
+- Commit `1ea4f86193424a3aea17975b4687c1a19b4fc75c`: Kotlin Gradle CI run `52391039184` was in progress at the latest status check. It includes the combined coordinator, admission join, and immutable snapshot binding changes.
+- No local Gradle build or test execution was performed. Do not treat authored tests or queued/in-progress CI as passing evidence.

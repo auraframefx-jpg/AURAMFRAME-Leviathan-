@@ -191,4 +191,23 @@ class KernelEvaluationCoordinatorTest {
         val denied = assertIs<KernelAdmissionDecision.Denied>(replay)
         assertEquals(KernelRefusalReason.ReplayAttackRejection, denied.refusalReason)
     }
+    @Test
+    fun `snapshot binding defensively copies observation digests`() {
+        val callerOwnedDigests = mutableListOf("digest-a")
+        val binding = SnapshotBinding(
+            blueprintDigest = "blueprint",
+            observationDigests = callerOwnedDigests,
+            falsificationTraceDigest = "falsification",
+            snapshotDigest = "snapshot"
+        )
+
+        callerOwnedDigests.add("digest-b")
+        assertEquals(listOf("digest-a"), binding.observationDigests)
+        assertEquals(binding, binding.copy())
+
+        assertFailsWith<UnsupportedOperationException> {
+            (binding.observationDigests as MutableList<String>).add("digest-c")
+        }
+    }
+
 }
