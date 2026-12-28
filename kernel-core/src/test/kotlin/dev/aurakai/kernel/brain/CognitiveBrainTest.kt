@@ -83,8 +83,9 @@ class CognitiveBrainTest {
         }
 
         val policyGate = DefaultMetaInstructPolicyGate()
+        val payload = RawVisualPayload.ingest(byteArrayOf(1, 2, 3))
         val verdict = policyGate.evaluateIngestionPipeline(
-            payload = RawVisualPayload.ingest(byteArrayOf(1, 2, 3)),
+            payload = payload,
             assessment = assessment,
             corroborator = mismatchCorroborator,
             geminiContext = listOf("Location: Room A"),
@@ -92,6 +93,8 @@ class CognitiveBrainTest {
         )
 
         assertEquals(EvaluationVerdict.UNRESOLVED_QUARANTINE, verdict)
+        assertTrue(QuarantineRegistry.isQuarantined(assessment.targetPayloadDigest.value))
+        assertFalse(QuarantineRegistry.isQuarantined(payload.payloadDigest.value))
     }
 
     @Test
