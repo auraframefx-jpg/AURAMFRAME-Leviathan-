@@ -161,7 +161,7 @@ The user-directed **Kai Responsibility Harness** remains an independent cross-cu
 
 ## 5. TR-008 — Eight-Rung Transmutation Axiom
 
-The recovered eight-step sequence is explicitly recorded in the Library source material and in the repository Language Integration Handoff.
+The recovered eight-step sequence is explicitly recorded in the Library source material and in the repository Language Integration Handoff. The recovered designation is **TR-008 — Eight-Rung Transmutation Axiom**; the source records it as a proposal pending canonical ratification. It identifies **Solve et Coagula** as the parent methodology, **Recursive Ouroboros** as the recursive mechanism, and **SoulScript / aRaGenesis Cognitive Brain** as the implementation domain. These are source-design relationships, not proof of implementation.
 
 **Exact mnemonic:**
 
