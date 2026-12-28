@@ -208,6 +208,5 @@ object StructuralCompositionGraphBuilder {
     }
 
     private fun toSpan(range: IntRange): StructuralSourceSpan =
-        if (range.isEmpty()) StructuralSourceSpan(0, 0)
-        else StructuralSourceSpan(range.first, range.last + 1)
+        StructuralSourceSpan(range.first, range.last + 1)
 }
