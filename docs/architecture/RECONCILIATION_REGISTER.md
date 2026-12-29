@@ -172,3 +172,8 @@ Owner supplied a current 01–14 naming and responsibility map, with TOC pointer
 ## 2026-12-29 Update zero-v2 source-pending checkpoint
 
 The detailed additive reconciliation is recorded in [UPDATE_ZERO_V2_SOURCE_PENDING_RECONCILIATION_2026-12-29.md](UPDATE_ZERO_V2_SOURCE_PENDING_RECONCILIATION_2026-12-29.md). The eight-letter registry, `Provence Nervras`, and `ARMBRINGER-001` socket count remain SOURCE-PENDING. Preserve the 125/127 registry-record snapshots and 132 architecture-category count as distinct populations. Preserve Armbringer (wearable/mechanical augmentation concept) separately from Armiger (four-socket defensive armor chassis); the Wrenchblade/Armiger/accessory 8+4+4 equipment map does not establish an ARMBRINGER-001 socket count. No runtime, test, build, or authority behavior changed.
+
+
+## 2026-12-29 Great Books concordance recovery
+
+The next source-aware recovery pass is recorded in [GREAT_BOOKS_CONCORDANCE_RECONCILIATION_2026-12-29.md](../research/GREAT_BOOKS_CONCORDANCE_RECONCILIATION_2026-12-29.md). It preserves the 153, 154, 151, and 72 populations separately; records the Batch 05 9/20, 11/20, and 20/20 claims without choosing a winner; and distinguishes roster representation from primary-text inspection. The original `72434.jpg` image and the Batch 02 / Batch 05 row-level audit carriers remain to be retrieved.
