@@ -16,9 +16,12 @@ Suggested resume instruction:
 
 | Record | Date | Scope | Status |
 |---|---|---|---|
-| [IGNĪS-ZĒRØ Unification Addendum](SESSION_2026-12-18_IGNIS_ZERO_UNIFICATION_ADDENDUM.md) | 2026-12-18 | Top-level build identity, ÆRexilium engine, lineage/consolidation rule, Trifecta Vultus, three Ignitions, strata, stance alignment, open reconciliation items | User-provided architecture capture; not implementation evidence |\n| [Architecture Presentation & Conversation Recovery](SESSION_2026-12-18_ARCHITECTURE_PRESENTATION_HANDOFF.md) | 2026-12-18 | Architecture map, Catalyst/Mystic Weapon direction, casting-card examples, Crucible, Conference Room, continuity recovery | User-directed summary; not verbatim transcript |
+| [IGNĪS-ZĒRØ Unification Addendum](SESSION_2026-12-18_IGNIS_ZERO_UNIFICATION_ADDENDUM.md) | 2026-12-18 | Top-level build identity, ÆRexilium engine, lineage/consolidation rule, Trifecta Vultus, three Ignitions, strata, stance alignment, open reconciliation items | User-provided architecture capture; not implementation evidence |
+| [Architecture Presentation & Conversation Recovery](SESSION_2026-12-18_ARCHITECTURE_PRESENTATION_HANDOFF.md) | 2026-12-18 | Architecture map, Catalyst/Mystic Weapon direction, casting-card examples, Crucible, Conference Room, continuity recovery | User-directed summary; not verbatim transcript |
 
-| [Functional Architecture & Skill Cross-Reference](SESSION_2026-12-29_FUNCTIONAL_SKILL_CROSSWALK.md) | 2026-12-29 | Behavior-first architecture map, skill-native capability model, K01–K04 utility crosswalk, structural transformation pair, continuity boundaries, open conflicts, and kernel-first retrieval sequence | Structured session reconstruction; design/source status kept separate from implementation |\n\nAdd new dated records rather than overwriting previous session records. Keep this index current.
+| [Functional Architecture & Skill Cross-Reference](SESSION_2026-12-29_FUNCTIONAL_SKILL_CROSSWALK.md) | 2026-12-29 | Behavior-first architecture map, skill-native capability model, K01–K04 utility crosswalk, structural transformation pair, continuity boundaries, open conflicts, and kernel-first retrieval sequence | Structured session reconstruction; design/source status kept separate from implementation |
+
+Add new dated records rather than overwriting previous session records. Keep this index current.
 
 ## What continuity can and cannot restore
 
