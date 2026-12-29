@@ -352,7 +352,7 @@ class RegistryValidatorContractTest {
     }
 
     @Test
-    fun `fractional precision beyond binary Double is rejected by the schema`() {
+    fun `fractional precision beyond binary Double is explicitly rejected`() {
         val source = registry().replaceFirst(
             "verified_mappings_count: 18",
             "verified_mappings_count: 15.0000000000000001",
@@ -360,8 +360,9 @@ class RegistryValidatorContractTest {
         val report = validate(source)
 
         assertTrue(report.findings.any {
-            it.id.startsWith("STRUCT-SCHEMA-") &&
-                it.sourcePath.endsWith("/verified_mappings_count")
+            it.id.startsWith("REG-COUNT-INTEGRAL-") &&
+                it.sourcePath.endsWith("/verified_mappings_count") &&
+                it.observed == "15.0000000000000001"
         })
         assertFalse(report.findings.any { it.id == "REG-COUNTERPART-001" })
         assertEquals("NONE", report.authorityEffect)
