@@ -1,0 +1,29 @@
+package dev.aurakai.language
+
+/**
+ * Explicit composition classification attached to an exact symbol identity.
+ *
+ * This is not lexical meaning, geometric projection, or function inheritance.
+ * A DOCUMENTED_CLAIM requires matching source provenance. Missing provenance
+ * remains absent rather than being synthesized from legacy enum text.
+ */
+enum class RuneCompositionKind {
+    ATOMIC,
+    COMPOUND
+}
+
+data class RuneCompositionClassification(
+    val subject: RuneSymbolIdentity,
+    val kind: RuneCompositionKind,
+    val status: MappingEpistemicStatus,
+    val sourceCitation: RuneSourceCitation? = null
+) {
+    init {
+        require(status != MappingEpistemicStatus.DOCUMENTED_CLAIM || sourceCitation != null) {
+            "DOCUMENTED_CLAIM composition classification requires explicit provenance."
+        }
+        require(sourceCitation == null || sourceCitation.status == status) {
+            "Citation status must match the composition classification status."
+        }
+    }
+}
