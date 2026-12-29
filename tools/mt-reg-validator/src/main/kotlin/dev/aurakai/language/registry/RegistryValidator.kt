@@ -157,10 +157,26 @@ class MtRegistryValidator(
     private fun validateRegistry(root: JsonNode, findings: MutableList<ValidationFinding>) {
         val base = "/specification_registry/reg_02_04_runes_and_operators"
         val counts = root.at("$base/system_count")
-        val core = exactInteger(counts.path("core_runes_of_the_clear"))
-        val operators = exactInteger(counts.path("directional_workflow_operators"))
-        val synthetic = exactInteger(counts.path("synthetic_runes"))
-        val total = exactInteger(counts.path("total_system_count"))
+        val core = exactInteger(
+            counts.path("core_runes_of_the_clear"),
+            "$base/system_count/core_runes_of_the_clear",
+            findings,
+        )
+        val operators = exactInteger(
+            counts.path("directional_workflow_operators"),
+            "$base/system_count/directional_workflow_operators",
+            findings,
+        )
+        val synthetic = exactInteger(
+            counts.path("synthetic_runes"),
+            "$base/system_count/synthetic_runes",
+            findings,
+        )
+        val total = exactInteger(
+            counts.path("total_system_count"),
+            "$base/system_count/total_system_count",
+            findings,
+        )
         if (core != null && operators != null && synthetic != null && total != null) {
             val expectedTotal = core.add(operators).add(synthetic)
             if (total != expectedTotal) {
@@ -194,7 +210,11 @@ class MtRegistryValidator(
         }
 
         val counterpart = root.at("$base/counterpart_registry")
-        val declared = exactInteger(counterpart.path("verified_mappings_count"))
+        val declared = exactInteger(
+            counterpart.path("verified_mappings_count"),
+            "$base/counterpart_registry/verified_mappings_count",
+            findings,
+        )
         val mappings = counterpart.path("mappings")
         if (declared != null && mappings.isArray) {
             val actual = BigInteger.valueOf(mappings.size().toLong())
@@ -349,6 +369,30 @@ class MtRegistryValidator(
                 "Registry authority effect must remain NONE."
             )
         }
+    }
+
+    /**
+     * Convert integral numeric values exactly and explicitly reject fractional count values.
+     * This check is independent of the JSON Schema implementation's integer-type coercion.
+     */
+    private fun exactInteger(
+        node: JsonNode,
+        path: String,
+        findings: MutableList<ValidationFinding>,
+    ): BigInteger? {
+        val value = exactInteger(node)
+        if (node.isNumber && value == null) {
+            findings += finding(
+                "REG-COUNT-INTEGRAL-${stableId(path)}",
+                ValidationPass.REGISTRY,
+                FindingSeverity.ERROR,
+                path,
+                node.toString(),
+                "exact integral numeric value",
+                "Count is fractional; the original numeric value was preserved without rounding.",
+            )
+        }
+        return value
     }
 
     /** Convert schema-valid integral JSON numbers exactly, without narrowing large values. */
