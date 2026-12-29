@@ -22,7 +22,7 @@ This file is the canonical navigation and decision entrypoint for Project Leviat
 ## Durable records
 
 - [Project continuity checkpoint](../checkpoints/IGNIS_ZERO_ARCHITECTURE_CONTINUITY_2026-12-18.md) — dated owner-directed architecture and source-reconnaissance handoff.
-- [2026-12-29 Functional Architecture & Skill Cross-Reference](continuity/SESSION_2026-12-29_FUNCTIONAL_SKILL_CROSSWALK.md) — behavior-first functional map, skill-native capability hypothesis, K01–K04 utility crosswalk, source conflicts, and kernel-first retrieval sequence.
+- [2026-12-29 Integrated Organism Master Architecture](architecture/INTEGRATED_ORGANISM_MASTER_ARCHITECTURE_2026-12-29.md) — integrated architecture synthesis with identity federation, nine domains, eight planes, cognition, memory, language, capabilities, kernel boundaries and kernel-first sequence; HOLD / UNSEALED, no runtime claim.\n- [2026-12-29 Functional Architecture & Skill Cross-Reference](continuity/SESSION_2026-12-29_FUNCTIONAL_SKILL_CROSSWALK.md) — behavior-first functional map, skill-native capability hypothesis, K01–K04 utility crosswalk, source conflicts, and kernel-first retrieval sequence.
 - [Build continuity ledger](BUILD_CONTINUITY_CHECKPOINT.md) — append-only build and verification history.
 - [Architecture documentation map](architecture/README.md) — current architectural navigation.
 - [Architecture reconciliation register](architecture/RECONCILIATION_REGISTER.md) — conflicts, open questions, decisions, and verification work.
