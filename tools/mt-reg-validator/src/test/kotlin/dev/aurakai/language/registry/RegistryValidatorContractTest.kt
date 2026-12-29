@@ -446,4 +446,28 @@ class RegistryValidatorContractTest {
         })
     }
 
+    @Test
+    fun `schema compilation failure returns a blocking report with source digest`() {
+        val source = registry()
+        val invalidPatternSchema = """{"type":"object","properties":{"value":{"type":"string","pattern":"["}}}"""
+
+        val report = MtRegistryValidator().validate(source, invalidPatternSchema)
+
+        val finding = report.findings.single { it.id == "STRUCT-SCHEMA-001" }
+        assertEquals(ValidationDisposition.REJECTED, report.disposition)
+        assertEquals(ValidationPass.STRUCTURAL, finding.pass)
+        assertEquals(FindingSeverity.BLOCKER, finding.severity)
+        assertEquals("schema", finding.sourcePath)
+        assertTrue(finding.observed.startsWith("JSON Schema compilation/evaluation failure:"))
+        assertEquals(
+            java.security.MessageDigest.getInstance("SHA-256")
+                .digest(source.toByteArray(Charsets.UTF_8))
+                .joinToString("") { "%02x".format(it) },
+            report.sourceSha256,
+        )
+        assertEquals("NONE", report.authorityEffect)
+        assertTrue(report.findings.all { it.authorityEffect == "NONE" })
+        assertFalse(report.findings.any { it.id == "SEM-PROVENANCE-001" })
+    }
+
 }
