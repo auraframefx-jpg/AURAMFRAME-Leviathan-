@@ -76,9 +76,21 @@ class MtRegistryValidator(
             return report(root, findings, sourceDigest)
         }
 
-        val jsonSchema = JsonSchemaFactory.getInstance(SpecVersion.VersionFlag.V202012)
-            .getSchema(schema)
-        jsonSchema.validate(root).forEachIndexed { index, message ->
+        val schemaMessages = try {
+            val jsonSchema = JsonSchemaFactory.getInstance(SpecVersion.VersionFlag.V202012)
+                .getSchema(schema)
+            jsonSchema.validate(root)
+        } catch (e: Exception) {
+            findings += finding(
+                "STRUCT-SCHEMA-001", ValidationPass.STRUCTURAL, FindingSeverity.BLOCKER,
+                "schema",
+                "JSON Schema compilation/evaluation failure: ${e.message ?: e.javaClass.simpleName}",
+                "schema compiles and evaluates successfully",
+                "Schema processing failed; the source and schema were not modified."
+            )
+            return report(root, findings, sourceDigest)
+        }
+        schemaMessages.forEachIndexed { index, message ->
             findings += finding(
                 "STRUCT-SCHEMA-${(index + 1).toString().padStart(3, '0')}",
                 ValidationPass.STRUCTURAL, FindingSeverity.ERROR,
