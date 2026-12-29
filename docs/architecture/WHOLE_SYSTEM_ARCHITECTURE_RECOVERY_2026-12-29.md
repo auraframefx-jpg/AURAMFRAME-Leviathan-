@@ -566,3 +566,16 @@ The interval from successful token issuance to host effect is therefore **OPEN /
 The broader lifecycle `DISCOVERY → CANDIDATE → EVALUATION → ADMISSION → EXECUTION → OBSERVATION → VERIFICATION → RECORD` remains a system-level architecture view. `ExecutionAdmissionGate.authorize` implements only the admission decision and one-time consumption portion. It does not implement the entire lifecycle.
 
 **Disposition:** source-read, not executed; no test or runtime verification claim. No code, test, build, runtime, or authority behavior changed by this documentation entry.
+
+
+### 15.9 Bounded consumer trace at the inspected repository tip
+
+A bounded repository code search for `AuthorizedActionToken` and `ExecutionAdmissionGate`, followed by source reads, identifies the following:
+
+- `kernel-core/src/main/kotlin/dev/aurakai/kernel/pulse/AuraPulseContracts.kt` defines `AuraPulseGate.executeAdmittedProposal(proposal, receipt)`. It calls `admissionGate.authorize(...)`, returns the token on `Authorized`, and throws on `Denied`. Despite the method name, this method returns an admission token; the inspected method body does not perform the host effect.
+- `tools/desktop_kernel_client.py` defines Python data classes mirroring proposal, snapshot binding, consumption record, token, and admission decision structures. Its visible methods build a proposal payload and parse an admission response. It does not contain a host-effect executor or token-verification method in the inspected file.
+- `docs/DESKTOP_ORCHESTRATION_CONTRACT.md` describes the intended Python-host/Kotlin-kernel IPC contract and says side effects require a token. It is a specification, not proof that a concrete executor enforces the contract.
+- `docs/architecture/PANTHEON_CATALOG_EXECUTION_ADMISSION_RECONCILIATION_2026-12-18.md` already records ADMIT-02 (no live authoritative snapshot recomputation in `authorize`) and ADMIT-03 (no explicit host-side token audience, operation scope, expiry, or live-state revalidation in token shape).
+- `CONTINUED_WORK_AND_CHECKPOINTS.md` contains a historical statement describing the gate as a “TOCTOU fix.” The inspected gate body does not re-read thermal state or recompute a live snapshot immediately before downstream host effect. Treat that older phrase as a historical claim requiring qualification, not proof that the full token-to-effect interval is closed.
+
+This is a bounded source/search pass, not proof that no other consumer exists anywhere in the repository. The next pass must enumerate all token references and inspect each host adapter / executor and its tests. Until then the token-to-host-effect interval remains OPEN / SOURCE-PENDING.
