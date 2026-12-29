@@ -84,6 +84,26 @@ class RuneCompositionClassificationTest {
     }
 
     @Test
+    fun `unresolved status rejects atomic and compound classifications`() {
+        val subject = RuneSymbolIdentity.capture("KaIRiRos")
+
+        assertThrows(IllegalArgumentException::class.java) {
+            RuneCompositionClassification(
+                subject = subject,
+                kind = RuneCompositionKind.ATOMIC,
+                status = MappingEpistemicStatus.UNRESOLVED
+            )
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            RuneCompositionClassification(
+                subject = subject,
+                kind = RuneCompositionKind.COMPOUND,
+                status = MappingEpistemicStatus.UNRESOLVED
+            )
+        }
+    }
+
+    @Test
     fun `unresolved classification stays unresolved without a mapping`() {
         val unresolved = RuneCompositionClassification(
             subject = RuneSymbolIdentity.capture("KaIRiRos"),
