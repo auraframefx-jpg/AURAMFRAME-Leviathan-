@@ -481,3 +481,88 @@ Proceed in this order:
 - NULLA POTESTAS SE IPSAM VERIFICAT.
 
 **Final disposition:** HOLD / UNSEALED · AUTHORITY_EFFECT: NONE · NAMING_FREEZE: ACTIVE. This map is a recovery index and working architecture view. It does not seal names, resolve source conflicts, authorize execution, or claim that the full organism is implemented.
+
+
+## 15. Source-read admission gate: ExecutionAdmissionGate.authorize
+
+**Source:** `kernel-core/src/main/kotlin/dev/aurakai/kernel/brain/CognitiveBrainRuntime.kt`  
+**Inspected ref:** `93a8d807fe0de5f193b01665eac7b9d20a330bc7`  
+**Observed blob:** `0c6b0b419ebfb05c5fa1439bebe68b14efcbbc97`  
+**Evidence status:** REPOSITORY-OBSERVED / SOURCE-READ. The file was read; this pass did not execute it or run tests.
+
+### 15.1 Exact responsibility
+
+`ExecutionAdmissionGate.authorize(proposal: TriggerProposal, receipt: VerificationReceipt, characterTensor: CharacterTensor? = null)` is the admission decision point. It returns the sealed `AdmissionDecision`:
+- `Authorized(token: AuthorizedActionToken)`;
+- `Denied(reason, refusalReason)`.
+
+The first failed condition returns a denial. The function is the admission step only. It does not perform discovery, host execution, or post-effect host verification.
+
+### 15.2 Ordered checks and first-failure behavior
+
+1. Read `AuthoritativeThermalMonitor.getAuthoritativeTelemetry()`. Deny if temperature is non-finite or the monitor state is `SOVEREIGN_STATE_FREEZE`.
+2. Deny if `QuarantineRegistry.isQuarantined(proposal.payloadDigest)`.
+3. Deny if `KernelEpochManager.isNonceFromActiveEpoch(proposal.epochNonce)` is false.
+4. Deny if `receipt.vetoExecuted` or `receipt.payloadDigest != proposal.payloadDigest`.
+5. Deny if no value in `receipt.results` equals `VerificationStatus.VERIFIED`. At least one verified hypothesis result is sufficient; the function does not require every result to be VERIFIED.
+6. Deny if `proposal.snapshotBinding` is null.
+7. Deny if snapshot digest differs from proposal payload digest, blueprint digest differs from receipt payload digest, falsification trace digest is blank, or observation digests are empty.
+8. Deny if `proposal.isExecuted`.
+9. Call `AtomicReceiptLedger.getInstance().consume(receipt.id, proposal.epochNonce)`. A `ConstitutionalViolationException` becomes a replay denial.
+10. If consumption succeeds, mint `AuthorizedActionToken(actionType, payloadDigest, consumptionRecord)` and return `Authorized`.
+
+The receipt digest must also equal the proposal digest, so the blueprint digest check is against that same receipt digest. The check is not a requirement that every hypothesis result match a separate model.
+
+### 15.3 Thermal semantics
+
+`ThermalTelemetry.evaluate` assigns:
+- `SOVEREIGN_STATE_FREEZE` for non-finite temperature or temperature >= 42.0°C;
+- `THROTTLED_MEDITATION` for temperature >= 39.0°C below freeze;
+- `NOMINAL` otherwise.
+
+At throttle, active parsing threads are forced to 1. `authorize` denies only non-finite temperature or the freeze state. It does not deny the throttle state.
+
+Temperature is read once, at the start of `authorize`; the function does not re-read it before token issuance.
+
+### 15.4 Authoritative state and ignored inputs
+
+- Temperature is read from the kernel-owned `AuthoritativeThermalMonitor`, not directly from an `authorize` caller-supplied temperature.
+- Quarantine is read from `QuarantineRegistry`, not a caller boolean.
+- Epoch validity is read from `KernelEpochManager`.
+- `characterTensor` is accepted but never read in `authorize`.
+- `SixWAsymmetryVector` and `FourModelIdentityDiscriminator` are declared in this file but are not invoked by `authorize`.
+
+Character scoring therefore neither admits nor refuses at this function boundary.
+
+### 15.5 Token contents and single-use consumption
+
+The gate consumes the receipt ID and epoch nonce through `AtomicReceiptLedger` before issuing the token. The token carries:
+- action type;
+- payload digest;
+- receipt consumption record.
+
+It does not carry the temperature reading, epoch value, or snapshot binding. The token is evidence of this admission result and consumption record; it is not proof that a downstream host effect occurred or was verified.
+
+### 15.6 Legacy overload and boolean wrapper
+
+The three-argument `evaluateAdmission(proposal, receipt, characterTensor)` maps `Authorized` to `true` and `Denied` to `ConstitutionalViolationException`.
+
+The legacy overload with caller-supplied `ThermalTelemetry` and `isQuarantined`:
+- if `isQuarantined` is true, attempts `QuarantineRegistry.bindReceiptProposal`; it does not clear quarantine;
+- only pushes caller telemetry into the authoritative monitor when temperature is non-finite or state is freeze;
+- does not allow a caller-supplied cool reading to downgrade an existing authoritative freeze;
+- then delegates to the boolean wrapper.
+
+The implementation comment mentions freeze or throttle, but the actual condition checks non-finite temperature or `SOVEREIGN_STATE_FREEZE`; it does not update the monitor for throttle alone.
+
+### 15.7 Open post-admission interval
+
+The function does not re-check thermal state, quarantine, epoch, or snapshot after issuing the token. It does not establish what a downstream executor must revalidate, whether tokens expire, how a token is bound to a host/process, or how a host effect is acknowledged and independently verified.
+
+The interval from successful token issuance to host effect is therefore **OPEN / SOURCE-PENDING**. Required next audit: trace every consumer of `AuthorizedActionToken`, identify the host executor boundary, establish token lifetime/replay behavior at that boundary, and determine whether the executor revalidates the relevant state or verifies the actual effect. Do not infer a race exploit or a mitigation without tracing those consumers.
+
+### 15.8 Scope correction to the lifecycle diagram
+
+The broader lifecycle `DISCOVERY → CANDIDATE → EVALUATION → ADMISSION → EXECUTION → OBSERVATION → VERIFICATION → RECORD` remains a system-level architecture view. `ExecutionAdmissionGate.authorize` implements only the admission decision and one-time consumption portion. It does not implement the entire lifecycle.
+
+**Disposition:** source-read, not executed; no test or runtime verification claim. No code, test, build, runtime, or authority behavior changed by this documentation entry.
