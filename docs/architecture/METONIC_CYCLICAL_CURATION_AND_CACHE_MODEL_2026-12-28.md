@@ -276,3 +276,110 @@ RECURRENCE ≠ EXACT REPETITION
 The next valid step is a source-backed interface crosswalk against the current branch, not direct integration into the kernel or memory stores.
 
 **Working principle:** Capture first. Preserve context. Organize afterward. Verify before promoting.
+
+
+## 11. Metonic Contemplation — 19-stage curation cycle
+
+**Model ID:** METONIC-CURATION-001 / 19-STAGE PROFILE  
+**Status:** PROPOSED / HOLD / UNSEALED
+
+The 19 stages below are micro-responsibilities within one curation cycle. They are not nineteen independent agents, nineteen mandatory services, or nineteen new authority gates. A single implementation may combine stages where contracts permit, but it must preserve their logical distinctions and observable outcomes.
+
+The cycle is event-driven or scheduled according to operational need. The number 19 is a conceptual organizing structure inspired by the Metonic cycle; it does not impose a 19-unit timer or claim that software behavior follows lunar astronomy.
+
+| No. | Micro-stage | Realistic system operation | Output / handoff |
+|---:|---|---|---|
+| 01 | **Receive** | Accept an event, file, message, repository change, observation, or user request through an authorized input. | Received item and intake event |
+| 02 | **Identify** | Determine source identity, source type, locator, revision, and available ownership/custody metadata. Preserve unknowns. | Source identity envelope |
+| 03 | **Snapshot** | Preserve original bytes or a durable immutable source reference before transformation; compute a digest for the specified representation where feasible. | Source snapshot and digest metadata |
+| 04 | **Timestamp** | Record capture time separately from source event time; retain timezone, clock source, and uncertainty where available. | Temporal metadata |
+| 05 | **Validate format** | Check readability, encoding, schema, file integrity, and supported media structure without treating syntactic validity as factual truth. | Format assessment; valid, partial, or rejected intake |
+| 06 | **Segment** | Divide content into retrievable units while retaining parent document, offsets, sequence, and contextual boundaries. | Source-linked segments |
+| 07 | **Extract** | Extract literal text, fields, entities, events, code symbols, and explicit claims without silently converting inference into source content. | Typed observations |
+| 08 | **Normalize safely** | Apply declared parsing or normalization for indexing while preserving original literals, Unicode identity, casing, and transformation metadata. | Derived normalized representation |
+| 09 | **Resolve references** | Link mentions to candidate records, versions, files, components, and prior events; retain ambiguity and competing matches. | Candidate reference links |
+| 10 | **Classify** | Assign provisional record kind, topic, sensitivity/access class, freshness, and evidence status using explicit policies. | Classified record; no authority promotion |
+| 11 | **Index** | Update lexical, structural, temporal, semantic, and relationship indexes as supported by available infrastructure. | Searchable index entries resolving to sources |
+| 12 | **Cache** | Place source references and permitted working representations into bounded cache roles under capacity, retention, and access rules. | Cache entries and placement metadata |
+| 13 | **Retrieve** | Gather relevant records across permitted stores for a defined query, task, time window, or unresolved gap. | Retrieval set with source references |
+| 14 | **Correlate** | Compare records by identity, version, time, sequence, content, and explicit relationships; distinguish duplicates, near-duplicates, corroboration, and conflict. | Relationship and conflict candidates |
+| 15 | **Recompose** | Assemble source-linked pieces into a structured working record, timeline, graph, or task context without overwriting originals. | Structured composition |
+| 16 | **Derive insight candidates** | Generate candidate patterns, explanations, anomalies, dependencies, and questions from the composition; attach supporting and contrary evidence. | Candidate insights with lineage |
+| 17 | **Challenge and verify** | Test candidate claims against source records, alternative explanations, missing evidence, reproducible checks, and independent verification procedures. | Verified, rejected, or unresolved findings |
+| 18 | **Commit curated record** | Persist the composition and verification outcome as a new versioned derived record; preserve conflicts, rejected candidates, and links to source snapshots. | Curated record and audit trail |
+| 19 | **Reconcile and schedule next cycle** | Review unresolved gaps, stale references, cache pressure, retention actions, refresh needs, and follow-up triggers; queue the next bounded cycle. | Reconciliation report and next-cycle work queue |
+
+### 11.1 Stage transitions and feedback
+
+The nominal progression is:
+
+```text
+01 RECEIVE
+ → 02 IDENTIFY
+ → 03 SNAPSHOT
+ → 04 TIMESTAMP
+ → 05 VALIDATE FORMAT
+ → 06 SEGMENT
+ → 07 EXTRACT
+ → 08 NORMALIZE SAFELY
+ → 09 RESOLVE REFERENCES
+ → 10 CLASSIFY
+ → 11 INDEX
+ → 12 CACHE
+ → 13 RETRIEVE
+ → 14 CORRELATE
+ → 15 RECOMPOSE
+ → 16 DERIVE INSIGHT CANDIDATES
+ → 17 CHALLENGE AND VERIFY
+ → 18 COMMIT CURATED RECORD
+ → 19 RECONCILE / SCHEDULE
+       ↘ bounded feedback to the earliest relevant stage
+```
+
+Feedback is not restricted to stage 19. Examples:
+- A source identity ambiguity at 09 may return to 02 for better source metadata.
+- A parsing failure at 05 may return to intake with a format-specific handling request.
+- A missing source discovered at 17 may create a retrieval task for 13, or a new authorized intake at 01.
+- A contradiction found at 14 or 17 must remain visible in the composed record at 15 and the persisted record at 18.
+- Cache pressure at 19 may request eviction or compaction under policy, but may not silently delete durable source evidence.
+- A changed source revision creates a new source snapshot/version; it does not rewrite the historical snapshot.
+
+Each feedback action must be bounded, traceable, and protected against endless reprocessing. The scheduler should record the reason for re-entry, the originating stage, attempt identity, retry budget, and terminal disposition.
+
+### 11.2 Stage contract
+
+Every stage should expose, conceptually:
+- **Input:** typed record or event references and required context;
+- **Operation:** one declared responsibility;
+- **Output:** a versioned result or explicit no-op/rejection/unresolved result;
+- **Provenance:** source and transformation lineage;
+- **Failure behavior:** retryable, terminal, partial, or unresolved classification;
+- **Resource policy:** bounded memory, time, concurrency, and storage use where applicable.
+
+A stage may not claim success merely because it emitted output. Stage completion means its declared operation completed and its result was recorded; factual verification is handled separately at stage 17.
+
+### 11.3 Three independent clocks
+
+The model may observe three kinds of timing without conflating them:
+
+1. **Source/event clock:** when the underlying event or source claims something happened.
+2. **Processing clock:** when this system received, transformed, indexed, cached, or recomposed it.
+3. **Reconciliation clock:** when the system schedules freshness review, cache maintenance, conflict review, or a new curation pass.
+
+The Metonic analogy concerns comparison and reconciliation among independent cycles. It does not define any of these clocks' actual durations. Their periods, deadlines, freshness thresholds, and drift tolerances must be measured and configured from system requirements.
+
+### 11.4 Explicit non-equivalences
+
+```text
+19 STAGES ≠ 19 AGENTS
+19 STAGES ≠ 19 AUTHORITY GATES
+STAGE COMPLETION ≠ FACTUAL VERIFICATION
+CACHE PLACEMENT ≠ TRUST PROMOTION
+INDEX MATCH ≠ IDENTITY RESOLUTION
+CORRELATION ≠ CAUSATION
+INSIGHT CANDIDATE ≠ VERIFIED FINDING
+VERIFIED FINDING ≠ EXECUTION AUTHORIZATION
+CYCLE RECONCILIATION ≠ SOURCE REWRITE
+```
+
+This 19-stage profile is a proposed decomposition of METONIC-CURATION-001. It does not create or modify kernel APIs, ASH contracts, OSync dispatch policy, KAIROS lifecycle states, TR-008, admission controls, or existing memory schemas.
