@@ -182,3 +182,8 @@ The next source-aware recovery pass is recorded in [GREAT_BOOKS_CONCORDANCE_RECO
 ## 2026-12-29 Enoch fragment provenance audit
 
 The bounded scholarly-source audit is recorded in [ENOCH_FRAGMENT_PROVENANCE_AUDIT_2026-12-29.md](../research/ENOCH_FRAGMENT_PROVENANCE_AUDIT_2026-12-29.md). Justnes and Elgvin report the F.124–F.126 Enoch cluster as classified by editors as modern forgeries; their detailed case study is F.125. The note keeps scholarly findings separate from project-specific symbolic interpretation and does not claim a separate technical analysis of F.124 and F.126.
+
+
+## 2026-12-29 Whole-system architecture recovery
+
+The cross-system map is recorded in [WHOLE_SYSTEM_ARCHITECTURE_RECOVERY_2026-12-29.md](WHOLE_SYSTEM_ARCHITECTURE_RECOVERY_2026-12-29.md). It consolidates organism identity, aRaGenesis and kernel boundaries, cognitive lifecycle and six organism jobs, AURAVENA/CASCADE/EVEs/NOVA, NIRVANA/MEMORIA and Spiritual Chain, nervous-system/Current/MeridianSync transport, Homunculus embodiment, MetaRunisticGlyphography/SYMLANG/UGIA-001, Materia and armatures, research/evidence workstreams, admission/verification boundaries, and the no-UI Megazord extraction map. Conceptual, architectural, and implementation lineages remain separate. All source conflicts and unresolved identities/counts remain open; no implementation claim is made without source-path and verification evidence. Documentation-only update; no code, tests, build configuration, runtime, or authority behavior changed.
