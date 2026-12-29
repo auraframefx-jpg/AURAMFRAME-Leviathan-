@@ -23,6 +23,9 @@ data class RuneCompositionClassification(
         require(status != MappingEpistemicStatus.DOCUMENTED_CLAIM || sourceCitation != null) {
             "DOCUMENTED_CLAIM composition classification requires explicit provenance."
         }
+        require(status != MappingEpistemicStatus.UNRESOLVED || kind == RuneCompositionKind.UNCLASSIFIED) {
+            "UNRESOLVED composition must remain UNCLASSIFIED; unresolved symbols cannot be mapped as atomic or compound."
+        }
         require(sourceCitation == null || sourceCitation.status == status) {
             "Citation status must match the composition classification status."
         }
