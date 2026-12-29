@@ -8,7 +8,7 @@
 
 - [Conversation Continuity](continuity/README.md): repository-backed recovery entry point and dated session handoffs.
 - [Leviathan Conversation Continuity Skill](../.agents/skills/leviathan-conversation-continuity/SKILL.md): instructions for live repository inspection, context restoration, append-only checkpoints, and truthful transcript/reconstruction boundaries.
-- [2026-12-18 Architecture Presentation Handoff](continuity/SESSION_2026-12-18_ARCHITECTURE_PRESENTATION_HANDOFF.md): user-directed presentation architecture, Catalyst/Mystic Weapon boundaries, casting-card examples, Crucible, and Cerberus Observatorium.
+- [2026-12-18 Architecture Presentation Handoff](continuity/SESSION_2026-12-18_ARCHITECTURE_PRESENTATION_HANDOFF.md): user-directed presentation architecture, Catalyst/Mystic Weapon boundaries, casting-card examples, Crucible, and Cerberus Observatorium.\n- [2026-12-29 Functional Architecture & Skill Cross-Reference](continuity/SESSION_2026-12-29_FUNCTIONAL_SKILL_CROSSWALK.md): behavior-first cross-reference of organism responsibilities, cognitive functions, skill-native capability composition, K01–K04 utility assignments, transformation systems, continuity/host boundaries, and unresolved source conflicts; HOLD / UNSEALED, no implementation or authority effect.
 
 ## How to use this repository
 
