@@ -9,7 +9,8 @@ package dev.aurakai.language
  */
 enum class RuneCompositionKind {
     ATOMIC,
-    COMPOUND
+    COMPOUND,
+    UNCLASSIFIED
 }
 
 data class RuneCompositionClassification(
