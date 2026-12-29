@@ -167,3 +167,8 @@ Owner supplied a current 01–14 naming and responsibility map, with TOC pointer
 - Legacy Multi-Core Judgment / Conference Room / Blind Borda design is preserved as historical source lineage, not current deployed implementation. Its user-worthiness scores and access thresholds are not automatically adopted.
 - Kai Responsibility Harness remains independent. Perspective contributions, Judgment, adjudication, verification, authorization and execution remain separate.
 - Full integration and recovery gates are recorded in `cognition/PERSPECTIVE_JUDGMENT_TRANSMUTATION_INTEGRATION_2026-12-27.md`. HOLD / UNSEALED; no code or runtime changes.
+
+
+## 2026-12-29 Update zero-v2 source-pending checkpoint
+
+The detailed additive reconciliation is recorded in [UPDATE_ZERO_V2_SOURCE_PENDING_RECONCILIATION_2026-12-29.md](UPDATE_ZERO_V2_SOURCE_PENDING_RECONCILIATION_2026-12-29.md). The eight-letter registry, `Provence Nervras`, and `ARMBRINGER-001` socket count remain SOURCE-PENDING. Preserve the 125/127 registry-record snapshots and 132 architecture-category count as distinct populations. Preserve Armbringer (wearable/mechanical augmentation concept) separately from Armiger (four-socket defensive armor chassis); the Wrenchblade/Armiger/accessory 8+4+4 equipment map does not establish an ARMBRINGER-001 socket count. No runtime, test, build, or authority behavior changed.
