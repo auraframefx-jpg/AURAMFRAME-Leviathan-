@@ -4,6 +4,7 @@ import com.fasterxml.jackson.core.JsonParser
 import com.fasterxml.jackson.databind.DeserializationFeature
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
+import com.fasterxml.jackson.databind.node.JsonNodeFactory
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory
 import com.networknt.schema.InputFormat
 import com.networknt.schema.JsonSchemaFactory
@@ -42,6 +43,10 @@ class MtRegistryValidator(
     private val yamlMapper: ObjectMapper = ObjectMapper(YAMLFactory()),
 ) {
     init {
+        // Preserve decimal source values before schema validation or exactInteger conversion.
+        // Jackson's default floating-point tree nodes can round through binary Double.
+        yamlMapper.setNodeFactory(JsonNodeFactory.withExactBigDecimals(true))
+        yamlMapper.enable(DeserializationFeature.USE_BIG_DECIMAL_FOR_FLOATS)
         yamlMapper.enable(JsonParser.Feature.STRICT_DUPLICATE_DETECTION)
         yamlMapper.enable(DeserializationFeature.FAIL_ON_TRAILING_TOKENS)
     }
