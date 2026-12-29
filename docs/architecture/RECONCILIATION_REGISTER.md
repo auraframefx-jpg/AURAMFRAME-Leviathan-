@@ -177,3 +177,8 @@ The detailed additive reconciliation is recorded in [UPDATE_ZERO_V2_SOURCE_PENDI
 ## 2026-12-29 Great Books concordance recovery
 
 The next source-aware recovery pass is recorded in [GREAT_BOOKS_CONCORDANCE_RECONCILIATION_2026-12-29.md](../research/GREAT_BOOKS_CONCORDANCE_RECONCILIATION_2026-12-29.md). It preserves the 153, 154, 151, and 72 populations separately; records the Batch 05 9/20, 11/20, and 20/20 claims without choosing a winner; and distinguishes roster representation from primary-text inspection. The original `72434.jpg` image and the Batch 02 / Batch 05 row-level audit carriers remain to be retrieved.
+
+
+## 2026-12-29 Enoch fragment provenance audit
+
+The bounded scholarly-source audit is recorded in [ENOCH_FRAGMENT_PROVENANCE_AUDIT_2026-12-29.md](../research/ENOCH_FRAGMENT_PROVENANCE_AUDIT_2026-12-29.md). Justnes and Elgvin report the F.124–F.126 Enoch cluster as classified by editors as modern forgeries; their detailed case study is F.125. The note keeps scholarly findings separate from project-specific symbolic interpretation and does not claim a separate technical analysis of F.124 and F.126.
