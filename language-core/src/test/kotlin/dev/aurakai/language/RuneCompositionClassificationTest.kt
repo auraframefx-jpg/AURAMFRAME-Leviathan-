@@ -87,11 +87,12 @@ class RuneCompositionClassificationTest {
     fun `unresolved classification stays unresolved without a mapping`() {
         val unresolved = RuneCompositionClassification(
             subject = RuneSymbolIdentity.capture("KaIRiRos"),
-            kind = RuneCompositionKind.ATOMIC,
+            kind = RuneCompositionKind.UNCLASSIFIED,
             status = MappingEpistemicStatus.UNRESOLVED
         )
 
         assertEquals("KaIRiRos", unresolved.subject.rawSurface)
+        assertEquals(RuneCompositionKind.UNCLASSIFIED, unresolved.kind)
         assertEquals(MappingEpistemicStatus.UNRESOLVED, unresolved.status)
         assertNull(unresolved.sourceCitation)
     }
