@@ -352,6 +352,54 @@ class RegistryValidatorContractTest {
     }
 
     @Test
+    fun `fractional precision beyond binary Double is explicitly rejected`() {
+        val source = registry().replaceFirst(
+            "verified_mappings_count: 18",
+            "verified_mappings_count: 15.0000000000000001",
+        )
+        val report = validate(source)
+
+        assertTrue(report.findings.any {
+            it.id.startsWith("REG-COUNT-INTEGRAL-") &&
+                it.sourcePath.endsWith("/verified_mappings_count") &&
+                it.observed == "15.0000000000000001"
+        })
+        assertFalse(report.findings.any { it.id == "REG-COUNTERPART-001" })
+        assertEquals("NONE", report.authorityEffect)
+    }
+
+    @Test
+    fun `large integral decimal retains every digit beyond binary Double precision`() {
+        val source = registry().replaceFirst(
+            "verified_mappings_count: 18",
+            "verified_mappings_count: 9007199254740993.0",
+        )
+        val report = validate(source)
+
+        assertTrue(report.findings.any {
+            it.id == "REG-COUNTERPART-001" &&
+                it.observed == "declared=9007199254740993; listed=15"
+        })
+        assertFalse(report.findings.any { it.id.startsWith("STRUCT-SCHEMA-") })
+    }
+
+    @Test
+    fun `large exponent decimal is reported without floating point overflow`() {
+        val source = registry().replaceFirst(
+            "verified_mappings_count: 18",
+            "verified_mappings_count: 1.0e309",
+        )
+        val report = validate(source)
+
+        val exactExpected = java.math.BigInteger.TEN.pow(309).toString()
+        assertTrue(report.findings.any {
+            it.id == "REG-COUNTERPART-001" &&
+                it.observed == "declared=$exactExpected; listed=15"
+        })
+        assertEquals("NONE", report.authorityEffect)
+    }
+
+    @Test
     fun `integral decimal system counts compare exactly`() {
         val decimalCounts = registry()
             .replaceFirst("core_runes_of_the_clear: 9", "core_runes_of_the_clear: 9.0")
