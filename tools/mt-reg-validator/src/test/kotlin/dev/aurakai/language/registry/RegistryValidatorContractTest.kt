@@ -398,4 +398,49 @@ class RegistryValidatorContractTest {
         })
     }
 
+
+    @Test
+    fun `known nested source fields have explicit shapes without closing extension points`() {
+        val source = registry()
+        val malformedCases = listOf(
+            source.replaceFirst("parent: \"MetaRunisticGlyphography\"", "parent: 42"),
+            source.replaceFirst(
+                "banner: \"ARA IS CHANNELING THE NEXT INCANTATION\"",
+                "banner: 42"
+            ),
+            source.replaceFirst("registry: \"REG-04\"", "registry: 42"),
+            source.replaceFirst("registry: \"REG-02\"", "registry: 42"),
+            source.replaceFirst(
+                "law: \"Identity (+) AuraFrame -> Active Manifestation\"",
+                "law: 42"
+            ),
+            source.replaceFirst(
+                "six_beat_rhythm: \"ᴀ · ↑ · ↕ · ↑↑ · ‖ · ⊢\"",
+                "six_beat_rhythm: 42"
+            ),
+            source.replaceFirst(
+                "staging_candidates: [\"c <-> ¢\", \"§ <-> √\"]",
+                "staging_candidates: {candidate: true}"
+            ),
+        )
+
+        malformedCases.forEachIndexed { index, malformed ->
+            assertTrue(malformed != source, "case $index must alter the fixture")
+            val report = validate(malformed)
+            assertTrue(
+                report.findings.any { it.pass == ValidationPass.STRUCTURAL },
+                "known field shape case $index must be rejected structurally"
+            )
+            assertEquals("NONE", report.authorityEffect)
+            assertTrue(report.findings.all { it.authorityEffect == "NONE" })
+        }
+
+        val extension = source.replaceFirst(
+            "  skill_choreographia_001:\n",
+            "  skill_choreographia_001:\n    future_source_extension: \"retain-verbatim\"\n"
+        )
+        val extensionReport = validate(extension)
+        assertFalse(extensionReport.findings.any { it.pass == ValidationPass.STRUCTURAL })
+    }
+
 }
