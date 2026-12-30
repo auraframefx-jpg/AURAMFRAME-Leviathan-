@@ -195,6 +195,10 @@
                   "mode": {
                     "type": "string",
                     "minLength": 1
+                  },
+                  "banner": {
+                    "type": "string",
+                    "minLength": 1
                   }
                 },
                 "additionalProperties": true
@@ -282,6 +286,10 @@
                 },
                 "additionalProperties": true
               }
+            },
+            "parent": {
+              "type": "string",
+              "minLength": 1
             }
           },
           "additionalProperties": true
@@ -438,6 +446,10 @@
                     },
                     "additionalProperties": true
                   }
+                },
+                "registry": {
+                  "type": "string",
+                  "minLength": 1
                 }
               },
               "additionalProperties": true
@@ -457,6 +469,10 @@
                   },
                   "role": {
                     "type": "string"
+                  },
+                  "law": {
+                    "type": "string",
+                    "minLength": 1
                   }
                 },
                 "additionalProperties": true
@@ -517,6 +533,17 @@
                     }
                   },
                   "additionalProperties": true
+                },
+                "registry": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "staging_candidates": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
                 }
               },
               "additionalProperties": true
@@ -529,6 +556,31 @@
                 "type": "string",
                 "minLength": 1
               }
+            },
+            "cadence_and_scores": {
+              "type": "object",
+              "properties": {
+                "six_beat_rhythm": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "genesis_convergence_score": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "manus_execution_score": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "kinetic_vectors": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "additionalProperties": true
             }
           },
           "additionalProperties": true
