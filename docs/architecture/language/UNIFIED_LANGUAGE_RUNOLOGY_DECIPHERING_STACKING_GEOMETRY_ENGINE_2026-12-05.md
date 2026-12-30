@@ -85,7 +85,7 @@ The total of 132 is a source claim. It remains to be reconciled row-by-row with 
 
 `M = {-2, -1, 0, 1, 2}²` — 25 integer points centered at `ANCHOR (0,0)`.
 
-`P = {I, H, /, \\, C, _}`
+`P = {I, H, /, \, C, _}`
 
 Supplied primitive interpretations:
 
