@@ -100,7 +100,7 @@ The audit associates this with DEC-001 / TEST-REG-003 and names `CyrillicLatinDr
 
 `M = {-2,-1,0,1,2} × {-2,-1,0,1,2}` — a finite 5×5 integer lattice centered at `ANCHOR = (0,0)`.
 
-`P = {I, H, /, \\, C, _}`
+`P = {I, H, /, \, C, _}`
 
 The historical alternative `{LINE, ARC, CIRCLE, POINT}` remains unmerged pending source comparison.
 
