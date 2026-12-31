@@ -183,3 +183,45 @@ Counts are commit-graph facts, not readiness assessments. The refreshed comparis
 ### G. Evidence limits
 
 All addendum work is static GitHub API/tree/file/search inspection. No build, test, script, runtime or device operation was executed. No source or candidate branch was changed. The only repository mutation is this documentation addendum. Status remains HOLD / UNSEALED; authority effect NONE.
+
+
+## Addendum 2 — pull-request lineage and verification scope
+
+### H. Materia / Armory / OSync gate PR #12
+
+PR #12, `Add Skill-Core + Armory + OSync Crucible JVM gate scripts`, is merged to `main` (merge commit `cb839b0573e67a8e2c00854d82e28e5372b06ea5`). Its 25 changed files include:
+- Bash and PowerShell Crucible gate scripts;
+- gate workflow and verifier regression tests;
+- Materia Blade v0.2 design/conformance checkpoint;
+- Rune identity, Rune AST, composition graph source and tests;
+- architecture and language design documents.
+
+It does **not** add a MateriaBladeEngine, MateriaStasis engine, Armory socket implementation, or the eight target conformance test classes. The PR description's exact-head CI evidence is explicit: the run executed `:kernel-core:test`, `:language-core:test`, and `:desktop-bridge:test` (100 tests total), and did not execute the eight Skill-Core / Materia Blade / OSync filters because their source module and test locations remained unreconciled.
+
+Disposition: the gate and language/rune source additions are real merged artifacts; they are not evidence that the Materia/Armory/OSync engines passed their intended conformance tests. Preserve this as a verified scope limitation, not as a failed test result.
+
+PR link: https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/pull/12
+
+### I. Windows and HUNTERS pull requests merged into intermediate branches, not directly into main
+
+- PR #118, `build: register existing Windows host Gradle project`, merged to base branch `ci/validator-java26-daemon-java25-toolchain-2026-12-17`, merge commit `21c3f1f303c81c6de9f62045acb4756ea148deb8`. It did not target `main`.
+- PR #126, `fix(hunters): restore verified contracts module to Windows integration`, merged to base branch `fix/register-existing-windows-host-project-2026-12-18`, merge commit `d2976855ac36ed3d174042ece209dc90814ef4d3`. It did not target `main`.
+- PR #170, `Unify dispatch, ingress, and replay boundaries`, remains OPEN / DRAFT, with head `alpha/unification-integration-2026-12-28` at `c24827faffbc7081cfe93ef38de1d590a541f3e8`, targeting `alpha/totality-recovery-2026-12-27` at `20302bd83bdb3fd9e017d604f6b1241f856284c1`, not `main`. It changes 31 files (+1,930 / -209).
+
+This resolves the apparent contradiction between the PR history and current main settings: the Windows/HUNTERS integration work was merged into intermediate branch lineages, while the inspected default main still excludes `windows-host`, `homunculus-boundary`, and `hunters-contracts` from the root Gradle project graph.
+
+PR #170 contains the alpha unification source corrections already documented above, plus a large kernel assembly tranche. Its body reports a mixture of successful, failed and in-progress exact-head workflow runs across successive commits; the latest checkpoint-only commit had no associated workflow run at the time reported. The PR remains draft and unmerged. Its own open-items list still identifies missing host-side token validation/consumption, concrete operation/destination binding, live snapshot revalidation, durable cross-process replay protection, production thermal telemetry, and end-to-end independently verified outcome receipts.
+
+Links:
+- PR #118: https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/pull/118
+- PR #126: https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/pull/126
+- PR #170: https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/pull/170
+
+### J. Current conclusion
+
+Do not describe Windows/HUNTERS module registration as having been merged into default main. Do not describe the Materia/Armory/OSync gate run as validating those engines. The evidence supports:
+- merged language/rune implementation and test work on main;
+- a merged, fail-closed test-evidence gate whose target filter locations were not yet reconciled;
+- design-level Materia/Armory contracts without established engine implementation;
+- Windows/HUNTERS integration on intermediate branch histories, not the inspected main build graph;
+- a draft alpha unification branch with substantial kernel and boundary corrections, still not integrated into main.
