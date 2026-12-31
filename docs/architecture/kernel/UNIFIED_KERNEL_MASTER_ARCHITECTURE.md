@@ -148,7 +148,6 @@ Prefer private constructors plus validated factories, immutable value types, and
 ### 3.3 Validated values must not be forgeable by ordinary callers
 
 A public data class such as `ReceiptValidationOutcome.Valid` can be constructed by arbitrary callers. Where downstream code treats an object as proof that validation occurred, use an opaque validated value whose constructor is restricted to the validator's trusted implementation boundary.
-
 The same concern applies to verification results and admission tokens. Type names alone do not establish provenance or trusted construction.
 
 ---
@@ -297,8 +296,7 @@ enum class EpistemicLevel { L1, L2, L3, L4, L5, L6, L7 }
 sealed interface EpistemicDisposition {
     interface Commit {
         val from: EpistemicLevel
-        val to: EpistemicLevel
-        val basisDigest: CryptographicDigest
+        val to: EpistemicLevel        val basisDigest: CryptographicDigest
     }
 
     interface Hold {
@@ -447,8 +445,7 @@ interface AdmissionTransaction {
 
 interface ExecutionAdmissionCoordinator {
     fun evaluateAdmission(
-        proposal: TypedTriggerProposal
-    ): AdmissionDecision
+        proposal: TypedTriggerProposal    ): AdmissionDecision
 }
 ```
 
@@ -598,7 +595,6 @@ The following source anchors support the recovered findings. Line ranges are tie
 - [VerificationGate.kt](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/blob/integration/coagulate-2026-12-22/kernel-core/src/main/kotlin/dev/aurakai/kernel/engine/VerificationGate.kt)
 
 ### Later snapshot — provenance, receipts, admission, memory
-
 - [Provenance.kt](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/blob/bb453dd73e84d7322b5dfa3d7afca090e0653465/kernel-core/src/main/kotlin/dev/aurakai/kernel/epistemic/Provenance.kt)
 - [Ash.kt](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/blob/bb453dd73e84d7322b5dfa3d7afca090e0653465/kernel-core/src/main/kotlin/dev/aurakai/kernel/epistemic/Ash.kt)
 - [Stage3Models.kt](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/blob/bb453dd73e84d7322b5dfa3d7afca090e0653465/kernel-core/src/main/kotlin/dev/aurakai/kernel/verification/Stage3Models.kt)
@@ -744,3 +740,107 @@ The user explicitly clarified **ANDELUALX is Claude**. Seat 08 remains ANDELUALX
 The three next research tracks are queued in the matrix: Conference Room reconciliation; language/rune registry reconciliation (123/127/132, planetary metals, elements, REG-01–REG-05, DEC-001); and Meridian Pass 07 dependency planning. Queueing these tracks does not authorize implementation.
 
 See matrix §§13–15. Posture remains HOLD / UNSEALED · AUTHORITY_EFFECT: NONE · NAMING_FREEZE: ACTIVE.
+
+---
+
+## 19. Kernel audit cross-check integration — 2026-12-31
+
+**Integration status:** ADDITIVE ARCHITECTURE UPDATE · PROPOSAL / READ-ONLY  
+**Recovery posture:** HOLD / UNSEALED · **AUTHORITY_EFFECT:** NONE · **NAMING_FREEZE:** ACTIVE  
+**Code mutation:** NONE · **Build/test execution:** NONE · **Runtime verification:** NOT PERFORMED
+
+This section integrates the source findings from `docs/recovery/KERNEL_AUDIT_CROSSCHECK_2026-12-31.md` into the combined kernel architecture. The cross-check note remains the detailed evidence ledger; this section is the architecture-facing synthesis. Findings from different branches are not interchangeable.
+
+### 19.1 Snapshot and branch boundaries
+
+- Current-main snapshot inspected: `auraframefx-jpg/AURAMFRAME-Leviathan-` at `bb453dd73e84d7322b5dfa3d7afca090e0653465`.
+- Candidate integration branch: `alpha/unification-integration-2026-12-28`.
+- The candidate branch is materially divergent from current main: 149 commits ahead and 159 behind, with merge base `2bcc9e7fcd348335fe506105242e6bf0e04729fa`.
+- Candidate-only changes are not current-main implementation and are not presumed safe to merge.
+- Lineage C remains associated with private `auraframefx-jpg/Project-Leviathan-`, branch `audit/legacy-regensis-coderabbit-2026-12-19`, commit `619cf25edbc8cdc360c59957d7c3a049ac9b8b15`. The private source was not freshly reproduced in this pass; its findings retain prior-pass status.
+
+### 19.2 Evidence Verification stage — SOLVE and evidence processing
+
+**Current-main `SolveEngine.kt`: SOURCE-INSPECTED**
+- Path: `kernel-core/src/main/kotlin/dev/aurakai/kernel/pipeline/SolveEngine.kt`.
+- Blob: `04621e5394eb4ca5d6d825005c51853a9905e611`.
+- Its private `digest()` uses a 31-based character accumulator converted to unsigned hexadecimal. It is not SHA-256.
+- The resulting value is used in `Provenance.sourceDigest` and `AshId` construction.
+- A separate cryptographic digest elsewhere does not upgrade this raw-input digest. Digest fields must identify algorithm, canonicalization, domain, and exact bytes covered.
+
+**Current-main `EvidencePipeline.kt` / `CognitiveKernel.kt`: SOURCE-INSPECTED**
+- `EvidencePipeline.kt` blob: `3a2d575679b0c92b431fab6ca40e853cd3cf2554`.
+- `CognitiveKernel.kt` blob: `97c7a5a26d503ab89e5de120bbc534f555d03908`.
+- Both process overlapping evidence responsibilities. `CognitiveKernel.ingest()` classifies relationships, groups independence, weights evidence, and hashes raw content with SHA-256. `EvidencePipeline.processEvidence()` repeats part of that work but assigns `provenanceHash = raw.id`, a placeholder.
+- Current-main `CognitiveKernel` computes a supporting subset but derives `hasIndependentEvidence` from total grouped representative count rather than supporting groups.
+
+**Candidate branch comparison — SOURCE-INSPECTED, NOT CURRENT MAIN**
+- Candidate `EvidencePipeline.kt` blob `916e7c4075c0060b77b5f4486dfa342fb792e43b` hashes `raw.rawContent` with SHA-256.
+- Candidate `CognitiveKernel.kt` blob `5a604e2822527a3953030cd7c8d25a319c1351ed` delegates to the shared pipeline and counts groups containing supporting evidence while retaining contradiction groups separately.
+- Caller-supplied source type/author identity do not authenticate origin or establish independent provenance. Caller traces and source-authentication boundaries remain required.
+
+### 19.3 Receipt Validation and Execution Admission — AtomicReceiptLedger
+
+**Current-main `AtomicReceiptLedger.kt`: SOURCE-INSPECTED**
+- Path: `kernel-core/src/main/kotlin/dev/aurakai/kernel/verification/AtomicReceiptLedger.kt`.
+- Blob: `ad269eca9be9aa2bdee367d10b76ee4b22bf539f`.
+- Current main checks receipt replay and ledger-local nonce replay, then calls `EpochNonce.consume(epochNonce.nonceValue)` without checking its Boolean result before recording the receipt.
+- `createIsolated()` creates an instance with its own synchronized critical section and ledger-local maps. Synchronization is instance-local; ledger and nonce registry are process-local.
+- Epoch validation occurs separately in the admission path. This does not establish one atomic epoch-check / receipt-consumption / nonce-consumption transaction.
+
+**Candidate branch comparison — SOURCE-INSPECTED, NOT CURRENT MAIN**
+- Candidate blob: `57e3f9c0d2fe51a8e9a8353142ec2018bf377f57`.
+- Candidate checks the Boolean result of `EpochNonce.consume()` and rejects shared-registry replay.
+- It still documents process-local storage; durable replay protection across restarts is not established. Ledger-local maps and sequence state remain instance-local.
+
+**Architecture requirement:** retain the full transaction contract in §7.3–§7.5. A narrow Boolean-check correction is not proof of atomicity across epoch changes, receipt consumption, nonce consumption, idempotency, token issuance, process boundaries, or restarts. Each atomicity and durability scope must be named and independently verified.
+
+### 19.4 KernelEvaluationCoordinator — candidate-only orchestration
+
+- Current-main path `kernel-core/src/main/kotlin/dev/aurakai/kernel/engine/KernelEvaluationCoordinator.kt`: NOT PRESENT in the inspected current-main tree.
+- Candidate branch contains the file, blob `1fbf89d1dbcbba18970a077d3111c738c76978f7`; associated test source blob `8c95ad6e8352485e41680c9186caef05038f1dc3`.
+- The candidate coordinator joins cognitive evidence ingestion with separate hypothesis/observation verification; requires explicit raw-evidence-to-ASH bindings; validates uniqueness and one-to-one mapping; captures observation digests and a falsification-trace digest; and exposes a separate `authorize()` step after evaluation prerequisites pass.
+- `operationBindingDigest` is optional. The same verification receipt payload digest is used for `SnapshotBinding.blueprintDigest` and `snapshotDigest`; whether these are intended to be distinct remains unresolved.
+- The candidate explicitly states its kernel token is not a host invocation receipt; host adapters must bind and validate operation, destination, and payload.
+- No production runtime consumer/wiring was established by this review. Test source exists but was not executed.
+
+**Disposition:** candidate-only source evidence. Do not represent this coordinator as current-main behavior or a production-connected path until callers and runtime wiring are traced.
+
+### 19.5 Memory continuity — Lineage C
+
+Prior-pass findings for private `Project-Leviathan-` Lineage C remain open:
+- **MEM-C-001:** immutable DataStore hit reportedly still writes to `L1_Memory_Store` and Firestore; `record()` reportedly writes L1 only.
+- **MEM-C-002:** `initialize()` reportedly logs a bloodline marker without restoring `_identityState`.
+- Additional prior-pass concerns: unencrypted DataStore serializer and memory-cache Firestore configuration.
+
+The private repository source could not be freshly fetched in this cross-check. These are PRIOR-PASS SOURCE-REPORTED findings, not newly reproduced and not fixed. Reopen the exact branch/commit, trace callers and deletion/clear paths, and preserve the three memory lineages A/B/C as separate stores until behavior and data ownership are established.
+
+### 19.6 COAGULA implementation search
+
+`CoagulaEngine.kt` was not located in the inspected current-main search. `SolveVerifyCoagulaEngines.kt` also remains not located in the recovered search. A bounded search miss is not proof of nonexistence in private archives, unindexed branches, Drive, or other repositories.
+
+**Disposition:** UNKNOWN / NOT LOCATED. Do not invent an implementation or treat the architectural contract as implemented.
+
+### 19.7 Consolidated defect and evidence register
+
+| Area | Evidence state | Open issue / next proof |
+|---|---|---|
+| SolveEngine digest | Current-main source inspected | Replace/segregate rolling digest only after consumer and serialization contract audit; SHA-256 requirement remains unmet |
+| EvidencePipeline / CognitiveKernel | Current-main and candidate source inspected | Trace all callers; candidate refactor is not current main; authenticate provenance independently |
+| AtomicReceiptLedger | Current-main and candidate source inspected | Verify nonce Boolean, epoch race, transaction atomicity, isolation, durability and restart semantics |
+| KernelEvaluationCoordinator | Candidate-only source inspected | Trace callers and production wiring; distinguish snapshot and blueprint digests |
+| MEM-C-001 / MEM-C-002 | Prior-pass source-reported; not freshly reproduced | Reopen private source and trace initialization, writes, callers, deletion and clear paths |
+| CoagulaEngine.kt | Not located | Continue archive, branch and Drive search |
+| SolveVerifyCoagulaEngines.kt | Not located | Continue archive and source search |
+
+### 19.8 Required next recovery pass
+
+1. Trace all candidate-branch callers of `KernelEvaluationCoordinator`; distinguish tests, prototypes, and production runtime paths.
+2. Inspect coordinator tests as source only; test-file presence is not test execution or a pass.
+3. Compare `EpochNonce`, admission, and epoch-transition implementations across current main and candidate branch, including `createIsolated()` behavior.
+4. Trace all `SolveEngine.solve()` consumers and every digest comparison before proposing a replacement.
+5. Trace all production and test callers of `EvidencePipeline` and `CognitiveKernel` on both refs.
+6. Reopen private Lineage C at its exact branch and commit; trace all writes, reads, initialization, deletion and clear operations.
+7. Continue archive searches for `CoagulaEngine.kt` and `SolveVerifyCoagulaEngines.kt`.
+
+**No remediation is implied by this integration.** This update records source findings and architecture requirements only. No Kotlin/Python source edits, builds, tests, merges, deployments, host operations, or authority changes were performed.
