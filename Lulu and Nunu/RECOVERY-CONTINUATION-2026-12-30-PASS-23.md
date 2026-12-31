@@ -130,3 +130,188 @@ Its older validator, rune graph and kernel code should not replace current main.
 All findings are static source/document/test/branch inspection. Historical CI counts and artifact hashes are quoted as recorded in the branch document, not rerun or independently re-downloaded in this pass. No builds, tests, scripts, runtime/device operations, source edits, merges, cherry-picks, rebases, deletions or renames were performed.
 
 HOLD / UNSEALED; authority effect NONE.
+
+
+# Leviathan Branch Recovery — Pass 23: Structural Graph and Collection Ownership
+
+**Date:** 2026-12-30  
+**Repository:** auraframefx-jpg/AURAMFRAME-Leviathan-  
+**Current main at inspection:** bb85990c342a05fd67466fd122f2244ec063db03  
+**Primary structural branch:** test/unpaired-low-surrogate-boundary-001-2026-12-28  
+**Branch head:** a4581116644820cbf08331fb6f647ac58287ea27  
+**Comparison:** 4 commits ahead / 113 behind main  
+**Metadata branch:** feat/rune-metadata-dimensions-001-2026-12-29 (19 ahead / 113 behind)  
+**Collection-ownership branch:** fix/unicode-codepoint-unit-invariants-2026-12-12 (21 ahead / 839 behind)  
+**Disposition:** LANGUAGE SOURCE REVIEW / HOLD / UNSEALED  
+**Authority effect:** NONE · **Source edits:** NONE · **Build/test execution:** NONE
+
+## 1. StructuralCompositionGraph — missing implementation candidate
+
+Current main does not contain:
+- language-core/src/main/kotlin/dev/aurakai/language/ast/StructuralCompositionGraph.kt
+- language-core/src/test/kotlin/dev/aurakai/language/ast/StructuralCompositionGraphTest.kt
+
+Candidate branch source:
+- StructuralCompositionGraph.kt blob 4dbaa08825ca4726420cc260154a70e524540d4d
+- StructuralCompositionGraphTest.kt blob 1a7eff5efb3b7e365099e359e934de727bbffb23
+
+The graph is a neutral ordered projection of an existing Rune AST:
+- source snapshot;
+- exact raw source slices;
+- half-open UTF-16 spans;
+- ROOT / SEGMENT / GROUP / APPLICATION structural roles;
+- SEQUENCE / MEMBER / OPERAND ordered edges.
+
+It deliberately excludes rune identity, lexical claim, epistemic status, geometry, semantic interpretation and provenance interpretation. Recognition and unresolved classification remain on the AST. This makes it complementary to current main's recognition-bearing RuneCompositionGraph, not a replacement.
+
+Source invariants:
+- root span must cover the exact captured source;
+- every node slice must remain within source length;
+- recognized rune and unresolved segment slices must match their exact source text;
+- compound members must be contiguous, ordered, contained and reproduce the exact group source;
+- operator operand span must be contained by the application span;
+- expression and statement spans must match;
+- graph node/edge collections are defensive unmodifiable snapshots.
+
+Tests cover:
+- ordered root sequence and compound members;
+- unresolved segments retained only in the AST;
+- Cyrillic Я U+042F versus Latin R U+0052;
+- supplementary scalar plus malformed surrogate preservation;
+- ordered operator operand edge;
+- immutable graph collections;
+- source/AST span mismatch rejection;
+- empty operand at nonzero source offset in F();
+- empty source with an empty root span.
+
+The empty-operand case confirms that an empty range at UTF-16 offset 2 remains [2,2], not a zero-offset or normalized span.
+
+### 1.1 Low-surrogate boundary test addition
+
+The same branch modifies:
+- language-core/src/test/kotlin/dev/aurakai/language/source/UnicodeSourceSnapshotTest.kt
+- branch blob ffae27847c1fe99868a1d38c5c8cd4b9a6d6e87e
+- current-main blob c72759b0ccad9c3bd32755a57eda485f6a9a3dc3
+
+It adds a direct source-snapshot test for an unpaired low surrogate immediately preceding a valid supplementary pair. Current main's UnicodeSequenceSnapshot facade already has a corresponding low-surrogate adjacency test; the branch adds the direct source-unit-level assertion.
+
+### 1.2 Duplicate branch lineage
+
+Branch fix/structural-empty-span-offset-001-2026-12-28 is 3 ahead / 113 behind and carries the exact same StructuralCompositionGraph source and test blobs, but not the additional UnicodeSourceSnapshot test line. The unpaired-low-surrogate branch is the more complete candidate; do not treat the two as separate implementations.
+
+## 2. RuneCompositionClassification — independent metadata dimension
+
+Branch feat/rune-metadata-dimensions-001-2026-12-29 adds:
+- language-core/src/main/kotlin/dev/aurakai/language/RuneCompositionClassification.kt
+- blob 335995510fd9c5ac82a021283206992b3e149729
+- test blob 95e85b69001d62be95f6eba60948bb42f9dcfe45
+
+The model attaches a composition kind (ATOMIC / COMPOUND / UNCLASSIFIED) and epistemic status to exact RuneSymbolIdentity.
+
+Invariants:
+- DOCUMENTED_CLAIM requires an explicit source citation;
+- UNRESOLVED must remain UNCLASSIFIED;
+- citation status must match classification status.
+
+The tests establish that composition classification and lexical claim can have different statuses for the same exact subject. This is a useful non-collapsing distinction.
+
+Limit: the citation is checked for presence and matching status, but the classification model does not independently bind the citation's source excerpt to the exact subject identity or validate a cryptographic source digest. The model is metadata/contract, not an evidence verifier.
+
+## 3. Duplicate neutral graph type inside the metadata branch
+
+The metadata branch also changes:
+- language-core/src/main/kotlin/dev/aurakai/language/ast/RuneCompositionGraph.kt
+- blob 1626879b0bd90a14e4e634cc53792d12df7ae638
+
+This version of RuneCompositionGraph is itself a neutral structural projection with only raw text, UTF-16 spans, structural node kinds and ordered edges. It excludes rune identity, lexical claims, unresolved status, geometry, semantic interpretation and provenance.
+
+This creates a type-name collision with current main:
+- current main RuneCompositionGraph is recognition-bearing and retains rune identity, exact surface identity and epistemic status;
+- metadata branch RuneCompositionGraph is neutral and strips those fields;
+- the same metadata branch also adds StructuralCompositionGraph with nearly the same neutral structure.
+
+The branch therefore carries two near-duplicate neutral graph types while changing the meaning of the existing RuneCompositionGraph name. Do not merge this file wholesale or replace the current main graph.
+
+Preferred preservation:
+1. Keep current main RuneCompositionGraph as the recognition-bearing representation.
+2. Keep StructuralCompositionGraph as the neutral projection candidate.
+3. Keep RuneCompositionClassification as a separate metadata dimension.
+4. Do not add the metadata branch's neutral RuneCompositionGraph under the existing name.
+5. Compare the two neutral graph builders for any distinct invariants before deciding whether one is redundant.
+
+## 4. Collection immutability and ownership candidate
+
+Branch fix/unicode-codepoint-unit-invariants-2026-12-12:
+- head from live branch census;
+- 21 commits ahead / 839 behind main;
+- source and test deltas include GeometricProtocol, NineRunes, UnicodeSequenceSnapshot, RuneAst, and collection ownership tests.
+
+The most distinct current-main gap is in GeometricProtocol:
+- current main blob df99dddb6d9503880cc0e2dc77a817c700888845;
+- candidate branch blob 0570d03087cb17efc7b1adf20a17d44d96c04189.
+
+Current main does not consistently defensively copy:
+- 5×5 lattice point set;
+- PlacedStroke.pointsCovered;
+- ConstraintValidationResult.violatedConstraints and diagnosticMessages;
+- LatticeGlyph.strokes and canonicalStrokes;
+- canonicalNineRuneGlyphs map.
+
+The candidate branch introduces immutable list/set/map snapshot helpers using defensive copies and unmodifiable wrappers, including nested values.
+
+Candidate test:
+- GeometryRuneCollectionImmutabilityTest.kt blob f85114741e75efad6a4061a38e5ce660b2201f9e
+
+It tests:
+- attempted mutation of the 25-point lattice atlas;
+- mutation of covered-point sets;
+- constructor-input mutation after creating constraint results;
+- data-class copy arguments mutated after copying;
+- LatticeGlyph stroke and canonical-stroke ownership;
+- canonical rune glyph map and nested glyph collections;
+- atomic constituent order;
+- tokenizer result immutability;
+- cipher artifact unresolved-portion and registry ownership.
+
+Current main NineRunes and RuneAst already contain several defensive-copy improvements from this lineage:
+- CipherArtifactRecord unresolved portions are copied;
+- ProgramNode and CompoundRuneNode own unmodifiable list snapshots;
+- AstCompositionResult, GeometryProjectionResult and AstPipelineResult own list/map snapshots.
+
+Do not reapply the older RuneAst file wholesale. The current main AST source is newer and retains the Unicode source snapshot binding. The remaining high-value delta is GeometricProtocol collection ownership, explicit wrapping of the NineRunesAtlasRegistry list, and the associated mutation tests.
+
+The candidate UnicodeSequenceSnapshot.kt blob cd87eabe87485a22a0bfeb666ae4e14c9be28af9 is an older duplicate scanner. Current main already uses UnicodeSourceSnapshot as the single scanner and UnicodeSequenceSnapshot as a compatibility facade. Do not restore the old scanner implementation.
+
+## 5. Other language ownership branches are related snapshots
+
+The following branches share identical GeometricProtocol / NineRunes / RuneAst source blobs with one another:
+- language/ast-defensive-ownership-2026-12-20;
+- language/ast-composition-projection-boundary-2026-12-19;
+- language/composition-operator-operand-edges-2026-12-20.
+
+The language/ordered-composition-graph-2026-12-18 branch shares the same geometry and NineRunes blobs but carries an older RuneAst snapshot. These are not independent implementations. Their code is older than current main in the AST/source-binding layer.
+
+The feat/rune-exact-symbol-identity-2026-12-14 branch shares the candidate immutable GeometricProtocol blob but carries a separate NineRunes blob. Current main already preserves exact rune identity and script distinction. Review individual collection/identity deltas, not the whole source file.
+
+## 6. Candidate dispositions
+
+| Candidate | Status | Disposition |
+|---|---|---|
+| StructuralCompositionGraph | Implementation + tests on branch; absent from main | High-value complementary projection candidate |
+| Empty-span and low-surrogate tests | Tests on branch | Candidate test additions; no execution in this pass |
+| RuneCompositionClassification | Model + tests on branch | Preserve as separate metadata dimension; source-citation binding remains open |
+| Neutral RuneCompositionGraph variant | Alternative structural implementation | Do not replace current main graph; duplicate with StructuralCompositionGraph |
+| Geometric collection snapshots | Source + tests on branch; main has mutable collection exposure | High-priority defensive ownership candidate |
+| Older RuneAst / UnicodeSequenceSnapshot variants | Historical source snapshots | Do not wholesale replace current main |
+
+## 7. Next work
+
+1. Review exact collection mutation paths in GeometricProtocol and adapt only the ownership fixes to current main's source.
+2. Review all RuneCompositionGraph tests and exact-surface invariants against StructuralCompositionGraph.
+3. Decide whether classification citations require explicit subject/digest binding.
+4. Keep the neutral structural graph, recognition-bearing graph, and classification record as separate representations.
+5. Continue remaining validator branch family review and the last unresolved host/platform candidates.
+
+## 8. Evidence limits
+
+Static GitHub source, test, branch and tree inspection only. No builds or tests were executed. No source or branch was modified. All branch test results remain unverified in this pass. This checkpoint is documentation-only. HOLD / UNSEALED; authority effect NONE.
