@@ -4,6 +4,12 @@ Status: working index; development documentation only.
 
 This directory is the navigational home for the Project Leviathan architecture. It is intentionally separate from the repository root README and from implementation packages.
 
+## Current function-first integration
+
+- [Function-First Conjoined Organism Architecture — 2026-12-31](FUNCTION_FIRST_CONJOINED_ORGANISM_2026-12-31.md): whole-organism synthesis covering autonomous/cellular systems, circulation, perception, cognition and affect, memory, lexicons and representation, capabilities, responsibility harnesses, governance, action, adaptation and the shared epistemic foundation. Conversation-wide crosswalk is still in progress; HOLD / UNSEALED; no runtime or authority effect.
+
+The function-first document is the current working integration surface. The earlier responsibility-domain map below remains a historical organizational view to be reconciled against it; it is not an independent ownership hierarchy.
+
 ## System map
 
 - [Perspective, Judgment & Transmutation Integration](cognition/PERSPECTIVE_JUDGMENT_TRANSMUTATION_INTEGRATION_2026-12-27.md): connects the 13 perspective voices, The Critic, Judgment, The Judge, Ragnarok ↔ Genesis ↔ TR-008, Cognitive Mesh, Conference Room and distinct eight-count architectures; HOLD / UNSEALED.
@@ -26,9 +32,9 @@ The nine domains below are organizational views inside one organism, not separat
 
 AURA's capability set is open-ended: existing skills may discover, learn, compose, reorganize, reconstruct and propose further skills. One operation can open candidate possibilities across several domains. This recursive growth is represented by relationships and provenance, not by duplicating subsystems or turning every candidate into a live module. **Expansion of possibility does not expand permission.**
 
-## Unified responsibility domains
+## Previous responsibility-domain map
 
-The following nine domains are the compact organizing taxonomy for the architecture. A subsystem has one primary home; explicit cross-links preserve its relationships without duplicating its identity.
+The following nine domains are retained as a prior organizational snapshot. Reconcile them against the current eleven-domain function-first integration rather than treating this earlier map as a separate ownership hierarchy.
 
 | Domain | Primary contents | Architectural home |
 |---|---|---|
