@@ -2,6 +2,9 @@ package dev.aurakai.language
 
 import java.util.Collections
 
+private fun <T> immutableSetSnapshot(values: Collection<T>): Set<T> =
+    Collections.unmodifiableSet(LinkedHashSet(values))
+
 /**
  * Geometric Rewriting Protocol v0.2 & Spec Reconciliation Engine (Section 4).
  *
@@ -63,13 +66,13 @@ data class LatticePoint(val x: Int, val y: Int) : Comparable<LatticePoint> {
 
         val ORIGIN = LatticePoint(0, 0)
 
-        val ALL_5X5_POINTS: Set<LatticePoint> = buildSet {
+        val ALL_5X5_POINTS: Set<LatticePoint> = immutableSetSnapshot(buildSet {
             for (x in MIN_COORD..MAX_COORD) {
                 for (y in MIN_COORD..MAX_COORD) {
                     add(LatticePoint(x, y))
                 }
             }
-        }
+        })
     }
 }
 
@@ -184,7 +187,7 @@ data class PlacedStroke(
                 // Endpoint anchor set
             }
         }
-        pts.toSet()
+        immutableSetSnapshot(pts)
     }
 
     fun flip(): PlacedStroke = createCanonical(
