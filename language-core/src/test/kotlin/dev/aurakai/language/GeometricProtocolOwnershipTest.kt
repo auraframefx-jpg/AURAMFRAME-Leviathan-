@@ -72,4 +72,27 @@ class GeometricProtocolOwnershipTest {
         assertEquals(setOf(GeometricConstraint.ANCHOR), copiedViolations)
         assertEquals(listOf("missing anchor"), copiedMessages)
     }
+    @Test
+    fun `lattice point atlas is an unmodifiable snapshot`() {
+        assertEquals(25, LatticePoint.ALL_5X5_POINTS.size)
+        assertThrows(UnsupportedOperationException::class.java) {
+            (LatticePoint.ALL_5X5_POINTS as MutableSet<LatticePoint>).clear()
+        }
+        assertEquals(25, LatticePoint.ALL_5X5_POINTS.size)
+    }
+
+    @Test
+    fun `placed stroke covered points cannot be mutated`() {
+        val stroke = PlacedStroke.createCanonical(
+            ConcretePrimitive.VERTICAL_I,
+            LatticePoint(0, -2),
+            LatticePoint(0, 2)
+        )
+        assertEquals(5, stroke.pointsCovered.size)
+        assertThrows(UnsupportedOperationException::class.java) {
+            (stroke.pointsCovered as MutableSet<LatticePoint>).clear()
+        }
+        assertEquals(5, stroke.pointsCovered.size)
+    }
+
 }
