@@ -8,6 +8,7 @@ version = "0.1.0-alpha"
 
 dependencies {
     implementation(project(":desktop-bridge"))
+    implementation(project(":shared-core"))
     testImplementation(kotlin("test"))
 }
 
