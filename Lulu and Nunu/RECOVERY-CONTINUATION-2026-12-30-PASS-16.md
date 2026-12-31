@@ -151,3 +151,81 @@ The canonical UnicodeSequenceSnapshot.kt blob 78759cb00b3ac2d91a7f8f0dcda54da72e
 All findings are static GitHub tree/file/commit inspection. No builds, tests, scripts, runtime operations, device operations, merges, cherry-picks, rebases, source edits, deletions, or renames were performed. Branch ahead/behind counts are commit graph facts only. Test files in branches are not reported as passing.
 
 Preserve conceptual, architectural, and implementation lineages separately. HOLD / UNSEALED; authority effect NONE.
+
+
+---
+
+## Addendum — deeper alpha kernel source review and refreshed repository state (2026-12-30)
+
+### A. Refreshed main and candidate status
+
+- Current main HEAD: `209413fc33d057539a83220dc00edcee98a7b030`
+- Commit message: `ci: append build continuity checkpoint`
+- Parent: `907edde28aa2ea4fd4ef3658202217f648ceedc8`
+- Tree: `fe7428f265dc2d7422165731e96ac2cfee49a187`
+- Alpha unification branch remains 149 ahead / 98 behind main, with 40 changed files in the current compare.
+- PR #170 remains OPEN / DRAFT and targets `alpha/totality-recovery-2026-12-27`, not main.
+
+The new main commit is a build-continuity checkpoint. No source delta is inferred from the commit message alone.
+
+### B. Thermal admission details
+
+In branch `CognitiveBrainRuntime.kt`:
+- `ThermalTelemetry.unavailable()` produces NaN temperature and `SENSOR_UNAVAILABLE`.
+- `ThermalTelemetry.evaluate` freezes non-finite values or >=42.0°C and throttles at >=39.0°C.
+- `ExecutionAdmissionGate.authorize` refuses non-finite temperature, `SENSOR_UNAVAILABLE`, and freeze state.
+- `AuthoritativeThermalMonitor.updateTelemetry` and `markUnavailable` are internal.
+
+The fail-closed default is an improvement, but production sensor integration, freshness/expiry and attestation are still explicitly open in PR #170. No hardware telemetry path was verified.
+
+### C. Atomic epoch/nonce consumption
+
+The branch uses:
+- 32-byte `SecureRandom` nonces;
+- a shared process-local consumed-nonce set;
+- a process-local receipt ledger;
+- synchronized `KernelEpochManager.advanceEpoch`, nonce issuance, active-epoch validation, and `consumeIfActive`.
+
+The synchronized `consumeIfActive` call prevents epoch advancement from interleaving between active-epoch validation and receipt/nonce consumption. The ledger checks both receipt replay and the shared nonce registry's consume result. This closes the prior ignored-Boolean gap within one process.
+
+It does not provide durable replay protection across restarts or multiple processes/machines. The source explicitly documents that a persistent ledger provider is still required.
+
+### D. Admission token and host boundary
+
+The branch's `ExecutionAdmissionGate.validateToken` checks:
+- expected action type;
+- exact payload digest and SHA-256 shape;
+- exact operation-binding digest and SHA-256 shape;
+- active kernel epoch;
+- equality with the stored receipt-consumption record;
+- receipt and nonce consumption flags.
+
+This is a concrete host-boundary validation API, but a universal host consumer was not found. PR #170 explicitly lists that not every host executor validates/consumes the token. The token still does not prove a host side effect or an independently verified outcome.
+
+The coordinator's `operationBindingDigest` remains optional. Pulse supplies a digest; generic callers can omit one. Define which action classes require a binding rather than assuming every admitted token has one.
+
+### E. AURA-PULSE task lifecycle
+
+The branch task-step gate rejects revoked, paused, non-pending, blacklisted and confirmation-required steps before token issuance. It binds task/step/action/permission/checkpoint state and routes authorization through the combined kernel coordinator.
+
+Remaining concerns:
+- task registry and nonce/receipt state are process-local;
+- original task list properties remain externally supplied references alongside read-only snapshots;
+- no durable task lifecycle/AshLedger persistence was established;
+- no complete host invocation → outcome receipt → independent verification cycle was established.
+
+### F. Coordinator binding and ingress separation
+
+The coordinator validates raw evidence to ASH observations by exact content, original value, source identity and timestamp, and requires one-to-one bindings. It computes observation digests and a falsification-trace digest.
+
+Two unresolved binding semantics remain:
+1. `blueprintDigest` and `snapshotDigest` are both populated from `receipt.payloadDigest`; the source does not establish distinct digest domains.
+2. `operationBindingDigest` is optional for non-Pulse callers.
+
+The desktop ingress dispatcher still evaluates directly through the cognitive evidence path; it is not wired through the coordinator. Therefore the new coordinator is not yet the single production ingress/evaluation path.
+
+### G. Verification status discipline
+
+PR #170's body reports successful, failed and in-progress CI runs on successive commits. Those results must remain pinned to their exact source SHAs. The PR head `c24827faffbc7081cfe93ef38de1d590a541f3e8` remains OPEN / DRAFT, and no current-main merge or full end-to-end verification is established. Tests present in the branch were not executed in this recovery pass.
+
+No source code, build configuration, branch ref or PR state was modified by this addendum. Documentation-only update; HOLD / UNSEALED; authority effect NONE.
