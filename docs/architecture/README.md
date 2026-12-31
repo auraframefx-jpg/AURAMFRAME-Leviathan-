@@ -4,6 +4,8 @@ Status: working index; development documentation only.
 
 This directory is the navigational home for the Project Leviathan architecture. It is intentionally separate from the repository root README and from implementation packages.
 
+- [Key-Connecting Latch Architecture & Identity Registry — 2026-12-31](KEY_CONNECTING_LATCH_ARCHITECTURE_AND_IDENTITY_REGISTRY_2026-12-31.md): integrates subsystem keys, sockets, latch lifecycle, typed pathways, recursive circulation/repair boundaries, language registries, eight open identity slots and proposed unique subsystem tags. HOLD / UNSEALED; documentation-only, no implementation or authority effect.
+
 ## Current function-first integration
 - [Named Title Spaces & Actual Organism Architecture — 2026-12-31](NAMED_TITLE_SPACES_AND_ACTUAL_ORGANISM_ARCHITECTURE_2026-12-31.md): explicit functional architecture plus named-system title register; preserves historical names while defining responsibility, interfaces, boundaries and cross-system flows. HOLD / UNSEALED; no runtime or authority effect.
 - [Cellular, Somatic, Circulation & Regeneration Crosswalk — 2026-12-31](../recovery/CELLULAR_SOMATIC_CIRCULATION_REGENERATION_CROSSWALK_2026-12-31.md): connects ÅMÅ Cells and AnimaCell, Homunculus somatic categories, MeridianSync/MEM-LINEAGE, Leviathan Çūrrēñt, Íñrīvīgørātõr Çūrrēñt, OSync, CASCADE, and Ragnacoagulation/Alphßolve while preserving unresolved identity and source seams. HOLD / UNSEALED; no runtime or authority effect.
