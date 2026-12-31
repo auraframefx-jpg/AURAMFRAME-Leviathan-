@@ -6,6 +6,11 @@ This directory is the navigational home for the Project Leviathan architecture. 
 
 - [Key-Connecting Latch Architecture & Identity Registry — 2026-12-31](KEY_CONNECTING_LATCH_ARCHITECTURE_AND_IDENTITY_REGISTRY_2026-12-31.md): integrates subsystem keys, sockets, latch lifecycle, typed pathways, recursive circulation/repair boundaries, language registries, eight open identity slots and proposed unique subsystem tags. HOLD / UNSEALED; documentation-only, no implementation or authority effect.
 
+## Unified kernel architecture
+
+- [Unified Kernel Lineage & Integration Architecture — 2026-12-31](kernel/UNIFIED_KERNEL_LINEAGE_AND_INTEGRATION_ARCHITECTURE_2026-12-31.md): consolidates all currently recovered kernel responsibilities into one functional architecture; crosswalks aRaGenesis, ŒRkernel01--VectusRex, ÆRruxilium, ÆRexilium, ÆRexiulluum, ÆURXILLIUUM, OREXLLIUM, GenesisKernel01, oRoaraGenesiskernalUSI and related identifiers; maps public JVM and private KMP source lineages, language/memory/host boundaries, audit findings, and integration sequence. HOLD / UNSEALED; documentation-only; implementation consolidation and runtime enforcement not established.
+- [Unified Kernel Master Architecture](kernel/UNIFIED_KERNEL_MASTER_ARCHITECTURE.md): four-stage evidence verification, receipt validation, epistemic transition, and execution admission specification with typed contracts and failure boundaries.
+
 ## Whole-system synthesis
 
 - [Whole-System Functional Architecture Synthesis — 2026-12-31](WHOLE_SYSTEM_FUNCTIONAL_ARCHITECTURE_SYNTHESIS_2026-12-31.md): integrates the three NotebookLM snapshots, function-first domain map, three-runtime boundary, cognitive responsibilities, connective pathways, memory, language, cellular/somatic systems, capabilities, protection, execution lifecycle, kernel audit findings, and unresolved recovery queue. HOLD / UNSEALED; documentation-only; no authority or runtime effect.
