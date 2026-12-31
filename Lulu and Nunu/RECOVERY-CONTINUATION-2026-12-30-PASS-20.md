@@ -134,3 +134,193 @@ Do not merge it based on the word “identity” or because it resembles existin
 All findings are static branch/source/test inspection. No builds, tests, scripts, runtime/device operations, source edits, merges, cherry-picks, rebases, deletions or renames were performed. The test files are not reported as passing.
 
 HOLD / UNSEALED; authority effect NONE.
+
+
+# Leviathan Branch Recovery — Pass 20: Desktop IPC, Nonce Entropy, and Snapshot Ownership
+
+**Date:** 2026-12-30  
+**Repository:** auraframefx-jpg/AURAMFRAME-Leviathan-  
+**Current main at inspection:** 14df2893d0ef8e29651b632f474a3fb12d8e64e3  
+**Branch reviewed:** reconcile/pr12-pr13-crucible  
+**Branch head:** da4e4cea22988807b7b2cca31ca0b8f0d08f3287  
+**Comparison:** 10 commits ahead / 902 behind main  
+**Disposition:** SOURCE REVIEW / HOLD / UNSEALED  
+**Authority effect:** NONE · **Source edits:** NONE · **Build/test execution:** NONE
+
+## 1. Executive findings
+
+This older branch preserves useful defensive contract patterns, but it is not a replacement implementation. Its main contribution is a source lineage for:
+- verification receipts that retain evaluated observation IDs;
+- immutable/validated observation collections in a Python snapshot-binding model;
+- a closed action-type enum with strict serialized parsing;
+- hostile-harness and Stage 3 conformance cases.
+
+The current main branch has a newer but incomplete desktop boundary. The Python client is a serializer/parser only, not an IPC transport; the Kotlin HTTP server only exposes an evidence-evaluation route; the documented proposal/admission protocol is not implemented end-to-end.
+
+Two current-main integrity gaps were re-confirmed:
+1. Epoch nonces are derived by SHA-256 over epoch, wall-clock timestamp and System.nanoTime, not generated from a cryptographic random source.
+2. Kotlin SnapshotBinding exposes the caller-provided mutable observationDigests list as its primary property; a separate read-only copy exists but the admission gate reads the mutable property.
+
+The alpha unification branch contains a stronger SecureRandom nonce and defensive SnapshotBinding collection copy. These are source-level candidate corrections, not current-main behavior.
+
+## 2. Desktop orchestration contract versus actual implementation
+
+### 2.1 Design document
+
+Current main includes docs/DESKTOP_ORCHESTRATION_CONTRACT.md (main blob a879425be797d90c1c5f37cc32300b664163cbfb). It describes:
+- a Python host orchestrator as caller/observation supplier;
+- proposal request PROPOSE_ACTION;
+- admission response ADMISSION_DECISION;
+- AuthorizedActionToken and consumption record;
+- rune parse request/response;
+- stdio or loopback IPC.
+
+The document is a protocol specification. It is not proof that the message types or end-to-end transport are implemented.
+
+### 2.2 Actual Kotlin HTTP server
+
+Current main:
+- desktop-bridge/src/main/kotlin/dev/aurakai/desktop/bridge/DesktopHttpServerBridge.kt
+- Blob: 80a3a6b87c080ceadd0b446945178d9650db2947
+
+It binds to 127.0.0.1:8990 and exposes only POST /kernel/evaluate. The handler decodes the request into NexusIngressPayload and returns a GateResult summary through KernelIngressChannel.
+
+It does not:
+- accept a PROPOSE_ACTION request;
+- call ExecutionAdmissionGate;
+- return an AuthorizedActionToken or ADMISSION_DECISION;
+- validate/consume an action token;
+- execute a host side effect;
+- provide a rune parse route.
+
+The port matches the Python client's default port 8990, but the route/protocol does not match the documented proposal/admission lifecycle.
+
+The current-main server also reads the full request body without a byte limit and returns exception text in its error body. Alpha unification adds a 1 MiB bound (including chunked requests), method/content-type handling, generic errors and executor shutdown; see Pass 12 and Pass 15/16 records.
+
+### 2.3 Actual Python client
+
+Current main:
+- tools/desktop_kernel_client.py
+- Blob: 1ac6cc6086b99bf9f10fec9391e4ec8e342bc9d4
+
+It defines dataclasses and methods to:
+- build a proposal payload dictionary;
+- parse an admission-response dictionary;
+- build a rune-parse payload dictionary.
+
+It does not open a socket, send HTTP, read stdio, perform a request, or receive a response. The configured host and port are not used by any transport method in the file.
+
+GitHub code search for DesktopKernelClient and build_proposal_payload returned only this file; no caller/wiring was found in the bounded search.
+
+The response parser has a safety issue: when decision == AUTHORIZED, missing token fields are defaulted to empty strings/zero values and the method still returns AdmissionDecision(authorized=True). It does not validate action type, payload digest, receipt ID, nonce, epoch, sequence number, or required field presence before marking the response authorized. This client-side Boolean is not kernel authority, but a downstream consumer could misinterpret malformed response data as a valid admission result.
+
+The current Python SnapshotBinding is a frozen dataclass but stores observation_digests as a mutable List[str] without a defensive copy or validation. Frozen dataclasses do not make nested list objects immutable.
+
+### 2.4 Branch defensive pattern
+
+Branch reconcile/pr12-pr13-crucible:
+- tools/desktop_kernel_client.py blob 1121a32f691cd0c50dc20880e43bb97dc7df259c
+
+It changes the Python binding collection to Tuple[str, ...], copies the input in __post_init__, and rejects empty, blank or duplicate observation identifiers. This is a useful ownership pattern. The branch calls them observation_ids, whereas current main calls them observation_digests; preserve that semantic difference and adapt the immutable tuple/validation pattern only if the digest semantics are retained.
+
+The same response parser still accepts an AUTHORIZED response with missing token fields as blank/default values. It does not fix the parser trust boundary.
+
+## 3. Main nonce generation versus alpha candidate
+
+Current main:
+- kernel-core/src/main/kotlin/dev/aurakai/kernel/verification/Stage3Models.kt
+- Blob: a1349e5b9d82f68626bfeb9eb7cb6a4afc6142ea
+
+Current main EpochNonce.generate computes SHA-256 over a string containing epoch.value, timestamp.epochMillis and System.nanoTime().
+
+Hashing a predictable or observable time tuple does not create cryptographic entropy. System.nanoTime is not a cryptographic random source. This is not equivalent to a SecureRandom-generated nonce.
+
+Alpha unification branch:
+- same file path, blob 9e486102e034e481cbaaee27da2027338ddf81fc
+- uses SecureRandom to generate 32 random bytes (256 bits), then hex encodes them.
+
+Disposition: HIGH-PRIORITY SECURITY CANDIDATE. Prefer the alpha SecureRandom construction after reviewing provider behavior, test seams, and exact consumers. The process-local consumed-nonce registry still does not provide durable replay protection across process restart or machines; see Pass 16.
+
+## 4. Main SnapshotBinding ownership gap
+
+Current main Stage3Models.kt defines SnapshotBinding as a data class with a primary constructor property:
+- observationDigests: List<String>
+
+It additionally creates:
+- observationDigestsReadOnly = Collections.unmodifiableList(observationDigests.toList())
+
+However, the original observationDigests property still points to the caller-supplied list. The current-main ExecutionAdmissionGate reads binding.observationDigests.isEmpty(), not observationDigestsReadOnly. A caller retaining a mutable list can therefore mutate the collection observed by the gate after binding construction.
+
+Alpha unification branch Stage3Models.kt blob 9e486102e034e481cbaaee27da2027338ddf81fc replaces this with a class whose public observationDigests property is the unmodifiable copied list. This closes the caller-list alias at construction.
+
+Residual alpha questions:
+- it requires nonblank blueprint/snapshot digests but does not validate every observation digest's format or uniqueness in the constructor;
+- the coordinator populates blueprintDigest and snapshotDigest with the same receipt payload digest;
+- process-local replay protection remains.
+
+Disposition: candidate correction for immutable snapshot ownership. Preserve the separate digest-domain question; do not conflate collection immutability with digest authenticity.
+
+## 5. Verification receipt observation lineage
+
+The reconcile/pr12-pr13-crucible branch:
+- kernel-core/src/main/kotlin/dev/aurakai/kernel/verification/Verification.kt
+- Blob: b81ee355cbe9c069d095a700bcfacfcb5013ca44
+
+Its VerificationReceipt includes both evaluatedHypothesisIds and evaluatedObservationIds, with defensive unmodifiable copies. Its VerificationEngine mints the observation IDs into the receipt after verifying a snapshot of the observations.
+
+Current main and alpha unification:
+- Verification.kt blob 27e390353bbabc89e4c0a95b4fda6aaa1cf041c3
+- retain evaluatedHypothesisIds and result map but do not retain evaluatedObservationIds on the receipt.
+
+This is a traceability difference, not automatically a correctness defect. The payload digest commits to the evaluated inputs, but a receipt consumer cannot enumerate the evaluated observations directly from the receipt. The alpha coordinator separately computes and carries observation digests and raw-evidence bindings. Review whether receipt-level observation IDs are required for audit/replay consumers; do not restore the older file wholesale.
+
+## 6. Action type vocabulary
+
+The older reconcile branch uses ProposedActionType enum and a strict fromSerialized parser. Current main and alpha unification use String actionType in TriggerProposal, with alpha adding operationBindingDigest.
+
+The closed vocabulary is a useful input-boundary pattern, but it must be reconciled with operation-binding and future extensibility. A raw String allows unrecognized action labels unless every caller/host adapter validates them. A closed enum alone does not authorize execution.
+
+Candidate design:
+- closed, versioned action type vocabulary at serialization boundary;
+- explicit unknown-action refusal;
+- operation-binding digest for consequential actions;
+- host-side token validation against exact operation/destination/payload;
+- no caller-controlled isExecuted flag; replay state remains in the kernel-owned ledger.
+
+## 7. Branch code and tests versus current main
+
+The branch includes:
+- SOULSCRIPT_BRAIN_RUN_CONTRACTS.md blob 4b88f847ac5967a5866c7b7753e3a3e90d8a855d (design specification);
+- docs/DESKTOP_ORCHESTRATION_CONTRACT.md blob 9a7e796c23ad4ac97c170b99ed9c58ba52328bd4 (protocol specification);
+- Verification.kt with evaluatedObservationIds;
+- Stage3Models.kt with observationIds collection snapshot;
+- HostileHarnessTest.kt blob fd70d0245016f93ac7b1ad4233074d05f955e9d0;
+- tools/desktop_kernel_client.py with tuple snapshot binding.
+
+Current main already contains the corresponding desktop docs, Python client, HTTP server, HostileHarnessTest and verification implementation, but at newer/different blobs. The branch is 10 commits ahead / 902 behind main and is an old divergent source snapshot. Do not treat it as a clean additive patch.
+
+## 8. Priority findings
+
+| Finding | Current-main status | Candidate evidence | Priority |
+|---|---|---|---|
+| No real Python IPC transport | Serializer/parser only; no send/receive | Desktop contract + branch client | High |
+| Protocol mismatch | Server only POST /kernel/evaluate; no PROPOSE_ACTION / ADMISSION_DECISION | Current Kotlin server + docs | High |
+| Malformed AUTHORIZED response accepted | Missing token fields default; authorized remains true | Current Python client | High |
+| Non-cryptographic nonce generation | SHA-256 over time tuple | Alpha branch SecureRandom 256-bit nonce | High |
+| SnapshotBinding mutable alias | Gate reads caller-owned List property | Alpha branch defensive copy | High |
+| Receipt lacks evaluated observation IDs | Digest only; no direct observation enumeration | Older receipt model | Medium |
+| Action type free string | Unknown labels not excluded by type | Older ProposedActionType enum | Medium |
+| Host execution chain | No token-consuming executor found in bounded search | Pass 15/16 evidence | High |
+
+## 9. Next work
+
+1. Review alpha nonce and SnapshotBinding changes against current main and all token consumers.
+2. Define a typed, versioned proposal/admission IPC schema that actually matches server routes and client payloads.
+3. Add a real transport adapter only after explicit authorization and host-boundary review; do not expand current scope into UI.
+4. Make AUTHORIZED response parsing fail closed on any missing/malformed token field.
+5. Decide whether evaluated observation IDs belong in receipts or whether the coordinator's separate binding record is the authoritative trace.
+6. Trace all host consumers and establish exact operation/destination/payload validation before any side effect.
+
+## 10. Evidence limits
+
+Static source, branch, tree and code-search inspection only. No builds, tests, scripts, network connections, runtime or device operations were performed. Exact-head CI evidence for PR #167 is documented separately in Pass 18. No source, branch, PR or workflow was modified. This checkpoint is documentation-only. HOLD / UNSEALED; authority effect NONE.
