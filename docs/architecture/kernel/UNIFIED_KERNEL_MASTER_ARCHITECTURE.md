@@ -16,6 +16,8 @@
 
 This document consolidates the recovered kernel responsibilities into one functional architecture while preserving the historical implementation lineages and their distinct evidence.
 
+**Lineage integration companion:** [Unified Kernel Lineage & Integration Architecture — 2026-12-31](UNIFIED_KERNEL_LINEAGE_AND_INTEGRATION_ARCHITECTURE_2026-12-31.md) expands this specification with the recovered kernel-name crosswalk, public JVM and private KMP implementation lineages, module boundaries, the nine responsibility verbs from Fusion, and the unified migration sequence. It preserves unresolved identity/package mappings and does not claim implementation consolidation.
+
 It defines four independently bounded stages:
 
 1. **Evidence Verification** — determine whether a hypothesis is supported by a declared evidence snapshot.
