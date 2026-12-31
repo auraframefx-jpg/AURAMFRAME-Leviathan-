@@ -157,6 +157,33 @@ class CrucibleRemediationTest {
     }
 
     @Test
+    fun `test_execution_admission_rechecks_epoch_at_consumption_boundary`() {
+        val obs = solveEngine.solve("Obs for stale epoch admission", "sensor-epoch")
+        val hypothesis = Hypothesis(
+            id = HypothesisId("hyp-stale-epoch"),
+            statement = "Stale epoch must be refused",
+            supportingAshIds = listOf(obs.id)
+        )
+        val receipt = verificationEngine.verify(listOf(hypothesis), listOf(obs))
+        val nonce = KernelEpochManager.issueAuthoritativeNonce()
+        val binding = SnapshotBinding(
+            blueprintDigest = receipt.payloadDigest,
+            observationDigests = listOf(obs.id.value),
+            falsificationTraceDigest = "trace-stale-epoch",
+            snapshotDigest = receipt.payloadDigest
+        )
+        val proposal = triggerRouter.generateProposal("ACTION_STALE_EPOCH", receipt.payloadDigest, nonce, binding)
+
+        KernelEpochManager.advanceEpoch()
+
+        val decision = admissionGate.authorize(proposal, receipt)
+        assertIs<AdmissionDecision.Denied>(decision)
+        assertEquals(KernelRefusalReason.StaleEpoch, decision.refusalReason)
+        assertFalse(AtomicReceiptLedger.getInstance().isReceiptConsumed(receipt.id))
+        assertFalse(EpochNonce.isConsumed(nonce.nonceValue))
+    }
+
+    @Test
     fun `test_execution_admission_gate_issues_authorized_token_and_rejects_receipt_reuse`() {
         val obs = solveEngine.solve("Obs for Token Test", "sensor-token")
         val h = Hypothesis(id = HypothesisId("hyp-token"), statement = "Statement verified", supportingAshIds = listOf(obs.id))
