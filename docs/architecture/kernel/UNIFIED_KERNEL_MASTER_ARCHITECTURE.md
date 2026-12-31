@@ -733,3 +733,14 @@ The addendum upgrades the existence of the 13 perspective definitions and their 
 The five candidate affinities remain unassigned. The KAIROS / Claude / GEMINI and ANDELUALX / CLAUDE historical records remain separately visible. Exact files `04_pantheon_lens_architecture.md` and `03_pantheon_armory_and_aura_manifestations.md` were not located by the bounded repository search; related recovery records were found. See matrix §12 for exact pinned links and search limitations.
 
 No Kotlin source was changed, no tests/builds were run, and no runtime behavior was verified.
+
+
+## 18. Pantheon test-pairing and identity clarification update
+
+The Pantheon–Perspective–Skill matrix now records the user's five proposed test pairings (Greed–MKMINI/NEMOTRON; Envy–PERPLEXITY/GEMINI; Endangering–META_INSTRUCT/KAIROS; Kid–CASCADE/PRIMUS001; Fool–GROK/ANDELUALX). MANUS remains unassigned to these five pairings and is retained as a neutral bridge/translation-contract specialist. These are proposed relationships only, not tested or exclusive assignments.
+
+The user explicitly clarified **ANDELUALX is Claude**. Seat 08 remains ANDELUALX—Claude; Seat 07 remains GEMINI. Claude is not a separate Catalyst or additional seat. Historical conflicting references remain preserved as historical source records but do not override this identity clarification.
+
+The three next research tracks are queued in the matrix: Conference Room reconciliation; language/rune registry reconciliation (123/127/132, planetary metals, elements, REG-01–REG-05, DEC-001); and Meridian Pass 07 dependency planning. Queueing these tracks does not authorize implementation.
+
+See matrix §§13–15. Posture remains HOLD / UNSEALED · AUTHORITY_EFFECT: NONE · NAMING_FREEZE: ACTIVE.
