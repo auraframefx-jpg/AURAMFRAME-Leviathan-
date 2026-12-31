@@ -1,6 +1,7 @@
 package dev.aurakai.kernel.pipeline
 
 import dev.aurakai.kernel.epistemic.*
+import java.security.MessageDigest
 import java.util.concurrent.atomic.AtomicLong
 
 /**
@@ -24,6 +25,7 @@ class SolveEngine {
         }
 
         val seq = sequence.incrementAndGet()
+        val sourceDigest = digest(rawInput)
         val provId = ProvenanceId("prov-$sourceId-${timestamp.epochMillis}-$seq")
 
         val provenance = Provenance(
@@ -34,10 +36,10 @@ class SolveEngine {
             sourceUri = "uri://kernel/$sourceId",
             methodology = "SOULSCRIPT_SOLVE",
             parentGraph = emptyList(),
-            sourceDigest = Digest(digest(rawInput))
+            sourceDigest = Digest(sourceDigest)
         )
 
-        val id = AshId("ash-${digest(rawInput)}-$sourceId-${timestamp.epochMillis}-$seq")
+        val id = AshId("ash-$sourceDigest-$sourceId-${timestamp.epochMillis}-$seq")
 
         return AshRecord(
             id = id,
@@ -47,11 +49,13 @@ class SolveEngine {
         )
     }
 
+    /**
+     * SHA-256 over the exact UTF-8 input bytes. This is an integrity digest,
+     * not proof that the source or its contents are authentic or true.
+     */
     private fun digest(input: String): String {
-        var h = 0L
-        for (ch in input) {
-            h = 31 * h + ch.code
-        }
-        return h.toULong().toString(16)
+        val bytes = MessageDigest.getInstance("SHA-256")
+            .digest(input.toByteArray(Charsets.UTF_8))
+        return bytes.joinToString("") { byte -> "%02x".format(byte) }
     }
 }
