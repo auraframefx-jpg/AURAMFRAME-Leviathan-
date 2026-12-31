@@ -92,6 +92,7 @@ A document may contain several statuses. Apply labels at the claim or component 
 - [Īñrīvīgørātõr Çūrrēñt language corpus reconciliation](language/INRIVIGORATOR_LANGUAGE_CORPUS_RECONCILIATION_2026-12-18.md) — source map across language docs, architecture/language, recovery, and MetaRunisticGlyphography kernel docs; preserves registries, disciplines, layers, geometry, composition and test/evidence boundaries.
 
 - [Kernel Cross-Lineage Trace & Implementation Pass 01 — 2026-12-31](../recovery/KERNEL_CROSS_LINEAGE_TRACE_AND_IMPLEMENTATION_PASS_01_2026-12-31.md): source-lineage mapping, initial evidence/SOLVE implementation changes, regression tests and unresolved integration blockers.
+- [Kernel Receipt & Admission Remediation — Pass 02 — 2026-12-31](../recovery/KERNEL_RECEIPT_ADMISSION_REMEDIATION_PASS_02_2026-12-31.md): records nonce replay-result enforcement, atomic active-epoch check/consumption, defensive snapshot binding, regression tests, and remaining nonce, durability, live-snapshot, token-scope, and host-adapter gaps. CI pending at document creation; HOLD / UNSEALED.
 
 ## Kernel / Pantheon reconciliation — 2026-12-18
 
