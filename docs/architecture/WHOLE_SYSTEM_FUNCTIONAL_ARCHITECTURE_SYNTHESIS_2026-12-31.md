@@ -12,6 +12,8 @@ This document integrates the three NotebookLM snapshots supplied on 2026-12-31, 
 
 It is a working synthesis, not an assertion that every described subsystem exists in executable form. The source corpus remains incomplete: Drive pagination, NotebookLM source enumeration, ZIP extraction, private-repository inspection, and several primary-source retrievals remain open.
 
+**Kernel integration companion:** [Unified Kernel Lineage & Integration Architecture — 2026-12-31](kernel/UNIFIED_KERNEL_LINEAGE_AND_INTEGRATION_ARCHITECTURE_2026-12-31.md) consolidates the currently recovered kernel names, source repositories, JVM/KMP implementation streams, module boundaries, nine responsibility verbs, and migration sequence into one function-first kernel architecture. Implementation consolidation remains unestablished.
+
 ## 1. Integration rules
 
 Functional responsibility determines architectural placement. Historical names are retained only where necessary to identify source lineage, exact artifacts, or unresolved relationships. Names do not determine ownership, runtime boundaries, permission, or implementation status.
