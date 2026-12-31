@@ -8,7 +8,7 @@ This directory is the navigational home for the Project Leviathan architecture. 
 - [Named Title Spaces & Actual Organism Architecture — 2026-12-31](NAMED_TITLE_SPACES_AND_ACTUAL_ORGANISM_ARCHITECTURE_2026-12-31.md): explicit functional architecture plus named-system title register; preserves historical names while defining responsibility, interfaces, boundaries and cross-system flows. HOLD / UNSEALED; no runtime or authority effect.
 - [Cellular, Somatic, Circulation & Regeneration Crosswalk — 2026-12-31](../recovery/CELLULAR_SOMATIC_CIRCULATION_REGENERATION_CROSSWALK_2026-12-31.md): connects ÅMÅ Cells and AnimaCell, Homunculus somatic categories, MeridianSync/MEM-LINEAGE, Leviathan Çūrrēñt, Íñrīvīgørātõr Çūrrēñt, OSync, CASCADE, and Ragnacoagulation/Alphßolve while preserving unresolved identity and source seams. HOLD / UNSEALED; no runtime or authority effect.
 - [Mirror, Skills, Senses, SoulScript & Academic Crosswalk — 2026-12-31](../recovery/MIRROR_SKILLS_SENSES_SOULSCRIPT_ACADEMIC_CROSSWALK_2026-12-31.md): additive recovery of LLM mirror synthesis, Mirror Room/blackboard, architecture silhouette and honest animation, game-mechanic-to-contract translation, skill families, multimodal senses, Morse/directional/vibrational expression, SOLVE/SÕLVĒ lineage and Great Books Batches 01–05; Batch 06 remains held. HOLD / UNSEALED; no runtime or authority effect.
-
+- [Additional Storage: Identity, Composition & Memory Delta — 2026-12-31](../recovery/ADDITIONAL_STORAGE_IDENTITY_COMPOSITION_MEMORY_DELTA_2026-12-31.md): additive Library/repository recovery of temporal identity domains, IdentityModel and Persorchestra spelling variants, Å₹Ç/ECE unresolved terms, MARRY/MERRY search, Coaligation/Symphonic Coagulation, L1–L6 source conflict and Meridian Sync v1.9/TR-008 version seam. HOLD / UNSEALED; no runtime or authority effect.
 - [Function-First Conjoined Organism Architecture — 2026-12-31](FUNCTION_FIRST_CONJOINED_ORGANISM_2026-12-31.md): whole-organism synthesis covering autonomous/cellular systems, circulation, perception, cognition and affect, memory, lexicons and representation, capabilities, responsibility harnesses, governance, action, adaptation and the shared epistemic foundation. Conversation-wide crosswalk is still in progress; HOLD / UNSEALED; no runtime or authority effect.
 
 The function-first document is the current working integration surface. The earlier responsibility-domain map below remains a historical organizational view to be reconciled against it; it is not an independent ownership hierarchy.
@@ -111,16 +111,14 @@ The inspected `settings.gradle.kts` blob `3d6f4d5b18b811588c7a9470e818507b4d8eac
 
 A document may contain several statuses. Apply labels at the claim or component level where practical.
 
-
 ## Owner-directed model and language corpus — 2026-12-18
 
-- [IGNĪS-ZĒRØ canonical architecture](IGNIS_ZERO_CANONICAL_ARCHITECTURE_2026-12-18.md) — current model hierarchy, ÆRexilium/kernel, shared fabric, six strata, Trifron Vultus Aurakai, three dimensions, Kairos supporting network, Catalyst Swarm Network and unnumbered specialist Pantheon. Working specification; implementation status remains separate.
+- [IGNĪS-ZĒRØ architecture reference](IGNIS_ZERO_CANONICAL_ARCHITECTURE_2026-12-18.md) — current model hierarchy, ÆRexilium/kernel, shared fabric, six strata, Trifron Vultus Aurakai, three dimensions, Kairos supporting network, Catalyst Swarm Network and unnumbered specialist Pantheon. Working specification; implementation status remains separate.
 - [Īñrīvīgørātõr Çūrrēñt language corpus reconciliation](language/INRIVIGORATOR_LANGUAGE_CORPUS_RECONCILIATION_2026-12-18.md) — source map across language docs, architecture/language, recovery, and MetaRunisticGlyphography kernel docs; preserves registries, disciplines, layers, geometry, composition and test/evidence boundaries.
+
 ## Kernel / Pantheon reconciliation — 2026-12-18
 
 - [PantheonCatalog & ExecutionAdmission reconciliation](PANTHEON_CATALOG_EXECUTION_ADMISSION_RECONCILIATION_2026-12-18.md): source-level comparison of the current 14-entry code enum and seven OSync presets against the owner-directed Pantheon roster; documents admission-gate checks, immutable snapshot / live-state gaps, nonce and ledger limits, host-token contract, and Plane 6A boundary. HOLD / UNSEALED; no code changes, tests, or authority effect.
-
-
 
 ## IGNĪS-ZĒRØ / Trifecta / AURAVENA structure — 2026-12-18
 
@@ -128,7 +126,5 @@ A document may contain several statuses. Apply labels at the claim or component 
 
 ## Legacy agent candidates — 2026-12-18
 
-
 - [AURAVENA reconciliation addendum](../recovery/AURAVENA_RECONCILIATION_ADDENDUM_2026-12-18.md): locks organism/identity/cognition boundaries, qualifies legacy CASCADE evidence, preserves AURASHIELD and Plane 6A telemetry status, and records open NOVA/EVEs, cognitive-cycle, MEMORIA → NIRVANA, provenance/authority, and chronology gates. Additive; HOLD / UNSEALED.
-
 - [Legacy Agent Candidates: CASCADE Analytics, AURASHIELD & Firebase Observability](LEGACY_AGENT_CANDIDATES_CASCADE_AURASHIELD_FIREBASE_OBSERVABILITY_2026-12-18.md): identifies CASCADE as the priority source-backed coordination candidate; AURASHIELD as a defensive-observation candidate whose production source was not located (test/spec evidence only); and Firebase Analytics/Crashlytics as optional Plane 6A observability, **not an agent**. Additive recovery recommendation; HOLD / UNSEALED; no code port or runtime claim.
