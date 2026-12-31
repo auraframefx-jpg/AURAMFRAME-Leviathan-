@@ -319,3 +319,111 @@ These records provide source entry points, pinned source revisions, recovery gro
 All records summarized here are static branch-document and source-file inspection. Several source documents are pinned to older target and legacy revisions. Their architecture claims are not implementation proof. No builds, tests, scripts, runtime operations, device operations, source edits, merges, cherry-picks, rebases, deletions, or renames were performed.
 
 Preserve provenance, exact source revisions, contradictions, and evidence status. HOLD / UNSEALED; authority effect NONE.
+
+
+# Leviathan Branch Recovery — Pass 17: Shared Continuity and Identity Record Layer
+
+**Date:** 2026-12-30  
+**Repository:** `auraframefx-jpg/AURAMFRAME-Leviathan-`  
+**Branch reviewed:** `feat/entity-continuity-legacy-integration-2026-12-18`  
+**Branch head:** `9309cd875324c210ec292e0b0671420b480a7a89`  
+**Current main at comparison:** `209413fc33d057539a83220dc00edcee98a7b030`  
+**Comparison:** 14 commits ahead / 358 behind main  
+**Disposition:** SOURCE REVIEW / HOLD / UNSEALED  
+**Authority effect:** NONE · **Source edits:** NONE · **Build/test execution:** NONE
+
+## 1. Classification
+
+This branch adds a platform-neutral continuity domain under the already-included `shared-core` module. It is a real implementation foundation, not just a proposal, but it is not a complete identity engine, memory store, or platform persistence service.
+
+Its function is to preserve identity aliases, longitudinal records, provenance references, append-only receipt order, dataset snapshots, and reviewable resolution proposals. It is complementary to the kernel's evidence/admission plane and should not be moved into kernel-core.
+
+## 2. Exact source files and blobs
+
+| File | Blob | Scope |
+|---|---|---|
+| `ContinuityModels.kt` | `dcdc78dc5d87372307c568b1bc47a19350403130` | Opaque IDs, entity kinds, exact aliases, annual events, participation records, affiliations, provenance, manifests, time-indexed profiles |
+| `ContinuityLedger.kt` | `fc769e5257c9491fcba4d3163b1f21c771d5f44e` | Continuity receipts, identity anchors, integrity states, append-only chain-tip reducer |
+| `ContinuityReadRepository.kt` | `957e1c777e6455c36a9e0defd1464af9d8f3986f` | Read-side ports and separate proposal persistence port |
+| `DatasetPipeline.kt` | `933532c21215be15fcbea2bad3f16a208b7a8638` | Incremental line framing, bounded page requests, versioned pages, stale-snapshot check |
+| `ResolutionSimulation.kt` | `be3eb99ff3fc0513ea656eeb675dde4a323d12c1` | Merge/split/alias proposal model and exact record-partition simulation |
+| `ContinuityLedgerTest.kt` | `ef70c91974b3e436ac2cdb47c6be40bfff1fdd6` | Duplicate receipt and previous-chain-tip checks |
+| `ContinuityModelsTest.kt` | `3dcba2824cc672d9c7bb6768d09ce49b634f8789` | Exact alias spelling, longitudinal records, interval validation |
+| `DatasetPipelineTest.kt` | `73d0ce0754fd2b98ee18cd8f36bcd2388bd3be2c` | Chunk boundaries, whitespace/Unicode preservation, dataset version paging |
+| `ResolutionSimulationTest.kt` | `e77c674b6b2639ea8085fa4ffcf1765470f6c653` | Missing/duplicate/unknown partition membership and no source mutation |
+| `ENTITY_CONTINUITY_AND_LEGACY_FUNCTIONALITY_INTEGRATION_2026-12-18.md` | `7efba50463cd90c084798a33123b30b548e31749` | Source lineage, implementation intent, boundaries, known legacy defects |
+
+## 3. Functional capabilities recovered
+
+### Identity and longitudinal records
+
+- `ContinuityId` is opaque and rejects blank values.
+- `IdentityAlias.rawValue` preserves exact source spelling; validity intervals are checked for inversion.
+- Entity kinds include human participants, schools, organizations, events, agents, projects and catalysts.
+- Participation records preserve event year, optional school, grade/score/rank/award/region attributes, raw source record and provenance reference.
+- Affiliation intervals and time-indexed identity profile snapshots preserve historical state rather than overwriting prior observations.
+- Provenance retains source ID, URI, observation time, source version, raw digest, raw original value and parent references.
+
+The tests explicitly preserve `Я` and `R` as different literal values and preserve whitespace around source text.
+
+### Append-only continuity receipts
+
+`ContinuityLedgerAppender.append` rejects duplicate receipt IDs and requires each new receipt's `previousReceiptId` to match the current chain tip. It returns a new ledger value rather than mutating the original list.
+
+The source explicitly states that commonMain does not calculate cryptographic digests. A platform adapter must supply and verify them.
+
+### Dataset ingestion and query projection
+
+`StreamingLineParser` frames already-decoded text chunks without trimming, case folding, normalization or rewriting line contents. Byte decoding and source-specific parsing remain adapter responsibilities.
+
+`VersionedPager` returns a version-tagged page, bounds page size to 1–100, and exposes a stale-snapshot equality check. The repository interfaces provide manifest, entity, event, participant/school participation, and entity search reads. No concrete storage/index implementation is included in this branch slice.
+
+### Resolution proposals and simulation
+
+The proposal model supports merge/split participant records, alias addition, label promotion, and school merge/split. Match evidence carries polarity and source provenance IDs. The simulator checks exact source-record membership, missing IDs, duplicate assignments and unknown IDs. It does not decide factual identity correctness and does not mutate source records.
+
+This is a useful deterministic precondition check, not an identity matcher, truth decision, or admission mechanism.
+
+## 4. Important limitations and review findings
+
+1. **No persistence implementation.** `ContinuityReadRepository` and `ResolutionProposalRepository` are ports only. No database, durable append store, search index, migration, or sync adapter is included in this branch slice.
+2. **No cryptographic verification.** Receipt and provenance digest fields are checked only for nonblank values. The commonMain ledger checks duplicate receipt IDs and chain order, not digest correctness or cryptographic linkage.
+3. **Limited chain invariants.** The append reducer does not check monotonic receipt timestamps, subject continuity, provenance existence, receipt-kind/payload consistency, or a cryptographic previous-receipt hash chain.
+4. **Mutable collection exposure.** Several data classes retain caller-supplied mutable collections directly: entity aliases/provenance IDs, participation attributes, provenance parent IDs, profile traits/state labels, ledger receipts, resolution proposal lists/evidence, partition groups, and versioned page items. Deep immutable snapshots are not established by the current models.
+5. **Proposal status is descriptive only.** `ResolutionProposalStatus` includes PROPOSED, VERIFIED, REJECTED and ADMITTED, but this branch defines no state-transition protocol or admission implementation. The constructor permits caller-supplied status values; `authorityEffect` remains constrained to NONE.
+6. **Partition simulation is narrow.** It validates ID membership but does not compare raw record payloads, validate match evidence, decide whether a merge/split is justified, or verify that a source record's provenance is authentic.
+7. **Parser is framing only.** It receives decoded text, not bytes; charset selection, decoding errors, record validation and source-specific parsing are outside this implementation.
+8. **Matching policy is intentionally absent.** The integration document describes OIer/OIerDb's education-domain matching heuristic but explicitly warns not to generalize its thresholds, grade assumptions, school-transfer rules or geography assumptions to other identity domains.
+9. **Snapshot offset arithmetic.** `PageRequest.offset` multiplies page and page-size as Int without an explicit overflow guard. Consider a bounded maximum page or checked arithmetic in a later implementation review.
+
+## 5. Relationship to memory and identity architecture
+
+The integration document distinguishes two input lineages:
+- OIer/OIerDb: longitudinal participants, schools, events, aliases, record correction and versioned queries.
+- ReGenesis: identity anchors, memory receipts, profile history, continuity, provenance and secure platform storage.
+
+The portable slice captures useful common contracts from both but does not implement NexusMemoryCore, a persistent identity anchor store, secure storage, encryption, cloud synchronization, Genesis orchestration, or platform adapters. It also explicitly keeps person/school identities separate from agent/project/catalyst identities; no identity domain should be conflated because it shares the same data model.
+
+The document records the inspected OIerDb successor license as AGPL-3.0 and the legacy repository as lacking a located root license at the inspected snapshot. Preserve those rights/provenance warnings; do not infer permission to copy external source code.
+
+## 6. Integration disposition
+
+- **Retain as a candidate capability layer:** yes.
+- **Natural home:** existing `shared-core/commonMain`.
+- **Move into kernel-core:** no.
+- **Treat as complete memory/identity service:** no.
+- **Wire into production consumers now:** no evidence.
+- **Required next work:** defensive immutable models, durable repository adapters, cryptographic digest verification, provenance resolution, explicit proposal state machine, independent verification/admission integration, and tests for historical alias changes, participant/school splits, duplicate records, conflicting sources, and corrupted snapshots.
+
+The branch is 14 commits ahead / 358 behind current main. Its source files are unique additions relative to main; no code transfer was performed. Tests exist but were not executed in this pass.
+
+## 7. Next branch work
+
+1. Continue the quarantine/receipt subject-binding branch review; distinguish its intended behavior from actual payload-to-assessment binding.
+2. Inspect all current-main and candidate consumers of continuity, identity, and memory ports; establish whether any source path calls these APIs.
+3. Continue kernel/identity/continuity branch family comparison, preserving exact branch and blob lineage.
+4. Keep Copilot's legacy ReGenesis source retrieval separate; use the integration document as a map, not as a substitute for primary legacy source review.
+
+## 8. Evidence limits
+
+Static GitHub branch comparison and source/test/document inspection only. No builds, tests, scripts, runtime, device, or persistence operations were performed. No source file or candidate branch was changed. The only write is this documentation checkpoint. HOLD / UNSEALED; authority effect NONE.
