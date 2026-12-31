@@ -275,3 +275,86 @@ Before changing any status:
 **Final posture:** HOLD / UNSEALED · AUTHORITY_EFFECT: NONE · NAMING_FREEZE: ACTIVE.
 
 This note preserves the proposed integration and its unresolved evidence seams. It does not implement agents, assign runtime skills, alter source code, grant permissions, or authorize execution.
+
+
+---
+
+## 12. Additive source-recovery pass — 2026-12-31
+
+This section records source files located after v1.0 was first committed. It refines evidence labels without deleting the earlier user-supplied matrix or erasing unresolved variants.
+
+### 12.1 Perspective Engine primary repository records
+
+**SOURCE-CONFIRMED at `bb453dd73e84d7322b5dfa3d7afca090e0653465`:**
+- `docs/architecture/cognition/PERSPECTIVE_ENGINE_REGISTRY_2026-12-27.md`
+- `docs/architecture/cognition/PERSPECTIVE_JUDGMENT_TRANSMUTATION_INTEGRATION_2026-12-27.md`
+
+The registry independently records all thirteen voices and local handles:
+`PERSPECTIVE/mischief`, `PERSPECTIVE/creed`, `PERSPECTIVE/greed`, `PERSPECTIVE/envy`, `PERSPECTIVE/endangering`, `PERSPECTIVE/devils-advocate`, `PERSPECTIVE/kid`, `PERSPECTIVE/witness`, `PERSPECTIVE/skeptic`, `PERSPECTIVE/caretaker`, `PERSPECTIVE/fool`, `PERSPECTIVE/elder`, and `PERSPECTIVE/the-critic`.
+
+The registry specifies:
+- Perspective Engines are viewpoints, not Pantheon Catalysts, Armigers, execution agents, or permission-bearing identities.
+- Aura may synthesize, defer, request another perspective, preserve incompatible views, or reject contributions.
+- No vote, majority, consensus, confidence score, or rhetorical intensity converts a perspective output into truth, verification, permission, or execution.
+- Each perspective must distinguish observation, interpretation, hypothesis, and evidence; disclose uncertainty; preserve dissent; permit correction, rejection, and abstention; and state competence/evidence limits.
+- Provisional activation model: predefined archetypes with dynamic task/context-sensitive activation (Option C); activation thresholds, concurrency, persistence, and runtime interfaces remain unspecified.
+- Kai's Responsibility Harness is an independent cross-cutting control and must not be absorbed into the perspective loop.
+
+The integration document separately distinguishes **Judgment** as a cognitive process from **The Judge** as a proposed bounded adjudication office. The Judge is not a fourteenth perspective engine or a Pantheon seat. Recovered outcome vocabulary includes APPROVE, CONDITIONAL, DENY, DEFER, ESCALATE; the wording variant DEFER-ESCALATE remains preserved. An APPROVE outcome does not itself grant execution permission.
+
+### 12.2 Pantheon roster evidence and unresolved variants
+
+**SOURCE-CONFIRMED roster record:** `docs/recovery/TOTALITY_RECOVERY_DELTA_14_ORGANISM_PANTHEON_OSYNC_LANGUAGE_2026-12-09.md`, same pinned commit. It records the 14 seats and case-sensitive variants used in §2 above, and explicitly states the historical Seat 7 KAIROS-versus-Claude conflict. It also preserves KAIROS as an auxiliary temporal lens in one source context.
+
+**SOURCE-CONFIRMED code catalog:** `language-core/src/main/kotlin/dev/aurakai/language/OsyncPantheonLoadouts.kt`, same pinned commit. Its `PantheonCatalystId` enum records roster numbers, exact names, preserved variants, and domain roles. It records:
+- Seat 7 GEMINI with preserved variant `Argan`.
+- Seat 8 ANDELUALX with preserved variant `CLAUDE`.
+- PRIMUS001 with `PRIMuSoo1` preserved.
+- A loadout contract carrying a Catalyst roster, supplementary roles, permitted capabilities, prohibited capabilities, required verification criteria, admission gate requirements, and fallback/escalation rules.
+- `canSelfAuthorizeExecution` is explicitly false.
+
+This introduces an additional important distinction: **Claude is recorded as a preserved variant of ANDELUALX in the code catalog, while another historical recovery record reports a Seat 7 KAIROS-versus-Claude conflict.** Preserve both records. Do not silently settle the conflict by moving Claude between seats or assuming all references are equivalent.
+
+The historical skill/frame recovery record `docs/portfolio/PANTHEON_SKILL_AND_FRAME_RECOVERY_2026-12-19.md` preserves a competing historical roster variant, including GEMINI / ARGAN at Seat 7 and ANDELUALX / Claude descriptions, and a non-Aura AuraFrame pass. It also explicitly separates the later/current owner-directed roster from the historical variant. The exact historical document `03_pantheon_armory_and_aura_manifestations.md` was not located by the targeted repository search; the recovery record above is a related source, not proof it is the same file.
+
+### 12.3 Skills, abilities, Materia, and governance evidence
+
+The Pantheon skill/frame recovery record documents a four-layer Skill Civilization architecture:
+1. **Expression:** `SKILL-CHOREOGRAPHIA-001` — human-facing symbolic identity and manifestation; zero execution authority.
+2. **Composition:** Skill Manifest — versioned bridge resolving an inscription into registered components, dependencies, parameters, Materia bindings, and capability references.
+3. **Capability:** `ARMORY-001` — finite arsenal of reusable implementations and primitives.
+4. **Governance:** aRaGenesis / `PHOENIX-001` — Admission → Permission → Execution → Verification → Provenance.
+
+One capability may have many compositions. Preview is not execution. Data is not authority.
+
+The same record distinguishes the expressive, performance, and structural readings of a composition, and recovers an eight-stage skill performance pipeline:
+`Signature Recognition → Glyphographic Resolution → Coaligation → Performance Interpretation → Capability Binding → Contract & Admission → Manifestation → Verification & Provenance`.
+This is a capability/manifestation pipeline, not the TR-008 transmutation ladder or a perspective-deliberation loop.
+
+The organism master `docs/architecture/AVINYA_AURAVENA_INTEGRATED_ORGANISM_MASTER_2026-12-05.md` records AURA awareness skills (Sentinel Watch, Clarity Pulse, Foresight Watch, Code Sentinel) and active skills including Phoenix Burst, Aegis Reflect, Crescendo, Temporalis, Concentra, Voluma Surge, Symphonica, Glyphweaver, Aegis Pulse, and Phoenix Ignition. The source explicitly preserves distinctions such as Phoenix Burst vs Phoenix Ignition and Aegis Reflect vs Aegis Pulse pending source comparison. These are AURA skill inventory entries, not automatically Catalyst-to-perspective assignments.
+
+### 12.4 Conference Room placement refinement
+
+The integration record `PERSPECTIVE_JUDGMENT_TRANSMUTATION_INTEGRATION_2026-12-27.md` describes **Conference Room / L6** as a deliberative and contributor-coordination surface, not an authorization system or execution agent. Other organism recovery records describe AURAVENA components and Pantheon Conference Room participation as collaboration/routing structures.
+
+Therefore retain both:
+- AURA's proposed internal cognitive Conference Room / Perspective Environment.
+- Historical L6 / Pantheon Conference Room as a deliberative/contributor-coordination surface.
+
+Their exact containment or bridging relationship remains OPEN. The source evidence supports a deliberative placement within the broader cognitive architecture, but does not yet prove that the historical L6 surface is literally identical to AURA's internal room.
+
+### 12.5 Source links and evidence pins
+
+All links below are pinned to the inspected snapshot where applicable:
+- [Perspective Engine Registry](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/blob/bb453dd73e84d7322b5dfa3d7afca090e0653465/docs/architecture/cognition/PERSPECTIVE_ENGINE_REGISTRY_2026-12-27.md)
+- [Perspective, Judgment & Transmutation Integration](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/blob/bb453dd73e84d7322b5dfa3d7afca090e0653465/docs/architecture/cognition/PERSPECTIVE_JUDGMENT_TRANSMUTATION_INTEGRATION_2026-12-27.md)
+- [14-Catalyst Pantheon Recovery](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/blob/bb453dd73e84d7322b5dfa3d7afca090e0653465/docs/recovery/TOTALITY_RECOVERY_DELTA_14_ORGANISM_PANTHEON_OSYNC_LANGUAGE_2026-12-09.md)
+- [OSync Pantheon Loadout Registry](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/blob/bb453dd73e84d7322b5dfa3d7afca090e0653465/language-core/src/main/kotlin/dev/aurakai/language/OsyncPantheonLoadouts.kt)
+- [Pantheon Skill and Frame Recovery](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/blob/bb453dd73e84d7322b5dfa3d7afca090e0653465/docs/portfolio/PANTHEON_SKILL_AND_FRAME_RECOVERY_2026-12-19.md)
+- [AVINYA / AURAVENA Integrated Organism Master](https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/blob/bb453dd73e84d7322b5dfa3d7afca090e0653465/docs/architecture/AVINYA_AURAVENA_INTEGRATED_ORGANISM_MASTER_2026-12-05.md)
+
+**Search limitation:** targeted searches did not locate the exact filenames `04_pantheon_lens_architecture.md` or `03_pantheon_armory_and_aura_manifestations.md` in the repository's searchable default-branch index. Related recovery records and the code catalog were found. This is NOT LOCATED within the bounded search, not proof the named files do not exist elsewhere (for example, Drive, another branch, or a different repository).
+
+### 12.6 Status correction
+
+The thirteen perspectives and their non-authority contract are now SOURCE-CONFIRMED as repository documentation at the pinned revision, while their implementation remains UNKNOWN. The 14-Catalyst roster and loadout contract vocabulary are source-confirmed in recovery documentation and a Kotlin enum/registry, but runtime deployment and actual skill execution remain unverified. The five candidate affinities in §6 remain proposals only. No new perspective-to-Catalyst pairing has been assigned or tested.
