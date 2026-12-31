@@ -1,0 +1,19 @@
+# Recovery continuation — 2026-12-30, pass 2
+HOLD / UNSEALED | AUTHORITY_EFFECT: NONE | NAMING_FREEZE ACTIVE
+
+Read RECOVERY-CONTINUATION-2026-12-30.md and BRANCH-LANGUAGE-RECOVERY-2026-12-30.md in this folder first. User directive: collect all build-related material by function, including Python and unnamed symbiotic multi-conscious orchestration/computing components; integrate many parts into one system, no new names. Original paths are provenance only. Documentation-only writes authorized; no code changes, tests, builds or deletions.
+
+## This pass
+Main repository branch list paginated: 150 branches, 150 distinct tip SHAs at observation. This is not a full semantic audit. Legacy repository: all 11 branch trees enumerated in previous pass. Main repository four selected trees inspected: alpha/architecture-map-pass-01 6a6b5cd61b05184a6d65110857b888f19b880c7d (429 entries); alpha/totality-recovery-2026-12-27 e2cb76aa108846a05eb68ca881a280f1c22875e8 (430); alpha/unification-integration-2026-12-28 c24827faffbc7081cfe93ef38de1d590a541f3e8 (435); architecture/unified-organism-kernel-boundary 5614d3adedaa1ade1999139f4e22da64c9df4322 (372). All tree responses untruncated. Each includes scripts/verify-crucible-results.py, scripts/tests/test_verify_crucible_results.py, tools/desktop_kernel_client.py. Presence is not semantic review.
+ 
+## Source documents inspected
+At e2cb76aa108846a05eb68ca881a280f1c22875e8:
+- checkpoints/LEVIATHAN_MULTI_BRANCH_RECOVERY_INDEX_2026-12-30.md blob 1d52f99d74dcf5016839ea2225c47551f4d95f5d. Historical source revision 150f8fe67b0d5fe4d1f1dd77cd3acc61de94a481 differs from legacy audit 619cf25edbc8cdc360c59957d7c3a049ac9b8b15; compare before assuming coverage.
+- checkpoints/LEVIATHAN_FUNCTIONAL_MEGA-SYSTEM_CONSOLIDATION_MAP_2026-12-28.md blob ec49876f2b60b24b0999c41b982db4360d148226. Existing 11 generic responsibility groups: intake; evidence/provenance; knowledge/memory; language/representation; cognition/synthesis; capability composition; orchestration; admission; execution adapters; verification; outcomes/learning. Cross-cutting constraints apply. Use as working map, not proof of integration.
+- checkpoints/LEVIATHAN_BACKEND_SOURCE_SWEEP_2026-12-28.md blob 4b4a3417d8c8c65871ce8873e40d9d19ab3136a2. Historical findings on duplicate evidence processing, receipt validation scope, payload boundaries, ingress defaults, and routing vs scheduling. Source-reported at d8cfb560c963e5442879d0e5d15c5ec3168aea0f, not newly verified. Review only within permitted scope.
+- checkpoints/LEVIATHAN_MEMORY_CONSUMER_TRACE_2026-12-28.md blob a767f8000eee3aae591e48ce49c39c2ff12c5d37. Distinguishes process-local, DataStore, Room and vector storage; source-reported limitations, not runtime guarantees.
+At c24827faffbc7081cfe93ef38de1d590a541f3e8: docs/INTEGRATION_CROSSWALK.md blob 18c02d5cc9a956ee3abab23d30cd6d6c65746653. Existing source lineage and relationship taxonomy; matching is not merging.
+At 5614d3adedaa1ade1999139f4e22da64c9df4322: docs/architecture/UNIFIED_ORGANISM_AND_KERNEL_BOUNDARY.md blob 9d572ed3dc6d250af68492c5d9e4b3ab9419906b. Unity with differentiated responsibilities, not one monolithic process; kernel independent of host/model/UI dependencies. Design proposal, not implementation.
+ 
+## Next
+Continue main branch tree comparison, unique blob inventory and full source reading, prioritize build/backend Python and unnamed functional material. Existing maps overlap; reconcile rather than creating new parallel maps. Preserve source locators, revision, evidence status and unresolved conflicts. Track unique, overlapping, unreviewed and excluded material. UI excluded from functional analysis, not preservation. No completion percentage without a denominator. Language 129 vs 132 remains unresolved. No branch retirement without explicit approval.
