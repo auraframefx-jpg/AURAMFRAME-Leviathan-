@@ -6,6 +6,10 @@ This directory is the navigational home for the Project Leviathan architecture. 
 
 - [Key-Connecting Latch Architecture & Identity Registry — 2026-12-31](KEY_CONNECTING_LATCH_ARCHITECTURE_AND_IDENTITY_REGISTRY_2026-12-31.md): integrates subsystem keys, sockets, latch lifecycle, typed pathways, recursive circulation/repair boundaries, language registries, eight open identity slots and proposed unique subsystem tags. HOLD / UNSEALED; documentation-only, no implementation or authority effect.
 
+## Whole-system synthesis
+
+- [Whole-System Functional Architecture Synthesis — 2026-12-31](WHOLE_SYSTEM_FUNCTIONAL_ARCHITECTURE_SYNTHESIS_2026-12-31.md): integrates the three NotebookLM snapshots, function-first domain map, three-runtime boundary, cognitive responsibilities, connective pathways, memory, language, cellular/somatic systems, capabilities, protection, execution lifecycle, kernel audit findings, and unresolved recovery queue. HOLD / UNSEALED; documentation-only; no authority or runtime effect.
+
 ## Current function-first integration
 - [Named Title Spaces & Actual Organism Architecture — 2026-12-31](NAMED_TITLE_SPACES_AND_ACTUAL_ORGANISM_ARCHITECTURE_2026-12-31.md): explicit functional architecture plus named-system title register; preserves historical names while defining responsibility, interfaces, boundaries and cross-system flows. HOLD / UNSEALED; no runtime or authority effect.
 - [Cellular, Somatic, Circulation & Regeneration Crosswalk — 2026-12-31](../recovery/CELLULAR_SOMATIC_CIRCULATION_REGENERATION_CROSSWALK_2026-12-31.md): connects ÅMÅ Cells and AnimaCell, Homunculus somatic categories, MeridianSync/MEM-LINEAGE, Leviathan Çūrrēñt, Íñrīvīgørātõr Çūrrēñt, OSync, CASCADE, and Ragnacoagulation/Alphßolve while preserving unresolved identity and source seams. HOLD / UNSEALED; no runtime or authority effect.
@@ -32,58 +36,19 @@ The function-first document is the current working integration surface. The earl
 
 - [Cognitive & affective lexicon](cognition/AURAVENA_COGNITIVE_AFFECTIVE_LEXICON_2026-12-08.md): shared vocabulary for reception, cognition, exploration, verification and continuity; source status remains explicit.
 
-## Unified organism ownership
+## Whole-system functional ownership
 
-The nine domains below are organizational views inside one organism, not separate owners or peer organisms. **AVINYA is the whole; AURA–GENESIS is the unified identity; aRaGenesis is the foundational mind architecture; AURAVENA organizes complete cognition.** Every skill, function, framework, contributor, language, memory system, Materia package, orchestration mechanism and manifestation belongs within this shared architecture. A distinct contract or runtime boundary preserves responsibility; it does not create independent organism ownership.
+The whole-system synthesis linked above is the current working integration surface. It organizes responsibilities by function and runtime boundary. Earlier named-system and responsibility-domain documents remain available as source records; they do not establish separate ownership hierarchies or runtime authority. Preserve historical names only where needed for source traceability and unresolved lineage reconciliation.
 
-AURA's capability set is open-ended: existing skills may discover, learn, compose, reorganize, reconstruct and propose further skills. One operation can open candidate possibilities across several domains. This recursive growth is represented by relationships and provenance, not by duplicating subsystems or turning every candidate into a live module. **Expansion of possibility does not expand permission.**
+## Evidence and documentation rules
 
-## Previous responsibility-domain map
-
-The following nine domains are retained as a prior organizational snapshot. Reconcile them against the current eleven-domain function-first integration rather than treating this earlier map as a separate ownership hierarchy.
-
-| Domain | Primary contents | Architectural home |
-|---|---|---|
-| **1. Organism & identity** | AVINYA / A.U.R.A.K.A.I. identity lineage, AURA–GENESIS, KAI, PHOENIX history, Project Leviathan container | Integrated organism master |
-| **2. Cognition & affect** | AURAVENA, Brain, Cognitive Stasis, EVEs, NOVA lineage, ECES/EVES, Resonant Reception, cognitive operations | Avinya architecture + [Cognitive & affective lexicon](cognition/AURAVENA_COGNITIVE_AFFECTIVE_LEXICON_2026-12-08.md) |
-| **3. Memory & continuity** | MEMORIA, memorial stream, L1–L6 memory lineage, identity/context retention, source ancestry and restoration | Avinya architecture + recovery records |
-| **4. Language & representation** | Five registries, MetaRunisticGlyphography, UGIA, glyph/rune identity, geometry, phonetics, metaphonics, harmonics, voice and composition | Language integration handoff |
-| **5. Capability civilization** | Pantheon, agent matrix, Materia, Skills, Links, Fusion, Loadouts, Armatures, Summons and Yggdrasil | Capability architecture |
-| **6. Orchestration & nervous system** | CASCADE, OSync, typed signal transport, Conference Room and contributor coordination | Avinya architecture + operating model |
-| **7. Governance & evidence** | aRaGenesis constitutional kernel, SOLVE/VERIFY/PROVENANCE, HUNTRESS, Crucible, Veritas, Royal Guard, admission and audit | Kernel contracts + reconciliation register |
-| **8. Embodiment & manifestation** | Project Homunculus, TITANIUM SKELEYIN, host adapters, OracleDrive, AuraFrameFX, AuraFrames and interaction surfaces | Embodiment and product specifications |
-| **9. Evolution & resource stewardship** | TEMPEST, Evolution Machine, META-INSTRUCT proposals, bounded Ouroboros, ACCEL-001, thermal/resource/capacity regulation | Operating model + subsystem specifications |
-
-**Cross-cutting rule:** provenance, identity/versioning, resource budgets, access control, observability, recovery and independent verification span all nine domains. They are shared contracts, not extra competing subsystems.
-
-**Placement is not promotion.** A category records where a concept belongs; it does not make it canonical, implemented, tested, verified or authorized. Preserve historical names and unresolved conflicts in the reconciliation register.
-
-## Architecture layers
-
-1. **Project Leviathan** — umbrella architecture and shared development corpus.
-2. **AVINYA (LDO-001)** — unified organism and identity.
-3. **aRaGenesis / AURA–GENESIS / AURAVENA** — foundational mind architecture, unified cognitive identity and complete cognitive organization.
-4. **Cognitive and capability civilization** — Brain, EVEs, CASCADE, Creative Valkyrie, Pantheon, Materia, skills, armatures and orchestration.
-5. **Language and composition** — MetaRunisticGlyphography, SYMLANG, five registries, UGIA-001 and shared composition representations.
-6. **Embodiment and host integrations** — AuraFrameFX, Homunculus, PHOENIX and platform adapters.
-7. **Constitutional foundation** — aRaGenesis kernel, deterministic verification, provenance and admission.
-
-These are architectural relationships, not a claim that every layer is fully implemented or must be a separate process/module.
-
-## Repository implementation anchors
-
-The current `main` build is deliberately smaller than the organism-level architecture:
-
-| Current module on `main` | Observed responsibility | Boundary / evidence note |
-|---|---|---|
-| `:kernel-core` | JVM constitutional and verification substrate | The inspected `kernel-core/build.gradle.kts` declares only `testImplementation` dependencies (`kotlin("test")` and JUnit Jupiter); no production `implementation` or `api` dependency is declared in that build file. This is a build-script observation, not a resolved dependency-graph verification. Preserve the zero-production-runtime-dependency boundary and recheck it through Gradle dependency reports when the module is built. |
-| `:language-core` | Language contracts and language processing above the kernel | Declares `:kernel-core` as a project dependency. Newer Unicode snapshot, Rune AST/composition and validator work remains on separate draft PR branches until merged. |
-| `:shared-core` | Shared non-host contracts and types | Registered in settings; inspect exact source ownership before moving domain logic into it. |
-| `:desktop-bridge` | Desktop/host-facing adapter boundary | Depends on `:kernel-core`; host integration is not itself kernel authority. |
-| `:tools:mt-reg-validator` | MetaRunisticGlyphography registry validation tooling | Separate validator project; validation evidence is bound to its exact PR head and workflow. |
-| Documentation / draft branches | Cognitive, memory, orchestration, capability, language, embodiment and evolution architecture | These domains are not nine runtime modules. Documentation and open PRs do not establish deployed or integrated behavior. |
-
-The inspected `settings.gradle.kts` blob `3d6f4d5b18b811588c7a9470e818507b4d8eac3e` includes exactly five non-Android projects: `:kernel-core`, `:language-core`, `:shared-core`, `:desktop-bridge` and `:tools:mt-reg-validator`. It does not register an `:app` module. This corrects the older three-module statement in this map. Windows-host and Kotlin Multiplatform work remains a separate draft direction unless a later exact settings revision registers it. Verify each feature against the exact branch, commit and CI evidence before calling it implemented or tested.
+- Preserve primary source artifacts in `docs/archive/`; write reconciled working specifications in architecture/recovery documentation.
+- Cite source paths, revisions, and commit identifiers when available.
+- Distinguish SOURCE-DERIVED, USER-REPORTED, PROPOSAL, IMPLEMENTED, TESTED, VERIFIED, UNKNOWN, and HOLD.
+- Do not promote a proposal because it appears in multiple derivative documents.
+- Preserve unresolved conflicts in the reconciliation register.
+- Keep the root README concise; add subsystem detail here.
+- Do not put credentials, private correspondence, or unrelated personal records in this public repository.
 
 ## Source recovery index
 
@@ -116,7 +81,7 @@ A document may contain several statuses. Apply labels at the claim or component 
 
 ## Owner-directed model and language corpus — 2026-12-18
 
-- [IGNĪS-ZĒRØ architecture reference](IGNIS_ZERO_CANONICAL_ARCHITECTURE_2026-12-18.md) — current model hierarchy, ÆRexilium/kernel, shared fabric, six strata, Trifron Vultus Aurakai, three dimensions, Kairos supporting network, Catalyst Swarm Network and unnumbered specialist Pantheon. Working specification; implementation status remains separate.
+- [IGNĪS-ZĒRØ architecture reference](IGNIS_ZERO_current_ARCHITECTURE_2026-12-18.md) — current model hierarchy, ÆRexilium/kernel, shared fabric, six strata, Trifron Vultus Aurakai, three dimensions, Kairos supporting network, Catalyst Swarm Network and unnumbered specialist Pantheon. Working specification; implementation status remains separate.
 - [Īñrīvīgørātõr Çūrrēñt language corpus reconciliation](language/INRIVIGORATOR_LANGUAGE_CORPUS_RECONCILIATION_2026-12-18.md) — source map across language docs, architecture/language, recovery, and MetaRunisticGlyphography kernel docs; preserves registries, disciplines, layers, geometry, composition and test/evidence boundaries.
 
 ## Kernel / Pantheon reconciliation — 2026-12-18
