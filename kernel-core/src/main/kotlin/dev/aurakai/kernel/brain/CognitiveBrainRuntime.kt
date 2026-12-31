@@ -416,8 +416,11 @@ data class ExplanatoryTrace(
 }
 
 /**
- * Cryptographic capability token certifying an action proposal has been admitted
- * by the ExecutionAdmissionGate against a verified receipt and active epoch nonce.
+ * In-process admission capability token issued after the kernel admission checks succeed.
+ *
+ * This value is not cryptographically signed, does not establish host-side validation,
+ * and is not an observed execution receipt. Host adapters must independently revalidate
+ * the exact operation and scope before any effect.
  */
 @ConsistentCopyVisibility
 data class AuthorizedActionToken internal constructor(
