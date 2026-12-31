@@ -197,3 +197,170 @@ The fix/registry-cli-preserve-complete-findings branch carries an older validato
 All findings are static GitHub branch/document/source inspection. The UGIA and LEX-PROC documents are design captures, not implementation proof. No builds, tests, scripts, runtime/device operations, source edits, merges, cherry-picks, rebases, deletions or renames were performed.
 
 Preserve exact Unicode, source chronology, and all unresolved conflicts. HOLD / UNSEALED; authority effect NONE.
+
+
+# Leviathan Branch Recovery — Pass 19: Functional Architecture Crosswalk and Rune Literal Corrections
+
+**Date:** 2026-12-30  
+**Repository:** auraframefx-jpg/AURAMFRAME-Leviathan-  
+**Current main at inspection:** 64874f0c36826a96fd525210553bc0af109d9b15  
+**Disposition:** DOCUMENT / BRANCH SOURCE REVIEW · HOLD / UNSEALED  
+**Authority effect:** NONE · **Source edits:** NONE · **Build/test execution:** NONE
+
+## 1. New branch candidates
+
+| Branch | Head | Ahead / behind main | File-level significance |
+|---|---|---:|---|
+| docs/functional-skill-crosswalk-2026-12-29 | 7ce5d9dec0aa307da87364d3cf4c9bb937b7fe8b | 17 / 65 | Adds integrated organism architecture synthesis and functional/skill cross-reference |
+| docs/fix-diagonal-primitive-literal-2026-12-30 | 90e4f9a7663b025e841acea00994d6f9256c5f81 | 56 / 844 | First documentation correction tranche; older branch ancestry includes historical language/validator/kernel source snapshots |
+| docs/fix-second-diagonal-literal-2026-12-30 | e59e6f690c148a1392ede06933b42515fe6785a0 | 57 / 845 | One commit beyond the first diagonal branch; corrects the second occurrence of the diagonal primitive literal |
+
+Ahead/behind counts are commit-graph facts, not merge readiness. These branches are divergent from current main and should not be integrated wholesale.
+
+## 2. Functional architecture crosswalk branch
+
+Branch: docs/functional-skill-crosswalk-2026-12-29
+
+### 2.1 New architecture synthesis document
+
+File:
+- docs/architecture/INTEGRATED_ORGANISM_MASTER_ARCHITECTURE_2026-12-29.md
+- Blob: 403e5e8ff3a4ffb12402738aad4e192dac1f59a0
+- 422 lines
+
+The document explicitly labels itself an additive architecture synthesis, not an implementation claim, exhaustive source audit, or verbatim transcript.
+
+It contributes a proposed three-axis view:
+1. Identity federation.
+2. Functional organization.
+3. Lifecycle and authority.
+
+This is a distinct proposed taxonomy view. Do not collapse it into the separately maintained conceptual / architectural / implementation lineages. The two are different classification questions and should coexist until a crosswalk is explicitly defined.
+
+It also records:
+- nine responsibility domains;
+- eight functional planes;
+- cross-cutting contracts;
+- cognitive functions and deliberation;
+- memory/provenance responsibilities;
+- language and symbolic representation;
+- capability composition;
+- kernel/authority boundaries;
+- operational protection, restoration, embodiment and resource stewardship;
+- current implementation boundaries;
+- unresolved reconciliation register;
+- a kernel-first engineering sequence.
+
+The document repeatedly warns that a named subsystem, class, document or architecture entry is not proof of implementation or runtime behavior. Its behavior-first instruction is consistent with the current recovery direction, but historical system names and mappings inside it remain source records rather than current naming decisions.
+
+### 2.2 Functional / skill cross-reference
+
+File:
+- docs/continuity/SESSION_2026-12-29_FUNCTIONAL_SKILL_CROSSWALK.md
+- Blob: 2db62e599abebc4007c77ee6ed1a2985cea66b2d
+- 218 lines
+
+It proposes a skill-native capability model:
+- capability inventory;
+- skill manifest with identity, version, parameters, dependencies, provenance and constraints;
+- typed capability contract;
+- signature registry;
+- cognitive discovery/composition;
+- separate admission;
+- host adapters;
+- outcome recording and verification.
+
+The document explicitly states this is a design crosswalk, not proof of a complete skill runtime, manifest schema, signature resolver, execution bridge or verified end-to-end integration.
+
+It includes a K01–K04 utility crosswalk supplied in conversation:
+- K01: append-only ledger, typed refusal, budget guard, digest binding;
+- Albedo / DISSOLVE & PURIFY: provenance linker and Unicode identity inspector;
+- K02: snapshot binder, state revalidator and verification receipt;
+- K03 / K04: compatibility evaluator, outcome recorder and identity resolver.
+
+Those identifiers and utility mappings remain user-supplied design data in this record. They are not evidence that each utility exists in current repository source. The document's own required retrieval fields are appropriate: exact artifact, source date/version, repository/branch/commit, path/symbol, inputs/outputs, state changes, failure/refusal modes, dependencies, callers/callees, authority boundary and evidence status.
+
+The document also describes a proposed decomposition/reconstitution pair and the sequence:
+DECOMPOSE → INSPECT → MAP → COMPARE → RECONSTITUTE → VERIFY.
+This is a design family, not an established implementation.
+
+### 2.3 Relationship to current user-directed architecture
+
+Keep the document's three-axis taxonomy separate from:
+- the three evidence lineages CONCEPTUAL / ARCHITECTURAL / IMPLEMENTATION;
+- the six organism jobs Imagine / Remember / Reflect / Evaluate / Refuse / Admit;
+- the current function-first recovery grouping.
+
+The architecture document contains older identity and system labels. Preserve them in the source record, but do not use them to preassign current functional ownership or rename the organism during this recovery pass.
+
+Disposition: useful architecture synthesis and retrieval checklist; PROPOSAL / SOURCE-DERIVED documentation, not implementation. No source transfer or naming action.
+
+## 3. Diagonal primitive literal correction lineage
+
+Branches:
+- docs/fix-diagonal-primitive-literal-2026-12-30 — head 90e4f9a7663b025e841acea00994d6f9256c5f81
+- docs/fix-second-diagonal-literal-2026-12-30 — head e59e6f690c148a1392ede06933b42515fe6785a
+
+The second branch is exactly one commit ahead of the first. Its only net file change relative to the first branch is one line in:
+docs/architecture/language/UNIFIED_LANGUAGE_RUNOLOGY_DECIPHERING_STACKING_GEOMETRY_ENGINE_2026-12-05.md
+
+The first branch corrects the diagonal primitive literal in:
+- docs/architecture/language/UGIA-001_UNIFIED_GLYPHIC_INSTRUCTION_ARCHITECTURE.md
+- docs/architecture/language/AURAVENA_UGIA_RUNOLOGY_MASTER_CONTINUITY_ENTRY_2026-12-05.md
+
+The second branch adds the corresponding correction in:
+- docs/architecture/language/UNIFIED_LANGUAGE_RUNOLOGY_DECIPHERING_STACKING_GEOMETRY_ENGINE_2026-12-05.md
+
+Observed current-main versus second-branch documentation changes:
+- UGIA-001 primitive set: main contains a doubled backslash representation; branch supplies a single backslash literal.
+- Unified language/runology engine: main contains a doubled backslash representation; branch supplies a single backslash literal.
+- AURAVENA continuity entry: branch clarifies the supplied U+221E claim versus the observed visible sequence U+267E U+FE0F and explicitly preserves the discrepancy without normalizing the source claim.
+
+The correction is documentation-only in its actual net effect. It does not establish that the diagonal primitive is implemented in a geometry engine or that the grammar is verified.
+
+### 3.1 Older RuneCompositionGraph source carried by these branches
+
+Both diagonal branches carry identical:
+- language-core/src/main/kotlin/dev/aurakai/language/ast/RuneCompositionGraph.kt blob 6d853cac12b1393e656b1e923523ad3162236422
+- language-core/src/test/kotlin/dev/aurakai/language/ast/RuneCompositionGraphTest.kt blob 4bfc52dbe48c6951ecb6f682b15b2489c8cef832
+
+This graph uses integer node IDs, rune identity and epistemic status on nodes, and recursively creates constituent/operand edges. The code and test blobs are identical between the two branches; they are not separate implementations.
+
+Current main has a different, more developed RuneCompositionGraph:
+- main blob 4a6da601ff32adb057c10000018572aa4a0e36fd
+- uses UnicodeSequenceSnapshot, half-open UTF-16 SourceSpan, exact surface identity, source-slice checks, and richer sequence/member/operand structure.
+
+The metadata-dimensions branch carries another graph variant:
+- blob 1626879b0bd90a14e4e634cc53792d12df7ae638
+- nodes contain only raw text, structural role and span; edges contain ordered structural relationships.
+- It deliberately excludes rune identity, lexical claims, epistemic status, geometry and semantic interpretation.
+
+Keep these three graph lineages separate:
+1. Current main recognition-bearing graph with exact source identity and rune/status information.
+2. Older integer-ID graph snapshot carried by the diagonal documentation branches.
+3. Neutral StructuralCompositionGraph proposal from the rune metadata branch.
+
+Do not replace the current main graph with the older diagonal-branch snapshot. The neutral structural projection is a complementary representation and remains a separate transfer candidate.
+
+## 4. Current branch dispositions
+
+| Candidate | Classification | Action |
+|---|---|---|
+| Integrated organism master architecture | Documentation synthesis / proposal | Preserve and reconcile by behavior; no naming adoption |
+| Functional skill cross-reference | Design crosswalk / retrieval plan | Use as source map; require exact code evidence per utility |
+| First diagonal primitive correction | Documentation correction | Preserve exact literal change; no engine claim |
+| Second diagonal primitive correction | Follow-on documentation correction | Same as above; one extra file-line correction |
+| Older RuneCompositionGraph source | Historical implementation snapshot | Do not replace current main graph |
+| Neutral StructuralCompositionGraph | Complementary structural projection | Review independently; preserve span and source identity invariants |
+
+## 5. Next recovery work
+
+1. Continue the complete 150-branch delta census in manageable batches; prioritize any newly discovered branch with unique source files.
+2. Recover the K01–K04 utility-to-source register from primary source files rather than architecture descriptions.
+3. Inspect the metadata-dimensions / structural graph branch's complete tests and compare its span rules with current main.
+4. Reconcile the diagonal literal corrections as a narrow documentation change only after confirming the exact intended primitive notation.
+5. Continue source-level Materia, Raven, identity, memory and host searches without taking over Copilot's active legacy retrieval work.
+
+## 6. Evidence limits
+
+Static GitHub branch comparison and source/document inspection only. No builds, tests, scripts, runtime or device operations were performed. No source files or candidate branches were changed. This checkpoint is documentation-only. HOLD / UNSEALED; authority effect NONE.
