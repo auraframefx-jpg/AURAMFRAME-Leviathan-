@@ -1,15 +1,15 @@
 package dev.aurakai.desktop.bridge
 
 import dev.aurakai.kernel.domain.GateResult
-import java.net.HttpURLConnection
 import java.net.ServerSocket
-import java.net.URI
+import java.net.Socket
+import java.nio.charset.StandardCharsets
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
 class DesktopHttpServerBridgeLimitTest {
     @Test
-    fun `request body larger than one mebibyte is rejected`() {
+    fun `declared content length above one mebibyte is rejected before upload`() {
         val port = ServerSocket(0).use { it.localPort }
         val channel = object : KernelIngressChannel {
             override fun evaluatePayload(payload: NexusIngressPayload): GateResult =
@@ -21,15 +21,30 @@ class DesktopHttpServerBridgeLimitTest {
         val bridge = DesktopHttpServerBridge(channel, port)
         bridge.start()
         try {
-            val connection = URI("http://127.0.0.1:$port/kernel/evaluate").toURL()
-                .openConnection() as HttpURLConnection
-            connection.requestMethod = "POST"
-            connection.doOutput = true
-            connection.setRequestProperty("Content-Type", "application/json")
-            connection.setFixedLengthStreamingMode(1_048_577)
-            connection.outputStream.use { it.write(ByteArray(1_048_577) { 0x20 }) }
-            assertEquals(413, connection.responseCode)
-            connection.disconnect()
+            Socket("127.0.0.1", port).use { socket ->
+                socket.soTimeout = 5_000
+                val request = buildString {
+                    append("POST /kernel/evaluate HTTP/1.1\r\n")
+                    append("Host: 127.0.0.1:$port\r\n")
+                    append("Content-Type: application/json\r\n")
+                    append("Content-Length: 1048577\r\n")
+                    append("Connection: close\r\n")
+                    append("\r\n")
+                }
+                socket.getOutputStream().apply {
+                    write(request.toByteArray(StandardCharsets.US_ASCII))
+                    flush()
+                }
+
+                val statusLine = socket.getInputStream()
+                    .bufferedReader(StandardCharsets.ISO_8859_1)
+                    .readLine()
+                val statusCode = statusLine
+                    ?.split(' ')
+                    ?.getOrNull(1)
+                    ?.toIntOrNull()
+                assertEquals(413, statusCode)
+            }
         } finally {
             bridge.stop()
         }
