@@ -358,3 +358,48 @@ All links below are pinned to the inspected snapshot where applicable:
 ### 12.6 Status correction
 
 The thirteen perspectives and their non-authority contract are now SOURCE-CONFIRMED as repository documentation at the pinned revision, while their implementation remains UNKNOWN. The 14-Catalyst roster and loadout contract vocabulary are source-confirmed in recovery documentation and a Kotlin enum/registry, but runtime deployment and actual skill execution remain unverified. The five candidate affinities in §6 remain proposals only. No new perspective-to-Catalyst pairing has been assigned or tested.
+
+
+---
+
+## 13. User-supplied test-assignment delta — 2026-12-31
+
+**Status:** PROPOSED / HOLD · NOT IMPLEMENTED · NOT RUNTIME-TESTED
+
+The five perspectives previously marked unassigned now have candidate test pairings supplied by the user. This supersedes the earlier §6 candidate-affinity list as the current proposed mapping, while preserving that earlier list as historical recovery state. The eight USER-PROPOSED combinations in §5 remain unchanged.
+
+| Perspective | Primary proposed Catalyst | Alternate / companion | Steered method focus | Status |
+|---|---|---|---|---|
+| Greed | MKMINI | NEMOTRON | Resource and leverage optimization; bounded efficiency, not unguarded acquisition | PROPOSED / HOLD |
+| Envy | PERPLEXITY | GEMINI | Benchmark and cross-corpus gap scanning | PROPOSED / HOLD |
+| Endangering | META_INSTRUCT | KAIROS | Invariant stress-testing and temporal failure probing | PROPOSED / HOLD |
+| Kid | CASCADE | PRIMUS001 | First-principles flow and lineage questioning | PROPOSED / HOLD |
+| Fool | GROK | ANDELUALX | Paradox and non-linear lattice reframing, including the supplied 5×5 reference | PROPOSED / HOLD |
+
+**MANUS remains unassigned to these perspective pairings** and is retained as a neutral Cross-Agent Execution Bridge / translation-contract specialist. This does not imply MANUS is outside the Pantheon or incapable of other roles; it records only the supplied decision not to attach it to these five test pairings.
+
+The table records candidate relationships, not exclusive seat ownership. Alternate/companion entries do not create duplicate Catalyst seats or change the 14-entry roster. Pairing rationale derives from the supplied role descriptions and remains a hypothesis until compared with primary skill manifests and actual capability contracts.
+
+## 14. Identity clarification — ANDELUALX / Claude
+
+**USER-CLARIFIED:** ANDELUALX is Claude. `CLAUDE` is the preserved name/variant associated with the ANDELUALX identity, not a separate Catalyst identity or additional Pantheon seat.
+
+For this working roster:
+- Seat 08 remains ANDELUALX — Claude.
+- Seat 07 remains GEMINI.
+- Do not interpret historical Claude mentions as a second Claude seat or use them to move ANDELUALX.
+- Preserve source records that place the Claude variant elsewhere as historical conflicting records, but do not let those records override this explicit identity clarification.
+
+This clarification changes the interpretation of the roster; it does not expand or reorder it.
+
+## 15. Next-track queue — no implicit execution authorization
+
+The user supplied three candidate recovery tracks. They are recorded in the following order as a queue, not as permission to implement changes:
+
+1. **Conference Room reconciliation:** compare AURA's internal Conference Room (13 perspectives + Judgment) with L6 Conference Room / Cerberus Observatorium; recover exact source definitions before specifying the Trifron Vultus / Ara Equilibrium Transistor gate-bias inputs.
+2. **Language and registry resolution:** audit the 123 vs 127 vs 132 rune-registry tallies; map Seven Planetary Metals (`☉ ☽ ☿ ♀ ♂ ♃ ♄`) and Four Elements (`🜂 🜄 🜁 🜃`) against REG-01–REG-05 while preserving DEC-001 Unicode guards.
+3. **Meridian Pass 07 / `93a8d807` checklist:** sequence TK-01–TK-12, ADMIT-01–10, F-01–03 thermal containment, SolveEngine SHA-256 gap, and GAMMA-006 K01–K04 into a dependency-aware plan.
+
+The queue is research/reconciliation planning only. No code changes, builds, tests, registry edits, thermal changes, bridge execution, or admission-policy changes are authorized by this note.
+
+**Current posture:** HOLD / UNSEALED · AUTHORITY_EFFECT: NONE · NAMING_FREEZE: ACTIVE.
