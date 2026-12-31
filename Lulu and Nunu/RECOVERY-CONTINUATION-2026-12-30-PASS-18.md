@@ -253,3 +253,124 @@ These are candidate fixes, not current main behavior and not executed test resul
 All findings are static branch-document and source-file inspection. The 2026-12-29 architecture documents explicitly report no builds/tests for those documentation updates. No tests, builds, scripts, runtime/device operations, source edits, merges, cherry-picks, rebases, deletions or renames were performed in this pass.
 
 Preserve conceptual, architectural and implementation lineages separately. Preserve exact spellings and unresolved counts. HOLD / UNSEALED; authority effect NONE.
+
+
+# Leviathan Branch Recovery — Pass 18: Quarantine Subject and Replay Contract
+
+**Date:** 2026-12-30  
+**Repository:** auraframefx-jpg/AURAMFRAME-Leviathan-  
+**Branch reviewed:** fix/quarantine-assessment-subject-binding-001-2026-12-28  
+**Branch head:** 269f6d5545ad0e79ee4901c4d7af99dee877059b  
+**PR:** #167 — OPEN / DRAFT  
+**PR base:** integration/language-registry-unified-2026-12-05 at b3c84ca001cb4d4dc4042430aaecb82181592cf2  
+**Current main at inspection:** 2192e09628994b58733e8c4d57d10542b3da108f  
+**Branch comparison:** 62 commits ahead / 890 behind main; PR file scope 3 files (+87 / -53).  
+**Disposition:** SOURCE REVIEW / HOLD / UNSEALED  
+**Authority effect:** NONE · **Source edits:** NONE · **Build/test execution:** NONE
+
+## 1. Why this branch matters
+
+The branch is titled “bind contradiction quarantine to assessed payload subject.” It changes the contradicted-ingestion path and removes a caller-carried execution-state flag from TriggerProposal. Both are important kernel boundary concerns, but their exact guarantees need to be stated precisely.
+
+## 2. Quarantine behavior: declared assessment subject, not proven raw-payload binding
+
+Source:
+- kernel-core/src/main/kotlin/dev/aurakai/kernel/brain/CognitiveBrainRuntime.kt
+- Blob: ea9c48dda128938faf70bf9ef2fd7e820fdad47a
+
+In DefaultMetaInstructPolicyGate.evaluateIngestionPipeline, the branch calls the corroborator with assessment; when the returned grade is CONTRADICTED, it invokes QuarantineRegistry.quarantine(assessment.targetPayloadDigest.value).
+
+The method also receives payload: RawVisualPayload, but this branch's contradicted path does not check that assessment.targetPayloadDigest == payload.payloadDigest. The raw payload argument is not used to validate the assessment subject in this path.
+
+The regression test deliberately constructs:
+- an assessment target digest abcd1234digest;
+- a separately ingested raw payload with a different computed digest;
+- a CONTRADICTED result;
+- assertions that the assessment target digest is quarantined and the raw payload digest is not.
+
+This proves that quarantine is keyed to the digest declared by the assessment. It does not prove that the assessment was generated from, or correctly bound to, the raw payload supplied to this ingestion call.
+
+Precise disposition:
+- **Implemented:** contradicted assessment quarantines the declared assessment subject digest.
+- **Not established:** the assessment subject is the same raw payload being processed.
+- **Required contract:** either enforce exact digest equality before corroboration/quarantine, or explicitly model and validate the relationship when an assessment may target a different referenced payload. Do not infer that relationship from a matching-looking identifier.
+
+This is not a reason to discard the branch's quarantine behavior; it is a limit on the guarantee claimed by its title and PR description.
+
+## 3. Main and alpha branch differences
+
+Current main's DefaultMetaInstructPolicyGate returns UNRESOLVED_QUARANTINE for CONTRADICTED but does not call QuarantineRegistry.quarantine in that path. Thus current main does not establish a persistent quarantine action from this evaluation path.
+
+The alpha unification branch has a richer QuarantineRegistry record model with registry/posture/receipt/nonce/epoch fields and receipt-proposal binding checks, but its DefaultMetaInstructPolicyGate contradicted path also returns UNRESOLVED_QUARANTINE without calling quarantine.
+
+The subject-binding branch adds the actual call, but its registry is a simpler set of digests. The two approaches are not interchangeable:
+- alpha unification: richer quarantine record model, but no ingestion-path registration from this contradicted branch;
+- subject-binding branch: contradicted path registration, but simple set registry and no raw-payload/assessment digest equality check.
+
+A future reconciliation must preserve the richer record model while adding the explicit subject-binding contract and a regression that rejects mismatched raw-payload/assessment subjects where the API requires identity.
+
+## 4. Replay-state correction: remove caller-controlled isExecuted
+
+The branch's TriggerProposal removes the isExecuted property. Its stated intent is to rely on kernel-owned receipt/nonce consumption rather than caller-supplied mutable execution state.
+
+This is a sound direction: replay state should be derived from the kernel's single-use ledger, not a Boolean supplied on the proposal object.
+
+However, this branch is an alternate source lineage:
+- its PR base is integration/language-registry-unified-2026-12-05, not alpha unification or main;
+- alpha unification adds operationBindingDigest to TriggerProposal and AuthorizedActionToken, while retaining isExecuted;
+- the subject-binding branch removes isExecuted but does not carry alpha's operation-binding field in the inspected TriggerProposal.
+
+Do not transplant the whole runtime file from either branch. Reconcile the desired contract as a source-level slice:
+1. remove caller-controlled execution state;
+2. retain kernel-owned single-use receipt/nonce replay state;
+3. preserve operation-binding digest support;
+4. bind exact action, payload, destination and operation at the host boundary;
+5. retain the rich quarantine record model;
+6. explicitly bind the assessment to the payload or referenced subject.
+
+## 5. Exact-head CI evidence
+
+GitHub Actions metadata was queried for both runs; both report the exact PR head 269f6d5545ad0e79ee4901c4d7af99dee877059b.
+
+### Kernel Core Quarantine Conformance
+- Run: https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/52327615061
+- Event: push
+- Status/conclusion: completed / success
+- Job: kernel-core unit and quarantine conformance tests
+- Job steps: kernel-core tests, JUnit SHA-256 manifest generation, artifact upload — all successful.
+- PR body reports 84 tests, 0 failures, 0 errors, 0 skipped, across 10 JUnit XML files.
+
+### Language and Registry Conformance
+- Run: https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/actions/runs/52327619465
+- Event: pull_request
+- Status/conclusion: completed / success
+- Jobs: language-core unit/conformance and MT registry validator contract tests — both successful.
+- PR body reports 25 language-core tests and 24 registry-validator tests, all with zero failures/errors/skips.
+
+These are exact-head workflow results for this branch. They do not prove production reachability, host side effects, raw-payload/assessment equality, durable cross-process replay protection, or integration into main. The PR remains OPEN / DRAFT and its base is an intermediate integration branch.
+
+## 6. PR file scope and branch disposition
+
+PR #167 changes:
+- .github/workflows/kernel-core-quarantine-conformance.yml;
+- kernel-core/src/main/kotlin/dev/aurakai/kernel/brain/CognitiveBrainRuntime.kt;
+- kernel-core/src/test/kotlin/dev/aurakai/kernel/brain/CognitiveBrainTest.kt.
+
+The branch comparison against current main reports 62 commits ahead / 890 behind because it carries a substantially older integration ancestry. The PR itself is only 3 files (+87 / -53). The branch's full history and PR's narrow file scope must not be conflated.
+
+PR link: https://github.com/auraframefx-jpg/AURAMFRAME-Leviathan-/pull/167
+
+## 7. Candidate reconciliation requirements
+
+- Add a non-bypassable contract for assessment subject identity.
+- If the function is intended to evaluate the supplied raw payload, require exact equality between computed raw payload digest and assessment target digest before invoking the corroborator.
+- If the assessment can refer to another payload, replace implicit digest trust with an explicit referenced-subject object and provenance binding.
+- Keep quarantine state rich enough to record subject digest, source assessment, receipt, nonce/epoch, reason, and current posture.
+- Make quarantine lookup and release lifecycle explicit and independently auditable.
+- Remove caller-carried isExecuted and rely on the kernel-owned replay ledger.
+- Preserve operation-binding digest and exact host-side validation from alpha unification.
+- Add tests for matching subject, mismatched subject rejection, explicitly referenced external subject, quarantine persistence, receipt binding, and replay across all admission entry points.
+
+## 8. Evidence limits
+
+Source, PR and GitHub Actions metadata inspection only. No tests were run locally. The exact-head CI runs were verified as completed/successful through GitHub metadata; the PR body provides the reported test counts. No source, branch, PR, workflow or settings were changed. Only documentation was added. HOLD / UNSEALED; authority effect NONE.
