@@ -722,3 +722,14 @@ The matrix preserves:
 - source-reinspection requirements and roster/HUD conflicts.
 
 The matrix is **PROPOSAL / RECOVERY SYNTHESIS**, not implementation evidence. It does not create autonomous agents, assign runtime skills, or grant execution authority. The detailed matrix and this master architecture share the same HOLD / UNSEALED posture.
+
+
+## 17. Additive cognition recovery evidence update
+
+The Pantheon–Perspective–Skill Matrix received a source-recovery addendum on 2026-12-31. It now cross-references the pinned Perspective Engine Registry, Perspective/Judgment integration record, 14-Catalyst recovery record, OSync Pantheon loadout Kotlin catalog, Pantheon Skill/Frame recovery, and AVINYA/AURAVENA organism master.
+
+The addendum upgrades the existence of the 13 perspective definitions and their non-authority contract to **SOURCE-CONFIRMED AS DOCUMENTATION** at the cited historical repository revision. It does not upgrade them to implemented runtime engines. The Pantheon roster and loadout contract vocabulary are source-confirmed in recovery documentation and a Kotlin enum/registry; runtime deployment and actual skill execution remain unverified.
+
+The five candidate affinities remain unassigned. The KAIROS / Claude / GEMINI and ANDELUALX / CLAUDE historical records remain separately visible. Exact files `04_pantheon_lens_architecture.md` and `03_pantheon_armory_and_aura_manifestations.md` were not located by the bounded repository search; related recovery records were found. See matrix §12 for exact pinned links and search limitations.
+
+No Kotlin source was changed, no tests/builds were run, and no runtime behavior was verified.
