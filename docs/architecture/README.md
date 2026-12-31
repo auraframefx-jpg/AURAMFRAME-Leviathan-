@@ -9,6 +9,7 @@ This directory is the navigational home for the Project Leviathan architecture. 
 ## Whole-system synthesis
 
 - [Whole-System Functional Architecture Synthesis — 2026-12-31](WHOLE_SYSTEM_FUNCTIONAL_ARCHITECTURE_SYNTHESIS_2026-12-31.md): integrates the three NotebookLM snapshots, function-first domain map, three-runtime boundary, cognitive responsibilities, connective pathways, memory, language, cellular/somatic systems, capabilities, protection, execution lifecycle, kernel audit findings, and unresolved recovery queue. HOLD / UNSEALED; documentation-only; no authority or runtime effect.
+- [Whole-System Component Occurrence Register — 2026-12-31](../recovery/WHOLE_SYSTEM_COMPONENT_OCCURRENCE_REGISTER_2026-12-31.md): maps recovered kernel, cognitive, nervous-system, memory, language, cellular/somatic, capability, protective, lifecycle, and host components to functional domains, interfaces, source lineage, evidence state, and open seams. HOLD / UNSEALED; partial inventory; documentation-only.
 
 ## Current function-first integration
 - [Named Title Spaces & Actual Organism Architecture — 2026-12-31](NAMED_TITLE_SPACES_AND_ACTUAL_ORGANISM_ARCHITECTURE_2026-12-31.md): explicit functional architecture plus named-system title register; preserves historical names while defining responsibility, interfaces, boundaries and cross-system flows. HOLD / UNSEALED; no runtime or authority effect.
