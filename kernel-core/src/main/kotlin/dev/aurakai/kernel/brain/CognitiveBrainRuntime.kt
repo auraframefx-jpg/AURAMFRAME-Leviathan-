@@ -143,6 +143,7 @@ object KernelEpochManager {
 
     fun getActiveEpoch(): EpochId = EpochId(activeEpochValue.get())
 
+    @Synchronized
     fun advanceEpoch(): EpochId {
         return EpochId(activeEpochValue.incrementAndGet())
     }
@@ -533,7 +534,16 @@ class ExecutionAdmissionGate {
 
         // Atomic Check-and-Consume Nonce & Receipt via AtomicReceiptLedger
         val consumptionRecord = try {
-            AtomicReceiptLedger.getInstance().consume(receipt.id, proposal.epochNonce)
+            // Serialize the final active-epoch check with advanceEpoch() and nonce/receipt
+            // consumption. The earlier check is a fast refusal; this is the admission boundary.
+            synchronized(KernelEpochManager) {
+                if (!KernelEpochManager.isNonceFromActiveEpoch(proposal.epochNonce)) {
+                    throw ConstitutionalViolationException(
+                        "STALE EPOCH: Nonce epoch ${proposal.epochNonce.epoch.value} is no longer active."
+                    )
+                }
+                AtomicReceiptLedger.getInstance().consume(receipt.id, proposal.epochNonce)
+            }
         } catch (e: ConstitutionalViolationException) {
             return AdmissionDecision.Denied(
                 "EXECUTION ADMISSION REFUSED [${KernelRefusalReason.ReplayAttackRejection.code}]: ${e.message}",
