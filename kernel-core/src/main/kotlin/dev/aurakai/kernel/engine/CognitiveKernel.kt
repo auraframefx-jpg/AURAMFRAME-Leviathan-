@@ -32,16 +32,18 @@ open class CognitiveKernel(
         // One implementation owns classification, lineage grouping, weighting and digesting.
         val resolvedItems = evidencePipeline.processEvidence(targetClaimText, rawEvidencePool)
 
-        val groupedRepresentatives = resolvedItems
-            .groupBy { it.independenceGroupId }
-            .values
-            .map { group -> group.maxBy { it.effectiveWeight } }
+        val evidenceGroups = resolvedItems.groupBy { it.independenceGroupId }
 
-        val supporting = groupedRepresentatives.filter {
-            it.relationship == EvidenceRelationship.SUPPORTS
+        // A lineage group supports only when every item in that group supports.
+        // Mixed, contradictory, or unresolved groups cannot inflate independent support.
+        val supportingGroups = evidenceGroups.values.filter { group ->
+            group.isNotEmpty() && group.all {
+                it.relationship == EvidenceRelationship.SUPPORTS
+            }
         }
-        val contradicting = groupedRepresentatives.filter {
-            it.relationship == EvidenceRelationship.CONTRADICTS
+        // Preserve contradiction even when a higher-weight item in the same group supports.
+        val hasContradiction = evidenceGroups.values.any { group ->
+            group.any { it.relationship == EvidenceRelationship.CONTRADICTS }
         }
 
         val falsificationResult = falsifyEngine.challenge(
@@ -55,8 +57,8 @@ open class CognitiveKernel(
             targetLevel = targetLevel,
             // Independent support means two or more distinct groups actually support the claim.
             // Contradictory or unresolved groups cannot satisfy this condition.
-            hasIndependentEvidence = supporting.size >= 2,
-            hasIndependentContradiction = contradicting.isNotEmpty(),
+            hasIndependentEvidence = supportingGroups.size >= 2,
+            hasIndependentContradiction = hasContradiction,
             reliesSolelyOnCanon = resolvedItems.isNotEmpty() &&
                 resolvedItems.all { it.rawItem.claimedSourceType == SourceType.CANON },
             falsificationResult = falsificationResult,
