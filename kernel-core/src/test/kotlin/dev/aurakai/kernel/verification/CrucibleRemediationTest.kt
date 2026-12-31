@@ -121,6 +121,17 @@ class CrucibleRemediationTest {
     }
 
     @Test
+    fun `test_epoch_nonce_is_256_bit_secure_random_value`() {
+        val first = EpochNonce.generate(EpochId(7L))
+        val second = EpochNonce.generate(EpochId(7L))
+
+        assertTrue(first.nonceValue.matches(Regex("^[0-9a-f]{64}$")))
+        assertTrue(second.nonceValue.matches(Regex("^[0-9a-f]{64}$")))
+        assertNotEquals(first.nonceValue, second.nonceValue)
+        assertEquals(EpochId(7L), first.epoch)
+    }
+
+    @Test
     fun `test_atomic_receipt_ledger_rejects_nonce_consumed_outside_this_ledger`() {
         val firstLedger = AtomicReceiptLedger.createIsolated()
         val secondLedger = AtomicReceiptLedger.createIsolated()
