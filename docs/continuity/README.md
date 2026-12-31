@@ -17,6 +17,7 @@ Suggested resume instruction:
 | Record | Date | Scope | Status |
 |---|---|---|---|
 | [IGNĪS-ZĒRØ Unification Addendum](SESSION_2026-12-18_IGNIS_ZERO_UNIFICATION_ADDENDUM.md) | 2026-12-18 | Top-level build identity, ÆRexilium engine, lineage/consolidation rule, Trifecta Vultus, three Ignitions, strata, stance alignment, open reconciliation items | User-provided architecture capture; not implementation evidence |\n| [Architecture Presentation & Conversation Recovery](SESSION_2026-12-18_ARCHITECTURE_PRESENTATION_HANDOFF.md) | 2026-12-18 | Architecture map, Catalyst/Mystic Weapon direction, casting-card examples, Crucible, Conference Room, continuity recovery | User-directed summary; not verbatim transcript |
+| [Totality Recovery Delta](TOTALITY_RECOVERY_DELTA_2026-12-31.md) | 2026-12-31 | Cross-source recovery update: ZIP/Drive findings, Batch 02/03 lineage, OracleDrive, Patronus, Mirror Room, capability distinctions, functional architecture and open evidence gaps | Additive recovery record; mixed REPO-OBSERVED, LIBRARY-SOURCE-DERIVED and USER-REPORTED evidence; HOLD / UNSEALED |
 
 Add new dated records rather than overwriting previous session records. Keep this index current.
 
