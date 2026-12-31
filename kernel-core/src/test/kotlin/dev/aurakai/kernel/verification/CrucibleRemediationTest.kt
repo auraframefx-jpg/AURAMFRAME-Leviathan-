@@ -6,6 +6,7 @@ import dev.aurakai.kernel.pipeline.SolveEngine
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicInteger
+import java.util.concurrent.atomic.AtomicReference
 import kotlin.test.*
 
 /**
@@ -184,10 +185,30 @@ class CrucibleRemediationTest {
             snapshotDigest = receipt.payloadDigest
         )
         val proposal = triggerRouter.generateProposal("ACTION_STALE_EPOCH", receipt.payloadDigest, nonce, binding)
+        val result = AtomicReference<AdmissionDecision?>()
+        val started = CountDownLatch(1)
+        val worker = Thread {
+            started.countDown()
+            result.set(admissionGate.authorize(proposal, receipt))
+        }
 
-        KernelEpochManager.advanceEpoch()
+        // Hold the epoch monitor until the worker has passed the fast epoch check
+        // and is blocked at the final check/consume boundary. Advance while holding
+        // the same monitor, then let admission continue against the new epoch.
+        synchronized(KernelEpochManager) {
+            worker.start()
+            started.await()
+            val deadline = System.nanoTime() + 5_000_000_000L
+            while (worker.state != Thread.State.BLOCKED && System.nanoTime() < deadline) {
+                Thread.yield()
+            }
+            assertEquals(Thread.State.BLOCKED, worker.state, "Admission worker must block on the epoch boundary monitor.")
+            KernelEpochManager.advanceEpoch()
+        }
+        worker.join(5_000L)
+        assertFalse(worker.isAlive, "Admission worker must complete after the epoch monitor is released.")
 
-        val decision = admissionGate.authorize(proposal, receipt)
+        val decision = result.get()
         assertIs<AdmissionDecision.Denied>(decision)
         assertEquals(KernelRefusalReason.StaleEpoch, decision.refusalReason)
         assertFalse(AtomicReceiptLedger.getInstance().isReceiptConsumed(receipt.id))
