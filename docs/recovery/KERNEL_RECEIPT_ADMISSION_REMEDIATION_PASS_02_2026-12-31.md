@@ -37,7 +37,15 @@ The following branch files were inspected:
 - `kernel-core/src/test/kotlin/dev/aurakai/kernel/verification/CrucibleRemediationTest.kt`
 - `docs/architecture/PANTHEON_CATALOG_EXECUTION_ADMISSION_RECONCILIATION_2026-12-18.md`
 
-The repository tree at the inspected branch head contains no `KernelEvaluationCoordinator`, no separately named `ReceiptValidityChecker`, and no concrete host mutation adapter implementation in the inspected kernel package. `WindowsHostAdapterTest` checks descriptive runtime identity only; it does not establish host-side admission enforcement.
+The JVM branch tree contains no `KernelEvaluationCoordinator` and no separately named pure `ReceiptValidityChecker`. The private KMP contract lineage was cross-checked at `auraframefx-jpg/Project-Leviathan-`, branch `audit/legacy-regensis-coderabbit-2026-12-19`:
+
+- `kernel-core/src/commonMain/kotlin/org/leviathan/kernel/contracts/BoundaryContracts.kt` defines versioned structural `ReceiptEnvelope`, `SnapshotBinding`, and `ExecutionProposal` values plus `validateProposalShape`.
+- `kernel-core/src/commonMain/kotlin/org/leviathan/kernel/contracts/OperationEnvelope.kt` defines operation/requester/execution-owner identity, capability ID, scope, provenance reference, snapshot digest, dependency IDs, and bounded operation budget.
+- Both validators explicitly return structural acceptance for further evaluation only. They do not issue receipts/nonces, validate timestamp syntax/order/freshness, authenticate digest or issuer, authorize, or execute.
+- The KMP `ReceiptEnvelope` includes issued/expiry strings, verifier ID, evidence IDs, subject ID, snapshot digest, and epoch nonce. Its validator checks presence and internal digest consistency, not authenticity or freshness.
+- `CONTRACT-TEST-MATRIX.md` explicitly assigns nonce consumption, replay, epoch freshness, trusted time/expiry, receipt signatures/issuer trust, digest authenticity, capability availability, authorization, and execution-time revalidation to later trusted boundaries.
+
+These KMP DTOs are a valuable cross-lineage contract candidate, not an implementation to copy wholesale into the JVM kernel. Their types, versioning, and explicit structural-only boundary differ from the JVM `VerificationReceipt`, `TriggerProposal`, and `AuthorizedActionToken`; a versioned mapping is required before integration. `WindowsHostAdapterTest` in the JVM repository checks descriptive runtime identity only; it does not establish host-side admission enforcement.
 
 ## 3. Source-observed defects and boundaries
 
@@ -105,7 +113,7 @@ Existing concurrency and receipt-reuse tests remain intact.
 | P2-07 | The admission token lacks host audience, exact operation scope, target binding, expiry, and a host-side verifier contract. | Define scoped capability semantics and independent host validation immediately before effects. |
 | P2-08 | No host mutation adapter was found in the bounded kernel tree scan that demonstrates enforcement of this token. | Inventory every host effect path and test that no effect occurs without a valid, exact-scope capability. |
 | P2-09 | `AshLedger` is in-memory; append ordering uses separate concurrent collections and is not durable across restart. | Specify durability/transaction requirements before claiming permanent or crash-safe lineage. |
-| P2-10 | The repository branch does not contain the previously proposed `KernelEvaluationCoordinator` or a separately named pure `ReceiptValidityChecker`. | Cross-reference the candidate integration and private KMP contract lineages before adding or importing either abstraction. |
+| P2-10 | The JVM branch contains no `KernelEvaluationCoordinator` or separately named pure `ReceiptValidityChecker`. The private KMP lineage supplies structural DTOs/validators only. | Define a versioned mapping between JVM verification/admission types and KMP `ReceiptEnvelope`/`ExecutionProposal`/`OperationEnvelope`; do not treat structural acceptance as receipt validation or authorization. |
 
 ## 7. Stage boundaries preserved
 
