@@ -114,3 +114,72 @@ Ancestry equality/zero-ahead means no unique commits relative to main; it does n
 All findings are static repository tree/file/commit inspection. No builds, tests, scripts, runtime operations, device operations, merges, cherry-picks, rebases, source edits, deletions, or renames were performed. Branch ahead/behind values are commit graph facts only. Tests present in source are not reported as passing.
 
 Preserve conceptual, architectural, and implementation lineages separately. HOLD / UNSEALED; authority effect NONE.
+
+
+---
+
+## Addendum — live reinspection after the original Pass 15 snapshot (2026-12-30)
+
+This addendum preserves the original Pass 15 record and updates its observations against the newer live main tip. It does not rewrite the historical snapshot above.
+
+### A. Refreshed main revision
+
+- Live `main` HEAD: `307e2ea344322604aa6a597c859a933120ed53af`
+- Commit message: `docs: classify superseded validator and CI branch families pass 24`
+- Parent: `e0613e882aace7d0408d858c4929f4069676d016`
+- Recursive tree: `af18d6b71be79c56f99abd139b6cfc5cbc8967e0`
+- Tree entries: 451; not truncated.
+
+The main build graph remains five modules: kernel-core, language-core, shared-core, desktop-bridge and tools/mt-reg-validator. `homunculus-boundary` and `windows-host` remain present in the tree but absent from root settings. The HUNTERS workflow file is present, but the `hunters-contracts` module directory and root project inclusion are absent. The workflow's `:hunters-contracts:test` task therefore remains statically inconsistent with the current root build graph if triggered.
+
+### B. Revalidated egress handoff defect
+
+Current-main blobs re-read:
+- `PrivacyAndEgress.kt`: `92571b1f350b3c9a886d1e3abace09fdccf7286e`
+- `LocalFallbackCoordinator.kt`: `62a7d942756413c58ebc54f215e5662dc5f07627`
+
+The current-main coordinator still calls the executor with the original request/context after the egress filter has produced a cleared `AuthorizedDispatchPayload`. The alpha-unification branch implementation remains blob `f89f8b0bf1d2ad487d0d957051a09e8b3b9d6652` and copies the reviewed goal/snippet/classification and destination before dispatch. Current main has not incorporated that correction at the inspected tip.
+
+Additional boundary observation: `MinimizedContext` is a caller-provided declaration that local minimization/redaction has already occurred; this boundary does not itself transform `RawObservation` into a minimized context. The test suite exercises egress filtering and fallback behavior, but the reviewed tests do not assert the exact request/context observed by an external executor after egress review.
+
+Disposition: HIGH-PRIORITY IMPLEMENTATION DEFECT ON MAIN; alpha branch contains a PARTIAL SOURCE-LEVEL CORRECTION. The typed immutable `AuthorizedDispatchPayload` is still not the executor's parameter type, so exact payload binding remains incomplete.
+
+### C. Materia implementation status refined
+
+Current main includes:
+- `docs/KINETIC_SYMBIOTIC_INTELLIGENCE_MATERIA_SPEC.md`, blob `d4bbbe08e169d196ced1d60dfe52ad3c9f47dc56`: design proposal only.
+- `docs/MATERIA_BLADE_V0_2_CONFORMANCE_CHECKPOINT.md`, blob `2f368611ec0f13c47bfe30a2f51d573b1a4cea18`: design accepted, implementation unverified, tests not run.
+- `language-core/src/main/kotlin/dev/aurakai/language/OsyncPantheonLoadouts.kt`, blob `ed1b01ae00780219895b4ea63cce3a5b3f38cd4e`: actual Kotlin roster/loadout contract registry, not the physical socket/slot engine.
+- `docs/lineage/PERSONA_AND_LOADOUT_LINEAGE.md`, blob `473864ef18931d9c00824c00cf5f82b1b7e54bac`: historical/design lineage; variants preserved.
+
+A recursive main-tree scan found no source path for MateriaBladeEngine, MateriaStasisEngine, or MateriaSlotSpec; code search on main for these symbols returned no results. This is scoped to current main, not a project-wide absence claim. Keep the distinct physical socket/equipment count models unresolved.
+
+### D. Raven implementation status refined
+
+Current-main code search for `RavenObservationMessage` returned no result, and the recursive main tree contains no Raven/Corvid source implementation path. The recovered Raven material remains a design/recovery record, not proof of a working producer → transport → durable store → retrieval → consumer pipeline. The independent-corroboration rule remains: recall by another agent does not create a new independent source for the original observation.
+
+### E. Branch comparisons refreshed against main 307e2ea
+
+| Branch | Ahead | Behind | Current delta / disposition |
+|---|---:|---:|---|
+| `alpha/unification-integration-2026-12-28` | 149 | 92 | Still major source candidate; includes egress handoff correction, kernel coordinator/evidence, receipt filtering, Pulse, ingress and HTTP changes, plus recovery docs. |
+| `feat/hunters-provider-capability-contracts-001-2026-12-14` | 24 | 747 | Adds isolated HUNTERS module and tests. |
+| `fix/hunters-contracts-module-integration-2026-12-19` | 10 | 441 | Adds HUNTERS module/tests and settings/workflow integration; also alters windows-host build. |
+| `build/activate-windows-host` | 4 | 51 | Windows-host build/settings/CI changes; removes HUNTERS workflow and does not include HUNTERS module. |
+| `docs/recovery/materia-raven-repair-delta-2026-12-27` | 2 | 92 | Documentation-only Materia/Raven recovery delta and index update. |
+| `docs/continuity/ragnarok-totality-recovery-2026-12-27` | 6 | 92 | Historical continuity reconstruction and index/log updates. |
+| `feat/rune-metadata-dimensions-001-2026-12-29` | 19 | 92 | Rune classification and structural graph additions plus modifications to RuneCompositionGraph and tests. |
+
+Counts are commit-graph facts, not readiness assessments. The refreshed comparison continues to show real workflow conflict between HUNTERS and Windows activation branches. Do not merge whole settings/workflow files by branch name.
+
+### F. Next actions
+
+1. Search all branch snapshots and the legacy recovery index for actual Materia engine declarations, state persistence, lifecycle, migrations and conformance tests.
+2. Trace Raven/Corvid observation creation, message transport, durable storage, retrieval and consumer call sites across branch snapshots and legacy evidence.
+3. Review all Homunculus boundary tests and compare alpha's corrected dispatch context with a future first-class typed-payload boundary.
+4. Reconcile HUNTERS, Windows-host and Homunculus build inclusion independently; preserve UI exclusion.
+5. Continue source-level branch sweep and record exact branch/ref/blob identifiers before any transfer recommendation.
+
+### G. Evidence limits
+
+All addendum work is static GitHub API/tree/file/search inspection. No build, test, script, runtime or device operation was executed. No source or candidate branch was changed. The only repository mutation is this documentation addendum. Status remains HOLD / UNSEALED; authority effect NONE.
