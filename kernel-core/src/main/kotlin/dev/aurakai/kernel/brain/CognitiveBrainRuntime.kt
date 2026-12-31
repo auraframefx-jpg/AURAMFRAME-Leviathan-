@@ -321,6 +321,8 @@ data class TriggerProposal(
     val payloadDigest: String,
     val epochNonce: EpochNonce,
     val snapshotBinding: SnapshotBinding? = null,
+    // Caller-reported compatibility hint only: true is conservatively refused;
+    // false is not evidence that no host-side effect has occurred.
     val isExecuted: Boolean = false
 )
 
