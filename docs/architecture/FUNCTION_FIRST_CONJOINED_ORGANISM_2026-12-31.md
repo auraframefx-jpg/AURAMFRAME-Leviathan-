@@ -7,7 +7,7 @@
 **Record type:** Additive architecture synthesis and conversation/repository crosswalk  
 **Baseline inspected:** `main` at `453f5ebf4f076237895b501429a18a934af37aec`
 
-> This document reorganizes recovered architecture by responsibility and behavior. Historical names are not used as structural ownership labels. Original names, spellings, source locations, dates, and disagreements remain in source records and crosswalks. This is a conceptual integration proposal, not a claim that the complete organism exists in runtime code.
+> This document organizes recovered architecture by responsibility and behavior. Historical and owner-supplied names may remain as named title spaces within the architecture; they do not independently determine structural ownership, implementation boundaries, or authority. Original spellings, source locations, dates, and disagreements remain traceable. See [Named Title Spaces & Actual Organism Architecture](NAMED_TITLE_SPACES_AND_ACTUAL_ORGANISM_ARCHITECTURE_2026-12-31.md) for the explicit title register and connected functional architecture. This is a conceptual integration proposal, not a claim that the complete organism exists in runtime code.
 
 ## 1. Purpose and integration rule
 
