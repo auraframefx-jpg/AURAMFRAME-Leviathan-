@@ -5,6 +5,7 @@ Status: working index; development documentation only.
 This directory is the navigational home for the Project Leviathan architecture. It is intentionally separate from the repository root README and from implementation packages.
 
 ## Current function-first integration
+- [Mirror, Skills, Senses, SoulScript & Academic Crosswalk — 2026-12-31](../recovery/MIRROR_SKILLS_SENSES_SOULSCRIPT_ACADEMIC_CROSSWALK_2026-12-31.md): additive recovery of LLM mirror synthesis, Mirror Room/blackboard, architecture silhouette and honest animation, game-mechanic-to-contract translation, skill families, multimodal senses, Morse/directional/vibrational expression, SOLVE/SÕLVĒ lineage and Great Books Batches 01–05; Batch 06 remains held. HOLD / UNSEALED; no runtime or authority effect.
 
 - [Function-First Conjoined Organism Architecture — 2026-12-31](FUNCTION_FIRST_CONJOINED_ORGANISM_2026-12-31.md): whole-organism synthesis covering autonomous/cellular systems, circulation, perception, cognition and affect, memory, lexicons and representation, capabilities, responsibility harnesses, governance, action, adaptation and the shared epistemic foundation. Conversation-wide crosswalk is still in progress; HOLD / UNSEALED; no runtime or authority effect.
 
