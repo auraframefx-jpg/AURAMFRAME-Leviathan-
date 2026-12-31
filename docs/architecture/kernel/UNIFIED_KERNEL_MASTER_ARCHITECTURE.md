@@ -700,3 +700,25 @@ The following checks are required before any implementation parity upgrade. This
 **Final state:** HOLD / UNSEALED · AUTHORITY_EFFECT: NONE · NAMING_FREEZE: ACTIVE.
 
 This document records the proposed integrated architecture and the evidence needed to implement and verify it. It does not change source behavior, grant permission, or authorize execution.
+
+
+---
+
+## 16. Pantheon–Perspective–Skill integration reference
+
+The detailed recovery matrix is maintained as a separate, versioned proposal:
+
+- [Pantheon–Perspective–Skill Integration Matrix v1.0](../cognition/PANTHEON_PERSPECTIVE_SKILL_INTEGRATION_MATRIX_v1.md)
+
+The matrix preserves:
+- the 14-entry Catalyst vocabulary and exact case-segmented tokens;
+- the 13 reflective perspectives and separate Judgment function;
+- the additional Operator, Skeptic, Visionary, Customer, and Finance lenses;
+- the four recovered custom skill identifiers;
+- eight user-proposed Catalyst/perspective pairings;
+- five candidate affinities explicitly left UNASSIGNED / OPEN;
+- AURA's proposed internal Conference Room and its unresolved relationship to L6 / Cerberus Observatorium;
+- Trifron Vultus Equilibrium transistor as DEFINITION PENDING;
+- source-reinspection requirements and roster/HUD conflicts.
+
+The matrix is **PROPOSAL / RECOVERY SYNTHESIS**, not implementation evidence. It does not create autonomous agents, assign runtime skills, or grant execution authority. The detailed matrix and this master architecture share the same HOLD / UNSEALED posture.
