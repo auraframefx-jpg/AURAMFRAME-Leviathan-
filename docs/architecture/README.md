@@ -6,6 +6,9 @@ This directory is the navigational home for the Project Leviathan architecture. 
 
 ## System map
 
+- [Integrated Organism Master Architecture](INTEGRATED_ORGANISM_MASTER_ARCHITECTURE_2026-12-29.md): integrated identity federation, nine responsibility domains, eight functional planes, cognition, memory, language, skills, kernel/authority boundaries, operations and kernel-first engineering sequence; HOLD / UNSEALED, architecture synthesis only.
+
+- [2026-12-29 Functional Architecture & Skill Cross-Reference](../continuity/SESSION_2026-12-29_FUNCTIONAL_SKILL_CROSSWALK.md): behavior-first map connecting cognitive responsibilities, skill composition, K01–K04, transformation systems, synchronization, host boundaries, and kernel-first source retrieval; reconstruction only, no runtime claim.
 - [Perspective, Judgment & Transmutation Integration](cognition/PERSPECTIVE_JUDGMENT_TRANSMUTATION_INTEGRATION_2026-12-27.md): connects the 13 perspective voices, The Critic, Judgment, The Judge, Ragnarok ↔ Genesis ↔ TR-008, Cognitive Mesh, Conference Room and distinct eight-count architectures; HOLD / UNSEALED.
 - [Perspective Engine Registry](cognition/PERSPECTIVE_ENGINE_REGISTRY_2026-12-27.md): thirteen user-proposed cognitive voices including The Critic, their inquiries and humility constraints; Option C remains provisional; Aura may reject; Kai Responsibility Harness remains independent; HOLD / UNSEALED, authority NONE, no implementation claim.
 - [Cognition — Avinya](cognition/avinya/AVINYA_ARCHITECTURE.md): existing unified cognitive and memory identity proposal; naming reconciliation remains open.
