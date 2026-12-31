@@ -121,6 +121,42 @@ class CrucibleRemediationTest {
     }
 
     @Test
+    fun `test_atomic_receipt_ledger_rejects_nonce_consumed_outside_this_ledger`() {
+        val firstLedger = AtomicReceiptLedger.createIsolated()
+        val secondLedger = AtomicReceiptLedger.createIsolated()
+        val nonce = EpochNonce.generate(EpochId(1L))
+
+        firstLedger.consume(ReceiptId("receipt-first"), nonce)
+
+        val replay = assertFailsWith<ConstitutionalViolationException> {
+            secondLedger.consume(ReceiptId("receipt-second"), nonce)
+        }
+
+        assertTrue(replay.message!!.contains("NONCE REPLAY DETECTED"))
+        assertFalse(secondLedger.isReceiptConsumed(ReceiptId("receipt-second")))
+        assertEquals(0, secondLedger.totalConsumedCount())
+    }
+
+    @Test
+    fun `test_snapshot_binding_defensively_copies_and_exposes_unmodifiable_observation_digests`() {
+        val callerOwnedDigests = mutableListOf("obs-original")
+        val binding = SnapshotBinding(
+            blueprintDigest = "blueprint",
+            observationDigests = callerOwnedDigests,
+            falsificationTraceDigest = "trace",
+            snapshotDigest = "snapshot"
+        )
+
+        callerOwnedDigests[0] = "obs-mutated"
+        assertEquals(listOf("obs-original"), binding.observationDigests)
+
+        assertFailsWith<UnsupportedOperationException> {
+            (binding.observationDigests as MutableList<String>).add("obs-injected")
+        }
+        assertEquals(listOf("obs-original"), binding.observationDigestsReadOnly)
+    }
+
+    @Test
     fun `test_execution_admission_gate_issues_authorized_token_and_rejects_receipt_reuse`() {
         val obs = solveEngine.solve("Obs for Token Test", "sensor-token")
         val h = Hypothesis(id = HypothesisId("hyp-token"), statement = "Statement verified", supportingAshIds = listOf(obs.id))
