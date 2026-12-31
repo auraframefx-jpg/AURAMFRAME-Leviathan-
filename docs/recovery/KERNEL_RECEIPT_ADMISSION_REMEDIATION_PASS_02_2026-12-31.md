@@ -75,6 +75,12 @@ Before Pass 02, the `AuthorizedActionToken` comment described the token as crypt
 
 **Implemented:** the source comment now describes it as an in-process admission capability token and explicitly states that it is not cryptographically signed, is not host-side validation, and is not an observed execution receipt.
 
+### 3.5 Nonce generation was predictable
+
+Before Pass 02, `EpochNonce.generate` hashed epoch, wall-clock time, and `System.nanoTime()`. Hashing predictable inputs does not create a cryptographically secure random nonce.
+
+**Implemented:** nonce generation now uses `java.security.SecureRandom` to produce 32 random bytes (256 bits), encoded as 64 lowercase hexadecimal characters. A regression test checks the shape, epoch binding, and distinct outputs for two generated values. This test is a regression check, not a statistical certification of the platform random provider.
+
 ## 4. Pass 02 implementation commits
 
 | Commit | Change | Status |
@@ -85,6 +91,8 @@ Before Pass 02, the `AuthorizedActionToken` comment described the token as crypt
 | `33767a53903c4f9fe2564b702fce74d5b8b31e37` | Add replay, snapshot-alias, and stale-epoch regression tests | IMPLEMENTED |
 | `8de2cf59f4d6c4577d9ccd91ddc84f9015063872` | Preserve StaleEpoch refusal classification | IMPLEMENTED |
 | `a05b5377dbb6afcbdfc958fe4af1ab99ac5b344d` | Correct the admission-token trust-boundary comment | IMPLEMENTED |
+| `326b774a8c68c47ac540187e69cc850bb08ed97c` | Generate 256-bit epoch nonces with `SecureRandom` | IMPLEMENTED |
+| `180c51f8afc01648dca450e95057af6e12c71238` | Add nonce-format/uniqueness regression test | IMPLEMENTED |
 
 The exact latest CI head may advance beyond this table as documentation and continuity records are added.
 
@@ -104,7 +112,7 @@ Existing concurrency and receipt-reuse tests remain intact.
 
 | ID | Remaining condition | Required next work |
 |---|---|---|
-| P2-01 | `EpochNonce.generate` derives SHA-256 from epoch, wall-clock time, and `System.nanoTime()`; this is not a cryptographically secure random nonce source. | Replace with an appropriate CSPRNG for supported runtimes and define generation/failure behavior. |
+| P2-01 | The JVM implementation now uses `SecureRandom` for 256-bit nonce generation. Target-specific provider behavior and cross-runtime parity remain unverified. | Validate the selected secure-random provider on every supported runtime; preserve fail-closed behavior if secure randomness is unavailable. |
 | P2-02 | `AtomicReceiptLedger` and `EpochNonce` retain two in-memory replay registries. | Decide on one authoritative consumption store or formally specify and test cross-registration semantics. |
 | P2-03 | Receipt/nonce consumption is process-local and non-durable. | Specify restart/crash behavior; implement durable transactional storage only if required by the kernel runtime contract. |
 | P2-04 | SnapshotBinding digests are compared as stored strings; the gate does not receive a live authoritative snapshot and recompute it at admission. | Define a kernel-owned immutable snapshot provider and live recomputation/TOCTOU contract. |
