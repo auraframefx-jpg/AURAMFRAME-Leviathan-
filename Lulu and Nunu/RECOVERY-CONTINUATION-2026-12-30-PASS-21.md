@@ -220,3 +220,184 @@ Do not treat it as a complete host safety or execution boundary. It is a useful 
 All findings are static GitHub source/test/tree inspection. No builds, tests, scripts, runtime/device operations, source edits, merges, cherry-picks, rebases, deletions or renames were performed.
 
 HOLD / UNSEALED; authority effect NONE.
+
+
+# Leviathan Branch Recovery — Pass 21: AURA-PULSE Policy and PHS Boundary
+
+**Date:** 2026-12-30  
+**Repository:** auraframefx-jpg/AURAMFRAME-Leviathan-  
+**Current main at inspection:** e09c0948f881658b81c5de53dc743365370996de  
+**PHS documentation branch:** docs/phs-aura-device-embodiment  
+**PHS branch head:** [see live branch ref]  
+**PHS branch comparison:** 5 commits ahead / 912 behind main; 3 documentation files  
+**Kernel candidate:** alpha/unification-integration-2026-12-28  
+**Kernel candidate comparison:** 149 ahead / 108 behind main  
+**Disposition:** POLICY SOURCE REVIEW / UI PRESERVED OUT-OF-SCOPE / HOLD / UNSEALED  
+**Authority effect:** NONE · **Source edits:** NONE · **Build/test execution:** NONE
+
+## 1. Corrected architecture boundary
+
+The PHS/AURA-PULSE documentation branch contains a useful independent reconciliation. It corrects the over-broad claim that AURA-PULSE is entirely external.
+
+Current main contains a pure Kotlin AURA-PULSE policy/admission implementation in kernel-core. The human-facing presence experience, voice/audio, sensing, Android notification delivery, PHS presentation, telephony and device integrations remain external host concerns.
+
+This matches the current recovery scope:
+- retain and review the policy contracts in kernel-core;
+- preserve PHS and device/UI documentation as architecture source;
+- keep UI, Android, telephony and device implementation out of the current kernel consolidation.
+
+## 2. Current-main AURA-PULSE implementation
+
+Source:
+- kernel-core/src/main/kotlin/dev/aurakai/kernel/pulse/AuraPulseContracts.kt
+- Blob: 43eafb238695ed31e1b87c13d5756c570e1f2650
+- Test: kernel-core/src/test/kotlin/dev/aurakai/kernel/pulse/AuraPulseIntegrationTest.kt
+- Test blob: 35b2216650436acfc89b92400945003c3399a189
+
+Current main implements:
+- AttentionState: ACTIVE, SELECTIVE, QUIET.
+- Six permission tiers L0–L5.
+- PulseTaskContext with completed/pending steps, maximum permitted tier, isPaused, isRevoked and checkpoint digest.
+- PulseAdmissionDecision: autonomous, requires confirmation, refused.
+- AuraPulseGate with task registry, failed-procedure registry, step policy, and kernel admission bridge.
+- executeAdmittedProposal calls ExecutionAdmissionGate.authorize and returns AuthorizedActionToken only on an Authorized decision.
+
+### 2.1 Current-main policy gaps
+
+The current-main evaluateStepAdmission checks:
+- task exists;
+- task is not revoked;
+- procedure is not in the failed-procedure set;
+- required tier is below L4 and within the task maximum, otherwise it returns RequiresUserConfirmation.
+
+It does not check:
+- isPaused;
+- whether stepName is actually present in pendingStepsReadOnly.
+
+The data model contains isPaused and a read-only pending snapshot, but those fields are not enforced by this method.
+
+More importantly, evaluateStepAdmission and executeAdmittedProposal are separate entry points. executeAdmittedProposal accepts only a TriggerProposal and VerificationReceipt; it has no task ID, step name, permission tier, or task-policy decision. A caller can reach kernel admission through this method without proving that the task-step policy previously returned ProceedAutonomous. The task-level policy and kernel token are therefore not bound together on current main.
+
+The current task context also exposes the original caller-provided completedSteps/pendingSteps lists. It creates read-only copies, but hasPendingWork reads the original pendingSteps list. Task state and its read-only snapshots can disagree if a caller mutates a retained list reference.
+
+The AshLedger dependency is injected into AuraPulseGate but not referenced by the implementation. Task state and failed-procedure blacklist are process-local ConcurrentHashMaps/sets; durable task continuity and historical failure retrieval are not established by this file.
+
+### 2.2 Current-main tests
+
+The current-main test file contains six test methods:
+- AP-005-01 resume unfinished objective;
+- AP-005-02 block known failed procedure;
+- AP-005-05 routine autonomous work;
+- AP-005-06 consequential work requires confirmation;
+- AP-005-11 permission revocation;
+- AP-005-12 kernel token binding/replay.
+
+The test suite does not cover all sixteen acceptance scenarios in the AURA-PULSE specification. In particular, no current-main test was found for pause refusal, pending-step membership, task-bound operation digest, resource-unavailable checkpoint behavior, conflict preservation, or the PHS notification cases.
+
+## 3. Alpha-unification AURA-PULSE correction candidate
+
+Branch source:
+- kernel-core/src/main/kotlin/dev/aurakai/kernel/pulse/AuraPulseContracts.kt
+- Blob: 516d519c44be09512e0aa340f4636ea5ff293256
+- Test: kernel-core/src/test/kotlin/dev/aurakai/kernel/pulse/AuraPulseIntegrationTest.kt
+- Test blob: be20f5b4fe59aa0196ee8fd802088aad9e46120a
+
+The branch:
+1. synchronizes task registration, failed-procedure updates, step evaluation and task authorization;
+2. refuses paused tasks;
+3. requires the step to exist in the immutable pending-step snapshot;
+4. adds PulseAuthorizedAction and a typed task authorization result;
+5. adds authorizeTaskStep, joining task-step policy with KernelEvaluationCoordinator admission;
+6. computes an operationBindingDigest from task ID, objective, step, action, permission level, maximum tier, pause/revocation state, checkpoint digest, completed steps and pending steps;
+7. checks that the returned kernel token carries the same operationBindingDigest;
+8. returns task ID, step, permission, checkpoint digest, operation digest and kernel token together.
+
+The branch adds three tests beyond the six current-main tests:
+- paused task refuses a pending step;
+- non-pending step is refused;
+- paused task cannot obtain a kernel authorization token;
+- plus a task-step policy/coordinator binding test (the branch suite contains nine tests total).
+
+This is a meaningful source-level correction candidate. It is not merged into main. PR #170 remains OPEN / DRAFT and targets alpha/totality-recovery, not main. Exact-head verification must remain SHA-specific.
+
+### 3.1 Remaining alpha limitations
+
+- L4/L5 still return RequiresUserConfirmation without a visible confirmation-proof input or follow-on method in this AURA-PULSE API. No token is issued by authorizeTaskStep for those cases. A separately bound user-confirmation receipt/contract remains necessary.
+- The AshLedger constructor property remains unused in the inspected file. Failed procedures remain process-local rather than read from durable ledger evidence.
+- The task registry remains process-local.
+- PulseTaskContext still exposes original list properties alongside read-only snapshots. The alpha admission path uses the snapshots, but public mutable aliases remain available to other consumers.
+- A task-bound token still does not prove host execution or independently verified outcome.
+
+## 4. PHS and AURA-PULSE documentation branch
+
+Branch: docs/phs-aura-device-embodiment  
+Current comparison against main: 5 commits ahead / 912 behind; three documentation files.
+
+### 4.1 AURA-PULSE specification
+
+- docs/AURA_PULSE_SPECIFICATION.md
+- Blob: 657c4368c5319373c3dbe32d64ebf12b0b419dd4
+
+The v1.3 document:
+- distinguishes kernel policy contracts from external presence/voice/sensing/notification/device adapters;
+- defines six permission levels and user-confirmation boundaries;
+- defines conversational patience, barge-in and quiet/presence states;
+- assigns notification relevance/grouping/priority to AURA-PULSE policy and rendering to PHS;
+- distinguishes completion from verification;
+- records acceptance tests for continuity, failed procedures, contradictions, authorization, revocation, resource-unavailable recovery and notification acknowledgement.
+
+Its proposed PulseNotificationPayload and host contracts are not current repository types. The document explicitly says they must be reconciled against AuthorizedActionToken, AdmissionDecision, VerificationReceipt and existing desktop IPC before implementation. Do not add a parallel token or notification authority model.
+
+### 4.2 PHS personal hub specification
+
+- docs/PHS_PERSONAL_HUB_SYSTEM_SPECIFICATION.md
+- Blob: c3a5d9086b2d462aaab9b4cf160115b230889347
+
+This is a 301-line proposed presentation/device interface architecture. It describes panels, status, operations, party/identity, Materia, finance, device tools, notifications, floating interface, event/state models, permissions and acceptance criteria.
+
+It explicitly places PHS outside kernel-core and says UI state, notification, device capability and external services must not become kernel runtime dependencies.
+
+Disposition: preserve and index; UI and device presentation remain out of current kernel transfer scope. The document is design handoff, not evidence that PHS or its adapters are implemented.
+
+### 4.3 Independent reconciliation
+
+- docs/PR22_PHS_AURAPULSE_INDEPENDENT_RECONCILIATION.md
+- Blob: b3bad910f623f0367f4d6ab8975516cfdabd4ca3
+
+This 180-line source-based reconciliation is particularly useful because it:
+- corrects the mistaken statement that AURA-PULSE is wholly external;
+- confirms the existing kernel policy surface;
+- separates policy from PHS rendering;
+- rejects an unverified parallel admission token;
+- keeps host-side token validation immediately before side effects;
+- records unresolved identity and module-topology claims as unverified;
+- distinguishes reasoning, admission, execution and independent verification.
+
+It also contains historical names and disputed identity mappings. Preserve those in source provenance only; do not use them to assign current functional ownership or rename subsystems.
+
+## 5. Candidate disposition
+
+| Capability | Current main | Alpha candidate | Status |
+|---|---|---|---|
+| Six-tier permission model | Implemented | Retained | Existing source |
+| Task revocation check | Implemented | Retained | Existing source |
+| Pause refusal | Field only; not enforced | Enforced | Candidate correction |
+| Pending-step membership | Snapshot exists; not enforced | Enforced | Candidate correction |
+| Task-policy + kernel admission binding | Separate methods | Unified authorizeTaskStep | High-priority candidate |
+| Operation-bound token | Not present in Pulse path | Added | Candidate correction |
+| L4/L5 confirmation proof | Decision/prompt only | Still incomplete | Open |
+| Durable task/failure state | AshLedger dependency unused | Still unused | Open |
+| PHS presentation | Design docs only | Not kernel | Preserve out-of-scope |
+
+## 6. Next work
+
+1. Review Pulse task confirmation proof and revocation semantics before considering the alpha candidate complete.
+2. Trace AshLedger consumers and determine why the Pulse dependency is currently unused.
+3. Define durable task-state ownership outside kernel-core if needed; keep kernel task admission deterministic.
+4. Review the full sixteen AURA-PULSE acceptance cases and map each to a test or explicitly mark unimplemented.
+5. Preserve PHS as external UI/host architecture; do not import presentation modules into kernel.
+6. Continue branch census and inspect remaining unique code deltas in validator, structural graph, Unicode and host branches.
+
+## 7. Evidence limits
+
+Static GitHub source, branch, documentation and test-file inspection only. No builds, tests, runtime, device, UI or host operations were performed. The test files were not executed in this pass. No source or candidate branch was changed. Documentation checkpoint only. HOLD / UNSEALED; authority effect NONE.
