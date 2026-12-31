@@ -545,9 +545,14 @@ class ExecutionAdmissionGate {
                 AtomicReceiptLedger.getInstance().consume(receipt.id, proposal.epochNonce)
             }
         } catch (e: ConstitutionalViolationException) {
-            return AdmissionDecision.Denied(
-                "EXECUTION ADMISSION REFUSED [${KernelRefusalReason.ReplayAttackRejection.code}]: ${e.message}",
+            val refusalReason = if (e.message?.startsWith("STALE EPOCH:") == true) {
+                KernelRefusalReason.StaleEpoch
+            } else {
                 KernelRefusalReason.ReplayAttackRejection
+            }
+            return AdmissionDecision.Denied(
+                "EXECUTION ADMISSION REFUSED [${refusalReason.code}]: ${e.message}",
+                refusalReason
             )
         }
 
