@@ -1,7 +1,7 @@
 package dev.aurakai.kernel.verification
 
 import dev.aurakai.kernel.epistemic.KernelTimestamp
-import java.security.MessageDigest
+import java.security.SecureRandom
 import java.util.Collections
 import java.util.concurrent.ConcurrentHashMap
 
@@ -19,12 +19,12 @@ data class EpochNonce private constructor(
 ) {
     companion object {
         private val consumedNonces = ConcurrentHashMap.newKeySet<String>()
+        private val secureRandom = SecureRandom()
 
         internal fun generate(epoch: EpochId = EpochId(1L), timestamp: KernelTimestamp = KernelTimestamp(System.currentTimeMillis())): EpochNonce {
-            val digestBytes = MessageDigest.getInstance("SHA-256").digest(
-                "${epoch.value}:${timestamp.epochMillis}:${System.nanoTime()}".toByteArray()
-            )
-            val nonceHex = digestBytes.joinToString("") { "%02x".format(it) }
+            val nonceBytes = ByteArray(32)
+            secureRandom.nextBytes(nonceBytes)
+            val nonceHex = nonceBytes.joinToString("") { "%02x".format(it) }
             return EpochNonce(epoch, nonceHex, timestamp)
         }
 
