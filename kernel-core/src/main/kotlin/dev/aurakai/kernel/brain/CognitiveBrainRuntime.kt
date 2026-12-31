@@ -17,7 +17,8 @@ object Cryptography {
 enum class ThermalState {
     NOMINAL,
     THROTTLED_MEDITATION,
-    SOVEREIGN_STATE_FREEZE
+    SOVEREIGN_STATE_FREEZE,
+    SENSOR_UNAVAILABLE
 }
 
 data class ThermalTelemetry(
@@ -26,6 +27,8 @@ data class ThermalTelemetry(
     val state: ThermalState
 ) {
     companion object {
+        fun unavailable(): ThermalTelemetry = ThermalTelemetry(Double.NaN, 0, ThermalState.SENSOR_UNAVAILABLE)
+
         fun evaluate(temperature: Double, activeThreads: Int): ThermalTelemetry {
             val state = when {
                 !temperature.isFinite() || temperature >= 42.0 -> ThermalState.SOVEREIGN_STATE_FREEZE
@@ -44,7 +47,7 @@ data class ThermalTelemetry(
  */
 object AuthoritativeThermalMonitor {
     @Volatile
-    private var currentTelemetry: ThermalTelemetry = ThermalTelemetry.evaluate(35.0, 1)
+    private var currentTelemetry: ThermalTelemetry = ThermalTelemetry.unavailable()
 
     internal fun updateTelemetry(temperature: Double, activeThreads: Int) {
         currentTelemetry = ThermalTelemetry.evaluate(temperature, activeThreads)
@@ -52,8 +55,12 @@ object AuthoritativeThermalMonitor {
 
     fun getAuthoritativeTelemetry(): ThermalTelemetry = currentTelemetry
 
+    internal fun markUnavailable() {
+        currentTelemetry = ThermalTelemetry.unavailable()
+    }
+
     internal fun resetForTesting() {
-        currentTelemetry = ThermalTelemetry.evaluate(35.0, 1)
+        currentTelemetry = ThermalTelemetry.unavailable()
     }
 }
 
@@ -143,18 +150,36 @@ object KernelEpochManager {
 
     fun getActiveEpoch(): EpochId = EpochId(activeEpochValue.get())
 
+    @Synchronized
     fun advanceEpoch(): EpochId {
         return EpochId(activeEpochValue.incrementAndGet())
     }
 
+    @Synchronized
     fun issueAuthoritativeNonce(): EpochNonce {
         return EpochNonce.generate(epoch = EpochId(activeEpochValue.get()))
     }
 
+    @Synchronized
     fun isNonceFromActiveEpoch(nonce: EpochNonce): Boolean {
         return nonce.epoch.value == activeEpochValue.get()
     }
 
+    /**
+     * Atomically checks the active epoch and consumes the receipt/nonce pair.
+     * Epoch advancement cannot interleave between validation and ledger consumption.
+     * Returns null when the nonce became stale before the consumption boundary.
+     */
+    @Synchronized
+    fun consumeIfActive(
+        nonce: EpochNonce,
+        receiptId: ReceiptId
+    ): ReceiptConsumptionRecord? {
+        if (!isNonceFromActiveEpoch(nonce)) return null
+        return AtomicReceiptLedger.getInstance().consume(receiptId, nonce)
+    }
+
+    @Synchronized
     internal fun resetForTesting() {
         activeEpochValue.set(1L)
     }
@@ -320,7 +345,8 @@ data class TriggerProposal(
     val payloadDigest: String,
     val epochNonce: EpochNonce,
     val snapshotBinding: SnapshotBinding? = null,
-    val isExecuted: Boolean = false
+    val isExecuted: Boolean = false,
+    val operationBindingDigest: String? = null
 )
 
 class TriggerRouter {
@@ -328,7 +354,8 @@ class TriggerRouter {
         actionType: String,
         payloadDigest: String,
         epochNonce: EpochNonce = KernelEpochManager.issueAuthoritativeNonce(),
-        snapshotBinding: SnapshotBinding? = null
+        snapshotBinding: SnapshotBinding? = null,
+        operationBindingDigest: String? = null
     ): TriggerProposal {
         return TriggerProposal(
             proposalId = "prop-${System.currentTimeMillis()}-$payloadDigest",
@@ -336,7 +363,8 @@ class TriggerRouter {
             payloadDigest = payloadDigest,
             epochNonce = epochNonce,
             snapshotBinding = snapshotBinding,
-            isExecuted = false
+            isExecuted = false,
+            operationBindingDigest = operationBindingDigest
         )
     }
 }
@@ -422,7 +450,8 @@ data class ExplanatoryTrace(
 data class AuthorizedActionToken internal constructor(
     val actionType: String,
     val payloadDigest: String,
-    val consumptionRecord: ReceiptConsumptionRecord
+    val consumptionRecord: ReceiptConsumptionRecord,
+    val operationBindingDigest: String? = null
 )
 
 /**
@@ -431,6 +460,14 @@ data class AuthorizedActionToken internal constructor(
 sealed class AdmissionDecision {
     data class Authorized(val token: AuthorizedActionToken) : AdmissionDecision()
     data class Denied(val reason: String, val refusalReason: KernelRefusalReason) : AdmissionDecision()
+}
+
+sealed interface ActionTokenValidation {
+    data object Valid : ActionTokenValidation
+    data class Invalid(
+        val reason: String,
+        val refusalReason: KernelRefusalReason
+    ) : ActionTokenValidation
 }
 
 /**
@@ -444,6 +481,8 @@ sealed class AdmissionDecision {
  */
 class ExecutionAdmissionGate {
 
+
+
     /**
      * Authoritative admission evaluation returning an explicit sealed [AdmissionDecision].
      * Issues an [AuthorizedActionToken] on success; records single-use consumption in [AtomicReceiptLedger].
@@ -455,6 +494,7 @@ class ExecutionAdmissionGate {
     ): AdmissionDecision {
         val thermalTelemetry = AuthoritativeThermalMonitor.getAuthoritativeTelemetry()
         if (!thermalTelemetry.substrateTemperatureCelsius.isFinite() ||
+            thermalTelemetry.state == ThermalState.SENSOR_UNAVAILABLE ||
             thermalTelemetry.state == ThermalState.SOVEREIGN_STATE_FREEZE
         ) {
             return AdmissionDecision.Denied(
@@ -533,7 +573,11 @@ class ExecutionAdmissionGate {
 
         // Atomic Check-and-Consume Nonce & Receipt via AtomicReceiptLedger
         val consumptionRecord = try {
-            AtomicReceiptLedger.getInstance().consume(receipt.id, proposal.epochNonce)
+            KernelEpochManager.consumeIfActive(proposal.epochNonce, receipt.id)
+                ?: return AdmissionDecision.Denied(
+                    "EXECUTION ADMISSION REFUSED [${KernelRefusalReason.StaleEpoch.code}]: Epoch advanced before receipt/nonce consumption.",
+                    KernelRefusalReason.StaleEpoch
+                )
         } catch (e: ConstitutionalViolationException) {
             return AdmissionDecision.Denied(
                 "EXECUTION ADMISSION REFUSED [${KernelRefusalReason.ReplayAttackRejection.code}]: ${e.message}",
@@ -544,9 +588,67 @@ class ExecutionAdmissionGate {
         val token = AuthorizedActionToken(
             actionType = proposal.actionType,
             payloadDigest = proposal.payloadDigest,
-            consumptionRecord = consumptionRecord
+            consumptionRecord = consumptionRecord,
+            operationBindingDigest = proposal.operationBindingDigest
         )
         return AdmissionDecision.Authorized(token)
+    }
+
+    /**
+     * Validates a previously admitted token at the host boundary.
+     * This is process-local validation: durable replay protection and
+     * cryptographic cross-process authentication require a persistent provider.
+     */
+    fun validateToken(
+        token: AuthorizedActionToken,
+        expectedActionType: String,
+        expectedPayloadDigest: String,
+        expectedOperationBindingDigest: String
+    ): ActionTokenValidation {
+        if (expectedActionType.isBlank() || token.actionType != expectedActionType) {
+            return ActionTokenValidation.Invalid(
+                "Action token does not match the requested operation.",
+                KernelRefusalReason.InvalidSnapshotBinding
+            )
+        }
+        if (token.payloadDigest != expectedPayloadDigest ||
+            !expectedPayloadDigest.matches(Regex("^[0-9a-f]{64}$"))
+        ) {
+            return ActionTokenValidation.Invalid(
+                "Action token payload digest does not match the verified receipt.",
+                KernelRefusalReason.InvalidSnapshotBinding
+            )
+        }
+        if (token.operationBindingDigest != expectedOperationBindingDigest ||
+            !expectedOperationBindingDigest.matches(Regex("^[0-9a-f]{64}$"))
+        ) {
+            return ActionTokenValidation.Invalid(
+                "Action token operation binding does not match the prepared host operation.",
+                KernelRefusalReason.InvalidSnapshotBinding
+            )
+        }
+
+        val record = token.consumptionRecord
+        if (record.epoch != KernelEpochManager.getActiveEpoch()) {
+            return ActionTokenValidation.Invalid(
+                "Action token belongs to a stale kernel epoch.",
+                KernelRefusalReason.StaleEpoch
+            )
+        }
+
+        val ledger = AtomicReceiptLedger.getInstance()
+        val storedRecord = ledger.getConsumptionRecord(record.receiptId)
+        if (storedRecord != record ||
+            !ledger.isReceiptConsumed(record.receiptId) ||
+            !ledger.isNonceConsumed(record.nonceValue) ||
+            !EpochNonce.isConsumed(record.nonceValue)
+        ) {
+            return ActionTokenValidation.Invalid(
+                "Action token has no matching single-use kernel consumption record.",
+                KernelRefusalReason.ReplayAttackRejection
+            )
+        }
+        return ActionTokenValidation.Valid
     }
 
     /**

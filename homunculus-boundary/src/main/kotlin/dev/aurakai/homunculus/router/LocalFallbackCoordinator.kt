@@ -36,11 +36,23 @@ class LocalFallbackCoordinator(private val admissionEvaluator: AdmissionEvaluato
             is AdmissionDecision.Admitted -> {
                 if (context.classification.rank > descriptor.maxPermittedClassification.rank || context.classification.rank > admission.contract.maxDataClassification.rank) return DispatchAttempt.Blocked("Context exceeds capability or grant classification ceiling.", admission.auditReference)
                 var egressRef: String? = null
+                var dispatchContext = context
+                var dispatchRequest = request
                 if (descriptor.locality == ExecutionLocality.EXTERNAL_NETWORK) when (val egress = egressFilter.review(descriptor.locality, descriptor.maxPermittedClassification, admission.contract, context, now)) {
                     is EgressDecision.Blocked -> return DispatchAttempt.Blocked(egress.reason, egress.auditReference)
-                    is EgressDecision.Cleared -> egressRef = egress.payload.egressAuditReference
+                    is EgressDecision.Cleared -> {
+                        val cleared = egress.payload
+                        egressRef = cleared.egressAuditReference
+                        // The executor receives only the reviewed payload, never the pre-review context.
+                        dispatchContext = context.copy(
+                            sanitizedGoal = cleared.sanitizedGoal,
+                            sanitizedSnippet = cleared.sanitizedSnippet,
+                            classification = cleared.classificationSent
+                        )
+                        dispatchRequest = request.copy(targetDestination = cleared.destination)
+                    }
                 }
-                val output = executor?.invoke(descriptor, request, context) ?: "Capability admitted; execution handler not configured."
+                val output = executor?.invoke(descriptor, dispatchRequest, dispatchContext) ?: "Capability admitted; execution handler not configured."
                 return DispatchAttempt.Succeeded(CapabilityResult(succeeded = executor != null, output = output, provenance = CapabilityProvenance(receiptId = "rcpt:${request.requestId}:${now.toEpochMilli()}", requestId = request.requestId, capabilityId = descriptor.capabilityId, authorizationAuditRef = admission.auditReference, egressAuditRef = egressRef, localityExecuted = descriptor.locality, occurredAt = now)))
             }
         }

@@ -160,7 +160,7 @@ class Hypothesis private constructor(
             val combinedSuppEv = (supportingAshIds.map { EvidenceRef(it, EvidenceRelation.SUPPORTS) } + supportingEvidence).distinctBy { it.ashId }
             val combinedSuppAsh = (supportingAshIds + supportingEvidence.map { it.ashId }).distinct()
 
-            val combinedCountEv = (counterEvidenceAshIds.map { CounterEvidence(EvidenceRef(it, EvidenceRelation.COUNTERS), CounterAssessment.UNRESOLVED) } + counterEvidence).distinctBy { it.evidence.ashId }
+            val combinedCountEv = (counterEvidence + counterEvidenceAshIds.map { CounterEvidence(EvidenceRef(it, EvidenceRelation.COUNTERS), CounterAssessment.UNRESOLVED) }).distinctBy { it.evidence.ashId }
             val combinedCountAsh = (counterEvidenceAshIds + counterEvidence.map { it.evidence.ashId }).distinct()
 
             return Hypothesis(

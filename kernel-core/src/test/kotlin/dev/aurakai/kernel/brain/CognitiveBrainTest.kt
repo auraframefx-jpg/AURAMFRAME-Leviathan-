@@ -30,6 +30,7 @@ class CognitiveBrainTest {
         EpochNonce.clearConsumedForTesting()
         QuarantineRegistry.resetForTesting()
         AuthoritativeThermalMonitor.resetForTesting()
+        AuthoritativeThermalMonitor.updateTelemetry(35.0, 1)
         KernelEpochManager.resetForTesting()
     }
 

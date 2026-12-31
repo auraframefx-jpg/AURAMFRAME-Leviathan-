@@ -26,13 +26,12 @@ class VerificationGate(
         }
 
         // Derivation of Verification Flags from Validated Receipts
-        val verifiedL4 = candidate.runtimeReceipts.any { validator.validateL4(it) }
+        val verifiedRuntimeReceipts = candidate.runtimeReceipts.filter { validator.validateL4(it) }
+        val verifiedL4 = verifiedRuntimeReceipts.isNotEmpty()
         val verifiedL5 = candidate.causalReceipts.any { validator.validateL5(it) }
 
-        // Store valid receipts only after proof succeeds
-        if (verifiedL4) {
-            candidate.runtimeReceipts.forEach { l4Store.save(it) }
-        }
+        // Persist only the exact receipts that independently passed validation.
+        verifiedRuntimeReceipts.forEach(l4Store::save)
 
         val effective = candidate.copy(
             hasRuntimeVerification = verifiedL4,
@@ -62,9 +61,15 @@ class VerificationGate(
         }
 
         return if (canPromote) {
+            val persistence = if (candidate.targetLevel.rank >= EpistemicLevel.L4_RUNTIME.rank) {
+                PersistenceDisposition.COMMIT
+            } else {
+                // L1-L3 evidence may be accepted as knowledge, but cannot create live runtime authority.
+                PersistenceDisposition.HOLD_AS_L1
+            }
             GateResult(
                 decision = OuroborosDecision.PROMOTE,
-                persistence = PersistenceDisposition.COMMIT,
+                persistence = persistence,
                 effectiveCandidate = candidate
             )
         } else {

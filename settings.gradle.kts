@@ -1,4 +1,4 @@
-// settings.gradle.kts — Windows + Kotlin Multiplatform dual-build foundation
+// settings.gradle.kts — platform-independent kernel and host adapter modules
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
 pluginManagement {
@@ -22,4 +22,6 @@ include("kernel-core")
 include("language-core")
 include("shared-core")
 include("desktop-bridge")
+include("windows-host")
+include("homunculus-boundary")
 include(":tools:mt-reg-validator")
