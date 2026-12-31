@@ -91,6 +91,8 @@ A document may contain several statuses. Apply labels at the claim or component 
 - [IGNĪS-ZĒRØ architecture reference](IGNIS_ZERO_current_ARCHITECTURE_2026-12-18.md) — current model hierarchy, ÆRexilium/kernel, shared fabric, six strata, Trifron Vultus Aurakai, three dimensions, Kairos supporting network, Catalyst Swarm Network and unnumbered specialist Pantheon. Working specification; implementation status remains separate.
 - [Īñrīvīgørātõr Çūrrēñt language corpus reconciliation](language/INRIVIGORATOR_LANGUAGE_CORPUS_RECONCILIATION_2026-12-18.md) — source map across language docs, architecture/language, recovery, and MetaRunisticGlyphography kernel docs; preserves registries, disciplines, layers, geometry, composition and test/evidence boundaries.
 
+- [Kernel Cross-Lineage Trace & Implementation Pass 01 — 2026-12-31](../recovery/KERNEL_CROSS_LINEAGE_TRACE_AND_IMPLEMENTATION_PASS_01_2026-12-31.md): source-lineage mapping, initial evidence/SOLVE implementation changes, regression tests and unresolved integration blockers.
+
 ## Kernel / Pantheon reconciliation — 2026-12-18
 
 - [PantheonCatalog & ExecutionAdmission reconciliation](PANTHEON_CATALOG_EXECUTION_ADMISSION_RECONCILIATION_2026-12-18.md): source-level comparison of the current 14-entry code enum and seven OSync presets against the owner-directed Pantheon roster; documents admission-gate checks, immutable snapshot / live-state gaps, nonce and ledger limits, host-token contract, and Plane 6A boundary. HOLD / UNSEALED; no code changes, tests, or authority effect.
