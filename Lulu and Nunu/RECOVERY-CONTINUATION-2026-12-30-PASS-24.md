@@ -121,3 +121,176 @@ The remaining branch census is still 150 branch refs. The next review should foc
 All findings are static GitHub branch, commit, tree, source, test and workflow inspection. No builds, tests, scripts, runtime/device operations, source edits, merges, cherry-picks, rebases, deletions or renames were performed.
 
 HOLD / UNSEALED; authority effect NONE.
+
+
+# Leviathan Branch Recovery — Pass 24: Registry Validator Schema and Reporting Deltas
+
+**Date:** 2026-12-30  
+**Repository:** auraframefx-jpg/AURAMFRAME-Leviathan-  
+**Current main at inspection:** ef5200c9b0fb50684fb18c530e260c98972b53dc  
+**Disposition:** VALIDATOR SOURCE REVIEW / HOLD / UNSEALED  
+**Authority effect:** NONE · **Source edits:** NONE · **Build/test execution:** NONE
+
+## 1. Current-main validator baseline
+
+Current main source:
+- tools/mt-reg-validator/src/main/kotlin/dev/aurakai/language/registry/RegistryValidator.kt
+- Blob: dc736c18b4ae2051239ca8da859483f7daca70ee
+- tests: tools/mt-reg-validator/src/test/kotlin/dev/aurakai/language/registry/RegistryValidatorContractTest.kt
+- Test blob: 8aa272505fb5c7c18779992d02b5fb1c2720efee
+- schema: tools/mt-reg-validator/schema/mt-registry.schema.json
+- Schema blob: 7d1b3c41e0ea9dbad04c7e61c8cae79743737816
+- CLI: tools/mt-reg-validator/src/main/kotlin/dev/aurakai/language/registry/Main.kt
+- CLI blob: 4292c2c63569db5c3758f42d44d0d90b37f79dfd
+
+Current main is ahead of several validator branches in implementation maturity. It includes:
+- strict duplicate YAML key detection;
+- rejection of trailing YAML documents/tokens;
+- exact BigDecimal parsing and exact integer/decimal count comparison;
+- Draft 2020-12 schema parse/compile/evaluation failure reporting;
+- Unicode literal/codepoint validation;
+- safe escape-sequence checks;
+- explicit unresolved collection shape reporting;
+- exact declared-count reconciliation;
+- explicit gallery IDs and combo references;
+- no inferred identity from display-name similarity;
+- structured finding provenance fields;
+- authority effect NONE.
+
+The current-main test file contains 28 test methods, including schema compilation failure, duplicate YAML keys, trailing document rejection, exact large integer/decimal counts, unresolved shape distinctions, known nested field types, source preservation, and authority non-escalation. No tests were executed in this pass.
+
+## 2. Known nested field schema candidate
+
+Branch:
+- fix/mt-reg-validator-known-nested-fields-2026-12-30
+- head: a2045a04b26ea6a337f04fc98ec9d1aa5ad046f9
+- 57 commits ahead / 855 behind current main
+
+Candidate schema:
+- tools/mt-reg-validator/schema/mt-registry.schema.json
+- Blob: 0a3f5c93372611bd8d143f56337b883b71b055dd
+
+The branch adds explicit schema properties for nested fields that current main's schema leaves under broad additionalProperties:true extension points, including:
+- combo_rotations[*].combo_id;
+- combo_rotations[*].mode;
+- combo_rotations[*].banner;
+- gallery_six[*].owner;
+- gallery_six[*].theme;
+- gallery_six[*].arc;
+- gallery_six[*].performance.tempus;
+- gallery_six[*].performance.concentratio;
+- gallery_six[*].performance.voluma;
+- sequence item fields and related nested structures.
+
+The branch retains open extension points, which is important: known source fields should be type-checked without rejecting every unknown annotation or future extension.
+
+Current main already has explicit manual semantic validation for:
+- gallery cardinality and ordered slot IDs;
+- explicit gallery ID references;
+- combo sequence skill_id presence and exact matching;
+- malformed and unresolved combo references.
+
+But current main's schema does not declare all of the nested combo/gallery fields listed above. A field can therefore pass as an unknown nested extension without type validation unless a manual validator handles it.
+
+### 2.1 Do not replace the current schema wholesale
+
+The branch schema is not a safe whole-file replacement:
+- it omits the current-main skill_choreographia_001.parent property;
+- it carries an older surrounding schema and validator history;
+- the current main schema and manual semantic checks have evolved further.
+
+Disposition: extract the missing known nested property definitions into a reviewed schema delta, retain current-main fields and extension behavior, and add tests for every newly declared field. The branch's single known-nested-fields test covers parent/banner/registry/law/rhythm/staging-candidates types but does not test every combo_id/mode/owner/theme/arc/performance field.
+
+## 3. Schema failure-report branch is mostly superseded
+
+Branch:
+- fix/mt-reg-validator-schema-failure-report-2026-12-29
+- head: fcc56b305c535038f605d170467e45229fb794ed
+- 61 commits ahead / 855 behind current main
+
+Its validator blob is f93a51a079203c4fa389609d243097c307334fea and test blob is 51d3963b5ab6d11b5cb5887a7fdbdb92defbdbcd.
+
+It adds a schema failure report and tests for schema compilation failure, but current main already has:
+- separate YAML parse failure and JSON Schema parse failure blockers;
+- Draft 2020-12 schema compilation/evaluation exception handling;
+- source digest retained in the rejecting report;
+- explicit failure test in the current-main suite.
+
+Current main additionally has exact decimal handling, Unicode escape validation, richer unresolved shape findings, and later registry checks. Do not replace the current validator implementation with this older branch snapshot.
+
+## 4. Explicit unresolved combo reference branch is superseded
+
+Branch:
+- validator/explicit-unresolved-combo-references-2026-12-22
+- schema blob 6bf289332e1fdbc0d43f1e5883fee32da1302b4c
+
+Current main already performs explicit stable gallery ID matching and emits both registry and semantic warnings for unresolved combo references. It does not case-fold display names or infer symbol identity from similarity.
+
+The branch's schema and validator are older than current main. Keep its explicit-reference design history, but no separate code transfer is indicated from this branch.
+
+Branch validator/reconcile-exact-counts-and-strict-yaml-2026-12-21 is one commit beyond the explicit-reference branch with no additional file delta in the comparison. It is a checkpoint/history variant, not a distinct implementation.
+
+## 5. Unresolved shape contract branch is superseded
+
+Branch fix/mt-reg-validator-unresolved-shape-contract-2026-12-11 is an older implementation lineage. Current main already has explicit missing/null/wrong-type unresolved collection findings and deterministic source locations, with tests covering each shape.
+
+No source transfer indicated.
+
+## 6. CLI report completeness gap
+
+Current main CLI:
+- Main.kt blob 4292c2c63569db5c3758f42d44d0d90b37f79dfd
+
+It emits JSON fields:
+- rule_id;
+- observed;
+- expected;
+- source_ref;
+- codepoint_hex;
+- severity.
+
+The ValidationFinding model contains additional evidence-bearing fields:
+- id;
+- pass;
+- sourcePath;
+- message;
+- provenanceRef;
+- authorityEffect.
+
+These fields are not included in the current CLI JSON envelope.
+
+Candidate branch:
+- fix/registry-cli-preserve-complete-findings-2026-12-18
+- head: 7410f04dc761873c2380b82455339a10ed71eafb
+- 11 commits ahead / 472 behind current main
+- Main.kt blob d1af59f3cf18a0a34311daa2fc4c04d4e45943f2
+
+Its renderFinding function emits id, pass, sourcePath, message, observed, expected, provenanceRef and authorityEffect, but omits sourceRef and codepointHex and changes the output from structured JSON to a text line.
+
+Neither renderer preserves the full model. Recommended design is to keep structured JSON and emit every ValidationFinding field, preserving both provenance references and Unicode codepoint detail. Add CLI-level tests asserting all fields survive serialization; do not transplant the old Main.kt wholesale.
+
+## 7. Validator branch lineage summary
+
+| Branch | Ahead / behind main | Disposition |
+|---|---:|---|
+| fix/mt-reg-validator-known-nested-fields-2026-12-30 | 57 / 855 | Narrow schema property candidate; retain current schema fields and open extensions |
+| fix/mt-reg-validator-schema-failure-report-2026-12-29 | 61 / 855 | Failure-report behavior superseded by current main |
+| fix/registry-cli-preserve-complete-findings-2026-12-18 | 11 / 472 | Output completeness pattern; needs full JSON field preservation |
+| validator/explicit-unresolved-combo-references-2026-12-22 | 0? branch history overlaps current main; schema blob older | Behavior already in current main |
+| validator/reconcile-exact-counts-and-strict-yaml-2026-12-21 | one commit beyond explicit-reference branch, no file delta | Checkpoint/history only |
+| fix/mt-reg-validator-unresolved-shape-contract-2026-12-11 | older branch | Behavior/tests already present in current main |
+
+Counts are commit graph facts and can move as documentation checkpoints land. Exact branch head and blob SHAs above are the inspected source evidence.
+
+## 8. Next work
+
+1. Diff the nested schema properties and merge only missing known field definitions into a candidate patch; preserve current-main parent and extension fields.
+2. Add schema tests for combo_id, mode, banner, owner, theme, arc and each performance dimension, including wrong-type and missing-required cases.
+3. Preserve source extension behavior and test that unknown annotations remain accepted where intended.
+4. Expand current CLI JSON envelope to include every ValidationFinding field; add serialization tests.
+5. Keep current main validator code; do not replace it with the older schema-failure or unresolved-shape branch snapshots.
+6. Continue remaining branch families, then produce a final branch-to-main transfer register.
+
+## 9. Evidence limits
+
+Static GitHub source/schema/test/branch inspection only. No builds or tests were executed. No source, schema, CLI, branch or workflow was modified. This checkpoint is documentation-only. HOLD / UNSEALED; authority effect NONE.
