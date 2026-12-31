@@ -17,10 +17,11 @@ data class ReceiptConsumptionRecord(
 )
 
 /**
- * Authoritative Thread-Safe Atomic Receipt & Nonce Consumption Ledger (GAP-02 / H-003, H-004).
+ * Thread-safe in-process receipt and nonce consumption ledger.
  *
- * Guarantees effectively-once execution semantics by enforcing atomic check-and-set
- * on both the ReceiptId and the EpochNonce in a single atomic operation.
+ * The ledger serializes check-and-consume operations within this instance and cross-checks
+ * the EpochNonce registry. This is an in-memory, process-local guarantee; it is not durable
+ * across process restart and does not guarantee exactly-once external side effects.
  */
 class AtomicReceiptLedger private constructor() {
 
@@ -29,10 +30,11 @@ class AtomicReceiptLedger private constructor() {
     private val monotonicSequence = AtomicLong(0L)
 
     /**
-     * Atomically consumes both the ReceiptId and EpochNonce.
+     * Atomically consumes a receipt and its nonce within this ledger.
      *
      * @return [ReceiptConsumptionRecord] if consumption succeeded.
-     * @throws ConstitutionalViolationException if either the receipt or nonce was previously consumed.
+     * @throws ConstitutionalViolationException if the receipt or nonce was previously consumed,
+     * including when the nonce registry reports prior consumption outside this ledger.
      */
     @Synchronized
     fun consume(
@@ -40,22 +42,25 @@ class AtomicReceiptLedger private constructor() {
         epochNonce: EpochNonce,
         timestamp: KernelTimestamp = KernelTimestamp(System.currentTimeMillis())
     ): ReceiptConsumptionRecord {
-        if (consumedReceipts.containsKey(receiptId)) {
-            val existing = consumedReceipts[receiptId]!!
+        consumedReceipts[receiptId]?.let { existing ->
             throw ConstitutionalViolationException(
                 "RECEIPT REPLAY DETECTED: Receipt ${receiptId.value} was already consumed in sequence ${existing.sequenceNumber}."
             )
         }
 
-        if (consumedNonces.containsKey(epochNonce.nonceValue)) {
-            val boundReceipt = consumedNonces[epochNonce.nonceValue]!!
+        consumedNonces[epochNonce.nonceValue]?.let { boundReceipt ->
             throw ConstitutionalViolationException(
                 "NONCE REPLAY DETECTED: EpochNonce ${epochNonce.nonceValue} was already consumed by Receipt ${boundReceipt.value}."
             )
         }
 
-        // Also cross-register with EpochNonce companion for backward compatibility
-        EpochNonce.consume(epochNonce.nonceValue)
+        // The companion registry is a second in-process replay boundary. Its Boolean result
+        // is authoritative: never record a receipt if the nonce was already consumed there.
+        if (!EpochNonce.consume(epochNonce.nonceValue)) {
+            throw ConstitutionalViolationException(
+                "NONCE REPLAY DETECTED: EpochNonce ${epochNonce.nonceValue} was already consumed outside this ledger."
+            )
+        }
 
         val seq = monotonicSequence.incrementAndGet()
         val record = ReceiptConsumptionRecord(
@@ -84,9 +89,7 @@ class AtomicReceiptLedger private constructor() {
 
         fun getInstance(): AtomicReceiptLedger = INSTANCE
 
-        /**
-         * Creates an isolated ledger instance for concurrent stress testing.
-         */
+        /** Creates an isolated in-memory ledger instance for concurrency and replay tests. */
         fun createIsolated(): AtomicReceiptLedger = AtomicReceiptLedger()
 
         fun resetForTesting() {
