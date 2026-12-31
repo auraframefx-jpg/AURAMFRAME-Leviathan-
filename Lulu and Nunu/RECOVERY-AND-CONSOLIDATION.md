@@ -57,3 +57,49 @@ Branch comparison: 11 pinned branches compared for document blob differences aga
 
 ## Next work
 Read full unique documents and reconcile their claims against the 11 groups; compare main ancestry and source blobs before claiming integration. Crosswalk legacy Python backend and app source against existing recovery documents. Track each function as covered, partial, conflicting, not inspected or unknown with source path, revision and evidence. Preserve original records and source-specific variants. No implementation changes or tests authorized by this documentation pass.
+
+
+## Resource lifecycle and corpus intake — recovery note (2026-12-31)
+
+HOLD / UNSEALED · AUTHORITY_EFFECT: NONE · NAMING_FREEZE: ACTIVE
+Documentation only. No runtime changes, builds, tests, merges or deployment. UI excluded.
+
+### Source and scope
+- USER-REPORTED: GROK_MASTER_CORPUS_PACKAGE, compiled 2026-12-26, reference-only. The supplied summary describes 10 byte-unique on-disk files (four extracted legacy documents, six summarized PDFs) and a separate 25-entry inaccessible prior-session ledger. No cross-inventory deduplication established.
+- Five PDFs are dated 2026; the multimodal workshop booklet is dated 2014. Full PDFs and OCR were not independently inspected in this pass. Historical texts, empirical studies and engineering proposals remain distinct evidence classes.
+- Preserve exact filenames and spelling variants, including Ôírëæchtàs and Atomruig indiu / Atomriug indiu. Do not infer equivalence from matching or thematic resemblance.
+- Repository baseline: Lulu and Nunu/RECOVERY-AND-CONSOLIDATION.md, main. Its eleven responsibility groups are proposed boundaries, not deployed services.
+
+### Resource lifecycle — proposed functional crosswalk
+1. Capture source fragments with identity, revision, source position, timestamps and transformation lineage.
+2. Index and correlate partial records; retain alternatives, gaps and conflicting sequences.
+3. Allocate bounded working capacity; accumulate, retrieve, refresh and retire cache entries according to workload and retention policy.
+4. Recompose candidate data strings from supported fragments; distinguish observed text from inferred joins and missing spans.
+5. Scale processing effort within resource budgets; monitor pressure and drift, and recover from interruption.
+6. Independently check candidate coverage, contradictions and provenance before any authorized release.
+7. Record outcome and lineage; reconcile derived records without overwriting source fragments.
+
+This is a proposed responsibility crosswalk, not a verified serial pipeline or implementation claim. Cache is not archive. Reconstructed text is not an original source. Matching is not merging; verification does not create evidence.
+
+### Existing responsibility boundaries
+- Intake and observation: capture and source context.
+- Source identity and evidence: fragment lineage, revision, contradictions and checks.
+- Knowledge and memory: working cache, retrieval, retention and derived records.
+- Language and representation: lossless text, segmentation and reconstruction candidates.
+- Cognition and synthesis: interpretation and candidate generation, not authorization.
+- Capability composition: resource costs and compatibility.
+- Workflow orchestration: bounded allocation, scheduling, cycling and recovery.
+- Policy and admission: explicit scope and release permission.
+- Host adapters: resource telemetry and platform boundaries.
+- Independent verification: coverage and claim checking.
+- Outcomes and receipts: record results and reconcile lineage.
+
+### Unresolved source-contract questions
+- Locate primary contracts for resource allocation, accumulation, cycling and intensity scaling; no allocation formula is established.
+- Compare cache fragmentation and reconstruction with the source descriptions of ShatterFrame and ReleaseFrame; connection remains unverified.
+- Establish boundaries among local resource metabolism, bounded state, circulation, scheduling and capability attachment without assuming equivalence.
+- Recover source evidence for historical curation cycles and action sequences before treating them as implemented.
+- Reconcile cache retention, eviction, durability, provenance and recovery semantics against pinned implementation sources.
+- The adaptive sensing and historical corpus summaries offer research leads, not proof of an implemented resource controller.
+
+Evidence status: USER-REPORTED for the supplied corpus summary; PROPOSAL for this crosswalk; UNKNOWN for uninspected source contracts and runtime behavior. No new implementation verification or authority effect.
