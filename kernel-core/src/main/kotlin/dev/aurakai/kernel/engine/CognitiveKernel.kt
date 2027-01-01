@@ -1,14 +1,24 @@
 package dev.aurakai.kernel.engine
 
 import dev.aurakai.kernel.domain.*
-import java.security.MessageDigest
 
+/**
+ * Cognitive evaluation coordinator.
+ *
+ * Evidence classification, provenance hashing, weighting and independence
+ * grouping are delegated to EvidencePipeline so the same evidence rules are
+ * not reimplemented in multiple places.
+ */
 open class CognitiveKernel(
     private val relationshipClassifier: RelationshipClassifier,
     private val independenceResolver: IndependenceResolver,
     private val falsifyEngine: FalsifyEngine,
     private val verificationGate: VerificationGate
 ) {
+    private val evidencePipeline = EvidencePipeline(
+        classifier = relationshipClassifier,
+        resolver = independenceResolver
+    )
 
     fun ingest(
         targetClaimId: String,
@@ -16,64 +26,47 @@ open class CognitiveKernel(
         targetLevel: EpistemicLevel,
         untrustedNodeResults: List<NodeResult>
     ): GateResult {
-
-        // 1. Flatten all raw evidence submitted across all Nexus nodes
+        // Flattening preserves each original evidence item and its source fields.
         val rawEvidencePool = untrustedNodeResults.flatMap { it.evidence }
 
-        // 2. Engine-owned relationship & independence resolution
-        val resolvedItems = rawEvidencePool.map { raw ->
-            ResolvedEvidenceItem(
-                rawItem = raw,
-                provenanceHash = sha256(raw.rawContent),
-                independenceGroupId = independenceResolver.resolveGroup(raw),
-                relationship = relationshipClassifier.classifyRelationship(targetClaimText, raw),
-                effectiveWeight = deriveEngineWeight(raw)
-            )
+        // One implementation owns classification, lineage grouping, weighting and digesting.
+        val resolvedItems = evidencePipeline.processEvidence(targetClaimText, rawEvidencePool)
+
+        val evidenceGroups = resolvedItems.groupBy { it.independenceGroupId }
+
+        // A lineage group supports only when every item in that group supports.
+        // Mixed, contradictory, or unresolved groups cannot inflate independent support.
+        val supportingGroups = evidenceGroups.values.filter { group ->
+            group.isNotEmpty() && group.all {
+                it.relationship == EvidenceRelationship.SUPPORTS
+            }
+        }
+        // Preserve contradiction even when a higher-weight item in the same group supports.
+        val hasContradiction = evidenceGroups.values.any { group ->
+            group.any { it.relationship == EvidenceRelationship.CONTRADICTS }
         }
 
-        // 3. Independent anti-consensus grouping (collapse internal echo chambers)
-        val groupedRepresentatives = resolvedItems
-            .groupBy { it.independenceGroupId }
-            .values
-            .map { group -> group.maxBy { it.effectiveWeight } }
-
-        val supporting = groupedRepresentatives.filter { it.relationship == EvidenceRelationship.SUPPORTS }
-        val contradicting = groupedRepresentatives.filter { it.relationship == EvidenceRelationship.CONTRADICTS }
-
-        // 4. Run adversarial falsification challenge
         val falsificationResult = falsifyEngine.challenge(
             claim = targetClaimText,
             items = resolvedItems
         )
 
-        // 5. Construct immutable candidate payload
         val candidate = EvaluatedClaim(
             claimId = targetClaimId,
             claimText = targetClaimText,
             targetLevel = targetLevel,
-            hasIndependentEvidence = groupedRepresentatives.size >= 2,
-            hasIndependentContradiction = contradicting.isNotEmpty(),
-            reliesSolelyOnCanon = groupedRepresentatives.all { it.independenceGroupId == "origin-internal-canon-consensus" },
+            // Independent support means two or more distinct groups actually support the claim.
+            // Contradictory or unresolved groups cannot satisfy this condition.
+            hasIndependentEvidence = supportingGroups.size >= 2,
+            hasIndependentContradiction = hasContradiction,
+            reliesSolelyOnCanon = resolvedItems.isNotEmpty() &&
+                resolvedItems.all { it.rawItem.claimedSourceType == SourceType.CANON },
             falsificationResult = falsificationResult,
             runtimeReceipts = untrustedNodeResults.flatMap { it.runtimeReceipts },
             causalReceipts = untrustedNodeResults.flatMap { it.causalReceipts }
         )
 
-        // 6. VerificationGate makes final state commitment
         return verificationGate.evaluate(candidate)
-    }
-
-    private fun deriveEngineWeight(item: RawEvidenceItem): Double {
-        return when (item.claimedSourceType) {
-            SourceType.EXTERNAL_AUDIT -> 0.95
-            SourceType.CONFIG -> 0.30
-            SourceType.CANON, SourceType.INTERNAL -> 0.25
-        }
-    }
-
-    private fun sha256(input: String): String {
-        val bytes = MessageDigest.getInstance("SHA-256").digest(input.encodeToByteArray())
-        return bytes.joinToString("") { "%02x".format(it) }
     }
 }
 

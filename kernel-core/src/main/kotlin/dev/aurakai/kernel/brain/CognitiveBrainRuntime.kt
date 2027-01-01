@@ -143,6 +143,7 @@ object KernelEpochManager {
 
     fun getActiveEpoch(): EpochId = EpochId(activeEpochValue.get())
 
+    @Synchronized
     fun advanceEpoch(): EpochId {
         return EpochId(activeEpochValue.incrementAndGet())
     }
@@ -320,6 +321,8 @@ data class TriggerProposal(
     val payloadDigest: String,
     val epochNonce: EpochNonce,
     val snapshotBinding: SnapshotBinding? = null,
+    // Caller-reported compatibility hint only: true is conservatively refused;
+    // false is not evidence that no host-side effect has occurred.
     val isExecuted: Boolean = false
 )
 
@@ -415,8 +418,11 @@ data class ExplanatoryTrace(
 }
 
 /**
- * Cryptographic capability token certifying an action proposal has been admitted
- * by the ExecutionAdmissionGate against a verified receipt and active epoch nonce.
+ * In-process admission capability token issued after the kernel admission checks succeed.
+ *
+ * This value is not cryptographically signed, does not establish host-side validation,
+ * and is not an observed execution receipt. Host adapters must independently revalidate
+ * the exact operation and scope before any effect.
  */
 @ConsistentCopyVisibility
 data class AuthorizedActionToken internal constructor(
@@ -533,11 +539,25 @@ class ExecutionAdmissionGate {
 
         // Atomic Check-and-Consume Nonce & Receipt via AtomicReceiptLedger
         val consumptionRecord = try {
-            AtomicReceiptLedger.getInstance().consume(receipt.id, proposal.epochNonce)
+            // Serialize the final active-epoch check with advanceEpoch() and nonce/receipt
+            // consumption. The earlier check is a fast refusal; this is the admission boundary.
+            synchronized(KernelEpochManager) {
+                if (!KernelEpochManager.isNonceFromActiveEpoch(proposal.epochNonce)) {
+                    throw ConstitutionalViolationException(
+                        "STALE EPOCH: Nonce epoch ${proposal.epochNonce.epoch.value} is no longer active."
+                    )
+                }
+                AtomicReceiptLedger.getInstance().consume(receipt.id, proposal.epochNonce)
+            }
         } catch (e: ConstitutionalViolationException) {
-            return AdmissionDecision.Denied(
-                "EXECUTION ADMISSION REFUSED [${KernelRefusalReason.ReplayAttackRejection.code}]: ${e.message}",
+            val refusalReason = if (e.message?.startsWith("STALE EPOCH:") == true) {
+                KernelRefusalReason.StaleEpoch
+            } else {
                 KernelRefusalReason.ReplayAttackRejection
+            }
+            return AdmissionDecision.Denied(
+                "EXECUTION ADMISSION REFUSED [${refusalReason.code}]: ${e.message}",
+                refusalReason
             )
         }
 

@@ -6,6 +6,7 @@ import dev.aurakai.kernel.pipeline.SolveEngine
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicInteger
+import java.util.concurrent.atomic.AtomicReference
 import kotlin.test.*
 
 /**
@@ -118,6 +119,100 @@ class CrucibleRemediationTest {
         assertEquals(totalAttempts - 1, rejectionCount.get(), "ALL 63 other concurrent attempts must be rejected.")
         assertTrue(ledger.isReceiptConsumed(receiptId))
         assertTrue(ledger.isNonceConsumed(nonce.nonceValue))
+    }
+
+    @Test
+    fun `test_epoch_nonce_is_256_bit_secure_random_value`() {
+        val first = EpochNonce.generate(EpochId(7L))
+        val second = EpochNonce.generate(EpochId(7L))
+
+        assertTrue(first.nonceValue.matches(Regex("^[0-9a-f]{64}$")))
+        assertTrue(second.nonceValue.matches(Regex("^[0-9a-f]{64}$")))
+        assertNotEquals(first.nonceValue, second.nonceValue)
+        assertEquals(EpochId(7L), first.epoch)
+    }
+
+    @Test
+    fun `test_atomic_receipt_ledger_rejects_nonce_consumed_outside_this_ledger`() {
+        val firstLedger = AtomicReceiptLedger.createIsolated()
+        val secondLedger = AtomicReceiptLedger.createIsolated()
+        val nonce = EpochNonce.generate(EpochId(1L))
+
+        firstLedger.consume(ReceiptId("receipt-first"), nonce)
+
+        val replay = assertFailsWith<ConstitutionalViolationException> {
+            secondLedger.consume(ReceiptId("receipt-second"), nonce)
+        }
+
+        assertTrue(replay.message!!.contains("NONCE REPLAY DETECTED"))
+        assertFalse(secondLedger.isReceiptConsumed(ReceiptId("receipt-second")))
+        assertEquals(0, secondLedger.totalConsumedCount())
+    }
+
+    @Test
+    fun `test_snapshot_binding_defensively_copies_and_exposes_unmodifiable_observation_digests`() {
+        val callerOwnedDigests = mutableListOf("obs-original")
+        val binding = SnapshotBinding(
+            blueprintDigest = "blueprint",
+            observationDigests = callerOwnedDigests,
+            falsificationTraceDigest = "trace",
+            snapshotDigest = "snapshot"
+        )
+
+        callerOwnedDigests[0] = "obs-mutated"
+        assertEquals(listOf("obs-original"), binding.observationDigests)
+
+        assertFailsWith<UnsupportedOperationException> {
+            (binding.observationDigests as MutableList<String>).add("obs-injected")
+        }
+        assertEquals(listOf("obs-original"), binding.observationDigestsReadOnly)
+    }
+
+    @Test
+    fun `test_execution_admission_rechecks_epoch_at_consumption_boundary`() {
+        val obs = solveEngine.solve("Obs for stale epoch admission", "sensor-epoch")
+        val hypothesis = Hypothesis(
+            id = HypothesisId("hyp-stale-epoch"),
+            statement = "Stale epoch must be refused",
+            supportingAshIds = listOf(obs.id)
+        )
+        val receipt = verificationEngine.verify(listOf(hypothesis), listOf(obs))
+        val nonce = KernelEpochManager.issueAuthoritativeNonce()
+        val binding = SnapshotBinding(
+            blueprintDigest = receipt.payloadDigest,
+            observationDigests = listOf(obs.id.value),
+            falsificationTraceDigest = "trace-stale-epoch",
+            snapshotDigest = receipt.payloadDigest
+        )
+        val proposal = triggerRouter.generateProposal("ACTION_STALE_EPOCH", receipt.payloadDigest, nonce, binding)
+        val result = AtomicReference<AdmissionDecision?>()
+        val started = CountDownLatch(1)
+        val worker = Thread {
+            started.countDown()
+            result.set(admissionGate.authorize(proposal, receipt))
+        }
+
+        // Hold the epoch monitor until the worker has passed the fast epoch check
+        // and is blocked at the final check/consume boundary. Advance while holding
+        // the same monitor, then let admission continue against the new epoch.
+        synchronized(KernelEpochManager) {
+            worker.start()
+            started.await()
+            val deadline = System.nanoTime() + 5_000_000_000L
+            while (worker.state != Thread.State.BLOCKED && System.nanoTime() < deadline) {
+                Thread.yield()
+            }
+            assertEquals(Thread.State.BLOCKED, worker.state, "Admission worker must block on the epoch boundary monitor.")
+            KernelEpochManager.advanceEpoch()
+        }
+        worker.join(5_000L)
+        assertFalse(worker.isAlive, "Admission worker must complete after the epoch monitor is released.")
+
+        val decision = result.get()
+        assertIs<AdmissionDecision.Denied>(decision)
+        assertEquals(KernelRefusalReason.StaleEpoch, decision.refusalReason)
+        assertFalse(AtomicReceiptLedger.getInstance().isReceiptConsumed(receipt.id))
+        assertFalse(EpochNonce.isConsumed(nonce.nonceValue))
     }
 
     @Test
