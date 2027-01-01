@@ -1,7 +1,7 @@
 package dev.aurakai.kernel.engine
 
 import dev.aurakai.kernel.domain.*
-import java.security.MessageDigest
+import dev.aurakai.kernel.epistemic.ExactSourceDigest
 
 /**
  * The single evidence-resolution path shared by cognitive evaluation.
@@ -21,7 +21,7 @@ class EvidencePipeline(
         return rawItems.map { raw ->
             ResolvedEvidenceItem(
                 rawItem = raw,
-                provenanceHash = sha256(raw.rawContent),
+                provenanceHash = ExactSourceDigest.sha256(raw.rawContent),
                 independenceGroupId = resolver.resolveGroup(raw),
                 relationship = classifier.classifyRelationship(targetClaim, raw),
                 effectiveWeight = deriveWeight(raw)
@@ -33,11 +33,5 @@ class EvidencePipeline(
         SourceType.EXTERNAL_AUDIT -> 0.95
         SourceType.CONFIG -> 0.30
         SourceType.CANON, SourceType.INTERNAL -> 0.25
-    }
-
-    private fun sha256(value: String): String {
-        val digest = MessageDigest.getInstance("SHA-256")
-            .digest(value.toByteArray(Charsets.UTF_8))
-        return digest.joinToString("") { byte -> "%02x".format(byte) }
     }
 }
