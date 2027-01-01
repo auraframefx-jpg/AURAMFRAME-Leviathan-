@@ -3,6 +3,7 @@ package dev.aurakai.kernel.engine
 import dev.aurakai.kernel.domain.*
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNotEquals
 import kotlin.test.assertTrue
 
 class EvidencePipelineTest {
@@ -42,5 +43,30 @@ class EvidencePipelineTest {
 
         assertEquals(EvidenceRelationship.CONTRADICTS, resolved.first().relationship)
         assertTrue(resolved.first().independenceGroupId.contains("origin-external-audit-"))
+    }
+
+    @Test
+    fun `evidence provenance digest distinguishes malformed UTF-16 and preserves raw content`() {
+        val inputs = listOf("\uD800", "\uDC00", "\uD83D\uDE00", "\uFFFD")
+        val resolved = inputs.mapIndexed { index, input ->
+            pipeline.processEvidence(
+                targetClaim = "source identity",
+                rawItems = listOf(
+                    RawEvidenceItem(
+                        id = "digest-$index",
+                        rawContent = input,
+                        authorId = "source-$index",
+                        claimedSourceType = SourceType.EXTERNAL_AUDIT,
+                        timestampMs = index.toLong()
+                    )
+                )
+            ).single()
+        }
+
+        assertEquals(inputs.size, resolved.map { it.provenanceHash }.toSet().size)
+        inputs.indices.forEach { index ->
+            assertEquals(inputs[index], resolved[index].rawItem.rawContent)
+        }
+        assertNotEquals(resolved[0].provenanceHash, resolved[3].provenanceHash)
     }
 }
