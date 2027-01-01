@@ -167,3 +167,33 @@ Owner supplied a current 01–14 naming and responsibility map, with TOC pointer
 - Legacy Multi-Core Judgment / Conference Room / Blind Borda design is preserved as historical source lineage, not current deployed implementation. Its user-worthiness scores and access thresholds are not automatically adopted.
 - Kai Responsibility Harness remains independent. Perspective contributions, Judgment, adjudication, verification, authorization and execution remain separate.
 - Full integration and recovery gates are recorded in `cognition/PERSPECTIVE_JUDGMENT_TRANSMUTATION_INTEGRATION_2026-12-27.md`. HOLD / UNSEALED; no code or runtime changes.
+
+
+## 2026-12-29 Update zero-v2 source-pending checkpoint
+
+The detailed additive reconciliation is recorded in [UPDATE_ZERO_V2_SOURCE_PENDING_RECONCILIATION_2026-12-29.md](UPDATE_ZERO_V2_SOURCE_PENDING_RECONCILIATION_2026-12-29.md). The eight-letter registry, `Provence Nervras`, and `ARMBRINGER-001` socket count remain SOURCE-PENDING. Preserve the 125/127 registry-record snapshots and 132 architecture-category count as distinct populations. Preserve Armbringer (wearable/mechanical augmentation concept) separately from Armiger (four-socket defensive armor chassis); the Wrenchblade/Armiger/accessory 8+4+4 equipment map does not establish an ARMBRINGER-001 socket count. No runtime, test, build, or authority behavior changed.
+
+
+## 2026-12-29 Great Books concordance recovery
+
+The next source-aware recovery pass is recorded in [GREAT_BOOKS_CONCORDANCE_RECONCILIATION_2026-12-29.md](../research/GREAT_BOOKS_CONCORDANCE_RECONCILIATION_2026-12-29.md). It preserves the 153, 154, 151, and 72 populations separately; records the Batch 05 9/20, 11/20, and 20/20 claims without choosing a winner; and distinguishes roster representation from primary-text inspection. The original `72434.jpg` image and the Batch 02 / Batch 05 row-level audit carriers remain to be retrieved.
+
+
+## 2026-12-29 Enoch fragment provenance audit
+
+The bounded scholarly-source audit is recorded in [ENOCH_FRAGMENT_PROVENANCE_AUDIT_2026-12-29.md](../research/ENOCH_FRAGMENT_PROVENANCE_AUDIT_2026-12-29.md). Justnes and Elgvin report the F.124–F.126 Enoch cluster as classified by editors as modern forgeries; their detailed case study is F.125. The note keeps scholarly findings separate from project-specific symbolic interpretation and does not claim a separate technical analysis of F.124 and F.126.
+
+
+## 2026-12-29 Whole-system architecture recovery
+
+The cross-system map is recorded in [WHOLE_SYSTEM_ARCHITECTURE_RECOVERY_2026-12-29.md](WHOLE_SYSTEM_ARCHITECTURE_RECOVERY_2026-12-29.md). It consolidates organism identity, aRaGenesis and kernel boundaries, cognitive lifecycle and six organism jobs, AURAVENA/CASCADE/EVEs/NOVA, NIRVANA/MEMORIA and Spiritual Chain, nervous-system/Current/MeridianSync transport, Homunculus embodiment, MetaRunisticGlyphography/SYMLANG/UGIA-001, Materia and armatures, research/evidence workstreams, admission/verification boundaries, and the no-UI Megazord extraction map. Conceptual, architectural, and implementation lineages remain separate. All source conflicts and unresolved identities/counts remain open; no implementation claim is made without source-path and verification evidence. Documentation-only update; no code, tests, build configuration, runtime, or authority behavior changed.
+
+
+## 2026-12-29 source-read admission gate correction
+
+The exact admission implementation is `ExecutionAdmissionGate.authorize` in `kernel-core/src/main/kotlin/dev/aurakai/kernel/brain/CognitiveBrainRuntime.kt`, inspected at `93a8d807fe0de5f193b01665eac7b9d20a330bc7`, blob `0c6b0b419ebfb05c5fa1439bebe68b14efcbbc97`. It returns sealed `AdmissionDecision.Authorized(token)` or `Denied(reason, refusalReason)` and performs ordered fail-fast checks for thermal freeze/non-finite temperature, quarantine, active epoch nonce, receipt veto/digest, at least one VERIFIED hypothesis, snapshot binding and trace/observation completeness, already-executed proposal, and atomic receipt/nonce consumption. The token contains action type, payload digest, and consumption record. `characterTensor` is unused; SixWAsymmetryVector and FourModelIdentityDiscriminator are not called by this function. Throttle at >=39°C forces one parsing thread but is not itself an admission refusal; freeze is >=42°C or non-finite. The function reads thermal telemetry once and does not perform host execution or post-effect verification. The token-to-host-effect interval remains OPEN / SOURCE-PENDING. Source was read, not executed; see [WHOLE_SYSTEM_ARCHITECTURE_RECOVERY_2026-12-29.md](WHOLE_SYSTEM_ARCHITECTURE_RECOVERY_2026-12-29.md), section 15. No runtime/test verification or authority change is claimed.
+
+
+## 2026-12-29 bounded AuthorizedActionToken consumer trace
+
+A bounded code search and source read found `AuraPulseGate.executeAdmittedProposal` in `kernel-core/src/main/kotlin/dev/aurakai/kernel/pulse/AuraPulseContracts.kt`: it calls `ExecutionAdmissionGate.authorize` and returns the token or throws on denial; the inspected method does not execute a host effect. `tools/desktop_kernel_client.py` builds proposal IPC payloads and parses admission responses but the inspected file contains no host-effect executor or token-verification method. `docs/DESKTOP_ORCHESTRATION_CONTRACT.md` is an intended IPC specification, not proof of executor enforcement. Earlier ADMIT-02/03 notes already identify live-snapshot recomputation and host-token binding/expiry/revalidation gaps. A historical “TOCTOU fix” phrase in `CONTINUED_WORK_AND_CHECKPOINTS.md` is not evidence that the token-to-effect interval is closed. This was a bounded search; complete consumer enumeration remains pending. See whole-system recovery section 15.9.
