@@ -361,4 +361,59 @@ class CognitiveBrainTest {
             )
         }
     }
+
+    @Test
+    fun `contradicted assessment subject remains quarantined at admission when proposal uses the same digest`() {
+        val observation = solveEngine.solve("assessed visual subject", "assessment-source")
+        val hypothesis = Hypothesis(
+            id = HypothesisId("hyp-assessed-subject"),
+            statement = "Assessed visual subject",
+            supportingAshIds = listOf(observation.id)
+        )
+        val receipt = verificationEngine.verify(listOf(hypothesis), listOf(observation))
+        val assessmentDigest = PayloadDigest(receipt.payloadDigest)
+        val assessment = AdversarialVisualAssessment(
+            VisualIntegrityVector(0.9, 1.0, 1.0, 0.0, 0.9),
+            0.1,
+            assessmentDigest
+        )
+        val rawPayload = RawVisualPayload.ingest(byteArrayOf(0x11, 0x22, 0x33))
+        val contradicted = object : CrossModalCorroborator {
+            override fun corroborateContext(
+                visualAssessment: AdversarialVisualAssessment,
+                geminiHistoryContext: List<String>,
+                perplexitySignalStream: List<String>
+            ): EpistemicGrade = EvidenceGrade.CONTRADICTED
+        }
+
+        val verdict = DefaultMetaInstructPolicyGate().evaluateIngestionPipeline(
+            payload = rawPayload,
+            assessment = assessment,
+            corroborator = contradicted,
+            geminiContext = emptyList(),
+            perplexityStream = emptyList()
+        )
+
+        assertEquals(EvaluationVerdict.UNRESOLVED_QUARANTINE, verdict)
+        assertTrue(QuarantineRegistry.isQuarantined(assessmentDigest.value))
+        assertFalse(QuarantineRegistry.isQuarantined(rawPayload.payloadDigest.value))
+
+        val binding = SnapshotBinding(
+            receipt.payloadDigest,
+            listOf(observation.id.value),
+            "trace-assessed-subject",
+            receipt.payloadDigest
+        )
+        val proposal = triggerRouter.generateProposal(
+            "ASSESSMENT_REVIEW",
+            assessment.targetPayloadDigest.value,
+            KernelEpochManager.issueAuthoritativeNonce(),
+            binding
+        )
+
+        val decision = admissionGate.authorize(proposal, receipt)
+        assertTrue(decision is AdmissionDecision.Denied)
+        assertTrue((decision as AdmissionDecision.Denied).reason.contains("UNRESOLVED_QUARANTINE"))
+    }
+
 }
