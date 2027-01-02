@@ -43,7 +43,7 @@ firebase-sql-connect = "18.0.1"
 firebase-vertexai = "18.3.0"
 firebase-analytics = "23.2.0"
 langchain4j = "1.25.0"
-executorch = "1.5.1"
+executorch = "1.7.0"
 mediapipe = "0.10.35"
 litert = "0.21.0"
 
